@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1161.0 — 2026-11-29
 ### Added
-- **Four panel-position icons**: `system-dock-float`, `system-dock-right`, `system-dock-left` and `system-dock-bottom`, a window outline with the panel's spot shaded in, for a "Panel position" picker (DESY-611) (#PRNUM).
+- **Four panel-position icons**: `system-dock-float`, `system-dock-right`, `system-dock-left` and `system-dock-bottom`, a window outline with the panel's spot shaded in, for a "Panel position" picker (DESY-611) (#805).
 
 ## 0.1160.0 — 2026-11-28
 ### Added
