@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1161.0 — 2026-11-29
+### Added
+- **Four panel-position icons**: `system-dock-float`, `system-dock-right`, `system-dock-left` and `system-dock-bottom`, a window outline with the panel's spot shaded in, for a "Panel position" picker (DESY-611) (#PRNUM).
+
 ## 0.1160.0 — 2026-11-28
 ### Added
 - **Article body: content cards, call to action, playable game and poll or quiz** in `lib/article.css`. `div.aha-article-cards` lays 1 to 3 Marketing Cards in the 720 px column (one on its side, two or three in a row, stacked below 768 px) and resets the body rules for them; the Marketing Cards gain a **Course card** (`aha-marketing-card--course`: lessons, author, Take the course) and a **Game card** (`aha-marketing-card--game`: one line, Play) beside the Template and Article cards, all opening in a new tab (W15). `aside.aha-article-cta` holds an optional heading, one line and a primary plus optional secondary `<aha-button>`, and replaces the promo box. `figure.aha-article-game` is a cover with a Play panel, and the new `lib/article-game.js` (`@ahaslides-product/design/article-game`) loads the game iframe on click from `https://audience.ahaslides.com` only. `div.aha-article-poll` (a labelled region; add `--quiz`) renders the open, answered and pending states with `<aha-chart type="bar" number-format="percent">` results, `aha-answer-mark` on the right option and a wrong pick, and an explanation. The [Article body](https://design.ahaslides.io/guidelines/article-prose/index.html) page documents the markup and states, and screen-lint checks the new class families (DESY-608) (#804).
