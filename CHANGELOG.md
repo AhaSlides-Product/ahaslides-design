@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1162.0 — 2026-11-30
 ### Fixed
-- `aha-counted-textarea`: the counter's room is padding on the wrap instead of inside the scrolling textarea, so scrolled text no longer runs under the count (and Safari caret scrolling keeps clear of it). The box keeps its size. (#NNN)
+- `aha-counted-textarea`: the counter's room is padding on the wrap instead of inside the scrolling textarea, so scrolled text no longer runs under the count (and Safari caret scrolling keeps clear of it). The box keeps its size. (#806)
 
 ## 0.1161.0 — 2026-11-29
 ### Added
