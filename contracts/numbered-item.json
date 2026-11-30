@@ -26,7 +26,7 @@
     { "name": "deletable", "type": "boolean", "default": "false", "desc": "Show the corner delete; omit / false hides it entirely" },
     { "name": "candelete", "type": "boolean", "default": "true", "desc": "false disables the delete (at the minimum item count) without hiding it" },
     { "name": "collapsible", "type": "boolean", "default": "false", "desc": "The whole header toggles the body in place, with a caret at its start (Enter/Space, aria-expanded)" },
-    { "name": "deletelabel", "type": "string", "default": "Delete <label>", "desc": "Tooltip text of the delete; its aria-label is always \"Delete <label> <n>\"" },
+    { "name": "deletelabel", "type": "string", "default": "Delete <label>", "desc": "Tooltip text of the delete; its aria-label is always \"Delete <label> <n>\", label lowercased (\"Delete card 1\")" },
     { "name": "delete", "type": "CustomEvent<{n}>", "default": "—", "desc": "Composed event when the delete is pressed; read e.detail.n" },
     { "name": "toggle", "type": "CustomEvent<{collapsed}>", "default": "—", "desc": "Composed event when the collapse caret is toggled; read e.detail.collapsed" }
   ],
