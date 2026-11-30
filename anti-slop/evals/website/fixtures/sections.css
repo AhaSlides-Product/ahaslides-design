@@ -1,3 +1,4 @@
+@import url("../../../../lib/tokens.css");
 .aha-header{
   container:aha-header / inline-size;
   position:sticky;top:0;z-index:10;
@@ -194,7 +195,7 @@
   .aha-header__buttons aha-button{flex:1}
   .aha-header__item--language{align-self:center}
 }
-@@container aha-header (max-width:479px){
+@container aha-header (max-width:479px){
   .aha-header__join{flex-direction:column;gap:var(--aha-space-8);padding:var(--aha-space-8) var(--aha-space-12) 0}
   .aha-header__join-form{width:100%;padding-inline-start:var(--aha-space-16);margin-bottom:var(--aha-space-8)}
 }

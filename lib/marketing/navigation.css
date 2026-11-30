@@ -205,6 +205,6 @@
   .aha-header__buttons aha-button{flex:1}
   .aha-header__item--language{align-self:center}
 }
-@@@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce){
   .aha-header *{transition:none!important;animation:none!important}
 }

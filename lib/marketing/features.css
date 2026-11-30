@@ -287,7 +287,6 @@
   .aha-marketing-cards__title{font-size:var(--aha-size-h3)}
 }
 @container aha-marketing-cards (max-width:479px){
-  .aha-marketing-cards__header,.aha-marketing-cards__cta{padding-inline:var(--aha-space-16)}
   .aha-marketing-cards__title{font-size:var(--aha-size-h4)}
 }
 .aha-marketing-card__icon{
@@ -353,7 +352,7 @@
   .aha-features--icon-cards-side-header .aha-features__side{grid-template-columns:minmax(0,1fr)}
   .aha-features--icon-cards-side-header .aha-features__side .aha-features__cards{grid-template-columns:minmax(0,1fr)}
 }
-@.aha-features--icons-phone-screenshot .aha-features__trio{display:grid;gap:var(--aha-section-space-item);align-items:center}
+.aha-features--icons-phone-screenshot .aha-features__trio{display:grid;gap:var(--aha-section-space-item);align-items:center}
 .aha-features--icons-phone-screenshot .aha-features__trio-list{display:flex;flex-direction:column;gap:var(--aha-section-space-item)}
 .aha-features--icons-phone-screenshot .aha-features__trio{grid-template-columns:repeat(3,minmax(0,1fr))}
 @container aha-features (max-width:767px){

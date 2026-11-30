@@ -187,7 +187,6 @@
   .aha-marketing-cards__title{font-size:var(--aha-size-h3)}
 }
 @container aha-marketing-cards (max-width:479px){
-  .aha-marketing-cards__header,.aha-marketing-cards__cta{padding-inline:var(--aha-space-16)}
   .aha-marketing-cards__title{font-size:var(--aha-size-h4)}
 }
 .aha-marketing-card--pricing{overflow:visible}

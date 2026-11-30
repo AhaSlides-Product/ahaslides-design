@@ -46,6 +46,7 @@ test('W3: a section frame or the Navigation keeps the page gutter as its side pa
   assert.equal(rule('.aha-pricing__inner{padding-inline:var(--aha-space-24)}'), 1);
   assert.equal(rule('.aha-header__nav{padding-left:var(--aha-space-24)}'), 1);
   assert.equal(rule('.page{--aha-web-gutter:var(--aha-space-24)}'), 1);
+  assert.equal(rule(readFileSync(new URL('../lib/tokens.css', import.meta.url), 'utf8')), 0);
   assert.equal(hits('<style>.aha-features{container: aha-features / inline-size}.aha-features__inner{padding:0 64px}</style>', 'frame-off-gutter').length, 0);
   assert.ok(hits(fixture('fail-w2-section-gaps'), 'frame-off-gutter').length > 0);
   assert.equal(hits(fixture('pass-landing-page'), 'frame-off-gutter').length, 0);

@@ -269,3 +269,11 @@ test('DSN-992: a Vivid Pink Logos strip nested in any Vivid Pink hero drops its 
   assert.ok(pullUp.includes('.aha-header-section-page-header--brand.aha-header-section-page-header--no-tabs'));
   assert.ok(!/\.aha-header-section-page-header--brand[,)]/.test(pullUp));
 });
+
+test('every at-rule in the shipped Marketing stylesheets is a real one, so no rule is swallowed', () => {
+  const folder = new URL('../lib/marketing/', import.meta.url);
+  for (const file of readdirSync(folder).filter((name) => name.endsWith('.css'))) {
+    const css = readFileSync(new URL(file, folder), 'utf8').replace(/\/\*[^]*?\*\//g, '');
+    for (const match of css.matchAll(/@[^\s{;(]*/g)) assert.match(match[0], /^@(container|media|supports|keyframes)$/, `${file}: ${match[0]}`);
+  }
+});
