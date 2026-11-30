@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1162.0 — 2026-11-30
+### Fixed
+- `aha-counted-textarea`: the counter's room is padding on the wrap instead of inside the scrolling textarea, so scrolled text no longer runs under the count (and Safari caret scrolling keeps clear of it). The box keeps its size. (#806)
+
 ## 0.1161.0 — 2026-11-29
 ### Added
 - **Four panel-position icons**: `system-dock-float`, `system-dock-right`, `system-dock-left` and `system-dock-bottom`, a window outline with the panel's spot shaded in, for a "Panel position" picker (DESY-611) (#805).
