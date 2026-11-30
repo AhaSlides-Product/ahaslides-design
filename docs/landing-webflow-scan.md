@@ -384,4 +384,4 @@ Read through the Webflow Designer API on the production site (6 instances of Her
 
 ## Mobile gutter and button spacing (DESY-312)
 
-Consumer to update: the live Webflow sections still use their own side padding (32px at 479px and 991px in several sections) and button gaps (16px, 24px, 40px). Growth must move them to the DS page gutter (64px desktop, 24px at 767px and below, 16px at 479px and below) and the two button steps (32px under its own text, 24px at 479px; 48px for a closing call to action, 32px at 479px) until then the DS and live differ.
+Consumer to update: the live Webflow sections still use their own side padding (32px at 479px and 991px in several sections) and button gaps (16px, 24px, 40px). Growth must move them to the DS page frame (DESY-618: content 1280px wide at most, centred, the same for the Navigation, every section and the Footer, inside the page gutter of 32px desktop, 24px at 767px and below, 16px at 479px and below) and the two button steps (32px under its own text, 24px at 479px; 48px for a closing call to action, 32px at 479px) until then the DS and live differ.
