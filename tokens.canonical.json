@@ -94,6 +94,11 @@
     "group": { "desktop": "{space.48}", "tablet": "{space.32}", "phone": "{space.24}" },
     "item": { "desktop": "{space.32}", "tablet": "{space.24}", "phone": "{space.16}" }
   },
+  "webFrame": {
+    "$note": "Website page frame (guideline W2, W3): the Navigation, every section and the Footer put their content in one frame, contentMax wide at most and centred, padded on each side by the gutter, so the logo, headings, text, buttons and images of every band line up on the Navigation's edges. A section box is max-width calc(contentMax + 2 * gutter) with gutter side padding. The gutter steps like sectionSpace: desktop is the default, tablet when the nearest container is 767px or narrower, phone at 479px or narrower.",
+    "contentMax": 1280,
+    "gutter": { "desktop": "{space.32}", "tablet": "{space.24}", "phone": "{space.16}" }
+  },
   "breakpoints": { "phone": 375, "tablet": 768, "desktop": 1280,
     "$note": "From the export README; export space.css omits 375 (internal export nit) — README value used." },
   "layout": { "contentMaxWidth": 1440,

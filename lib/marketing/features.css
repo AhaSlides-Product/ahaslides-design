@@ -14,7 +14,7 @@
 .aha-features .aha-marketing-cards__grid{max-width:none;padding:0}
 :where(.aha-features) :is(h2,h3,p,ul,ol,figure){margin:0;padding:0}
 :where(.aha-features) :is(ul,ol){list-style:none}
-.aha-features__inner{--aha-web-gutter:var(--aha-space-64);max-width:1280px;margin:0 auto;padding:var(--aha-section-space-block) var(--aha-web-gutter)}
+.aha-features__inner{max-width:calc(var(--aha-web-content-max) + 2 * var(--aha-web-gutter));margin:0 auto;padding:var(--aha-section-space-block) var(--aha-web-gutter)}
 .aha-features__header{max-width:720px;margin:0 0 var(--aha-section-space-header)}
 .aha-features__header--center{margin-inline:auto;text-align:center}
 .aha-features__title{display:block;text-align:inherit;
@@ -85,12 +85,8 @@
 @container aha-features (max-width:991px){
   .aha-features__title{font-size:var(--aha-size-h3)}
 }
-@container aha-features (max-width:767px){
-  .aha-features__inner{--aha-web-gutter:var(--aha-space-24);padding-inline:var(--aha-web-gutter)}
-}
 @container aha-features (max-width:479px){
   .aha-features__photo--pink-frame>.aha-features__shot{max-width:calc(100% - 2*var(--aha-space-16));max-height:calc(100% - 2*var(--aha-space-16))}
-  .aha-features__inner{--aha-web-gutter:var(--aha-space-16)}
   .aha-features__title{font-size:var(--aha-size-h4)}
   .aha-features__actions{margin-top:var(--aha-space-24)}
 }
@@ -118,8 +114,8 @@
 .aha-marketing-cards__grid{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:var(--aha-space-32);
-  max-width:72rem;margin:0 auto;
-  padding:var(--aha-space-64) var(--aha-space-24);
+  max-width:calc(var(--aha-web-content-max) + 2 * var(--aha-web-gutter));margin:0 auto;
+  padding:var(--aha-space-64) var(--aha-web-gutter);
   list-style:none;
 }
 .aha-marketing-card{
@@ -216,10 +212,10 @@
   .aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--templates){grid-template-columns:minmax(0,1fr)}
 }
 @container aha-marketing-cards (max-width:767px){
-  .aha-marketing-cards__grid{--aha-web-gutter:var(--aha-space-24);grid-template-columns:minmax(0,1fr);padding:var(--aha-space-48) var(--aha-web-gutter)}
+  .aha-marketing-cards__grid{grid-template-columns:minmax(0,1fr);padding-block:var(--aha-space-48)}
 }
 @container aha-marketing-cards (max-width:479px){
-  .aha-marketing-cards__grid{--aha-web-gutter:var(--aha-space-16);padding:var(--aha-space-32) var(--aha-web-gutter)}
+  .aha-marketing-cards__grid{padding-block:var(--aha-space-32)}
   .aha-marketing-card__body{padding:var(--aha-space-20)}
 }
 .aha-marketing-cards__grid--image-led{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -266,7 +262,7 @@
   background:var(--aha-bg-accent);color:var(--aha-text-default);
   font-size:var(--aha-size-xl);font-weight:var(--aha-weight-semibold);
 }
-.aha-marketing-cards__header,.aha-marketing-cards__cta{max-width:72rem;margin:0 auto;padding-inline:var(--aha-space-24)}
+.aha-marketing-cards__header,.aha-marketing-cards__cta{max-width:calc(var(--aha-web-content-max) + 2 * var(--aha-web-gutter));margin:0 auto;padding-inline:var(--aha-web-gutter)}
 .aha-marketing-cards__header{padding-top:var(--aha-section-space-block);padding-bottom:var(--aha-section-space-header)}
 .aha-marketing-cards__header--center{text-align:center}
 .aha-marketing-cards__title{display:block;text-align:inherit;
@@ -357,9 +353,7 @@
   .aha-features--icon-cards-side-header .aha-features__side{grid-template-columns:minmax(0,1fr)}
   .aha-features--icon-cards-side-header .aha-features__side .aha-features__cards{grid-template-columns:minmax(0,1fr)}
 }
-@container aha-features (max-width:479px){
-}
-.aha-features--icons-phone-screenshot .aha-features__trio{display:grid;gap:var(--aha-section-space-item);align-items:center}
+@.aha-features--icons-phone-screenshot .aha-features__trio{display:grid;gap:var(--aha-section-space-item);align-items:center}
 .aha-features--icons-phone-screenshot .aha-features__trio-list{display:flex;flex-direction:column;gap:var(--aha-section-space-item)}
 .aha-features--icons-phone-screenshot .aha-features__trio{grid-template-columns:repeat(3,minmax(0,1fr))}
 @container aha-features (max-width:767px){

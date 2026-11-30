@@ -10,7 +10,7 @@
 .aha-comparison *{box-sizing:border-box}
 .aha-comparison--accent{box-shadow:inset 0 0 0 100vmax var(--aha-bg-accent)}
 :where(.aha-comparison) :is(h2,p,table){margin:0;padding:0}
-.aha-comparison__inner{--aha-web-gutter:var(--aha-space-64);max-width:1280px;margin:0 auto;padding:var(--aha-section-space-block) var(--aha-web-gutter)}
+.aha-comparison__inner{max-width:calc(var(--aha-web-content-max) + 2 * var(--aha-web-gutter));margin:0 auto;padding:var(--aha-section-space-block) var(--aha-web-gutter)}
 .aha-comparison__header{max-width:720px;margin:0 auto var(--aha-section-space-header);text-align:center}
 .aha-comparison__title{display:block;text-align:inherit;font-size:var(--aha-size-h2);line-height:var(--aha-line-height-heading);font-weight:var(--aha-weight-semibold);letter-spacing:var(--aha-letter-spacing-headlines);color:var(--aha-text-default)}
 .aha-comparison__lead{max-width:44ch;margin:var(--aha-space-20) auto 0;font-size:clamp(var(--aha-size-l),1.4vw,var(--aha-size-xl));line-height:var(--aha-line-height-body);color:var(--aha-text-secondary)}
@@ -36,7 +36,6 @@
 .aha-comparison__table .aha-comparison__col--last{border-radius:0 0 var(--aha-radius-default) var(--aha-radius-default);box-shadow:inset var(--aha-space-2) 0 0 var(--aha-text-default),inset calc(-1 * var(--aha-space-2)) 0 0 var(--aha-text-default),inset 0 calc(-1 * var(--aha-space-2)) 0 var(--aha-text-default)}
 .aha-comparison__cta{display:flex;justify-content:center;margin-top:var(--aha-section-space-group)}
 @container aha-comparison (max-width:767px){
-  .aha-comparison__inner{--aha-web-gutter:var(--aha-space-24)}
   .aha-comparison__label-col{width:36%}
   .aha-comparison__table thead :is(th,td){padding:var(--aha-space-16) var(--aha-space-8)}
   .aha-comparison__column-name{font-size:var(--aha-size-default)}
@@ -50,7 +49,6 @@
   .aha-comparison--scroll .aha-comparison__table tbody tr:not(.aha-comparison__group):hover th[scope="row"]{background:var(--aha-gray-30)}
 }
 @container aha-comparison (max-width:479px){
-  .aha-comparison__inner{--aha-web-gutter:var(--aha-space-16)}
   .aha-comparison__column-head aha-tag{display:none}
 }
 @container aha-comparison (max-width:767px){

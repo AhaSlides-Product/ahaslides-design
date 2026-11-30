@@ -77,8 +77,19 @@ function sidePadding(rules, selector, width, inheritedGutter) {
   return { left: spaceValue(sides.left ?? '', gutter), right: spaceValue(sides.right ?? '', gutter), gutter };
 }
 
-const expectedGutter = (width) => (width <= 479 ? 16 : width <= 767 ? 24 : 64);
-const MOBILE_WIDTHS = [375, 600];
+const expectedGutter = (width) => (width <= 479 ? 16 : width <= 767 ? 24 : 32);
+const WIDTHS = [375, 600, 1024, 1440];
+const FRAME_MAX = 'calc(var(--aha-web-content-max) + 2 * var(--aha-web-gutter))';
+
+const tokenRules = parseRules(readFileSync(new URL('../lib/tokens.css', import.meta.url), 'utf8'));
+const tokenGutter = (width) => {
+  let gutter;
+  for (const rule of tokenRules) {
+    if (!matchesWidth(rule.condition, width) || !rule.selectors.some((selector) => selector === ':root' || selector === ':where(*)')) continue;
+    for (const [property, value] of rule.declarations) if (property === '--aha-web-gutter') gutter = spaceValue(value, gutter);
+  }
+  return gutter;
+};
 
 const sections = [];
 const addSection = (name, cssList, selector, options = {}) => {
@@ -90,20 +101,20 @@ const withLayouts = (slug) => {
   return section.layouts.map((layout) => (section.baseCss ?? '') + (layout.css ?? ''));
 };
 
-for (const slug of ['features', 'numbers', 'pricing']) addSection(slug, withLayouts(slug), `.aha-${slug}__inner`);
-addSection('testimonials', withLayouts('testimonials'), '.aha-testimonials__inner');
-addSection('comparison', withLayouts('comparison'), '.aha-comparison__inner');
-addSection('cards', [readSection('cards').baseCss], '.aha-marketing-cards__grid');
+for (const slug of ['features', 'numbers', 'pricing']) addSection(slug, withLayouts(slug), `.aha-${slug}__inner`, { frame: true });
+addSection('testimonials', withLayouts('testimonials'), '.aha-testimonials__inner', { frame: true });
+addSection('comparison', withLayouts('comparison'), '.aha-comparison__inner', { frame: true });
+addSection('cards', [readSection('cards').baseCss], '.aha-marketing-cards__grid', { frame: true });
 addSection('faq', [readSection('faq').css], '.aha-faq__inner');
 const footerBanner = readSection('footer-banner').css;
 addSection('footer banner', [footerBanner], '.aha-footer-banner__inner');
-addSection('footer banner card', [footerBanner], '.aha-footer-banner__card', { gutterFrom: '.aha-footer-banner__inner' });
+addSection('footer banner card', [footerBanner], '.aha-footer-banner__card', { inside: true });
 const footer = readSection('footer').css;
-for (const part of ['inner', 'band', 'copyright']) addSection(`footer ${part}`, [footer], `.aha-footer__${part}`, { ownGutter: true });
+for (const part of ['inner', 'band', 'copyright']) addSection(`footer ${part}`, [footer], `.aha-footer__${part}`, { frame: part === 'inner' });
 const navigation = readSection('navigation').layouts[0].css;
 addSection('navigation bar', [navigation], '.aha-header__nav');
-addSection('navigation menu', [navigation], '.aha-header__menu', { gutterFrom: '.aha-header__nav' });
-for (const layout of readSection('hero').layouts) addSection(layout.slug, [layout.css], `.${layout.class}__inner`);
+addSection('navigation menu', [navigation], '.aha-header__menu', { drawer: true });
+for (const layout of readSection('hero').layouts) addSection(layout.slug, [layout.css], `.${layout.class}__inner`, { frame: true });
 
 test('every Marketing section other than the edge to edge Logos marquee is checked against the gutter', () => {
   const checked = new Set(['features', 'numbers', 'pricing', 'testimonials', 'cards', 'faq', 'footer-banner', 'footer', 'navigation', 'join-bar', 'hero', 'comparison']);
@@ -111,25 +122,39 @@ test('every Marketing section other than the edge to edge Logos marquee is check
   assert.deepEqual(slugs.filter((slug) => !checked.has(slug)), ['logos']);
 });
 
-for (const width of MOBILE_WIDTHS) {
-  test(`at ${width} px container width every section's side padding is the gutter of ${expectedGutter(width)} px`, () => {
+test('the token layer sets the page gutter once: 32 px, 24 px at 767 px and below, 16 px at 479 px and below', () => {
+  for (const width of WIDTHS) assert.equal(tokenGutter(width), expectedGutter(width), `--aha-web-gutter at ${width}`);
+});
+
+test('no Navigation, section or Footer rule sets the gutter itself', () => {
+  for (const section of sections) {
+    for (const rule of section.rules) {
+      for (const [property] of rule.declarations) assert.notEqual(property, '--aha-web-gutter', `${section.name} ${rule.selectors.join(',')} ${rule.condition.join(' ')}`);
+    }
+  }
+});
+
+for (const width of WIDTHS) {
+  test(`at ${width} px container width every band's side padding is the page gutter of ${expectedGutter(width)} px`, () => {
     assert.ok(sections.length >= 40, 'the section list is not empty');
     for (const section of sections) {
-      let inherited = 64;
-      if (section.gutterFrom) inherited = computed(section.rules, section.gutterFrom, width, 64).gutter;
-      const padding = sidePadding(section.rules, section.selector, width, inherited);
+      if ((section.inside && width > 767) || (section.drawer && width > 991)) continue;
+      const padding = sidePadding(section.rules, section.selector, width, tokenGutter(width));
       const label = `${section.name} ${section.selector}`;
       assert.equal(padding.left, expectedGutter(width), `${label} left`);
       assert.equal(padding.right, expectedGutter(width), `${label} right`);
-      if (!section.gutterFrom && !section.ownGutter) assert.equal(padding.gutter, expectedGutter(width), `${label} --aha-web-gutter`);
     }
   });
 }
 
-test('the gutter is 64 px on desktop for the sections that read it there', () => {
-  const reading = sections.filter((section) => ['features', 'numbers', 'pricing', 'testimonials', 'comparison', 'faq', 'footer banner'].includes(section.name));
-  assert.ok(reading.length > 0);
-  for (const section of reading) assert.equal(sidePadding(section.rules, section.selector, 1440, 64).left, 64, section.selector);
+test('every section frame, the Navigation bar and the Footer cap content at the same 1280 px frame', () => {
+  const frames = sections.filter((section) => section.frame);
+  assert.ok(frames.length >= 15, 'the frame list is not empty');
+  for (const section of frames) {
+    for (const width of WIDTHS) assert.equal(computed(section.rules, section.selector, width).result['max-width'], FRAME_MAX, `${section.name} ${section.selector} max-width at ${width}`);
+  }
+  for (const width of WIDTHS) assert.equal(computed(parseRules(navigation), '.aha-header__bar', width).result['max-width'], 'var(--aha-web-content-max)', `navigation bar max-width at ${width}`);
+  assert.match(readFileSync(new URL('../lib/tokens.css', import.meta.url), 'utf8'), /--aha-web-content-max:1280px/);
 });
 
 const valueAt = (css, selector, property, width) => {
@@ -188,9 +213,9 @@ test('a closing call to action sits one Group under its list at every width, wit
 });
 
 test('every section pads its top and bottom by the Section level at every width, never a raw space step', () => {
-  for (const section of sections.filter((entry) => !entry.gutterFrom && !['navigation bar', 'footer band', 'footer copyright', 'cards'].includes(entry.name))) {
+  for (const section of sections.filter((entry) => !entry.inside && !entry.drawer && !['navigation bar', 'footer band', 'footer copyright', 'cards'].includes(entry.name))) {
     for (const width of [1440, 900, 600, 375]) {
-      const { result } = computed(section.rules, section.selector, width, 64);
+      const { result } = computed(section.rules, section.selector, width);
       const top = result['padding-top'] ?? result['padding-block'] ?? (result.padding ?? '').split(/\s+(?![^(]*\))/)[0];
       assert.match(top, SECTION_LEVEL, `${section.name} ${section.selector} padding-top at ${width}`);
     }

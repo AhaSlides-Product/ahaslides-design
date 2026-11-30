@@ -385,9 +385,11 @@ function tokenVars(t) {
   L.push(`--aha-motion-viz-enter:.6s; --aha-motion-viz-update:.4s; --aha-motion-viz-reorder:.35s; --aha-motion-viz-stagger:40ms; --aha-ease-viz:cubic-bezier(0.2,0.7,0.4,1);`);
   const sectionLevels = Object.entries(t.sectionSpace).filter(([k]) => !k.startsWith('$'));
   const sectionVars = (step) => sectionLevels.map(([level, steps]) => `--aha-section-space-${level}:${cssValue(`sectionSpace.${level}.${step}`, `${steps[step]}px`)};`).join(' ');
+  const webGutter = (step) => `--aha-web-gutter:${cssValue(`webFrame.gutter.${step}`, `${t.webFrame.gutter[step]}px`)};`;
   L.push(sectionVars('desktop'));
+  L.push(`--aha-web-content-max:${t.webFrame.contentMax}px; ${webGutter('desktop')}`);
   /* unnamed @container: every element steps the levels by its nearest container's width, so no section switches them itself */
-  const sectionSteps = [['tablet', 767], ['phone', 479]].map(([step, width]) => `@container (max-width:${width}px){:where(*){${sectionVars(step)}}}`).join('\n');
+  const sectionSteps = [['tablet', 767], ['phone', 479]].map(([step, width]) => `@container (max-width:${width}px){:where(*){${sectionVars(step)} ${webGutter(step)}}}`).join('\n');
   return `:root{\n  ${L.join('\n  ')}\n}\n${sectionSteps}${sectionAdjacencyCss()}${logosInsideBrandHeroCss()}`;
 }
 

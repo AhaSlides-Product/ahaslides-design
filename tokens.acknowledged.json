@@ -90,6 +90,7 @@
   "color.primaryActive",
   "color.primaryHover",
   "color.primitives.black",
+  "color.primitives.g2Orange",
   "color.primitives.gray.0",
   "color.primitives.gray.10",
   "color.primitives.gray.100",
@@ -107,7 +108,6 @@
   "color.primitives.gray.80",
   "color.primitives.gray.90",
   "color.primitives.gray.95",
-  "color.primitives.g2Orange",
   "color.primitives.logoPurple",
   "color.primitives.vividPink.100",
   "color.primitives.vividPink.30",
@@ -242,6 +242,10 @@
   "viz.mix.track",
   "viz.plotHeight",
   "viz.stubLength",
+  "webFrame.contentMax",
+  "webFrame.gutter.desktop",
+  "webFrame.gutter.phone",
+  "webFrame.gutter.tablet",
   "weight.regular",
   "weight.semibold"
  ]
