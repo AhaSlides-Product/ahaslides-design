@@ -25,10 +25,14 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1165.0 — 2026-12-01
+## 0.1166.0 — 2026-12-01
 ### Changed
 - `aha-numbered-item`: collapse and delete now match a Question list item. With `collapsible` the whole header is the toggle (button semantics, Enter/Space, `aria-expanded`) with a caret at its start that turns down when open. The delete is the secondary small icon-only trash button in a tooltip on the card's top-right corner (-14px), shown on card hover or focus and a Tab stop; the list needs a 14px gap or padding. New `deletelabel` attribute for the tooltip text. The `delete` and `toggle` events and every other attribute are unchanged (DESY-617) (#807).
 - Guidance: a list of questions is always `aha-question-list`, never Numbered item; the Numbered item docs, settings guideline, settings guide, anti-slop C13 and the settings-design skill now use a Card, a Round or a Team as the examples (DESY-617) (#807).
+
+## 0.1165.1 — 2026-12-01
+### Fixed
+- `<aha-input type="search">` shows one clear ✕, the DS one. Chromium drew its own blue search ✕ beside the DS circled ✕ (and WebKit its own cancel glyph); the browser's search cancel button is now hidden. A search field is always clearable, with or without `clearable`, so it keeps a way to clear in every browser (Firefox had none without `clearable`). It keeps the searchbox role, and other input types do not change. To get the old look back, revert this release (DESY-620) (#810).
 
 ## 0.1164.1 — 2026-12-01
 ### Fixed
