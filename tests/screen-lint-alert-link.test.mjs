@@ -24,6 +24,7 @@ test('an alert or button named in a comment is prose, not markup', () => {
   ].join('\n');
   assert.ok(!rulesOf(source, 'product').includes('alert-button-link'));
   assert.ok(rulesOf(`${source}\n<aha-alert type="info">See <aha-button variant="link">Help</aha-button></aha-alert>`, 'product').includes('alert-button-link'));
+  assert.ok(rulesOf('<aha-alert><a href="https://example.com/a//b">Docs</a><aha-button variant="link">Help</aha-button></aha-alert>', 'product').includes('alert-button-link'));
 });
 
 test('many unclosed comment openers lint in linear time', () => {

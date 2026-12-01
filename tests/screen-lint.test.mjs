@@ -39,6 +39,8 @@ test('a deck colour handed to applyCanvasDeck() or to ink / accent on palette="d
   assert.deepEqual(rulesOf('<aha-progress palette="deck" ink="#FFFFFF" accent="#E70E68" style="padding:8px"></aha-progress>'), []);
   assert.deepEqual(rulesOf('<aha-progress palette="deck" ink="#FFFFFF" style="background:#1A1A1A"></aha-progress>'), ['raw-hex']);
   assert.deepEqual(rulesOf('<aha-progress ink="#FFFFFF" style="padding:8px"></aha-progress>'), ['raw-hex']);
+  const afterCall = lintHtml('<script>applyCanvasDeck(stage, { background: "#111" })</script><div style="color:#123456"></div>', { surface: 'product' }).findings;
+  assert.deepEqual(afterCall.map(f => [f.rule, f.message.match(/#\w+/)[0]]), [['raw-hex', '#123456']]);
 });
 
 test('findings carry rule, 1-based line, message and severity', () => {
