@@ -34,6 +34,13 @@ test('a clean screen has no findings', () => {
   assert.deepEqual(lintHtml(clean, { surface: 'product' }).findings, []);
 });
 
+test('a deck colour handed to applyCanvasDeck() or to ink / accent on palette="deck" is not a raw hex; chrome on that line still is', () => {
+  assert.deepEqual(rulesOf("applyCanvasDeck(stage, { ink: '#FFFFFF', background: '#1A1A1A' });"), []);
+  assert.deepEqual(rulesOf('<aha-progress palette="deck" ink="#FFFFFF" accent="#E70E68" style="padding:8px"></aha-progress>'), []);
+  assert.deepEqual(rulesOf('<aha-progress palette="deck" ink="#FFFFFF" style="background:#1A1A1A"></aha-progress>'), ['raw-hex']);
+  assert.deepEqual(rulesOf('<aha-progress ink="#FFFFFF" style="padding:8px"></aha-progress>'), ['raw-hex']);
+});
+
 test('findings carry rule, 1-based line, message and severity', () => {
   const [finding] = lintHtml('<p>ok</p>\n<div style="color: #abc"></div>', { surface: 'product' }).findings;
   assert.equal(finding.rule, 'raw-hex');

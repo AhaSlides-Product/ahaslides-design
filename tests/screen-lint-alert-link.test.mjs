@@ -15,3 +15,13 @@ test('a plain link, a button in slot="action" and an allow comment pass', () => 
   assert.ok(!rulesOf('<aha-alert type="info">Saved<aha-button slot="action" variant="link">Undo</aha-button></aha-alert>', 'product').includes('alert-button-link'));
   assert.ok(!rulesOf('<aha-alert type="info">See <aha-button variant="link">Help</aha-button></aha-alert> <!-- ds-lint-allow: alert-button-link (legacy) -->', 'product').includes('alert-button-link'));
 });
+
+test('an alert or button named in a comment is prose, not markup', () => {
+  const source = [
+    '<!-- <aha-alert> registers <aha-button> for its action -->',
+    "<script type=\"module\">import 'https://cdn.example/aha-alert.js'; // registers <aha-alert> (+ <aha-button>)</script>",
+    '<aha-alert type="info">Saved.</aha-alert>',
+  ].join('\n');
+  assert.ok(!rulesOf(source, 'product').includes('alert-button-link'));
+  assert.ok(rulesOf(`${source}\n<aha-alert type="info">See <aha-button variant="link">Help</aha-button></aha-alert>`, 'product').includes('alert-button-link'));
+});

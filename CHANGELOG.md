@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1164.1 — 2026-12-01
+### Fixed
+- `node screen-lint.mjs --self-test` passes again (it exited 1, so `npm run check` was red on master). No rendered change. `alert-button-link` no longer reads an `<aha-alert>` or `<aha-button>` named in an HTML comment or a `//` note as markup. The product `raw-hex` rule no longer counts a deck's own colours (the theme handed to `applyDeck()` / `applyCanvasDeck()`, or `ink` / `accent` on a `palette="deck"` element) as UI hex; a hex in the same element's `style` still fails. The Canvas count snippet's stage background binds to `var(--aha-bg-dark)` (the same #1A1A1A). The Article body self-test page loads `lib/marketing/cards.css`, as the guideline tells a host page with content cards to (DESY-619) (#PRNUM).
+
 ## 0.1164.0 — 2026-11-30
 ### Added
 - **One website page frame**: tokens `--aha-web-content-max` (1280 px) and `--aha-web-gutter` (32 px, 24 px at 767 px and below, 16 px at 479 px and below), stepped by the token layer. The Navigation, every Hero, every Marketing section and the Footer now share it (`max-width: calc(var(--aha-web-content-max) + 2 * var(--aha-web-gutter))`, centred, side padding the gutter), so headings, text, buttons and images line up on the nav's logo and last button at every width. Before, sections sat 32 to 88 px inside the nav at 1440 and 40 px inside at 1024 (DESY-618) (#808).
