@@ -225,7 +225,7 @@ function articleSelfTest() {
   const examples = JSON.parse(readFileSync(join(root, 'guidelines', 'article-prose.json'), 'utf8')).examples;
   const sources = [
     ['lib/article.css', readFileSync(join(root, 'lib', 'article.css'), 'utf8')],
-    ['guidelines/article-prose.json examples', `<link rel="stylesheet" href="lib/article.css">\n${examples.map(example => example.html).join('\n')}`],
+    ['guidelines/article-prose.json examples', `<link rel="stylesheet" href="lib/article.css">\n<link rel="stylesheet" href="lib/marketing/cards.css">\n${examples.map(example => example.html).join('\n')}`],
   ];
   let hard = 0;
   for (const surf of ['product', 'website'])
