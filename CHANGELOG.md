@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1165.1 — 2026-12-01
 ### Fixed
-- `<aha-input type="search">` shows one clear ✕, the DS one. Chromium drew its own blue search ✕ beside the DS circled ✕ (and WebKit its own cancel glyph); the browser's search cancel button is now hidden. A search field is always clearable, with or without `clearable`, so it keeps a way to clear in every browser (Firefox had none without `clearable`). It keeps the searchbox role, and other input types do not change. To get the old look back, revert this release (DESY-620) (#000).
+- `<aha-input type="search">` shows one clear ✕, the DS one. Chromium drew its own blue search ✕ beside the DS circled ✕ (and WebKit its own cancel glyph); the browser's search cancel button is now hidden. A search field is always clearable, with or without `clearable`, so it keeps a way to clear in every browser (Firefox had none without `clearable`). It keeps the searchbox role, and other input types do not change. To get the old look back, revert this release (DESY-620) (#810).
 
 ## 0.1164.1 — 2026-12-01
 ### Fixed
