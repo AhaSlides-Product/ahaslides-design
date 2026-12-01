@@ -25,3 +25,9 @@ test('an alert or button named in a comment is prose, not markup', () => {
   assert.ok(!rulesOf(source, 'product').includes('alert-button-link'));
   assert.ok(rulesOf(`${source}\n<aha-alert type="info">See <aha-button variant="link">Help</aha-button></aha-alert>`, 'product').includes('alert-button-link'));
 });
+
+test('many unclosed comment openers lint in linear time', () => {
+  const started = performance.now();
+  rulesOf(`<aha-alert>${'<!--'.repeat(50000)}`, 'product');
+  assert.ok(performance.now() - started < 1000);
+});
