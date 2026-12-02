@@ -246,7 +246,7 @@ test('the splash entry warns once per page when tiles are asked for, and never f
   }
 });
 
-test('look="four-dots" opts into four big dots on a 2957ms loop; <html data-aha-loader-look> picks it page-wide and the attribute wins', async () => {
+test('look="four-dots" opts into four big dots on a 4000ms loop; <html data-aha-loader-look> picks it page-wide and the attribute wins', async () => {
   reduced = false; frames.clear();
   document.documentElement.dataset = {};
   const plain = mount().shadowRoot.innerHTML;
@@ -262,12 +262,12 @@ test('look="four-dots" opts into four big dots on a 2957ms loop; <html data-aha-
   const html = el.shadowRoot.innerHTML;
   assert.equal((html.match(/class="layer layer-dot layer-dot-\d/g) || []).length, 4);
   assert.equal((html.match(/@keyframes aha-loader-layer-/g) || []).length, 9);
-  assert.match(html, /animation-duration:2957ms/);
+  assert.match(html, /animation-duration:4000ms/);
   assert.match(html, /prefers-reduced-motion: reduce\)\{ \.layer\{ animation:none \}/);
-  assert.equal(el.cycleMs, 2957);
+  assert.equal(el.cycleMs, 4000);
   let done = false;
   el.cycleDone.then(() => { done = true; });
-  lastTick(performance.now() + 2957 + 50);
+  lastTick(performance.now() + 4000 + 50);
   await Promise.resolve();
   assert.equal(done, true);
   assert.equal(mount().cycleMs, AhaLoader.CYCLE_MS);

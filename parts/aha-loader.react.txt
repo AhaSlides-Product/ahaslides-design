@@ -33,5 +33,5 @@ function EnvironmentTransition({ loading, children }) {
 if (!flags.newLoader) document.documentElement.dataset.ahaLoader = 'tiles';
 
 // Opt in to the four-dot look for every loader at one entry point, before the loaders mount
-// (look="four-dots" on one loader does the same for that one; its cycle is loader.cycleMs = 2957).
+// (look="four-dots" on one loader does the same for that one; its cycle is loader.cycleMs = 4000).
 if (flags.fourDotLoader) document.documentElement.dataset.ahaLoaderLook = 'four-dots';
