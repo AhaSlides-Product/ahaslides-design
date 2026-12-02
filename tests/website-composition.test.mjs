@@ -113,8 +113,8 @@ test('the Cards grid balances by item count and the Features icon grid keeps str
   assert.doesNotMatch(featuresCss, /\.aha-features__grid[^{]*\{[^}]*(repeat\(6,|grid-column:2\}|span 2)/);
 });
 
-test('the Steps row and the image-led grid keep their own layout', () => {
-  assert.match(cardsCss, /\.aha-marketing-cards__grid:not\(\.aha-marketing-cards__grid--image-led\):not\(\.aha-marketing-cards__grid--row\):not\(\.aha-marketing-cards__grid--templates\):has/);
+test('the Steps row, the image-led grid and the Slide type rows keep their own layout', () => {
+  assert.match(cardsCss, /\.aha-marketing-cards__grid:not\(\.aha-marketing-cards__grid--image-led\):not\(\.aha-marketing-cards__grid--row\):not\(\.aha-marketing-cards__grid--templates\):not\(\.aha-marketing-cards__grid--rows\):has/);
 });
 
 test('three icon cards fill three columns and four steps lay out 2 by 2, leaving no empty column (W11)', () => {
@@ -139,7 +139,7 @@ test('the Numbers stats are left aligned by default and Divided drops the divide
 const layoutCss = (file, slug) => readJson(`marketing/${file}.json`).layouts.find((layout) => layout.slug === slug).css;
 const esc = (selector) => selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const containerBlocks = (css) => [...css.matchAll(/@container [\w-]+ \(([^{]+)\)\{\n((?: {2}[^\n]*\n?)*)\}/g)].map(([, query, body]) => ({ query, body }));
-const cardsGrid = '.aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates)';
+const cardsGrid = '.aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates):not(.aha-marketing-cards__grid--rows)';
 const cardsTablet = '.aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--templates)';
 const pricingTablet = '.aha-pricing__grid--3,.aha-pricing__grid--2';
 const itemGrids = [
