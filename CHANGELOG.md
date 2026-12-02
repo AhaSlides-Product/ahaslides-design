@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1166.1 — 2026-12-02
+### Changed
+- `<aha-loader look="four-dots">` spins longer before it gathers into the logo: its loop is 4s (`element.cycleMs` 4000, was 2957), and the extra second is the settled ring of four dots turning, at two dot spacings per loop as before. The default eight-dot splash, `AhaLoader.CYCLE_MS` (3652), `logo-only` and the tiles do not change. An app that waits on `cycleDone` with this look holds its loading screen about 1s longer. To get the old timing back, revert this release (DESY-614) (#PR).
+
 ## 0.1166.0 — 2026-12-02
 ### Added
 - `<aha-loader look="four-dots">`: an opt-in look of the splash with four bigger dots (about 2.5× the default dot) turning at a steady speed, on a shorter loop (2.96s; `element.cycleMs` is 2957). The bloom and the flower close are the same. To switch it on for every loader in an app at one entry point, set `document.documentElement.dataset.ahaLoaderLook = 'four-dots'` (`<html data-aha-loader-look="four-dots">`) before the loaders connect; a `look` attribute on one loader wins over it. Both entries (`aha-loader`, `aha-loader-splash`) and both engines draw it, and it honours `prefers-reduced-motion`. Without the attribute nothing changes: the default eight-dot splash, `AhaLoader.CYCLE_MS` (3652), `logo-only` and the tiles render exactly as before. To turn it off, remove the attribute (DESY-614) (#811).

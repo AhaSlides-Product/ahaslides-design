@@ -31,7 +31,7 @@
   <aha-loader engine="svg" label="Loading"></aha-loader>
 </div>
 
-<!-- Opt-in look: four bigger dots turning at a steady speed, a shorter 2.96s loop (cycleMs 2957).
+<!-- Opt-in look: four bigger dots turning at a steady speed, a 4s loop (cycleMs 4000).
      To switch every loader on the page at once, set <html data-aha-loader-look="four-dots"> before the
      loaders connect; a look attribute on one loader wins over it (look="eight-dots" is the default). -->
 <div style="width:100%; height:240px">
