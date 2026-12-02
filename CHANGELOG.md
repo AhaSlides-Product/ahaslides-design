@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1167.2 — 2026-12-02
+### Fixed
+- `system-user` icon is now drawn inside the same 2px margin as the other system icons, with Phosphor User proportions (head radius 4, shoulders to x 2 and 14), so it no longer looks larger than its neighbours at the same size (#PRNUM). `system-user-plus` and the other person icons were already inset and are unchanged.
+
 ## 0.1167.1 — 2026-12-02
 ### Changed
 - `<aha-loader look="four-dots">` spins longer before it gathers into the logo: its loop is 4s (`element.cycleMs` 4000, was 2957), and the extra second is the settled ring of four dots turning, at two dot spacings per loop as before. The default eight-dot splash, `AhaLoader.CYCLE_MS` (3652), `logo-only` and the tiles do not change. An app that waits on `cycleDone` with this look waits about 1s longer for a full cycle. To get the old timing back, revert this release (DESY-614) (#812).
