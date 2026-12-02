@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1166.0 — 2026-12-02
+### Added
+- `<aha-loader look="four-dots">`: an opt-in look of the splash with four bigger dots (about 2.5× the default dot) turning at a steady speed, on a shorter loop (2.96s; `element.cycleMs` is 2957). The bloom and the flower close are the same. To switch it on for every loader in an app at one entry point, set `document.documentElement.dataset.ahaLoaderLook = 'four-dots'` (`<html data-aha-loader-look="four-dots">`) before the loaders connect; a `look` attribute on one loader wins over it. Both entries (`aha-loader`, `aha-loader-splash`) and both engines draw it, and it honours `prefers-reduced-motion`. Without the attribute nothing changes: the default eight-dot splash, `AhaLoader.CYCLE_MS` (3652), `logo-only` and the tiles render exactly as before. To turn it off, remove the attribute (DESY-614) (#000).
+
 ## 0.1165.1 — 2026-12-01
 ### Fixed
 - `<aha-input type="search">` shows one clear ✕, the DS one. Chromium drew its own blue search ✕ beside the DS circled ✕ (and WebKit its own cancel glyph); the browser's search cancel button is now hidden. A search field is always clearable, with or without `clearable`, so it keeps a way to clear in every browser (Firefox had none without `clearable`). It keeps the searchbox role, and other input types do not change. To get the old look back, revert this release (DESY-620) (#810).

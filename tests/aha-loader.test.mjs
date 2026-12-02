@@ -18,7 +18,7 @@ globalThis.HTMLElement = class {
       get innerHTML() { return html; },
       set innerHTML(v) { html = v; },
       querySelector: s => ({ '.goo-blur': nodes.blur, '.liquid': nodes.liquid, '.logo': nodes.logo })[s] ?? null,
-      querySelectorAll: s => (s === '.petal' ? nodes.petals : nodes.dots),
+      querySelectorAll: s => (s === '.petal' ? nodes.petals : nodes.dots.slice(0, (html.match(/<circle class="dot /g) || []).length)),
     };
     return this.shadowRoot;
   }
@@ -244,4 +244,34 @@ test('the splash entry warns once per page when tiles are asked for, and never f
     console.warn = realWarn;
     document.documentElement.dataset = {};
   }
+});
+
+test('look="four-dots" opts into four big dots on a 2957ms loop; <html data-aha-loader-look> picks it page-wide and the attribute wins', async () => {
+  reduced = false; frames.clear();
+  document.documentElement.dataset = {};
+  const plain = mount().shadowRoot.innerHTML;
+  assert.equal(mount({ look: 'eight-dots' }).shadowRoot.innerHTML, plain);
+  assert.equal(mount({ look: 'unknown' }).shadowRoot.innerHTML, plain);
+  const el = mount({ look: 'four-dots' });
+  const html = el.shadowRoot.innerHTML;
+  assert.equal((html.match(/class="layer layer-dot layer-dot-\d/g) || []).length, 4);
+  assert.equal((html.match(/@keyframes aha-loader-layer-/g) || []).length, 9);
+  assert.match(html, /animation-duration:2957ms/);
+  assert.match(html, /prefers-reduced-motion: reduce\)\{ \.layer\{ animation:none \}/);
+  assert.equal(el.cycleMs, 2957);
+  let done = false;
+  el.cycleDone.then(() => { done = true; });
+  lastTick(performance.now() + 2957 + 50);
+  await Promise.resolve();
+  assert.equal(done, true);
+  assert.equal(mount().cycleMs, AhaLoader.CYCLE_MS);
+  document.documentElement.dataset = { ahaLoaderLook: 'four-dots' };
+  assert.equal(mount().shadowRoot.innerHTML, html);
+  assert.equal(mount({ look: 'eight-dots' }).shadowRoot.innerHTML, plain);
+  document.documentElement.dataset = {};
+  reduced = true;
+  const still = mount({ look: 'four-dots', engine: 'svg' });
+  assert.match(still.shadowRoot.innerHTML, /(<circle class="dot \w+"[^>]*\/>){4}<\/g>/);
+  for (const p of still.shadowRoot.nodes.petals) assert.equal(p.attrs.get('transform'), 'translate(410 340) rotate(0.00) scale(1.0000) translate(-410 -340)');
+  reduced = false;
 });
