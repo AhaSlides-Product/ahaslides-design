@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1167.2 — 2026-12-02
 ### Fixed
-- `system-user` icon is now drawn inside the same 2px margin as the other system icons, with Phosphor User proportions (head radius 4, shoulders to x 2 and 14), so it no longer looks larger than its neighbours at the same size (#PRNUM). `system-user-plus` and the other person icons were already inset and are unchanged.
+- `system-user` icon is now drawn inside the same 2px margin as the other system icons, with Phosphor User proportions (head radius 4, shoulders to x 2 and 14), so it no longer looks larger than its neighbours at the same size (#813). `system-user-plus` and the other person icons were already inset and are unchanged.
 
 ## 0.1167.1 — 2026-12-02
 ### Changed
