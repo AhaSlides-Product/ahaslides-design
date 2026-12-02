@@ -27,8 +27,8 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1168.0 — 2026-12-02
 ### Added
-- `<aha-segmented size="canvas">`: a slide-canvas size of the Segmented switch, 48px track with 40px segments, 18px / 600 labels and 20px icons, the height of the lg presenter controls. It is inked by applyCanvasDeck's `--aha-deck-*` ladder (container fill track, 16% fill thumb with a 20% ring, ink and ink-secondary labels), so it reads on light, dark and photo decks, and falls back to the product colours with no deck applied. The small, medium and large sizes render exactly as before. To move a canvas switch back, set its `size` to the previous value (DESY-623) (#PR).
-- Canvas components: a "Segmented switch" section with when to use it (2–4 live modes such as a leaderboard's Rank by) and a spacing rule (at least 24px from the title, the content and a player count on the same row); `lib/canvas.js` now registers `<aha-segmented>` (DESY-623) (#PR).
+- `<aha-segmented size="canvas">`: a slide-canvas size of the Segmented switch, 48px track with 40px segments, 18px / 600 labels and 20px icons, the height of the lg presenter controls. It is inked by applyCanvasDeck's `--aha-deck-*` ladder (container fill track, 16% fill thumb with a 20% ring, ink and ink-secondary labels), so it reads on light, dark and photo decks, and falls back to the product colours with no deck applied. The small, medium and large sizes render exactly as before. To move a canvas switch back, set its `size` to the previous value (DESY-623) (#814).
+- Canvas components: a "Segmented switch" section with when to use it (2–4 live modes such as a leaderboard's Rank by) and a spacing rule (at least 24px from the title, the content and a player count on the same row); `lib/canvas.js` now registers `<aha-segmented>` (DESY-623) (#814).
 
 ## 0.1167.2 — 2026-12-02
 ### Fixed
