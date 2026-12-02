@@ -5,15 +5,31 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/tokens.css">
 <script type="module">
   import 'https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/aha-numbered-item.js';   // registers <aha-numbered-item>
+  import 'https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/aha-setting-row.js';
+  import 'https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/aha-counted-input.js';
 </script>
 
 <div style="display:flex; flex-direction:column; gap:16px; padding:14px; max-width:420px">
-  <aha-numbered-item n="1" label="Card" deletable collapsible id="q1">
-    <div>The fields for card 1 go here (front, back, …).</div>
+  <aha-numbered-item n="1" label="Pair" deletable collapsible id="q1">
+    <div style="display:flex; flex-direction:column; gap:12px">
+      <aha-setting-row label="Prompt" layout="stack">
+        <aha-counted-input slot="control" maxlength="80" value="Paris"></aha-counted-input>
+      </aha-setting-row>
+      <aha-setting-row label="Answer" layout="stack">
+        <aha-counted-input slot="control" maxlength="80" value="France"></aha-counted-input>
+      </aha-setting-row>
+    </div>
   </aha-numbered-item>
   <!-- candelete="false" keeps the delete visible but disabled (e.g. at the minimum item count) -->
-  <aha-numbered-item n="2" label="Card" deletable collapsible candelete="false">
-    <div>The fields for card 2 go here.</div>
+  <aha-numbered-item n="2" label="Pair" deletable collapsible candelete="false">
+    <div style="display:flex; flex-direction:column; gap:12px">
+      <aha-setting-row label="Prompt" layout="stack">
+        <aha-counted-input slot="control" maxlength="80" placeholder="Type a prompt"></aha-counted-input>
+      </aha-setting-row>
+      <aha-setting-row label="Answer" layout="stack">
+        <aha-counted-input slot="control" maxlength="80" placeholder="Type the matching answer"></aha-counted-input>
+      </aha-setting-row>
+    </div>
   </aha-numbered-item>
 </div>
 

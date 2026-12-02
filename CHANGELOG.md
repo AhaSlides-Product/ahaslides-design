@@ -29,6 +29,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 ### Changed
 - `aha-numbered-item`: collapse and delete now match a Question list item. With `collapsible` the whole header is the toggle (button semantics, Enter/Space, `aria-expanded`) with a caret at its start that turns down when open. The delete is the secondary small icon-only trash button in a tooltip on the card's top-right corner (-14px), shown on card hover or focus and a Tab stop; the list needs a 14px gap or padding. New `deletelabel` attribute for the tooltip text. The `delete` and `toggle` events and every other attribute are unchanged (DESY-617) (#807).
 - Guidance: a list of questions is always `aha-question-list`, never Numbered item; the Numbered item docs, settings guideline, settings guide, anti-slop C13 and the settings-design skill now use a Card, a Round or a Team as the examples (DESY-617) (#807).
+- Docs: the Numbered item page demo now shows real fields inside each card (a Match Pairs "Pair" with a Prompt and an Answer field in `aha-setting-row` stack rows), in the live preview and the HTML snippet (DESY-617) (#807).
 
 ## 0.1166.0 — 2026-12-02
 ### Added

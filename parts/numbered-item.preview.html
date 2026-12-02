@@ -1,11 +1,35 @@
 <div class="pad">
-  <div class="lbl">The grey card — caret, chip, header, corner delete and body together; hover to reveal the delete</div>
+  <div class="lbl">Match Pairs settings: the caret first, then the chip and header; a Prompt and an Answer field inside each card; hover or Tab to reveal the corner delete (pair 3 shows it disabled, as at the minimum count)</div>
   <div class="row" style="display:flex; flex-direction:column; gap:16px; padding:14px; max-width:440px; align-items:stretch">
-    <aha-numbered-item data-probe n="1" label="Card" deletable collapsible>
-      <div>The fields for card 1 go here (front, back, …).</div>
+    <aha-numbered-item data-probe n="1" label="Pair" deletable collapsible>
+      <div style="display:flex; flex-direction:column; gap:12px">
+        <aha-setting-row label="Prompt" layout="stack">
+          <aha-counted-input slot="control" maxlength="80" value="Paris"></aha-counted-input>
+        </aha-setting-row>
+        <aha-setting-row label="Answer" layout="stack">
+          <aha-counted-input slot="control" maxlength="80" value="France"></aha-counted-input>
+        </aha-setting-row>
+      </div>
     </aha-numbered-item>
-    <aha-numbered-item n="2" label="Card" deletable collapsible candelete="false">
-      <div>Card 2 — delete disabled at the minimum count.</div>
+    <aha-numbered-item n="2" label="Pair" deletable collapsible>
+      <div style="display:flex; flex-direction:column; gap:12px">
+        <aha-setting-row label="Prompt" layout="stack">
+          <aha-counted-input slot="control" maxlength="80" placeholder="Type a prompt"></aha-counted-input>
+        </aha-setting-row>
+        <aha-setting-row label="Answer" layout="stack">
+          <aha-counted-input slot="control" maxlength="80" placeholder="Type the matching answer"></aha-counted-input>
+        </aha-setting-row>
+      </div>
+    </aha-numbered-item>
+    <aha-numbered-item n="3" label="Pair" deletable collapsible candelete="false">
+      <div style="display:flex; flex-direction:column; gap:12px">
+        <aha-setting-row label="Prompt" layout="stack">
+          <aha-counted-input slot="control" maxlength="80" value="Tokyo"></aha-counted-input>
+        </aha-setting-row>
+        <aha-setting-row label="Answer" layout="stack">
+          <aha-counted-input slot="control" maxlength="80" value="Japan"></aha-counted-input>
+        </aha-setting-row>
+      </div>
     </aha-numbered-item>
   </div>
 </div>
@@ -14,4 +38,6 @@
      can never drift from lib/, and qa measures exactly what consumers get. -->
 <script type="module">
   import '../lib/aha-numbered-item.js';   // registers <aha-numbered-item> — the shipped primitive
+  import '../lib/aha-setting-row.js';
+  import '../lib/aha-counted-input.js';
 </script>
