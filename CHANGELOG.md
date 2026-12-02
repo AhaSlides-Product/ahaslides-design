@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1168.0 — 2026-12-03
 ### Added
-- Website > Cards: a Slide type card (16:9 preview, name, one-line description, Developer with the verified badge, Rating with read-only `aha-rate` stars and the count, a secondary View details button) and its compact Slide type row for lists (icon tile, name as the row link, star rating line, small Try button, a divider between rows), plus a Slide type rows layout (`aha-marketing-cards__grid--rows`) that lays rows in columns of three, one column below 992px (#PR).
+- Website > Cards: a Slide type card (16:9 preview, name, one-line description, Developer with the verified badge, Rating with read-only `aha-rate` stars and the count, a secondary View details button) and its compact Slide type row for lists (icon tile, name as the row link, star rating line, small Try button, a divider between rows), plus a Slide type rows layout (`aha-marketing-cards__grid--rows`) that lays rows in columns of three, one column below 992px (#815).
 
 ## 0.1167.2 — 2026-12-02
 ### Fixed
