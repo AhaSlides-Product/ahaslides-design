@@ -252,6 +252,12 @@ test('look="four-dots" opts into four big dots on a 2957ms loop; <html data-aha-
   const plain = mount().shadowRoot.innerHTML;
   assert.equal(mount({ look: 'eight-dots' }).shadowRoot.innerHTML, plain);
   assert.equal(mount({ look: 'unknown' }).shadowRoot.innerHTML, plain);
+  for (const key of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
+    assert.equal(mount({ look: key }).shadowRoot.innerHTML, plain);
+    document.documentElement.dataset = { ahaLoaderLook: key };
+    assert.equal(mount().shadowRoot.innerHTML, plain);
+    document.documentElement.dataset = {};
+  }
   const el = mount({ look: 'four-dots' });
   const html = el.shadowRoot.innerHTML;
   assert.equal((html.match(/class="layer layer-dot layer-dot-\d/g) || []).length, 4);
