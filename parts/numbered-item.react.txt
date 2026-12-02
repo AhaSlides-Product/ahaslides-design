@@ -2,7 +2,7 @@ import '@ahaslides-product/design/aha-numbered-item'; // registers <aha-numbered
 import { useRef, useEffect } from 'react';
 
 // React 18 needs a thin wrapper; React 19 can use <aha-numbered-item> directly.
-// The item's fields are the children; onDelete fires when the hover trash is pressed.
+// The item's fields are the children; onDelete fires when the corner trash is pressed.
 function AhaNumberedItem({ n, label, deletable, canDelete, onDelete, children }) {
   const ref = useRef();
   useEffect(() => {
@@ -23,6 +23,6 @@ function AhaNumberedItem({ n, label, deletable, canDelete, onDelete, children })
 }
 
 // usage
-<AhaNumberedItem n={1} label="Question" deletable canDelete={items.length > 1} onDelete={removeQuestion}>
-  {/* the question's fields */}
+<AhaNumberedItem n={1} label="Card" deletable canDelete={items.length > 1} onDelete={removeCard}>
+  {/* the card's fields */}
 </AhaNumberedItem>

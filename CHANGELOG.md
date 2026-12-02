@@ -25,6 +25,12 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1167.0 — 2026-12-02
+### Changed
+- `aha-numbered-item`: collapse and delete now match a Question list item. With `collapsible` the whole header is the toggle (button semantics, Enter/Space, `aria-expanded`) with a caret at its start that turns down when open. The delete is the secondary small icon-only trash button in a tooltip on the card's top-right corner (-14px), shown on card hover or focus and a Tab stop; the list needs a 14px gap or padding. New `deletelabel` attribute for the tooltip text. The `delete` and `toggle` events and every other attribute are unchanged (DESY-617) (#807).
+- Guidance: a list of questions is always `aha-question-list`, never Numbered item; the Numbered item docs, settings guideline, settings guide, anti-slop C13 and the settings-design skill now use a Card, a Round or a Team as the examples (DESY-617) (#807).
+- Docs: the Numbered item page demo now shows real fields inside each card (a Match Pairs "Pair" with a Prompt and an Answer field in `aha-setting-row` stack rows), in the live preview and the HTML snippet (DESY-617) (#807).
+
 ## 0.1166.0 — 2026-12-02
 ### Added
 - `<aha-loader look="four-dots">`: an opt-in look of the splash with four bigger dots (about 2.5× the default dot) turning at a steady speed, on a shorter loop (2.96s; `element.cycleMs` is 2957). The bloom and the flower close are the same. To switch it on for every loader in an app at one entry point, set `document.documentElement.dataset.ahaLoaderLook = 'four-dots'` (`<html data-aha-loader-look="four-dots">`) before the loaders connect; a `look` attribute on one loader wins over it. Both entries (`aha-loader`, `aha-loader-splash`) and both engines draw it, and it honours `prefers-reduced-motion`. Without the attribute nothing changes: the default eight-dot splash, `AhaLoader.CYCLE_MS` (3652), `logo-only` and the tiles render exactly as before. To turn it off, remove the attribute (DESY-614) (#811).
