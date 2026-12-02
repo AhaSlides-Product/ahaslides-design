@@ -25,6 +25,11 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1168.0 — 2026-12-02
+### Added
+- `<aha-segmented size="canvas">`: a slide-canvas size of the Segmented switch, 48px track with 40px segments, 18px / 600 labels and 20px icons, the height of the lg presenter controls. It is inked by applyCanvasDeck's `--aha-deck-*` ladder (container fill track, 16% fill thumb with a 20% ring, ink and ink-secondary labels), so it reads on light, dark and photo decks, and falls back to the product colours with no deck applied. The small, medium and large sizes render exactly as before. To move a canvas switch back, set its `size` to the previous value (DESY-623) (#PR).
+- Canvas components: a "Segmented switch" section with when to use it (2–4 live modes such as a leaderboard's Rank by) and a spacing rule (at least 24px from the title, the content and a player count on the same row); `lib/canvas.js` now registers `<aha-segmented>` (DESY-623) (#PR).
+
 ## 0.1167.2 — 2026-12-02
 ### Fixed
 - `system-user` icon is now drawn inside the same 2px margin as the other system icons, with Phosphor User proportions (head radius 4, shoulders to x 2 and 14), so it no longer looks larger than its neighbours at the same size (#813). `system-user-plus` and the other person icons were already inset and are unchanged.
