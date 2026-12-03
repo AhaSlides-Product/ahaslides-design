@@ -72,3 +72,38 @@ test('aha-slide-type-row keeps focus out of the preview card and pauses its vide
   assert.deepEqual(r.focusable, [], 'nothing inside the aria-hidden preview takes focus');
   assert.equal(r.paused, 1, 'a playing preview video pauses when the row turns compact');
 });
+
+test('aha-slide-type-row that replaces a sibling in an already-narrow watched container turns compact at once', { skip }, async () => {
+  const r = await withPage(fixture, async (command) => {
+    const evaluate = async (expression) => (await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value;
+    const settle = () => evaluate('new Promise((r) => setTimeout(r, 300))');
+    await evaluate(`customElements.whenDefined('aha-slide-type-row')`);
+    await evaluate(`document.getElementById('row').parentElement.append(Object.assign(document.getElementById('row').cloneNode(), { id: 'swap' }))`);
+    await evaluate(`document.getElementById('column').style.width = '600px'`);
+    await settle();
+    await evaluate(`document.getElementById('swap').replaceWith(Object.assign(document.getElementById('row').cloneNode(), { id: 'late' }))`);
+    await settle();
+    return evaluate(`document.getElementById('late').shadowRoot.querySelector('.row').classList.contains('is-compact')`);
+  }, { readyExpr: "!!document.getElementById('row').shadowRoot" });
+
+  assert.equal(r, true);
+});
+
+test('aha-slide-type-row pauses a playing preview video when the video attribute is removed', { skip }, async () => {
+  const r = await withPage(fixture, async (command) => {
+    const evaluate = async (expression) => (await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value;
+    await evaluate(`customElements.whenDefined('aha-slide-type-row')`);
+    return evaluate(`(() => {
+      const row = document.getElementById('row');
+      row.setAttribute('video', './missing.mp4');
+      const video = row.shadowRoot.querySelector('.video');
+      let pausedCalls = 0;
+      Object.defineProperty(video, 'paused', { configurable: true, get: () => pausedCalls > 0 });
+      video.pause = () => { pausedCalls += 1; };
+      row.removeAttribute('video');
+      return pausedCalls;
+    })()`);
+  }, { readyExpr: "!!document.getElementById('row').shadowRoot" });
+
+  assert.equal(r, 1, 'a hidden video does not keep playing after its source is removed');
+});
