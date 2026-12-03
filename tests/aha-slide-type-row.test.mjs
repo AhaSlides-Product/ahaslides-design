@@ -40,3 +40,35 @@ test('aha-slide-type-row turns compact from the named container width and falls 
   assert.deepEqual([r.wide.still, r.wide.icon], [true, false], 'a still that fails to load gives way to the icon');
   assert.equal(r.wide.tryLabel, 'Try Correct Order');
 });
+
+test('aha-slide-type-row keeps focus out of the preview card and pauses its video when compact turns on', { skip }, async () => {
+  const r = await withPage(fixture, async (command) => {
+    const evaluate = async (expression) => (await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value;
+    await evaluate(`customElements.whenDefined('aha-slide-type-row')`);
+    await evaluate(`document.getElementById('row').setAttribute('rating', '3.6')`);
+    const box = await evaluate(`(() => { const b = document.getElementById('row').getBoundingClientRect(); return [b.left + 20, b.top + 20]; })()`);
+    await command('Input.dispatchMouseEvent', { type: 'mouseMoved', x: box[0], y: box[1] });
+    await evaluate('new Promise((r) => setTimeout(r, 300))');
+    const peekShown = await evaluate(`getComputedStyle(document.getElementById('row').shadowRoot.querySelector('.peek')).display`);
+    const focusable = await evaluate(`(() => {
+      const deepActive = () => { let a = document.activeElement; while (a && a.shadowRoot && a.shadowRoot.activeElement) a = a.shadowRoot.activeElement; return a; };
+      const walk = (root, out) => { for (const el of root.querySelectorAll('*')) { out.push(el); if (el.shadowRoot) walk(el.shadowRoot, out); } return out; };
+      const peek = document.getElementById('row').shadowRoot.querySelector('.peek');
+      return walk(peek, []).filter((el) => el.tabIndex >= 0).filter((el) => { el.focus(); return deepActive() === el; }).map((el) => el.className || el.tagName);
+    })()`);
+    const paused = await evaluate(`(() => {
+      const row = document.getElementById('row');
+      const video = row.shadowRoot.querySelector('.video');
+      let pausedCalls = 0;
+      Object.defineProperty(video, 'paused', { configurable: true, get: () => pausedCalls > 0 });
+      video.pause = () => { pausedCalls += 1; };
+      row.setAttribute('compact', '');
+      return pausedCalls;
+    })()`);
+    return { peekShown, focusable, paused };
+  }, { readyExpr: "!!document.getElementById('row').shadowRoot" });
+
+  assert.equal(r.peekShown, 'block');
+  assert.deepEqual(r.focusable, [], 'nothing inside the aria-hidden preview takes focus');
+  assert.equal(r.paused, 1, 'a playing preview video pauses when the row turns compact');
+});
