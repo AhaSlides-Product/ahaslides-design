@@ -218,7 +218,6 @@
 .aha-marketing-st-row__fact-value{display:inline-flex;align-items:center;gap:var(--aha-space-6);color:var(--aha-text-default);font-size:var(--aha-size-default);font-weight:var(--aha-weight-semibold);white-space:nowrap}
 .aha-marketing-st-row__verified{color:var(--aha-icon-active)}
 .aha-marketing-st-row__count{color:var(--aha-text-tertiary);font-weight:var(--aha-weight-regular)}
-.aha-marketing-cards__grid.aha-marketing-cards__grid--rows.aha-marketing-cards__grid--rows{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:var(--aha-space-4)}
 @container aha-marketing-cards (max-width:839px){
   .aha-marketing-st-row__try{width:auto;margin-inline-start:var(--aha-space-8);overflow:visible;opacity:1;visibility:visible}
 }
