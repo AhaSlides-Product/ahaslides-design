@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1170.0 — 2026-12-03
 ### Changed
-- Library > Slide type row now reproduces the `st-row` of the library profile page's Slide types tab: 48px icon tile, name and description, no dividers, Try on hover or focus, accent hover fill, and the 400px details pop-over (preview, name, description, Developer, Rating) placed by CSS anchor positioning from 840px container width; the block is `aha-marketing-st-row` (#817)
+- Library > Slide type row now reproduces the `st-row` of the library profile page's Slide types tab: 48px icon tile, name and description, no dividers, Try on hover or focus, accent hover fill, and the 400px details pop-over (preview, name, description, Developer, Rating) placed by CSS anchor positioning from 992px container width (the website breakpoint; dev uses 840px); the block is `aha-marketing-st-row` (#817)
 - Website > Cards is split into two groups, Library and General: a marketing page's `groups` list and each snippet's `group` field drive the headings in the grid and list views, the Markdown and the agent feed (#817)
 ### Removed
 - Library > Slide type rows (the list example): the Library shows the single Slide type row card only (#817)

@@ -199,7 +199,7 @@
 .aha-marketing-st-row:hover .aha-marketing-st-row__icon aha-icon{transform:scale(1.08)}
 .aha-marketing-st-row:focus-within .aha-marketing-st-row__icon,.aha-marketing-st-row:hover .aha-marketing-st-row__icon{background:var(--aha-vivid-pink-5)}
 .aha-marketing-st-row__text{display:grid;gap:var(--aha-space-2);min-width:0}
-.aha-marketing-st-row__title{overflow:hidden;font-size:var(--aha-size-l);font-weight:var(--aha-weight-semibold);line-height:var(--aha-line-height-heading);text-overflow:ellipsis;white-space:nowrap}
+.aha-marketing-st-row__title{display:block;overflow:hidden;font-size:var(--aha-size-l);font-weight:var(--aha-weight-semibold);line-height:var(--aha-line-height-heading);text-overflow:ellipsis;white-space:nowrap}
 .aha-marketing-st-row__subtitle{display:block;color:var(--aha-text-secondary);font-size:var(--aha-size-sm);line-height:var(--aha-line-height-body);overflow-wrap:anywhere}
 .aha-marketing-st-row:focus-within .aha-marketing-st-row__subtitle,.aha-marketing-st-row:hover .aha-marketing-st-row__subtitle{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:var(--st-lines,none)}
 .aha-marketing-st-row__try{width:0;margin-inline-start:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity var(--aha-motion-mid) var(--aha-ease-out)}
@@ -218,21 +218,19 @@
 .aha-marketing-st-row__fact-value{display:inline-flex;align-items:center;gap:var(--aha-space-6);color:var(--aha-text-default);font-size:var(--aha-size-default);font-weight:var(--aha-weight-semibold);white-space:nowrap}
 .aha-marketing-st-row__verified{color:var(--aha-icon-active)}
 .aha-marketing-st-row__count{color:var(--aha-text-tertiary);font-weight:var(--aha-weight-regular)}
-@container aha-marketing-cards (max-width:839px){
+@container aha-marketing-cards (max-width:991px){
   .aha-marketing-st-row__try{width:auto;margin-inline-start:var(--aha-space-8);overflow:visible;opacity:1;visibility:visible}
 }
-@container aha-marketing-cards (min-width:840px){
+@container aha-marketing-cards (min-width:992px){
   @supports (anchor-name:--a){
     .aha-marketing-st-row{position:static;anchor-name:var(--st-anchor)}
-    .aha-marketing-st-row__peek{position:fixed;z-index:20;position-anchor:var(--st-anchor);top:anchor(top);left:anchor(right);margin-inline:var(--aha-space-8);pointer-events:none;position-try-fallbacks:flip-inline,flip-block,flip-block flip-inline,--st-below,--st-above}
+    .aha-marketing-st-row__peek{position:fixed;z-index:20;position-anchor:var(--st-anchor);top:anchor(top);left:anchor(right);margin-inline:var(--aha-space-8);pointer-events:none;position-try-fallbacks:flip-inline,flip-block,flip-block flip-inline}
     .aha-marketing-st-row:focus-within .aha-marketing-st-row__peek,.aha-marketing-st-row:hover .aha-marketing-st-row__peek{display:block}
   }
   @supports not (anchor-name:--a){
     .aha-marketing-st-row__try{width:auto;margin-inline-start:var(--aha-space-8);overflow:visible;opacity:1;visibility:visible}
   }
 }
-@position-try --st-below{top:anchor(bottom);left:anchor(left);right:auto;bottom:auto;margin:var(--aha-space-8) 0 0}
-@position-try --st-above{top:auto;bottom:anchor(top);left:anchor(left);right:auto;margin:0 0 var(--aha-space-8)}
 @media (prefers-reduced-motion:reduce){
   .aha-marketing-st-row,.aha-marketing-st-row__icon,.aha-marketing-st-row__icon aha-icon,.aha-marketing-st-row__try{transition:none}
   .aha-marketing-st-row:hover .aha-marketing-st-row__icon aha-icon{transform:none}
