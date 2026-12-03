@@ -1,7 +1,7 @@
 {
   "title": "Deck tokens",
   "rule": "`applyDeckTokens` (from `@ahaslides-product/design/deck`, re-exported by `lib/audience.js` and `lib/canvas.js`) writes one `--aha-deck-*` ladder onto the deck element from the deck's ink. `applyDeck` (audience phone) and `applyCanvasDeck` (slide canvas) both write that same ladder, and each adds only its own extras. Everything drawn on a deck reads these tokens, so one call inks it for white and black ink, on a solid or a photo deck. Never hard-code a colour on a deck.",
-  "why": "The slide canvas and the audience page are both cross-origin iframes that cannot see the host theme, so the ladder is resolved on the deck itself. The canvas components (buttons, count, status line, stepper) and the audience elements (answer list, chip, field, submit, slider, cards) are built on exactly these tokens.",
+  "why": "The slide canvas and the audience page are both cross-origin iframes that cannot see the host theme, so the ladder is resolved on the deck itself. The canvas components (buttons, count, status line, stepper, segmented switch) and the audience elements (answer list, chip, field, submit, slider, cards) are built on exactly these tokens.",
   "sections": [
     {
       "name": "Ink ladder",

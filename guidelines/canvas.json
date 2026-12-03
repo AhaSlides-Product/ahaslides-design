@@ -60,6 +60,12 @@
       "status": "available"
     },
     {
+      "ref": "segmented",
+      "as": "component",
+      "use": "a live mode switch on the canvas (a leaderboard's Rank by: Whole quiz / Since last leaderboard) — <aha-segmented size=\"canvas\">, 48px with 18px labels, inked by the applyCanvasDeck --aha-deck-* ladder, at least 24px from neighbouring canvas text such as a player count; never the app sizes on the canvas, never a row of buttons and never the primary accent",
+      "status": "available"
+    },
+    {
       "ref": "answer-mark",
       "as": "component",
       "use": "the one correct / incorrect answer mark — <aha-answer-mark result=\"correct|incorrect\" size>: a white tick or cross on the solid --aha-answer-correct / --aha-answer-wrong disc (colour rule 11.3); never a hand-drawn disc and never an <aha-icon> coloured with an answer token",
