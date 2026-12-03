@@ -1,0 +1,30 @@
+import '@ahaslides-product/design/aha-slide-type-row'; // registers <aha-slide-type-row> (+ <aha-button>, <aha-icon>, <aha-rate>)
+
+// The custom element renders its own shadow DOM; React just passes attributes.
+// verified is a boolean attribute: pass '' to set it and undefined to leave it off, since any string sets it.
+function SlideTypeList({ slideTypes }) {
+  return (
+    <section className="slide-types">
+      <div role="list" aria-label="Slide types" className="slide-types__grid">
+        {slideTypes.map((s) => (
+          <aha-slide-type-row
+            key={s.id}
+            role="listitem"
+            compact-below="840"
+            compact-within=".slide-types"
+            type-title={s.title}
+            description={s.subtitle}
+            href={s.path}
+            icon={s.icon}
+            video={s.video}
+            thumbnail={s.thumbnail}
+            developer={s.developer?.name}
+            verified={s.developer?.verified ? '' : undefined}
+            rating={s.rating?.average}
+            rating-count={s.rating?.count}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}

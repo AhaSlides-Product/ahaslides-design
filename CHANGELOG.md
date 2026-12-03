@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1170.0 — 2026-12-03
+### Added
+- **Slide type row, `<aha-slide-type-row>`** (LASP-100, #818). One slide type in a library list: a 48px icon tile, the name on one line and the description. Hover or focus fills the row Vivid Pink at 5%, turns the tile pink, shows a secondary sm Try button with the description held to its rest line count (the row never changes height), and opens a 400px preview card beside the row through CSS anchor positioning, flipping to the other side, then below or above: 16:9 media (the video plays only while the card shows, never under reduced motion; else the thumbnail; else the icon), name, description, Developer with the verified seal and Rating with the stars and count. The card is aria-hidden with no pointer events. Try stays visible on touch screens; Try stays visible and the card stays closed without anchor positioning and in compact mode (`compact`, or `compact-below` measured on the `compact-within` ancestor).
+
 ## 0.1169.0 — 2026-12-03
 ### Changed
 - **Voice rules v10: the opinion bank is opt-in** (BRGO-42, #816). Rule 7.2 now says most copy needs no opinion: use one only when a team member asks for a more opinionated piece, or when the writer judges it genuinely adds to that piece; never add one to fill a slot, and no need to note that none was used. The sheet link and the existing lines (lead with the supporting opinion, at most one per piece, check the product, reword cells that break the voice rules) stay.
