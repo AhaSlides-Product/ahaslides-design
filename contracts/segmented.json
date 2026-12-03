@@ -7,7 +7,7 @@
   "badge": "shared web component",
   "element": "aha-segmented",
   "summary": "Switch between a few mutually-exclusive options inline — labels, leading icons, or icon-only, in three app sizes and a canvas size.",
-  "highlights": ["Switch between a few mutually exclusive options inline", "Labels, leading icons or icon-only", "Three app sizes plus a canvas size for the slide canvas"],
+  "highlights": ["Switch between a few mutually exclusive options inline", "Labels, leading icons or icon-only, each with an optional keyboard-shortcut chip", "Three app sizes plus a canvas size for the slide canvas"],
   "lead": "ONE custom element — <aha-segmented> — defined once, imported unchanged by React and Vue. The DS V3 Segmented is a family, not a flat pill row: each item is a label, a leading icon + label, or an icon-only glyph (an aria-label is then required); an option can be disabled, or the whole control disabled. Three app `size`s (small · medium · large) drive the height/padding/font/radius, and `size=\"canvas\"` is the slide-canvas step (48px track, 40px segments, 18px / 600 labels) inked by applyCanvasDeck's --aha-deck-* ladder; `block` stretches it full-width with flex-equal options. Shadow-DOM CSS, themed only by --aha-* tokens; selection slides a persistent thumb (transform on a node that is never rebuilt), so it animates. Zero drift — the same element, not two look-alikes.",
   "codeNote": "Same element, same shadow-DOM CSS → identical render. React (< 19) consumes it via a thin ref wrapper; Vue binds the custom element natively. The primitive is defined once in @ahaslides-product/design.",
   "tokensUsed": ["gray-20", "gray-100", "bg-container", "text-secondary", "text-default", "text-disabled", "color-primary", "radius-xs", "radius-sm", "radius-default", "radius-lg", "font-product", "motion-mid", "ease-in-out", "ease-in-out-circ"],
@@ -19,10 +19,11 @@
     { "label": "Selected", "value": "text-default #1A1A1A over the thumb" },
     { "label": "Disabled", "value": "per-option or whole control → text-disabled, not-allowed" },
     { "label": "Block", "value": "full-width track, every option the same width" },
+    { "label": "Shortcut", "value": "an option's `shortcut` (\"1\", \"Mod+K\") draws the shared shortcut chip (lib/shortcut-key.js) inside that option's button, 6px after the label (8px at canvas): 18px tall, 12px / 400 key at small and medium; 24px tall, 14px / 400 key at large and canvas (the canvas C10 chip); a single key is a square, radius 4. The chip takes the segment's label colour on a 16% wash of it, so it follows the selected, unselected, hover and disabled ink on the thumb and on the track. Display only: it binds no key (the host app handles the keydown) and is aria-hidden; the button carries aria-keyshortcuts, and the option's ariaLabel names it. Not drawn on an icon-only option" },
     { "label": "Canvas", "value": "size=canvas: track h48, pad 4, radius 12 in --aha-deck-container-fill (frosted on a photo deck) · thumb radius 8 in --aha-deck-fill-active with a 1px --aha-deck-stroke-chip ring · segment h40 pad 0 24, 18px / 600, 20px icons · label --aha-deck-ink-secondary, selected and hover --aha-deck-ink · focus ring --aha-button-focus-ring; with no deck applied it falls back to the product colours" }
   ],
   "props": [
-    { "name": "options", "type": "string | JSON array", "default": "—", "desc": "Pipe labels \"Day|Week|Month\" OR items [{value,label?,icon?,disabled?,ariaLabel?,testid?}] (`testid` is rendered as data-testid on that option's button)" },
+    { "name": "options", "type": "string | JSON array", "default": "—", "desc": "Pipe labels \"Day|Week|Month\" OR items [{value,label?,icon?,disabled?,ariaLabel?,testid?,shortcut?}] (`testid` is rendered as data-testid on that option's button; `shortcut` draws that option's keyboard chip inside its button, after the label, display only, see the Shortcut spec row; give the option an `ariaLabel` such as \"Whole quiz (1)\" to name it with its key)" },
     { "name": "value", "type": "string", "default": "first option", "desc": "Selected option value" },
     { "name": "size", "type": "'small' | 'medium' | 'large' | 'canvas'", "default": "medium", "desc": "Height/padding/font/radius scale; canvas is the presenter slide-canvas step (48px, 18px labels, deck-inked)" },
     { "name": "block", "type": "boolean", "default": "false", "desc": "Full-width; every option the same width (flex 1 1 0); inside a stacked setting row the track fills the row" },
@@ -58,6 +59,7 @@
       { "prop": "options", "label": "Content", "default": "icons", "options": [
         { "label": "Icons + labels", "value": "[{\"value\":\"day\",\"label\":\"Day\",\"icon\":\"system-calendar-dot\"},{\"value\":\"week\",\"label\":\"Week\",\"icon\":\"system-calendar-dots\"},{\"value\":\"month\",\"label\":\"Month\",\"icon\":\"system-table\"},{\"value\":\"year\",\"label\":\"Year\",\"disabled\":true}]" },
         { "label": "Labels only", "value": "[{\"value\":\"day\",\"label\":\"Day\"},{\"value\":\"week\",\"label\":\"Week\"},{\"value\":\"month\",\"label\":\"Month\"}]" },
+        { "label": "Labels + shortcuts", "value": "[{\"value\":\"whole\",\"label\":\"Whole quiz\",\"shortcut\":\"1\",\"ariaLabel\":\"Whole quiz (1)\"},{\"value\":\"round\",\"label\":\"This round\",\"shortcut\":\"2\",\"ariaLabel\":\"This round (2)\"}]" },
         { "label": "Icon-only", "value": "[{\"value\":\"list\",\"icon\":\"system-list\",\"ariaLabel\":\"List view\"},{\"value\":\"grid\",\"icon\":\"system-squares-four\",\"ariaLabel\":\"Grid view\"},{\"value\":\"table\",\"icon\":\"system-rows\",\"ariaLabel\":\"Table view\"}]" }
       ] },
       { "prop": "block", "label": "Block", "default": "__remove__", "options": [
@@ -73,7 +75,8 @@
     { "label": "size drives segment height (24/32/40); block stretches full-width", "verdict": "PASS" },
     { "label": "size=canvas: 48px track, 40px segments, 18px labels, inked by the applyCanvasDeck ladder; the thumb sits on the selected segment", "verdict": "PASS" },
     { "label": "per-option + whole disabled; roving arrows skip disabled", "verdict": "PASS" },
-    { "label": "change emits composed value", "verdict": "PASS" }
+    { "label": "change emits composed value", "verdict": "PASS" },
+    { "label": "an option shortcut draws an aria-hidden chip inside its own segment, after the label, sized to the control (18px app, 24px large and canvas); none without a shortcut", "verdict": "PASS" }
   ],
   "conformance": {
     "$about": "Measured by qa.mjs against the RENDERED UI (getComputedStyle via headless CDP). Leaf = ONE shared element, single render. The probe holds value=week at the default (medium) size so a selected segment exists and the size-dependent height is measurable.",

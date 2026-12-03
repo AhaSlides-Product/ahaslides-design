@@ -62,7 +62,7 @@
     {
       "ref": "segmented",
       "as": "component",
-      "use": "a live mode switch on the canvas (a leaderboard's Rank by: Whole quiz / Since last leaderboard) — <aha-segmented size=\"canvas\">, 48px with 18px labels, inked by the applyCanvasDeck --aha-deck-* ladder, at least 24px from neighbouring canvas text such as a player count; never the app sizes on the canvas, never a row of buttons and never the primary accent",
+      "use": "a live mode switch on the canvas (a leaderboard's Rank by: Whole quiz / Since last leaderboard) — <aha-segmented size=\"canvas\">, 48px with 18px labels, inked by the applyCanvasDeck --aha-deck-* ladder, at least 24px from neighbouring canvas text such as a player count; a tab the presenter selects with its own key carries it as that option's `shortcut` (the 24px chip inside the tab, after the label); never the app sizes on the canvas, never a row of buttons and never the primary accent",
       "status": "available"
     },
     {
@@ -431,6 +431,13 @@
       "ref": [
         "§6",
         "C13"
+      ]
+    },
+    {
+      "rule": "A segmented switch whose tabs each have their own key (a leaderboard's Rank by: 1 = Whole quiz, 2 = This round) shows each key INSIDE its tab, after the label: give each <aha-segmented size=\"canvas\"> option a `shortcut` (and an `ariaLabel` such as 'Whole quiz (1)'), never one chip beside the whole switch and never a hand-made <kbd>. The chip only shows the key; the slide binds the keydown and sets the switch's `value`.",
+      "ref": [
+        "§6",
+        "C10"
       ]
     },
     {
