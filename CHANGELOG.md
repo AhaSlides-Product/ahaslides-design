@@ -25,12 +25,16 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1169.0 — 2026-12-03
+## 0.1170.0 — 2026-12-03
 ### Changed
 - Website > Cards is split into two groups, Library and General: a marketing page's `groups` list and each snippet's `group` field drive the headings in the grid and list views, the Markdown and the agent feed (#817)
 - Website > Cards, Library: the Slide type row drops its star rating line and opens a details pop-over beside the row on hover (devices that can hover) and keyboard focus, from 992px: the slide type card with preview, name, one-line description and View details, no Developer and no Rating. Escape closes it; no fade under reduced motion (#817)
 ### Removed
 - Website > Cards: the standalone Slide type card snippet and its Developer and Rating facts strip (`aha-marketing-card__facts`, `__fact`, `__count`); the card lives on as the Slide type row's pop-over (`aha-marketing-card__peek`). Breaking for a page that pasted the old card (#817)
+
+## 0.1169.0 — 2026-12-03
+### Changed
+- **Voice rules v10: the opinion bank is opt-in** (BRGO-42, #816). Rule 7.2 now says most copy needs no opinion: use one only when a team member asks for a more opinionated piece, or when the writer judges it genuinely adds to that piece; never add one to fill a slot, and no need to note that none was used. The sheet link and the existing lines (lead with the supporting opinion, at most one per piece, check the product, reword cells that break the voice rules) stay.
 
 ## 0.1168.0 — 2026-12-03
 ### Added
