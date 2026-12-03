@@ -25,9 +25,13 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1168.0 — 2026-12-03
+## 0.1169.0 — 2026-12-03
 ### Changed
 - **Voice rules v10: the opinion bank is opt-in** (BRGO-42, #816). Rule 7.2 now says most copy needs no opinion: use one only when a team member asks for a more opinionated piece, or when the writer judges it genuinely adds to that piece; never add one to fill a slot, and no need to note that none was used. The sheet link and the existing lines (lead with the supporting opinion, at most one per piece, check the product, reword cells that break the voice rules) stay.
+
+## 0.1168.0 — 2026-12-03
+### Added
+- Website > Cards: a Slide type card (16:9 preview, name, one-line description, Developer with the verified badge, Rating with read-only `aha-rate` stars in the default ink (colour rule 6.9) and the count, a secondary View details button) and its compact Slide type row for lists (icon tile, name as the row link, star rating line, small Try button, a divider between rows), plus a Slide type rows layout (`aha-marketing-cards__grid--rows`) that lays rows in columns of three, one column below 992px (#815).
 
 ## 0.1167.2 — 2026-12-02
 ### Fixed
