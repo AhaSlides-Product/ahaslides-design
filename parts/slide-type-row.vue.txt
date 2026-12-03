@@ -1,0 +1,19 @@
+// main.ts — register the element + mark aha-* as custom elements
+import '@ahaslides-product/design/aha-slide-type-row';
+app.config.compilerOptions.isCustomElement = (tag) => tag.startsWith('aha-');
+
+// Component.vue
+<template>
+  <section class="slide-types">
+    <div role="list" aria-label="Slide types" class="slide-types__grid">
+      <aha-slide-type-row
+        v-for="s in slideTypes" :key="s.id" role="listitem"
+        compact-below="840" compact-within=".slide-types"
+        :type-title="s.title" :description="s.subtitle" :href="s.path" :icon="s.icon"
+        :video="s.video" :thumbnail="s.thumbnail"
+        :developer="s.developer?.name" :verified="s.developer?.verified || null"
+        :rating="s.rating?.average" :rating-count="s.rating?.count"
+      />
+    </div>
+  </section>
+</template>
