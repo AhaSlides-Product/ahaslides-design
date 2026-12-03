@@ -1,0 +1,79 @@
+{
+  "name": "Slide type row",
+  "slug": "slide-type-row",
+  "environment": ["web"],
+  "group": "Data display",
+  "tier": "leaf-lit",
+  "badge": "shared web component",
+  "element": "aha-slide-type-row",
+  "summary": "One slide type in a library list (a profile's Slide types tab): a 48px icon tile, the name and a short description. Hover or focus fills the row Vivid Pink at 5%, shows a Try button and opens a 400px preview card beside the row with a 16:9 video or still, the description, the developer with the verified seal and the rating.",
+  "highlights": ["Library row for one slide type", "Hover or focus shows Try and a preview card beside the row", "Preview video plays only while the card shows", "Try always visible on touch, in compact mode and without anchor positioning"],
+  "lead": "ONE custom element, <aha-slide-type-row>. At rest: a 48px --aha-bg-container-secondary tile (radius 12) with the slide type icon in the default ink, the name (16 SemiBold, one line, ellipsis) and the description (12 secondary). Hover or focus anywhere in the row fills it --aha-bg-accent, turns the tile --aha-vivid-pink-5 and shows a secondary sm <aha-button> Try at the right; the description is clamped to the number of lines it took at rest, so the row never changes height while Try takes its room. Press fills it --aha-vivid-pink-30; keyboard focus on the row link draws the focus ring around the whole row. The same hover or focus opens the preview card, anchored beside the row with CSS anchor positioning: right of the row, flipping left, then below or above when it would leave the window. The card (400px, capped by the window) holds 16:9 media (the video plays only while the card shows and never under reduced motion; else the thumbnail; else the icon at 48px), the name, the description, a divider, then Developer with the verified seal and Rating with the number, read-only <aha-rate> stars and the count. The card is decorative: aria-hidden and no pointer events, because the row link and Try already say and do everything in it. Try stays visible on touch screens (hover: none); Try stays visible and the card never opens in a browser without anchor positioning and in compact mode: set `compact`, or `compact-below` (px) measured on the ancestor `compact-within` names, so a one-column layout turns it on without the element knowing the page's container.",
+  "codeNote": "Same element, same shadow-DOM CSS, identical render. React and Vue pass attributes to the custom element; every text is an attribute, set as text, never parsed as HTML.",
+  "tokensUsed": ["font-product", "bg-accent", "vivid-pink-5", "vivid-pink-30", "bg-container", "bg-container-secondary", "border-default", "focus-ring", "focus-ring-soft", "text-default", "text-secondary", "text-tertiary", "icon-default", "icon-active", "ink-a10", "radius-lg", "radius-default", "size-l", "size-default", "size-sm", "weight-semibold", "weight-regular", "line-height-heading", "line-height-body", "space-2", "space-6", "space-8", "space-12", "space-16", "space-20", "space-24", "space-32", "space-48", "motion-mid", "ease-out"],
+  "spec": [
+    { "label": "Row", "value": "padding 12 · radius 12 · 1px transparent border · icon tile, 12px gap, then the text; Try in its own column at the right" },
+    { "label": "Icon tile", "value": "48 × 48 · radius 12 · bg-container-secondary #F7F7F7 · 24px icon in icon-default #4A4A4A" },
+    { "label": "Name", "value": "16px / 1.3 · SemiBold 600 · text-default #1A1A1A · one line, ellipsis" },
+    { "label": "Description", "value": "12px / 1.5 · Regular · text-secondary #4A4A4A · 2px under the name · wraps at rest" },
+    { "label": "Hover / focus within", "value": "row bg-accent (Vivid Pink 5%) · tile vivid-pink-5 · secondary sm Try appears 8px to the right · description clamped to its rest line count, so the height holds · motion-mid ease-out" },
+    { "label": "Active", "value": "row vivid-pink-30" },
+    { "label": "Focus visible", "value": "on the row link: row border focus-ring #E70E68 + 2px focus-ring-soft halo" },
+    { "label": "Preview card", "value": "400px (capped at the window less 32) · padding 16 · gap 16 · 1px border-default · radius 8 · bg-container · shadow 0 8 24 ink-a10 · 8px from the row · aria-hidden, pointer-events none" },
+    { "label": "Card media", "value": "16:9 · 1px border-default · radius 12 · bg-container-secondary · video, else thumbnail, else the 48px icon" },
+    { "label": "Card text", "value": "name 16 SemiBold · description 14 secondary · 8px between" },
+    { "label": "Card facts", "value": "16px over a 1px border-default divider · label 12 tertiary · value 14 SemiBold ink · verified seal 16 icon-active · rating number, 16px read-only stars, count Regular tertiary" },
+    { "label": "Placement", "value": "right of the row, top-aligned → left of the row → right, bottom-aligned (grows upward) → left, bottom-aligned → below the row → above the row" }
+  ],
+  "props": [
+    { "name": "type-title", "type": "string", "default": "—", "desc": "The slide type name, shown in the row and on the card (named type-title so the host never shows a native title tooltip)" },
+    { "name": "description", "type": "string", "default": "—", "desc": "One short description under the name, and on the card when preview-description is absent" },
+    { "name": "preview-description", "type": "string", "default": "description", "desc": "A longer description for the card only" },
+    { "name": "href", "type": "string (URL)", "default": "—", "desc": "The slide type page; the row link and Try both go here" },
+    { "name": "icon", "type": "string (DS icon name)", "default": "—", "desc": "The slide type glyph, e.g. slidetype-correct-order; also the card's last media fallback" },
+    { "name": "icon-src", "type": "string (URL)", "default": "—", "desc": "An image icon for a slide type with no DS glyph (a community slide type); ignored when icon is set" },
+    { "name": "action", "type": "string", "default": "Try", "desc": "The button label; its accessible name is the label plus the slide type name (Try Correct Order)" },
+    { "name": "video", "type": "string (URL)", "default": "—", "desc": "A muted looping preview; loads only when the card first shows, plays only while it shows, never under reduced motion" },
+    { "name": "thumbnail", "type": "string (URL)", "default": "—", "desc": "The still shown until the video plays, and instead of it under reduced motion; the icon shows if it fails to load" },
+    { "name": "developer", "type": "string", "default": "—", "desc": "Developer name on the card; omit to hide the fact" },
+    { "name": "verified", "type": "boolean", "default": "false", "desc": "Shows the verified seal after the developer name" },
+    { "name": "rating", "type": "number", "default": "—", "desc": "Average rating (0 to 5), shown with one decimal and read-only stars filled exactly; omit to hide the fact" },
+    { "name": "rating-count", "type": "number", "default": "—", "desc": "Number of ratings, shown in brackets after the stars" },
+    { "name": "developer-label / rating-label", "type": "string", "default": "Developer / Rating", "desc": "Fact labels, for translation" },
+    { "name": "compact", "type": "boolean", "default": "false", "desc": "Try always visible and no preview card: a one-column list, where there is no room beside a row" },
+    { "name": "compact-below", "type": "number (px)", "default": "—", "desc": "Compact while the measured container is narrower than this, so the layout drives it with no media query" },
+    { "name": "compact-within", "type": "string (CSS selector)", "default": "parent element", "desc": "The ancestor compact-below measures, e.g. the page column that switches to one column" },
+    { "name": "::part(row | link | tile | title | description | action | preview)", "type": "CSS part", "default": "—", "desc": "Layout hooks only; never restyle the colours or the button" }
+  ],
+  "opinion": {
+    "whenToUse": [
+      { "what": "Slide type row", "when": "a list or grid of slide types a visitor browses and opens: a profile's Slide types tab, a library category" },
+      { "what": "Slide type card (Website > Cards)", "when": "a marketing page section showing a few slide types as full cards with a View details button" },
+      { "what": "List", "when": "uniform rows of anything else with a title and a description, no preview" }
+    ],
+    "note": "Lay rows out in your own grid (three columns on a wide page); the row has no outer margin. Turn on compact where the list drops to one column, with compact-below and compact-within, so Try stays visible where the card has no room. Pass the video and a thumbnail together: the thumbnail is what reduced-motion visitors and slow networks see.",
+    "dsv3": "EXTENSION — DS V3 has no slide type row. Built from the List row conventions (icon tile, title and description, hover Vivid Pink at 5%) and the Card anatomy for the preview, all on --aha-* tokens, reusing <aha-button>, <aha-rate> and registry icons."
+  },
+  "surfaces": ["web"],
+  "reuse": { "entry": "./aha-slide-type-row", "registers": "aha-slide-type-row", "exportsNamed": ["AhaSlideTypeRow", "defineAhaSlideTypeRow"] },
+  "snippets": [
+    { "key": "html", "label": "HTML", "file": "slide-type-row.html.txt", "runnable": "paste-and-run", "note": "The native form: a web component in an HTML file renders on open, no build step." },
+    { "key": "react", "label": "React", "file": "slide-type-row.react.txt" },
+    { "key": "vue", "label": "Vue 3", "file": "slide-type-row.vue.txt" }
+  ],
+  "preview": "slide-type-row.preview.html",
+  "selfCheck": [
+    { "label": "48px bg-container-secondary tile, radius 12; name 16 SemiBold one line; description 12 secondary", "verdict": "PASS" },
+    { "label": "hover / focus within: bg-accent row, vivid-pink-5 tile, secondary sm Try, row height unchanged", "verdict": "PASS" },
+    { "label": "active vivid-pink-30; focus-visible ring on the row link", "verdict": "PASS" },
+    { "label": "400px preview card anchored beside the row with flip fallbacks; aria-hidden, no pointer events", "verdict": "PASS" },
+    { "label": "Try always visible on touch, compact and without anchor positioning; reuses <aha-button>, <aha-rate>, <aha-icon>", "verdict": "PASS" }
+  ],
+  "conformance": {
+    "$about": "Measured by qa.mjs against the rendered element (getComputedStyle via headless CDP). The probe row carries every attribute, so the tile, the name, the description and the card facts all render; the measure also proves Try is a real <aha-button> and the stars a real <aha-rate>.",
+    "ready": "!!(document.querySelector('aha-slide-type-row[data-probe]') && document.querySelector('aha-slide-type-row[data-probe]').shadowRoot && document.querySelector('aha-slide-type-row[data-probe]').shadowRoot.querySelector('.title'))",
+    "singleUI": true,
+    "measure": "(function(){var r=document.querySelector('aha-slide-type-row[data-probe]').shadowRoot;var tile=r.querySelector('.tile');var ts=getComputedStyle(tile);var t=getComputedStyle(r.querySelector('.title'));var d=getComputedStyle(r.querySelector('.desc'));var row=getComputedStyle(r.querySelector('.row'));var card=getComputedStyle(r.querySelector('.card'));var tr=r.querySelector('.try');var st=r.querySelector('.stars');return{tileWidth:Math.round(tile.getBoundingClientRect().width)+'px',tileBg:ts.backgroundColor,tileRadius:ts.borderTopLeftRadius,rowRadius:row.borderTopLeftRadius,rowPad:row.paddingTop,titleColor:t.color,titleSize:t.fontSize,titleWeight:t.fontWeight,titleWrap:t.whiteSpace,descColor:d.color,descSize:d.fontSize,cardRadius:card.borderTopLeftRadius,cardBorder:card.borderTopColor,reusesButton:!!(tr&&tr.shadowRoot),reusesRate:!!(st&&st.shadowRoot)};})()",
+    "expect": { "tileWidth": "48px", "tileBg": "rgb(247, 247, 247)", "tileRadius": "12px", "rowRadius": "12px", "rowPad": "12px", "titleColor": "rgb(26, 26, 26)", "titleSize": "16px", "titleWeight": "600", "titleWrap": "nowrap", "descColor": "rgb(74, 74, 74)", "descSize": "12px", "cardRadius": "8px", "cardBorder": "rgb(227, 227, 227)", "reusesButton": true, "reusesRate": true }
+  }
+}

@@ -25,13 +25,16 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1170.0 — 2026-12-03
+## 0.1171.0 — 2026-12-03
 ### Changed
-- Library > Slide type row now reproduces the `st-row` of the library profile page's Slide types tab: 48px icon tile, name and description, no dividers, Try on hover or focus, accent hover fill, and the 400px details pop-over (preview, name, description, Developer, Rating) placed by CSS anchor positioning from 992px container width (the website breakpoint; dev uses 840px); the block is `aha-marketing-st-row` (#817)
 - Website > Cards is split into two groups, Library and General: a marketing page's `groups` list and each snippet's `group` field drive the headings in the grid and list views, the Markdown and the agent feed (#817)
+- Website > Cards, Library: the Slide type row card is the shared `<aha-slide-type-row>` web component (#818), so the row the library profile page shows is documented in one place (#817)
 ### Removed
-- Library > Slide type rows (the list example): the Library shows the single Slide type row card only (#817)
-- Website > Cards: the standalone Slide type card snippet and its Developer and Rating facts strip (`aha-marketing-card__facts`, `__fact`, `__count`); the card lives on as the Slide type row's pop-over. Breaking for a page that pasted the old card (#817)
+- Website > Cards: the standalone Slide type card snippet and its Developer and Rating facts strip (`aha-marketing-card__facts`, `__fact`, `__count`). Breaking for a page that pasted the old card; use `<aha-slide-type-row>` (#817)
+
+## 0.1170.0 — 2026-12-03
+### Added
+- **Slide type row, `<aha-slide-type-row>`** (LASP-100, #818). One slide type in a library list: a 48px icon tile, the name on one line and the description. Hover or focus fills the row Vivid Pink at 5%, turns the tile pink, shows a secondary sm Try button with the description held to its rest line count (the row never changes height), and opens a 400px preview card beside the row through CSS anchor positioning, flipping to the other side, then below or above: 16:9 media (the video plays only while the card shows, never under reduced motion; else the thumbnail; else the icon), name, description, Developer with the verified seal and Rating with the stars and count. The card is aria-hidden with no pointer events. Try stays visible on touch screens; Try stays visible and the card stays closed without anchor positioning and in compact mode (`compact`, or `compact-below` measured on the `compact-within` ancestor).
 
 ## 0.1169.0 — 2026-12-03
 ### Changed
