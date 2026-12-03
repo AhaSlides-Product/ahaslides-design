@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1168.0 — 2026-12-03
+### Changed
+- **Voice rules v10: the opinion bank is opt-in** (BRGO-42, #PR). Rule 7.2 now says most copy needs no opinion: use one only when a team member asks for a more opinionated piece, or when the writer judges it genuinely adds to that piece; never add one to fill a slot, and no need to note that none was used. The sheet link and the existing lines (lead with the supporting opinion, at most one per piece, check the product, reword cells that break the voice rules) stay.
+
 ## 0.1167.2 — 2026-12-02
 ### Fixed
 - `system-user` icon is now drawn inside the same 2px margin as the other system icons, with Phosphor User proportions (head radius 4, shoulders to x 2 and 14), so it no longer looks larger than its neighbours at the same size (#813). `system-user-plus` and the other person icons were already inset and are unchanged.
