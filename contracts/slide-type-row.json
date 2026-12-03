@@ -23,7 +23,7 @@
     { "label": "Card media", "value": "16:9 · 1px border-default · radius 12 · bg-container-secondary · video, else thumbnail, else the 48px icon" },
     { "label": "Card text", "value": "name 16 SemiBold · description 14 secondary · 8px between" },
     { "label": "Card facts", "value": "16px over a 1px border-default divider · label 12 tertiary · value 14 SemiBold ink · verified seal 16 icon-active · rating number, 16px read-only stars, count Regular tertiary" },
-    { "label": "Placement", "value": "right of the row, top-aligned → flip to the left → flip above → both → below the row → above the row" }
+    { "label": "Placement", "value": "right of the row, top-aligned → left of the row → right, bottom-aligned (grows upward) → left, bottom-aligned → below the row → above the row" }
   ],
   "props": [
     { "name": "type-title", "type": "string", "default": "—", "desc": "The slide type name, shown in the row and on the card (named type-title so the host never shows a native title tooltip)" },

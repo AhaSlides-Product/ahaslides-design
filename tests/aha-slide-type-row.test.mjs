@@ -107,3 +107,28 @@ test('aha-slide-type-row pauses a playing preview video when the video attribute
 
   assert.equal(r, 1, 'a hidden video does not keep playing after its source is removed');
 });
+
+test('aha-slide-type-row plays its preview video on hover and resumes it when compact turns off under the pointer', { skip }, async () => {
+  const r = await withPage(fixture, async (command) => {
+    const evaluate = async (expression) => (await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value;
+    await evaluate(`customElements.whenDefined('aha-slide-type-row')`);
+    await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+    await evaluate(`(() => {
+      const row = document.getElementById('row');
+      row.setAttribute('video', './missing.mp4');
+      const video = row.shadowRoot.querySelector('.video');
+      window.plays = 0;
+      video.play = () => { window.plays += 1; return Promise.resolve(); };
+    })()`);
+    const box = await evaluate(`(() => { const b = document.getElementById('row').getBoundingClientRect(); return [b.left + 20, b.top + 20]; })()`);
+    await command('Input.dispatchMouseEvent', { type: 'mouseMoved', x: box[0], y: box[1] });
+    await evaluate('new Promise((r) => setTimeout(r, 200))');
+    const onHover = await evaluate('window.plays');
+    await evaluate(`document.getElementById('row').setAttribute('compact', '')`);
+    await evaluate(`document.getElementById('row').removeAttribute('compact')`);
+    return { onHover, afterCompact: await evaluate('window.plays') };
+  }, { readyExpr: "!!document.getElementById('row').shadowRoot" });
+
+  assert.equal(r.onHover, 1);
+  assert.equal(r.afterCompact, 2, 'the card shows again under the pointer, so its video plays again');
+});
