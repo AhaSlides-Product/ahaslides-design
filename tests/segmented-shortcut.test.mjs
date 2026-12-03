@@ -54,3 +54,19 @@ test('changing options updates the existing segment nodes instead of rebuilding 
   })()`, { readyExpr: '!!window.ready' });
   assert.deepEqual(r, { same: true, thumb: true, chips: ['D', null] });
 });
+
+test('adding a leading icon to an option with an icon-glyph shortcut keeps both icons', { skip }, async () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'segmented-shortcut-')), 'page.html');
+  writeFileSync(file, page);
+  const r = await evaluateInPage(pathToFileURL(file).href, `(() => {
+    const el = document.getElementById('plain'), sr = el.shadowRoot;
+    el.setAttribute('options', JSON.stringify([{ value: 'go', label: 'Go', shortcut: 'Enter' }, { value: 'week', label: 'Week' }]));
+    const chipIcons = sr.querySelector('.seg .shortcut').querySelectorAll('aha-icon').length;
+    el.setAttribute('options', JSON.stringify([{ value: 'go', label: 'Go', shortcut: 'Enter', icon: 'system-calendar-dot' }, { value: 'week', label: 'Week' }]));
+    const seg = sr.querySelector('.seg');
+    return { chipIcons, lead: seg.querySelector(':scope > aha-icon')?.getAttribute('name') ?? null,
+      chipIconsAfter: seg.querySelector('.shortcut').querySelectorAll('aha-icon').length };
+  })()`, { readyExpr: '!!window.ready' });
+  assert.ok(r.chipIcons > 0, 'Enter draws an icon glyph inside the chip');
+  assert.deepEqual(r, { chipIcons: r.chipIcons, lead: 'system-calendar-dot', chipIconsAfter: r.chipIcons });
+});
