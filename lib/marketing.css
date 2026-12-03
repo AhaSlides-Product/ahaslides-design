@@ -223,7 +223,7 @@
 }
 @container aha-marketing-cards (min-width:992px){
   @supports (anchor-name:--a){
-    .aha-marketing-st-row{position:static;anchor-name:var(--st-anchor)}
+    .aha-marketing-st-row{position:static;anchor-name:var(--st-anchor);anchor-scope:all}
     .aha-marketing-st-row__peek{position:fixed;z-index:20;position-anchor:var(--st-anchor);top:anchor(top);left:anchor(right);margin-inline:var(--aha-space-8);pointer-events:none;position-try-fallbacks:flip-inline,flip-block,flip-block flip-inline}
     .aha-marketing-st-row:focus-within .aha-marketing-st-row__peek,.aha-marketing-st-row:hover .aha-marketing-st-row__peek{display:block}
   }
