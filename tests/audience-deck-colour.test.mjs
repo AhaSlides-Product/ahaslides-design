@@ -24,3 +24,19 @@ test('the primary hover glow takes the deck accent, not the brand pink', () => {
   assert.equal(deckVars({ accent: '#3B5BA5' })['--aha-button-elevate-primary-hover'], '0 4px 12px rgba(59,91,165,.32)');
   assert.equal(deckVars({ accent: 'var(--brand)' })['--aha-button-elevate-primary-hover'], '0 4px 12px color-mix(in srgb, var(--brand) 32%, transparent)');
 });
+
+const luminance = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a, b) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+
+test('a palette graphic colour holds 3:1 on the row surface, and a colour that already does is left as it is', () => {
+  const light = deckVars({ ink: '#1A1A1A', palette: ['#E70E68', '#A8A8A8', '#F8B7D2', '#F9D976'] });
+  assert.equal(light['--aha-deck-palette-1-graphic'].toUpperCase(), '#E70E68');
+  for (const n of [2, 3, 4]) assert.ok(contrast(light[`--aha-deck-palette-${n}-graphic`], '#FFFFFF') >= 3, `light colour ${n}`);
+  const dark = deckVars({ ink: '#FFFFFF', palette: ['#E70E68', '#F5A524'] });
+  assert.equal(dark['--aha-deck-palette-2-graphic'].toUpperCase(), '#F5A524');
+  assert.notEqual(dark['--aha-deck-palette-1-graphic'].toUpperCase(), '#E70E68');
+  assert.ok(contrast(dark['--aha-deck-palette-1-graphic'], '#1A1A1A') > contrast('#E70E68', '#1A1A1A'));
+});

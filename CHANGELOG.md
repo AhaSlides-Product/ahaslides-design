@@ -25,6 +25,12 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1173.0 — 2026-12-04
+### Added
+- `<aha-answer-list option-colours="palette">` (and `<aha-answer-option colour-index="N">`): a 6px strip on each row's leading edge in the next deck palette colour, cycling over `palette-size` (default: the colours the deck defines). Tile, border and label are unchanged; at the reveal the strip fades out on every row, so only the answer green and red show the result. Off by default (#PR)
+- The strip takes the new `--aha-deck-palette-<n>-graphic` that `applyDeck` writes: the palette colour verbatim when it already holds 3:1 against the row surface (WCAG 1.4.11 non-text contrast), else moved toward the deck ink until it does. Measured on the composite tile, raw → shipped: dark deck #E70E68 2.93 → 3.04 (#F5A524 6.47, #4CC9F0 6.87, #9B5DE5 3.20 unchanged); light deck #A8A8A8 2.38 → 3.28, #F8B7D2 1.65 → 3.23 (#E70E68 4.51, #303030 13.20 unchanged); pastel deck #F28FAD 2.17 → 3.10, #8EC5FC 1.75 → 3.10, #9ADBB4 1.53 → 3.09, #F9D976 1.33 → 3.07 (#PR)
+- `result-position="end"` on `<aha-answer-list>` and `<aha-answer-option>`: the reveal tick or cross sits after the text on the trailing edge, its slot reserved from the start, so the row height and text position never move when it appears. Off by default (#PR)
+
 ## 0.1171.0 — 2026-12-03
 ### Added
 - `<aha-segmented>` options take an optional `shortcut` (`[{"value":"whole","label":"Whole quiz","shortcut":"1"}, …]`): it draws the shared keyboard chip (`lib/shortcut-key.js`) inside that option's button, after its label, 18px with a 12px key at small and medium and 24px with a 14px key at large and canvas, in the tab's own label ink so it reads on the selected thumb and on the track. Display only: it binds no key (the host app handles the keydown), the chip is aria-hidden, the button carries `aria-keyshortcuts`, and an `ariaLabel` on a labelled option with a shortcut now names its button (`Whole quiz (1)`). Options without a shortcut render as before; changing `options` now updates the segment nodes in place instead of rebuilding the shadow DOM. Canvas C10 and the canvas guideline say a segmented tab with its own key shows it this way (DESY-625) (#819).
