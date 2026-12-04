@@ -88,12 +88,13 @@ test('result-position="end" with counts keeps the label width and row height at 
     const row = rows[0]; row.style.width = '300px';
     const measure = () => ({ w: row.shadowRoot.querySelector('.label').getBoundingClientRect().width, h: row.getBoundingClientRect().height });
     const before = measure();
+    const hiddenBefore = getComputedStyle(row.shadowRoot.querySelector('.count')).visibility;
     list.setAttribute('revealed', '');
     const after = measure();
     const dim = rows[1];
     const opacity = (n) => getComputedStyle(dim.shadowRoot.querySelector(n)).opacity;
-    return { sameW: before.w === after.w, sameH: before.h === after.h, label: opacity('.label'), count: opacity('.count'), content: opacity('.content') };`);
-  assert.deepEqual(result, { sameW: true, sameH: true, label: '1', count: '1', content: '1' });
+    return { hiddenBefore, sameW: before.w === after.w, sameH: before.h === after.h, label: opacity('.label'), count: opacity('.count'), content: opacity('.content') };`);
+  assert.deepEqual(result, { hiddenBefore: 'hidden', sameW: true, sameH: true, label: '1', count: '1', content: '1' });
 });
 
 test('control-at-reveal="keep" keeps the disabled control with its pick at the reveal, and the row never rewraps; the default drops it', { skip }, async () => {
