@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1180.0 — 2026-12-04
 ### Fixed
-- `<aha-answer-option>` reveal: on a dark deck the cross disc now takes `--aha-deck-answer-wrong`, the fixed answer red lifted 10% toward white so it holds 3:1 against the row (2.75:1 picked and 1.71:1 unpicked before, 3.21:1 and 3.43:1 after); light and pastel decks keep the fixed red, and the tick already held 3.26:1 (#822)
+- `<aha-answer-option>` reveal: the tick and cross discs now hold 3:1 against the tinted correct and wrong rows (WCAG 1.4.11), including the self-paced view with `result-position="end"`. `applyDeck` writes `--aha-deck-answer-correct` and `--aha-deck-answer-wrong`: on a dark deck both are the fixed answer colours lifted 25% toward white; on a light or pastel deck the green is deepened 15% toward black and the red is unchanged. Measured on decks from near-black to mid-grey, dark before to after: cross on the picked row 2.52 to 3.79, tick on the picked row 2.77 to 4.08; light, light-grey and pastel tick on the picked row 3.67 to 3.94 before, 4.80 to 5.16 after (#822)
 
 ## 0.1179.0 — 2026-12-04
 
