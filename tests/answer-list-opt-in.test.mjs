@@ -72,3 +72,13 @@ test('result-position="end" puts the mark after the text without moving the text
     return { sameX: before.x === after.x, sameHeight: before.height === after.height, markAfter: after.markAfter };`);
   assert.deepEqual(result, { sameX: true, sameHeight: true, markAfter: true });
 });
+
+test('strip-at-reveal="keep" holds the palette strip at the reveal on every row; the default fades it', { skip }, async () => {
+  const body = `const strips = () => rows.map((r) => getComputedStyle(r.shadowRoot.querySelector('.strip')).opacity);
+    list.setAttribute('revealed', ''); list.setAttribute('value', 'a');
+    return strips();`;
+  const kept = await run('option-colours="palette" palette-size="3" strip-at-reveal="keep" answered', body);
+  assert.deepEqual(kept.map(Number).map((o) => o > 0), [true, true, true]);
+  const faded = await run('option-colours="palette" palette-size="3" answered', body);
+  assert.deepEqual(faded.map(Number), [0, 0, 0]);
+});

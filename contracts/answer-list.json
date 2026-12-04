@@ -172,6 +172,12 @@
       "desc": "How many palette colours option-colours cycles over"
     },
     {
+      "name": "strip-at-reveal",
+      "type": "fade | keep",
+      "default": "fade",
+      "desc": "keep forwards to every row so the palette colour strip stays at the reveal; the default fades it"
+    },
+    {
       "name": "result-position",
       "type": "start | end",
       "default": "start",
