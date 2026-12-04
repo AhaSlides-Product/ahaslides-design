@@ -28,6 +28,8 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 ## 0.1183.0 — 2026-12-04
 ### Fixed
 - `<aha-answer-option>` reveal: the tick and cross discs now hold 3:1 against the tinted correct and wrong rows (WCAG 1.4.11), including the self-paced view with `result-position="end"`. `applyDeck` writes `--aha-deck-answer-correct` and `--aha-deck-answer-wrong`: on a dark deck both are the fixed answer colours lifted 25% toward white; on a light or pastel deck the green is deepened 15% toward black and the red is unchanged. Measured on decks from near-black to mid-grey, dark before to after: cross on the picked row 2.52 to 3.79, tick on the picked row 2.77 to 4.08; light, light-grey and pastel tick on the picked row 3.67 to 3.94 before, 4.80 to 5.16 after (#822)
+- `control-at-reveal="keep"`: a picked control stays at full strength on the tinted verdict row (it was faded to 70%), lifting the checkbox fill from 2.85 to 3.0:1 on light and pastel decks in our rendering to 3.6 to 3.9:1 (#822)
+- A count slot with no votes yet is empty until the reveal: with `count-mode` set from the open state and `count` absent or 0, the slot no longer shows "0" before the reveal; a live count above 0 and a revealed 0 still show (#822)
 
 ## 0.1181.0 — 2026-12-04
 ### Added
