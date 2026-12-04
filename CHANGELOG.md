@@ -27,8 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1183.1 — 2026-12-04
 ### Fixed
-- `control-at-reveal="keep"` on a light, pastel or mid-grey deck: the picked control is now edged in the deck ink too (`--aha-deck-control-ring` is the ink on every deck), so it holds 3:1 on the tinted verdict row. Self-paced view (`result-position="end"`, 30% tint) was 2.15 to 2.86:1, now 9.2 to 11.1:1; the live view on a mid-grey deck with a blue accent was 2.85:1, now 12.2:1 (WCAG 1.4.11) (#826)
-- `--aha-deck-answer-wrong` on a light deck is now deepened 15% toward black like the green, so the cross disc holds 3:1 on a mid-grey deck: 2.53:1 on the wrong and dimmed rows before, 3.23 to 3.28:1 after. Labels, counts and glyphs are unchanged or higher (#826)
+- `--aha-deck-answer-wrong` on a light deck is now deepened 15% toward black like the green, so the cross disc holds 3:1 on a mid-grey deck (WCAG 1.4.11): 2.65:1 on the tinted wrong row and 2.53:1 on a dimmed row before, 3.43 and 3.28:1 after, with the mark at the start or the end. The tick holds 3.2:1 or more on every deck, unchanged; white, light-grey and pastel crosses rise to 4.0:1 or more, dark decks are unchanged, and the white glyph on the disc rises from 5.0 to 5.9:1 (#826)
 
 ## 0.1183.0 — 2026-12-04
 ### Fixed
