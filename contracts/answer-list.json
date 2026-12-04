@@ -178,6 +178,12 @@
       "desc": "keep forwards to every row so the palette colour strip stays at the reveal; the default fades it"
     },
     {
+      "name": "control-at-reveal",
+      "type": "fade | keep",
+      "default": "fade",
+      "desc": "keep forwards to every row so the disabled radio or checkbox stays visible at the reveal, a picked row still checked (mark at the start: control, mark, text; with result-position end the control keeps its slot and shows); the default removes it (start) or hides it (end)"
+    },
+    {
       "name": "result-position",
       "type": "start | end",
       "default": "start",

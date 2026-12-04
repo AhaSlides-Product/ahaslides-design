@@ -25,12 +25,18 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1180.0 — 2026-12-04
+## 0.1182.0 — 2026-12-04
 ### Changed
 - Website > Cards is split into two groups, Library and General: a marketing page's `groups` list and each snippet's `group` field drive the headings in the grid and list views, the Markdown and the agent feed (#817)
 - Website > Cards, Library: the Slide type row card is the shared `<aha-slide-type-row>` web component (#818), so the row the library profile page shows is documented in one place (#817)
 ### Removed
 - Website > Cards: the standalone Slide type card snippet and its Developer and Rating facts strip (`aha-marketing-card__facts`, `__fact`, `__count`). Breaking for a page that pasted the old card; use `<aha-slide-type-row>` (#817)
+
+## 0.1181.0 — 2026-12-04
+### Added
+- **`control-at-reveal="keep"` on `aha-answer-list` and `aha-answer-option`** (opt-in, forwarded to every row): the radio or checkbox control stays at the reveal, disabled (no pointer events, `.7` opacity, `.55` on a dimmed row) with a picked row still checked, for single and multi select. With the mark at the start the order is control, mark, text, and the mark slot is reserved from the open state so the label never moves at the reveal; with `result-position="end"` the control shows in the slot it already keeps. Image-only and `no-control` rows are unchanged. The default is unchanged: the control disappears at the reveal. DESY-631 (#825)
+### Fixed
+- The count slot is reserved for `result-position="start"` too whenever `count-mode` is set from the open state, so a long label no longer rewraps when counts arrive at the reveal (320px to 284px, a 150-character row 112px to 136px before). The slot is now 6ch, right-aligned, for both positions: 4ch was 2px short of a two-digit people count, which still rewrapped a long row at the reveal. DESY-631 (#825)
 
 ## 0.1179.1 — 2026-12-04
 ### Changed
