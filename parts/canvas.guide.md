@@ -92,6 +92,16 @@ boundary, and AntD's theme object isn't reachable — so "read the theme" means 
   (Times). Call the shared **`useDeckFont(fontFamily)`** helper (adds the Google-Fonts
   `<link>`, idempotent, no-ops for bundled Plus Jakarta Sans) in **every** role that renders
   text — the presenter Canvas AND the Audience / report iframes are separate documents.
+- **Every DS element on the canvas takes the deck font too.** A DS element (`<aha-segmented>`,
+  `<aha-button>`, `<aha-tooltip>`, `<aha-stepper>`, `<aha-chart>` …) sets its font inside its
+  shadow root, so a `font-family` on the slide root never reaches it and it stays in Plus
+  Jakarta Sans. Pass the deck font once, `applyCanvasDeck(root, { …, font:
+  xprops.presentation.fontFamily })`, which writes `--aha-deck-font`; every element reads it.
+  Check it on a serif deck (Lora) and a display deck (Bebas Neue) by reading
+  `getComputedStyle(node).fontFamily` inside the shadow roots, never by eye on the default
+  deck. `screen-lint --surface=canvas` hard-fails a file with an `<aha-*>` and no deck-font
+  binding (`canvas-deck-font`; a child component bound in another file carries
+  `ds-lint-allow: deck-font (bound in <file>)`).
 - **Fallback when unset:** `baseColour #ffffff`, `textColour #313131`. The `textColour`
   fallback fires on the **common** case (default themes leave it unset). On the deck
   background the flat `#313131` is fine — but when the ink sits on a **bounded filled
