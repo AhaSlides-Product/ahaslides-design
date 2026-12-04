@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1178.0 — 2026-12-04
 ### Fixed
-- `<aha-answer-option>` reveal: on a dark deck the cross disc now takes `--aha-deck-answer-wrong`, the fixed answer red lifted 10% toward white so it holds 3:1 against the row (2.75:1 picked and 1.71:1 unpicked before, 3.21:1 and 3.43:1 after); the tick already held 3.26:1. Light and pastel decks keep the fixed red and green. The result mark now stays at full strength on a dimmed (unpicked) row instead of fading with it, which also lifts the cross on light and pastel decks from about 2.4:1 to about 4.9:1 (#821)
+- `<aha-answer-option>` reveal: on a dark deck the cross disc now takes `--aha-deck-answer-wrong`, the fixed answer red lifted 10% toward white so it holds 3:1 against the row (2.75:1 picked and 1.71:1 unpicked before, 3.21:1 and 3.43:1 after); the tick already held 3.26:1. Light and pastel decks keep the fixed red and green. The result mark now stays at full strength on a dimmed (unpicked) row instead of fading with it, which also lifts the cross on light and pastel decks from about 2.4:1 to about 4.9:1 (#822)
 
 ## 0.1176.0 — 2026-12-04
 ### Added
@@ -40,7 +40,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 - Canvas DS elements take the deck font. `applyCanvasDeck` takes an optional `font` (`font: xprops.presentation.fontFamily`) and writes `--aha-deck-font`; `<aha-segmented>`, `<aha-button>`, `<aha-tooltip>`, `<aha-canvas-count>`, `<aha-canvas-status>`, `<aha-stepper>`, `<aha-chart>`, `<aha-autocomplete>`, the shortcut chip and `<aha-leaderboard>` read it inside their shadow roots, which a font-family on the slide root never reaches. With the variable unset (every product screen, and a canvas that does not pass `font`) they render exactly as before.
 - `screen-lint --surface=canvas` rule `canvas-deck-font` (hard): a file with an `<aha-*>` that draws text and no deck-font binding (`applyCanvasDeck` with `font`, or `--aha-deck-font` set) fails; a child component bound in another file carries `ds-lint-allow: deck-font (bound in <file>)`. A slide type that passes no `font` today goes red after this bump: add `font: xprops.presentation.fontFamily` to its `applyCanvasDeck` call.
 ### Changed
-- Canvas C1 (no hard-coded colours or fonts) now judges the deck font on every DS element: verified on a serif (Lora) and a display (Bebas Neue) deck by reading `getComputedStyle(…).fontFamily` inside the shadow roots, never by eye on the default deck; canvas evals 83 and 84 cover it. The canvas guideline, canvas components snippets, Deck tokens "Role to token" table, the nine contracts, AGENTS.md and the aha-design skill say the same, and the presenter control-bar tooltip guidance (app-shell C6) names the `deck-font` opt-out for host chrome (DESY-628) (#821).
+- Canvas C1 (no hard-coded colours or fonts) now judges the deck font on every DS element: verified on a serif (Lora) and a display (Bebas Neue) deck by reading `getComputedStyle(…).fontFamily` inside the shadow roots, never by eye on the default deck; canvas evals 83 and 84 cover it. The canvas guideline, canvas components snippets, Deck tokens "Role to token" table, the nine contracts, AGENTS.md and the aha-design skill say the same, and the presenter control-bar tooltip guidance (app-shell C6) names the `deck-font` opt-out for host chrome (DESY-628) (#822).
 
 ## 0.1171.0 — 2026-12-03
 ### Added
