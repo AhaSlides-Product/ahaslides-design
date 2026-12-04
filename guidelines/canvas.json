@@ -204,7 +204,7 @@
       ]
     },
     {
-      "rule": "Read colours and fonts from xprops (slide.baseColour, slide.textColour, slide.backgroundImage, presentation.fontFamily, presentationColorPalette, presentationLighterColorPalette) — never hard-code hex colours, Tailwind colour utilities, or font families. The slide must look right on light, dark, and image backgrounds.",
+      "rule": "Read colours and fonts from xprops (slide.baseColour, slide.textColour, slide.backgroundImage, presentation.fontFamily, presentationColorPalette, presentationLighterColorPalette) — never hard-code hex colours, Tailwind colour utilities, or font families. The slide must look right on light, dark, and image backgrounds. Every DS element on the canvas takes the deck font: pass `font: xprops.presentation.fontFamily` to applyCanvasDeck, which writes `--aha-deck-font` for the elements' shadow roots (a font-family on the slide root never reaches them); prove it on a serif and a display deck by reading getComputedStyle(…).fontFamily inside the shadow roots, never by eye on the default deck. screen-lint --surface=canvas hard-fails an `<aha-*>` with no deck-font binding in the file (canvas-deck-font).",
       "ref": [
         "§2",
         "C1"
@@ -518,7 +518,7 @@
       "verdict": "N/A — per-slide"
     },
     {
-      "label": "colours/fonts from xprops; semantic state colours from a bundled DS package, not the deck palette; deck font loaded via useDeckFont",
+      "label": "colours/fonts from xprops; semantic state colours from a bundled DS package, not the deck palette; deck font loaded via useDeckFont and passed to applyCanvasDeck as font, so every DS element's shadow root takes it (computed fontFamily checked on a serif and a display deck)",
       "verdict": "N/A — per-slide"
     },
     {

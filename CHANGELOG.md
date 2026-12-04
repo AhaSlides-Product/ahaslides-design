@@ -25,12 +25,19 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1172.0 — 2026-12-03
+## 0.1175.0 — 2026-12-04
 ### Changed
 - Website > Cards is split into two groups, Library and General: a marketing page's `groups` list and each snippet's `group` field drive the headings in the grid and list views, the Markdown and the agent feed (#817)
 - Website > Cards, Library: the Slide type row card is the shared `<aha-slide-type-row>` web component (#818), so the row the library profile page shows is documented in one place (#817)
 ### Removed
 - Website > Cards: the standalone Slide type card snippet and its Developer and Rating facts strip (`aha-marketing-card__facts`, `__fact`, `__count`). Breaking for a page that pasted the old card; use `<aha-slide-type-row>` (#817)
+
+## 0.1174.0 — 2026-12-04
+### Added
+- Canvas DS elements take the deck font. `applyCanvasDeck` takes an optional `font` (`font: xprops.presentation.fontFamily`) and writes `--aha-deck-font`; `<aha-segmented>`, `<aha-button>`, `<aha-tooltip>`, `<aha-canvas-count>`, `<aha-canvas-status>`, `<aha-stepper>`, `<aha-chart>`, `<aha-autocomplete>`, the shortcut chip and `<aha-leaderboard>` read it inside their shadow roots, which a font-family on the slide root never reaches. With the variable unset (every product screen, and a canvas that does not pass `font`) they render exactly as before.
+- `screen-lint --surface=canvas` rule `canvas-deck-font` (hard): a file with an `<aha-*>` that draws text and no deck-font binding (`applyCanvasDeck` with `font`, or `--aha-deck-font` set) fails; a child component bound in another file carries `ds-lint-allow: deck-font (bound in <file>)`. A slide type that passes no `font` today goes red after this bump: add `font: xprops.presentation.fontFamily` to its `applyCanvasDeck` call.
+### Changed
+- Canvas C1 (no hard-coded colours or fonts) now judges the deck font on every DS element: verified on a serif (Lora) and a display (Bebas Neue) deck by reading `getComputedStyle(…).fontFamily` inside the shadow roots, never by eye on the default deck; canvas evals 83 and 84 cover it. The canvas guideline, canvas components snippets, Deck tokens "Role to token" table, the nine contracts, AGENTS.md and the aha-design skill say the same, and the presenter control-bar tooltip guidance (app-shell C6) names the `deck-font` opt-out for host chrome (DESY-628) (#821).
 
 ## 0.1171.0 — 2026-12-03
 ### Added
