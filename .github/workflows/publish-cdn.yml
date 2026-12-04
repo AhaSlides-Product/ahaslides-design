@@ -3,7 +3,7 @@ name: publish-cdn
 # Mirrors the browser files to the AhaSlides public bucket behind CloudFront, a CDN we can
 # invalidate, because jsDelivr providers can keep serving a stale @latest for a day after a purge:
 #
-#   https://assets-cdn-public.ahaslides.com/ahaslides-design/latest/lib/canvas.js       5-minute cache
+#   https://assets-cdn-public.ahaslides.com/ahaslides-design/latest/lib/canvas.js       5-minute browser cache, 1-day edge cache (invalidated on publish)
 #   https://assets-cdn-public.ahaslides.com/ahaslides-design/<version>/lib/canvas.js    immutable
 #
 # fonts/ and logo/ ship too: lib/aha-product-lockup.js loads them by ../ URL.
@@ -73,7 +73,7 @@ jobs:
             echo "$GITHUB_SHA" | aws s3 cp - "s3://${BUCKET}/${PREFIX}/${VERSION}/.published"
           fi
           for DIR in lib fonts logo; do
-            sync_folder "$DIR" "s3://${BUCKET}/${PREFIX}/latest/${DIR}" "public, max-age=300, s-maxage=300" --delete
+            sync_folder "$DIR" "s3://${BUCKET}/${PREFIX}/latest/${DIR}" "public, max-age=300, s-maxage=86400" --delete
           done
           aws cloudfront create-invalidation \
             --distribution-id "$DISTRIBUTION_ID" \
