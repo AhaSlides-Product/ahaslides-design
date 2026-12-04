@@ -163,6 +163,8 @@ export const SLIDE_RULE_FIXTURES = [
       `<aha-icon name="system-x" size="16"></aha-icon><aha-answer-mark kind="correct"></aha-answer-mark>`,
       `// a bare <aha-button> here would fail\nconst label = 'Next';`,
       `<aha-button size="lg">Next</aha-button> <!-- ds-lint-allow: deck-font (bound in Stage.vue via applyCanvasDeck) -->`,
+      `<!-- ds-lint-allow: deck-font (bound in Stage.vue via applyCanvasDeck) -->\n<template>\n  <aha-segmented size="canvas"></aha-segmented>\n</template>`,
+      `<aha-canvas-play size="hero" label="Play video"></aha-canvas-play>`,
     ],
   },
 ];
