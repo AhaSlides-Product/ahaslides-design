@@ -25,6 +25,11 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1183.1 — 2026-12-04
+### Fixed
+- `control-at-reveal="keep"` on a light, pastel or mid-grey deck: the picked control is now edged in the deck ink too (`--aha-deck-control-ring` is the ink on every deck), so it holds 3:1 on the tinted verdict row. Self-paced view (`result-position="end"`, 30% tint) was 2.15 to 2.86:1, now 9.2 to 11.1:1; the live view on a mid-grey deck with a blue accent was 2.85:1, now 12.2:1 (WCAG 1.4.11) (#000)
+- `--aha-deck-answer-wrong` on a light deck is now deepened 15% toward black like the green, so the cross disc holds 3:1 on a mid-grey deck: 2.53:1 on the wrong and dimmed rows before, 3.23 to 3.28:1 after. Labels, counts and glyphs are unchanged or higher (#000)
+
 ## 0.1183.0 — 2026-12-04
 ### Fixed
 - `<aha-answer-option>` reveal: the tick and cross discs now hold 3:1 against the tinted correct and wrong rows (WCAG 1.4.11), including the self-paced view with `result-position="end"`. `applyDeck` writes `--aha-deck-answer-correct` and `--aha-deck-answer-wrong`: on a dark deck both are the fixed answer colours lifted 25% toward white; on a light or pastel deck the green is deepened 15% toward black and the red is unchanged. Measured on decks from near-black to mid-grey, dark before to after: cross on the picked row 2.52 to 3.79, tick on the picked row 2.77 to 4.08; light, light-grey and pastel tick on the picked row 3.67 to 3.94 before, 4.80 to 5.16 after (#822)

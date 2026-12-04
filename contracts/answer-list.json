@@ -181,7 +181,7 @@
       "name": "control-at-reveal",
       "type": "fade | keep",
       "default": "fade",
-      "desc": "keep forwards to every row so the disabled radio or checkbox stays visible at the reveal, a picked row still checked (mark at the start: control, mark, text; with result-position end the control keeps its slot and shows); the default removes it (start) or hides it (end)"
+      "desc": "keep forwards to every row so the disabled radio or checkbox stays visible at the reveal, a picked row still checked and edged 1px in the deck ink so it holds 3:1 on the tinted verdict row (mark at the start: control, mark, text; with result-position end the control keeps its slot and shows); the default removes it (start) or hides it (end)"
     },
     {
       "name": "result-position",
