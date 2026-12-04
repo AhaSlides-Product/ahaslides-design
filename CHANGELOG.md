@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1178.0 — 2026-12-04
+### Fixed
+- `<aha-answer-option>` reveal: on a dark deck the cross disc now takes `--aha-deck-answer-wrong`, the fixed answer red lifted 10% toward white so it holds 3:1 against the row (2.75:1 picked and 1.71:1 unpicked before, 3.21:1 and 3.43:1 after); the tick already held 3.26:1. Light and pastel decks keep the fixed red and green. The result mark now stays at full strength on a dimmed (unpicked) row instead of fading with it, which also lifts the cross on light and pastel decks from about 2.4:1 to about 4.9:1 (#821)
+
 ## 0.1176.0 — 2026-12-04
 ### Added
 - `<aha-answer-list option-colours="palette">` (and `<aha-answer-option colour-index="N">`): a 6px strip on each row's leading edge in the next deck palette colour, cycling over `palette-size` (default: the colours the deck defines). Tile, border and label are unchanged; at the reveal the strip fades out on every row, so only the answer green and red show the result. Off by default (#820)

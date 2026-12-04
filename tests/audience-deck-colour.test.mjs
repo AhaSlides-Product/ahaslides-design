@@ -40,3 +40,8 @@ test('a palette graphic colour holds 3:1 on the row surface, and a colour that a
   assert.notEqual(dark['--aha-deck-palette-1-graphic'].toUpperCase(), '#E70E68');
   assert.ok(contrast(dark['--aha-deck-palette-1-graphic'], '#1A1A1A') > contrast('#E70E68', '#1A1A1A'));
 });
+
+test('the answer cross disc is lifted toward white on a dark deck and left as the fixed red on a light one', () => {
+  assert.match(deckVars({ ink: '#FFFFFF' })['--aha-deck-answer-wrong'], /^color-mix\(in srgb, var\(--aha-answer-wrong\) 90%, white\)$/);
+  assert.equal(deckVars({ ink: '#1A1A1A' })['--aha-deck-answer-wrong'], 'var(--aha-answer-wrong)');
+});
