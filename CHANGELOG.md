@@ -25,7 +25,7 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1180.0 — 2026-12-04
+## 0.1182.0 — 2026-12-04
 ### Fixed
 - `<aha-answer-option>` reveal: the tick and cross discs now hold 3:1 against the tinted correct and wrong rows (WCAG 1.4.11), including the self-paced view with `result-position="end"`. `applyDeck` writes `--aha-deck-answer-correct` and `--aha-deck-answer-wrong`: on a dark deck both are the fixed answer colours lifted 25% toward white; on a light or pastel deck the green is deepened 15% toward black and the red is unchanged. Measured on decks from near-black to mid-grey, dark before to after: cross on the picked row 2.52 to 3.79, tick on the picked row 2.77 to 4.08; light, light-grey and pastel tick on the picked row 3.67 to 3.94 before, 4.80 to 5.16 after (#822)
 
