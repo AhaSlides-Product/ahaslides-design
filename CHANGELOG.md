@@ -25,9 +25,15 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1178.0 — 2026-12-04
+## 0.1180.0 — 2026-12-04
 ### Fixed
-- `<aha-answer-option>` reveal: on a dark deck the cross disc now takes `--aha-deck-answer-wrong`, the fixed answer red lifted 10% toward white so it holds 3:1 against the row (2.75:1 picked and 1.71:1 unpicked before, 3.21:1 and 3.43:1 after); the tick already held 3.26:1. Light and pastel decks keep the fixed red and green. The result mark now stays at full strength on a dimmed (unpicked) row instead of fading with it, which also lifts the cross on light and pastel decks from about 2.4:1 to about 4.9:1 (#822)
+- `<aha-answer-option>` reveal: on a dark deck the cross disc now takes `--aha-deck-answer-wrong`, the fixed answer red lifted 10% toward white so it holds 3:1 against the row (2.75:1 picked and 1.71:1 unpicked before, 3.21:1 and 3.43:1 after); light and pastel decks keep the fixed red, and the tick already held 3.26:1 (#822)
+
+## 0.1179.0 — 2026-12-04
+
+- **`strip-at-reveal="keep"` on `aha-answer-list` and `aha-answer-option`** (opt-in, forwarded to every row): the deck-palette colour strip stays on the row's leading edge at the reveal, on correct, wrong and unpicked rows, beside the green or red tint. The default is unchanged: the strip fades so only the answer colours show the result. The strip still uses `--aha-deck-palette-N-graphic`, and a dimmed row keeps its `.55` opacity. DESY-630 (#823)
+- **Result at the end holds the row still when counts arrive:** with `result-position="end"` the count slot is reserved (4ch, right-aligned, hidden until the reveal), so a 2-line row never becomes 3 lines at the reveal. The host keeps `count-mode` set from the open state. DESY-630 (#823)
+- **A dimmed row keeps its text readable:** the row surface, picture and pick control dim to `.55`; the label, count and cross stay at full ink, so they hold 4.5:1 (text) and 3:1 (glyph) on dark, light and pastel decks, where the label measured 3.6 to 3.9:1 on light and pastel before. DESY-630 (#823)
 
 ## 0.1176.0 — 2026-12-04
 ### Added

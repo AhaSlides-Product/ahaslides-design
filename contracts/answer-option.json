@@ -165,6 +165,12 @@
       "desc": "Draws a 6px leading strip in deck palette colour N (--aha-deck-palette-N-graphic, held at 3:1 against the row surface); falls back to the deck accent when the deck defines no colour N. Fades out at the reveal"
     },
     {
+      "name": "strip-at-reveal",
+      "type": "fade | keep",
+      "default": "fade",
+      "desc": "keep keeps the palette colour strip on the row at the reveal (correct, wrong and unpicked rows); the default fades it so only the answer green and red show"
+    },
+    {
       "name": "result-position",
       "type": "start | end",
       "default": "start",
