@@ -25,6 +25,12 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1176.0 — 2026-12-04
+### Added
+- `<aha-answer-list option-colours="palette">` (and `<aha-answer-option colour-index="N">`): a 6px strip on each row's leading edge in the next deck palette colour, cycling over `palette-size` (default: the colours the deck defines). Tile, border and label are unchanged; at the reveal the strip fades out on every row, so only the answer green and red show the result. Off by default (#820)
+- The strip takes the new `--aha-deck-palette-<n>-graphic` that `applyDeck` writes: the palette colour verbatim when it already holds 3:1 against the row surface (WCAG 1.4.11 non-text contrast), else moved toward the deck ink until it does. Measured on the composite tile, raw → shipped: dark deck #E70E68 2.93 → 3.04 (#F5A524 6.47, #4CC9F0 6.87, #9B5DE5 3.20 unchanged); light deck #A8A8A8 2.38 → 3.28, #F8B7D2 1.65 → 3.23 (#E70E68 4.51, #303030 13.20 unchanged); pastel deck #F28FAD 2.17 → 3.10, #8EC5FC 1.75 → 3.10, #9ADBB4 1.53 → 3.09, #F9D976 1.33 → 3.07 (#820)
+- `result-position="end"` on `<aha-answer-list>` and `<aha-answer-option>`: the reveal tick or cross sits after the text on the trailing edge, its slot reserved from the start, so the row height and text position never move when it appears. Off by default (#820)
+
 ## 0.1174.0 — 2026-12-04
 ### Added
 - Canvas DS elements take the deck font. `applyCanvasDeck` takes an optional `font` (`font: xprops.presentation.fontFamily`) and writes `--aha-deck-font`; `<aha-segmented>`, `<aha-button>`, `<aha-tooltip>`, `<aha-canvas-count>`, `<aha-canvas-status>`, `<aha-stepper>`, `<aha-chart>`, `<aha-autocomplete>`, the shortcut chip and `<aha-leaderboard>` read it inside their shadow roots, which a font-family on the slide root never reaches. With the variable unset (every product screen, and a canvas that does not pass `font`) they render exactly as before.

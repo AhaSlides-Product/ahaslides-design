@@ -26,7 +26,8 @@
     "space-16",
     "space-48",
     "radius-sm",
-    "space-24"
+    "space-24",
+    "space-6"
   ],
   "spec": [
     {
@@ -68,6 +69,14 @@
     {
       "label": "Row surface override",
       "value": "--aha-answer-option-surface, -surface-hover and -surface-disabled replace the frosted surface at rest, hover and locked; unset, the row keeps the --aha-deck-surface ladder (80 / 60 / 50%)"
+    },
+    {
+      "label": "Colour strip (colour-index)",
+      "value": "opt-in: a 6px strip on the leading edge (right in right-to-left), clipped inside the 1px border and radius; the row's start padding grows to 22 so the text keeps its 16 from the strip. Its colour is --aha-deck-palette-N-graphic: the deck palette colour verbatim when it already holds 3:1 against the row surface (WCAG 1.4.11), else moved toward the deck ink until it does. Locked rows I did not pick mute it to 55%; at the reveal it fades out on every row, so only the answer green and red carry the result. Tile, border and label are unchanged"
+    },
+    {
+      "label": "Result at the end (result-position=\"end\")",
+      "value": "opt-in: the 20px tick or cross sits after the text and anything that follows it (picture, count), on the trailing edge, vertically centred. Its slot is held empty from the open state and the pick control keeps its slot at the reveal, so the row height and the text position never move when the mark appears"
     }
   ],
   "props": [
@@ -148,6 +157,18 @@
       "type": "boolean",
       "default": "false",
       "desc": "Opt-in. Put it on every sibling row: the group becomes one Tab stop, Arrow keys move (and pick, in single mode), Home and End jump to the first and last open row, Space or Enter picks"
+    },
+    {
+      "name": "colour-index",
+      "type": "number (1-based)",
+      "default": "—",
+      "desc": "Draws a 6px leading strip in deck palette colour N (--aha-deck-palette-N-graphic, held at 3:1 against the row surface); falls back to the deck accent when the deck defines no colour N. Fades out at the reveal"
+    },
+    {
+      "name": "result-position",
+      "type": "start | end",
+      "default": "start",
+      "desc": "end puts the reveal tick or cross after the text, on the trailing edge, with its slot reserved so nothing moves when it appears"
     },
     {
       "name": "other",
