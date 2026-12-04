@@ -72,3 +72,26 @@ test('result-position="end" puts the mark after the text without moving the text
     return { sameX: before.x === after.x, sameHeight: before.height === after.height, markAfter: after.markAfter };`);
   assert.deepEqual(result, { sameX: true, sameHeight: true, markAfter: true });
 });
+
+test('strip-at-reveal="keep" holds the palette strip at the reveal on every row; the default fades it', { skip }, async () => {
+  const body = `const strips = () => rows.map((r) => getComputedStyle(r.shadowRoot.querySelector('.strip')).opacity);
+    list.setAttribute('revealed', ''); list.setAttribute('value', 'a');
+    return strips();`;
+  const kept = await run('option-colours="palette" palette-size="3" strip-at-reveal="keep" answered', body);
+  assert.deepEqual(kept.map(Number).map((o) => o > 0), [true, true, true]);
+  const faded = await run('option-colours="palette" palette-size="3" answered', body);
+  assert.deepEqual(faded.map(Number), [0, 0, 0]);
+});
+
+test('result-position="end" with counts keeps the label width and row height at the reveal, and a dimmed row keeps its text undimmed', { skip }, async () => {
+  const result = await run('result-position="end" count-mode="people" total="40" counts=\'{"a":7,"b":12,"o":3}\' answered value="a" style="width:300px"', `
+    const row = rows[0]; row.style.width = '300px';
+    const measure = () => ({ w: row.shadowRoot.querySelector('.label').getBoundingClientRect().width, h: row.getBoundingClientRect().height });
+    const before = measure();
+    list.setAttribute('revealed', '');
+    const after = measure();
+    const dim = rows[1];
+    const opacity = (n) => getComputedStyle(dim.shadowRoot.querySelector(n)).opacity;
+    return { sameW: before.w === after.w, sameH: before.h === after.h, label: opacity('.label'), count: opacity('.count'), content: opacity('.content') };`);
+  assert.deepEqual(result, { sameW: true, sameH: true, label: '1', count: '1', content: '1' });
+});

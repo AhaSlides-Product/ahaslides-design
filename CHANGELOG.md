@@ -25,12 +25,18 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1177.0 — 2026-12-04
+## 0.1180.0 — 2026-12-04
 ### Changed
 - Website > Cards is split into two groups, Library and General: a marketing page's `groups` list and each snippet's `group` field drive the headings in the grid and list views, the Markdown and the agent feed (#817)
 - Website > Cards, Library: the Slide type row card is the shared `<aha-slide-type-row>` web component (#818), so the row the library profile page shows is documented in one place (#817)
 ### Removed
 - Website > Cards: the standalone Slide type card snippet and its Developer and Rating facts strip (`aha-marketing-card__facts`, `__fact`, `__count`). Breaking for a page that pasted the old card; use `<aha-slide-type-row>` (#817)
+
+## 0.1179.0 — 2026-12-04
+
+- **`strip-at-reveal="keep"` on `aha-answer-list` and `aha-answer-option`** (opt-in, forwarded to every row): the deck-palette colour strip stays on the row's leading edge at the reveal, on correct, wrong and unpicked rows, beside the green or red tint. The default is unchanged: the strip fades so only the answer colours show the result. The strip still uses `--aha-deck-palette-N-graphic`, and a dimmed row keeps its `.55` opacity. DESY-630 (#823)
+- **Result at the end holds the row still when counts arrive:** with `result-position="end"` the count slot is reserved (4ch, right-aligned, hidden until the reveal), so a 2-line row never becomes 3 lines at the reveal. The host keeps `count-mode` set from the open state. DESY-630 (#823)
+- **A dimmed row keeps its text readable:** the row surface, picture and pick control dim to `.55`; the label, count and cross stay at full ink, so they hold 4.5:1 (text) and 3:1 (glyph) on dark, light and pastel decks, where the label measured 3.6 to 3.9:1 on light and pastel before. DESY-630 (#823)
 
 ## 0.1176.0 — 2026-12-04
 ### Added
