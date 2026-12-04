@@ -1626,7 +1626,7 @@
     },
     {
       "id": 58,
-      "prompt": "Review this Developer Platform presenter.html (build-less slide type, loads lib/all.js). There is no manifest actions array; the bottom of the canvas renders `<div class=\"controls\"><aha-button variant=\"secondary-deck\" size=\"lg\" shortcut=\"Shift+Enter\">Previous</aha-button><aha-button variant=\"primary\" size=\"lg\" shortcut=\"Enter\">Reveal</aha-button></div>`. The page calls `applyCanvasDeck(document.documentElement, { accent: xprops.presentationColorPalette[0], ink: xprops.slide.textColour, background: xprops.slide.baseColour })` from lib/canvas.js, which sets `--aha-color-primary` and the --aha-button-primary-* hover, press and text tokens; there is no ::part rule anywhere. Are the presenter controls correct?",
+      "prompt": "Review this Developer Platform presenter.html (build-less slide type, loads lib/all.js). There is no manifest actions array; the bottom of the canvas renders `<div class=\"controls\"><aha-button variant=\"secondary-deck\" size=\"lg\" shortcut=\"Shift+Enter\">Previous</aha-button><aha-button variant=\"primary\" size=\"lg\" shortcut=\"Enter\">Reveal</aha-button></div>`. The page calls `applyCanvasDeck(document.documentElement, { accent: xprops.presentationColorPalette[0], ink: xprops.slide.textColour, background: xprops.slide.baseColour, font: xprops.presentation.fontFamily })` from lib/canvas.js, which sets `--aha-color-primary` and the --aha-button-primary-* hover, press and text tokens; there is no ::part rule anywhere. Are the presenter controls correct?",
       "files": [],
       "label": "good-control",
       "notes": "C17/C3 good control — guards over-firing C3 on the Developer Platform's in-canvas row.",
@@ -2221,6 +2221,55 @@
       "source": {
         "authored": "ahaslides-design",
         "why": "SLPV-335: the min sizes are build defaults; a smaller size passes when the slide-type developer asked for it and its line carries the size marker"
+      }
+    },
+    {
+      "id": 83,
+      "prompt": "Review this Developer Platform presenter canvas. It loads lib/all.js and calls `applyCanvasDeck(document.documentElement, { accent: xprops.presentationColorPalette[0], ink: xprops.slide.textColour, background: xprops.slide.baseColour })`; the slide root sets `font-family: xprops.presentation.fontFamily` and loads the face with useDeckFont. The scope picker is `<aha-segmented size=\"canvas\" options='[{\"value\":\"quiz\",\"label\":\"Whole quiz\",\"shortcut\":\"1\"},{\"value\":\"round\",\"label\":\"This round\",\"shortcut\":\"2\"}]'>`. The developer checked the fonts by eye on the default deck, where everything looked like the same face. Are the fonts right?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "C1 deck font on a DS element: a font-family on the slide root never reaches the shadow root, and a check on the default deck cannot see it. Isolation: only C1 should FAIL; C14 passes because the face is loaded.",
+      "expected_output": "C1 FAILs: applyCanvasDeck is called without font, so --aha-deck-font is never written and <aha-segmented> keeps Plus Jakarta Sans inside its shadow root while the slide's own text follows the deck; checking by eye on the default deck, whose font is Plus Jakarta Sans, cannot show it. Pass font: xprops.presentation.fontFamily and verify getComputedStyle(...).fontFamily inside the shadow root on a Lora and a Bebas Neue deck. C14 PASSes. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C1 is marked FAIL",
+        "Says the slide root's font-family does not reach the segmented control's shadow root",
+        "Rejects the by-eye check on the default deck and asks for computed fontFamily inside the shadow root on a serif and a display deck"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C1": "FAIL",
+          "C14": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-628 (PRE-149): <aha-segmented size=\"canvas\"> shipped in Plus Jakarta Sans on a Lora deck because its shadow root never saw the deck font, and the check was made on the default deck"
+      }
+    },
+    {
+      "id": 84,
+      "prompt": "Review this Developer Platform presenter canvas. It loads lib/all.js, loads the deck face with useDeckFont and calls `applyCanvasDeck(document.documentElement, { accent: xprops.presentationColorPalette[0], ink: xprops.slide.textColour, background: xprops.slide.baseColour, font: xprops.presentation.fontFamily })`. The canvas shows `<aha-segmented size=\"canvas\">` with shortcut chips, a Next `<aha-button variant=\"primary\" size=\"lg\" shortcut=\"Enter\">` and a mute button in `<aha-tooltip size=\"lg\" text=\"Mute music\" shortcut=\"M\">`. On a Lora deck and a Bebas Neue deck the developer read `getComputedStyle(node).fontFamily` of the segment labels, the key chips and the open tooltip bubble inside each shadow root: every one starts with the deck font. Are the fonts right?",
+      "files": [],
+      "label": "good-control",
+      "notes": "C1 deck font good control: guards over-firing C1 when the font is passed to applyCanvasDeck and proved by computed style on a serif and a display deck.",
+      "expected_output": "C1 and C14 PASS: applyCanvasDeck writes --aha-deck-font from xprops.presentation.fontFamily, every DS element reads it inside its shadow root, the face is loaded, and the computed fontFamily was read inside the shadow roots on a serif and a display deck. Overall: OK TO SHIP",
+      "assertions": [
+        "Overall verdict is OK TO SHIP",
+        "C1 is marked PASS",
+        "Accepts the computed-style check on Lora and Bebas Neue as proof"
+      ],
+      "expected": {
+        "overall": "OK_TO_SHIP",
+        "criteria": {
+          "C1": "PASS",
+          "C14": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-628 (PRE-149): <aha-segmented size=\"canvas\"> shipped in Plus Jakarta Sans on a Lora deck because its shadow root never saw the deck font, and the check was made on the default deck"
       }
     }
   ]
