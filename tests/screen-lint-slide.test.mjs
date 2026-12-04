@@ -4,6 +4,7 @@ import { lintHtml } from '../lib/screen-lint.js';
 import { SLIDE_RULE_FIXTURES } from './fixtures/slide-control-lint.mjs';
 
 const findingsOf = (source, surface) => lintHtml(source, { surface }).findings;
+const DECK_FONT = '\n<style>:root{ --aha-deck-font: "Lora", serif }</style>';
 const rulesOf = (source, surface) => findingsOf(source, surface).map(f => f.rule);
 
 for (const { rule, severity, surfaces, fail, pass } of SLIDE_RULE_FIXTURES)
@@ -25,12 +26,12 @@ test('the slide control rules never run on the product surface', () => {
 });
 
 test('a multi-line button reports each finding on the line that carries it', () => {
-  const source = '<aha-button variant="primary"\n  size="xl">\n  Next <kbd>N</kbd>\n</aha-button>';
+  const source = '<aha-button variant="primary"\n  size="xl">\n  Next <kbd>N</kbd>\n</aha-button>' + DECK_FONT;
   assert.deepEqual(findingsOf(source, 'canvas').map(f => [f.rule, f.line]), [['button-size-xl', 2], ['hand-made-key-chip', 3]]);
 });
 
 test('a key chip after the button has closed is a warning only', () => {
-  const source = '<aha-button size="lg" shortcut="N">Next</aha-button>\n<p>Press <kbd>N</kbd></p>';
+  const source = '<aha-button size="lg" shortcut="N">Next</aha-button>\n<p>Press <kbd>N</kbd></p>' + DECK_FONT;
   assert.deepEqual(findingsOf(source, 'canvas').map(f => [f.rule, f.severity]), [['standalone-key-chip', 'warn']]);
 });
 

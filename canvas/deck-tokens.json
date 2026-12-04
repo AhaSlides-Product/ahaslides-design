@@ -76,6 +76,10 @@
           "value": "`--aha-color-primary`, written by `applyCanvasDeck` from `presentationColorPalette[0]`"
         },
         {
+          "label": "Font",
+          "value": "`--aha-deck-font`, written by `applyCanvasDeck` from `font: xprops.presentation.fontFamily` (canvas only). Every DS element reads it inside its shadow root, where a font-family set on the slide root never reaches; hand-built text uses the same variable or the deck font name. `screen-lint` reports `canvas-deck-font` (hard) for a canvas file with an `<aha-*>` and no deck-font binding"
+        },
+        {
           "label": "Checked by",
           "value": "`screen-lint` reports `canvas-off-deck-colour` (a warning) for `color-mix()` or a product colour token in a colour declaration on the canvas or audience surface"
         }

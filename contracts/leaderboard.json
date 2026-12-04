@@ -96,6 +96,10 @@
     {
       "label": "Empty and loading",
       "value": "one line \"No scores yet\"; five skeleton rows while `loading`"
+    },
+    {
+      "label": "Deck font",
+      "value": "on the slide canvas its names and scores read `--aha-deck-font` inside the shadow root, written by `applyCanvasDeck(root, { …, font: xprops.presentation.fontFamily })`, so they take the deck font (a font-family on the slide root never reaches a shadow root); the variable is unset everywhere else, so product screens keep the inherited page font. screen-lint --surface=canvas hard-fails a canvas file with an `<aha-*>` and no deck-font binding (canvas-deck-font)"
     }
   ],
   "props": [

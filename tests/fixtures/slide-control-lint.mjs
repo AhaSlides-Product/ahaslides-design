@@ -143,4 +143,26 @@ export const SLIDE_RULE_FIXTURES = [
       '.cta{ background: var(--aha-color-primary) }',
     ],
   },
+  {
+    rule: 'canvas-deck-font', severity: 'hard', surfaces: ['canvas'],
+    fail: [
+      `<aha-segmented size="canvas" options="Whole quiz|This round"></aha-segmented>`,
+      `<script type="module">applyCanvasDeck(document.documentElement, { ink: xprops.slide.textColour });</script>\n<aha-button variant="primary" size="lg">Next</aha-button>`,
+      `<body style="font-family: var(--deck-font)"><aha-tooltip size="lg" text="Mute" shortcut="M"></aha-tooltip></body>`,
+      `var next = el('aha-button', { variant: 'primary', size: 'lg' }, [label]);`,
+      `const chip = document.createElement('aha-canvas-count');`,
+      `.switch{ font-family: var(--aha-font-product, "Plus Jakarta Sans") }\n<aha-segmented size="canvas"></aha-segmented>`,
+      `<!-- --aha-deck-font: "Lora" -->\n<aha-button size="lg">Next</aha-button>`,
+    ],
+    pass: [
+      `<script type="module">applyCanvasDeck(document.documentElement, { ink: xprops.slide.textColour, font: xprops.presentation.fontFamily });</script>\n<aha-segmented size="canvas"></aha-segmented>`,
+      `applyCanvasDeck(root, {\n  accent: palette[0],\n  ink: Boolean(ink) ? ink : undefined,\n  font,\n});\nvar next = el('aha-button', { size: 'lg' }, [label]);`,
+      `<div class="stage" style="--aha-deck-font: var(--deck-font)"><aha-segmented size="canvas"></aha-segmented></div>`,
+      `stage.style.setProperty('--aha-deck-font', deckFont);\nstage.append(document.createElement('aha-button'));`,
+      `.rank-by{ --aha-font-product: var(--aha-deck-font, "Plus Jakarta Sans") }\n<aha-segmented class="rank-by" size="canvas"></aha-segmented>`,
+      `<aha-icon name="system-x" size="16"></aha-icon><aha-answer-mark kind="correct"></aha-answer-mark>`,
+      `// a bare <aha-button> here would fail\nconst label = 'Next';`,
+      `<aha-button size="lg">Next</aha-button> <!-- ds-lint-allow: deck-font (bound in Stage.vue via applyCanvasDeck) -->`,
+    ],
+  },
 ];
