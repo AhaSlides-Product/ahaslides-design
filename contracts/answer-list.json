@@ -25,7 +25,8 @@
     "space-8",
     "space-12",
     "space-16",
-    "space-48"
+    "space-48",
+    "space-6"
   ],
   "spec": [
     {
@@ -51,6 +52,14 @@
     {
       "label": "Locked",
       "value": "the rows I did not pick mute to 55% content opacity; my pick stays at full strength"
+    },
+    {
+      "label": "Colour strip (option-colours=\"palette\")",
+      "value": "opt-in: a 6px strip on the leading edge (right in right-to-left), clipped inside the 1px border and radius; the row's start padding grows to 22 so the text keeps its 16 from the strip. Its colour is --aha-deck-palette-N-graphic: the deck palette colour verbatim when it already holds 3:1 against the row surface (WCAG 1.4.11), else moved toward the deck ink until it does. Locked rows I did not pick mute it to 55%; at the reveal it fades out on every row, so only the answer green and red carry the result. Tile, border and label are unchanged"
+    },
+    {
+      "label": "Result at the end (result-position=\"end\")",
+      "value": "opt-in: the 20px tick or cross sits after the text and anything that follows it (picture, count), on the trailing edge, vertically centred. Its slot is held empty from the open state and the pick control keeps its slot at the reveal, so the row height and the text position never move when the mark appears"
     }
   ],
   "props": [
@@ -149,6 +158,24 @@
       "type": "alphabet | number",
       "default": "—",
       "desc": "Opt-in. A letter chip on every row in list order: A … Z, AA, AB … or 1, 2, 3 (answerOptionLabel(style, index), exported from the same module). Visual only"
+    },
+    {
+      "name": "option-colours",
+      "type": "palette",
+      "default": "—",
+      "desc": "palette gives each row a 6px leading strip in the next deck palette colour (row 1 colour 1, row 2 colour 2, …), cycling; held at 3:1 against the row surface and faded out at the reveal. Off by default"
+    },
+    {
+      "name": "palette-size",
+      "type": "number",
+      "default": "the colours the deck defines",
+      "desc": "How many palette colours option-colours cycles over"
+    },
+    {
+      "name": "result-position",
+      "type": "start | end",
+      "default": "start",
+      "desc": "end puts the reveal tick or cross after the text on the trailing edge; the slot is reserved, so the row height and text position do not move when it appears"
     },
     {
       "name": "options[].other / options[].otherValue",
