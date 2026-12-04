@@ -48,12 +48,16 @@ test('option-labels, roving and an other option reach the rows; other-input carr
   });
 });
 
-test('option-colours="palette" cycles a colour index over palette-size; without it the rows have none', { skip }, async () => {
+test('option-colours="palette" cycles a colour index over palette-size or the deck palette; without it the rows have none', { skip }, async () => {
   const off = await run('', `return rows.map((r) => r.getAttribute('colour-index'));`);
   assert.deepEqual(off, [null, null, null]);
   const on = await run('option-colours="palette" palette-size="2"', `
     return rows.map((r) => [r.getAttribute('colour-index'), getComputedStyle(r.shadowRoot.querySelector('.strip')).display]);`);
   assert.deepEqual(on, [['1', 'block'], ['2', 'block'], ['1', 'block']]);
+  const late = await run('option-colours="palette"', `
+    for (const n of [1, 2]) document.documentElement.style.setProperty('--aha-deck-palette-' + n, '#E70E68');
+    return new Promise((done) => setTimeout(() => done(rows.map((r) => r.getAttribute('colour-index'))), 0));`);
+  assert.deepEqual(late, ['1', '2', '1'], 'a deck palette applied after the list renders still cycles');
 });
 
 test('result-position="end" puts the mark after the text without moving the text or the row height at the reveal', { skip }, async () => {
