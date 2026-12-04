@@ -45,7 +45,9 @@ test('the answer discs are lifted toward white on a dark deck and the green deep
   const dark = deckVars({ ink: '#FFFFFF' });
   assert.equal(dark['--aha-deck-answer-wrong'], 'color-mix(in srgb, var(--aha-answer-wrong) 75%, white)');
   assert.equal(dark['--aha-deck-answer-correct'], 'color-mix(in srgb, var(--aha-answer-correct) 75%, white)');
+  assert.equal(dark['--aha-deck-control-ring'], '#FFFFFF');
   const light = deckVars({ ink: '#1A1A1A' });
+  assert.equal(light['--aha-deck-control-ring'], 'initial');
   assert.equal(light['--aha-deck-answer-wrong'], 'var(--aha-answer-wrong)');
   assert.equal(light['--aha-deck-answer-correct'], 'color-mix(in srgb, var(--aha-answer-correct) 85%, black)');
 });
