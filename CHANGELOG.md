@@ -29,6 +29,12 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 ### Fixed
 - `<aha-answer-option>` reveal: the tick and cross discs now hold 3:1 against the tinted correct and wrong rows (WCAG 1.4.11), including the self-paced view with `result-position="end"`. `applyDeck` writes `--aha-deck-answer-correct` and `--aha-deck-answer-wrong`: on a dark deck both are the fixed answer colours lifted 25% toward white; on a light or pastel deck the green is deepened 15% toward black and the red is unchanged. Measured on decks from near-black to mid-grey, dark before to after: cross on the picked row 2.52 to 3.79, tick on the picked row 2.77 to 4.08; light, light-grey and pastel tick on the picked row 3.67 to 3.94 before, 4.80 to 5.16 after (#822)
 
+## 0.1179.1 — 2026-12-04
+### Changed
+- CDN `latest/` files are cached for 10 minutes in browsers and 1 day at the CloudFront edge (was 5 minutes for both); every publish already invalidates `latest/*` (#824)
+### Fixed
+- `standards.baseline.json` lowers `lib/aha-counted-textarea.js` from 5 to 3 raw spacing px, matching its source since #806 (#824)
+
 ## 0.1179.0 — 2026-12-04
 
 - **`strip-at-reveal="keep"` on `aha-answer-list` and `aha-answer-option`** (opt-in, forwarded to every row): the deck-palette colour strip stays on the row's leading edge at the reveal, on correct, wrong and unpicked rows, beside the green or red tint. The default is unchanged: the strip fades so only the answer colours show the result. The strip still uses `--aha-deck-palette-N-graphic`, and a dimmed row keeps its `.55` opacity. DESY-630 (#823)
