@@ -28,9 +28,9 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1181.0 — 2026-12-04
 ### Added
-- **`control-at-reveal="keep"` on `aha-answer-list` and `aha-answer-option`** (opt-in, forwarded to every row): the radio or checkbox control stays at the reveal, disabled (no pointer events, `.7` opacity, `.55` on a dimmed row) with a picked row still checked, for single and multi select. With the mark at the start the order is control, mark, text, and the mark slot is reserved from the open state so the label never moves at the reveal; with `result-position="end"` the control shows in the slot it already keeps. Image-only and `no-control` rows are unchanged. The default is unchanged: the control disappears at the reveal. DESY-631 (#PR)
+- **`control-at-reveal="keep"` on `aha-answer-list` and `aha-answer-option`** (opt-in, forwarded to every row): the radio or checkbox control stays at the reveal, disabled (no pointer events, `.7` opacity, `.55` on a dimmed row) with a picked row still checked, for single and multi select. With the mark at the start the order is control, mark, text, and the mark slot is reserved from the open state so the label never moves at the reveal; with `result-position="end"` the control shows in the slot it already keeps. Image-only and `no-control` rows are unchanged. The default is unchanged: the control disappears at the reveal. DESY-631 (#825)
 ### Fixed
-- The count slot is reserved for `result-position="start"` too whenever `count-mode` is set from the open state, so a long label no longer rewraps when counts arrive at the reveal (320px to 284px, a 150-character row 112px to 136px before). The slot is now 6ch, right-aligned, for both positions: 4ch was 2px short of a two-digit people count, which still rewrapped a long row at the reveal. DESY-631 (#PR)
+- The count slot is reserved for `result-position="start"` too whenever `count-mode` is set from the open state, so a long label no longer rewraps when counts arrive at the reveal (320px to 284px, a 150-character row 112px to 136px before). The slot is now 6ch, right-aligned, for both positions: 4ch was 2px short of a two-digit people count, which still rewrapped a long row at the reveal. DESY-631 (#825)
 
 ## 0.1179.0 — 2026-12-04
 
