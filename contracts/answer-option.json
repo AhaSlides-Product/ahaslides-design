@@ -171,6 +171,12 @@
       "desc": "keep keeps the palette colour strip on the row at the reveal (correct, wrong and unpicked rows); the default fades it so only the answer green and red show"
     },
     {
+      "name": "control-at-reveal",
+      "type": "fade | keep",
+      "default": "fade",
+      "desc": "keep keeps the radio or checkbox control at the reveal, disabled and non-interactive, a picked row still checked. With the mark at the start the order is control, mark, text and the mark slot is reserved from the open state; with result-position end the control shows in its reserved slot. The default drops the control at the reveal"
+    },
+    {
       "name": "result-position",
       "type": "start | end",
       "default": "start",

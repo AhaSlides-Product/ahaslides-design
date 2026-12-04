@@ -95,3 +95,20 @@ test('result-position="end" with counts keeps the label width and row height at 
     return { sameW: before.w === after.w, sameH: before.h === after.h, label: opacity('.label'), count: opacity('.count'), content: opacity('.content') };`);
   assert.deepEqual(result, { sameW: true, sameH: true, label: '1', count: '1', content: '1' });
 });
+
+test('control-at-reveal="keep" keeps the disabled control with its pick at the reveal, and the row never rewraps; the default drops it', { skip }, async () => {
+  const body = `const row = rows[0]; row.style.width = '300px';
+    const state = () => { const c = row.shadowRoot.querySelector('.control');
+      return { display: getComputedStyle(c).display, mine: row.shadowRoot.querySelector('.row').hasAttribute('data-mine'), pe: getComputedStyle(c).pointerEvents,
+        w: row.shadowRoot.querySelector('.label').getBoundingClientRect().width, h: row.getBoundingClientRect().height }; };
+    const before = state(); list.setAttribute('revealed', ''); const after = state();
+    return { shown: after.display !== 'none', mine: after.mine, inert: after.pe === 'none', sameW: before.w === after.w, sameH: before.h === after.h };`;
+  const attrs = 'selection-mode="multiple" count-mode="people" total="40" counts=\'{"a":7,"b":12,"o":3}\' answered value=\'["a"]\'';
+  const start = await run(`${attrs} control-at-reveal="keep"`, body);
+  assert.deepEqual(start, { shown: true, mine: true, inert: true, sameW: true, sameH: true });
+  const end = await run(`${attrs} result-position="end" control-at-reveal="keep"`, body);
+  assert.deepEqual(end, { shown: true, mine: true, inert: true, sameW: true, sameH: true });
+  const plain = await run(attrs, body);
+  assert.equal(plain.shown, false);
+  assert.equal(plain.sameW, true, 'the start-position count slot holds the label width at the reveal');
+});
