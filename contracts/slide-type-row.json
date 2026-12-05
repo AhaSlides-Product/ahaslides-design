@@ -19,8 +19,8 @@
     { "label": "Hover / focus within", "value": "row bg-accent (Vivid Pink 5%) · tile vivid-pink-5 · secondary sm Try appears 8px to the right · description clamped to its rest line count, so the height holds · motion-mid ease-out" },
     { "label": "Active", "value": "row vivid-pink-30" },
     { "label": "Focus visible", "value": "on the row link: row border focus-ring #E70E68 + 2px focus-ring-soft halo" },
-    { "label": "Preview card", "value": "400px (capped at the window less 32) · padding 16 · gap 16 · 1px border-default · radius 8 · bg-container · shadow 0 8 24 ink-a10 · 8px from the row · aria-hidden, pointer-events none" },
-    { "label": "Card media", "value": "16:9 · 1px border-default · radius 12 · bg-container-secondary · video, else thumbnail, else the 48px icon" },
+    { "label": "Preview card", "value": "400px (capped at the window less 32) · padding 16 · gap 16 · 1px border-default · radius 12 · bg-container · shadow 0 8 24 ink-a10 · 8px from the row · aria-hidden, pointer-events none" },
+    { "label": "Card media", "value": "16:9 · 1px border-default · radius 8 · bg-container-secondary · video, else thumbnail, else the 48px icon" },
     { "label": "Card text", "value": "name 16 SemiBold · description 14 secondary · 8px between" },
     { "label": "Card facts", "value": "16px over a 1px border-default divider · label 12 tertiary · value 14 SemiBold ink · verified seal 16 icon-active · rating number, 16px read-only stars, count Regular tertiary" },
     { "label": "Placement", "value": "right of the row, top-aligned → left of the row → right, bottom-aligned (grows upward) → left, bottom-aligned → below the row → above the row" }
@@ -74,6 +74,6 @@
     "ready": "!!(document.querySelector('aha-slide-type-row[data-probe]') && document.querySelector('aha-slide-type-row[data-probe]').shadowRoot && document.querySelector('aha-slide-type-row[data-probe]').shadowRoot.querySelector('.title'))",
     "singleUI": true,
     "measure": "(function(){var r=document.querySelector('aha-slide-type-row[data-probe]').shadowRoot;var tile=r.querySelector('.tile');var ts=getComputedStyle(tile);var t=getComputedStyle(r.querySelector('.title'));var d=getComputedStyle(r.querySelector('.desc'));var row=getComputedStyle(r.querySelector('.row'));var card=getComputedStyle(r.querySelector('.card'));var tr=r.querySelector('.try');var st=r.querySelector('.stars');return{tileWidth:Math.round(tile.getBoundingClientRect().width)+'px',tileBg:ts.backgroundColor,tileRadius:ts.borderTopLeftRadius,rowRadius:row.borderTopLeftRadius,rowPad:row.paddingTop,titleColor:t.color,titleSize:t.fontSize,titleWeight:t.fontWeight,titleWrap:t.whiteSpace,descColor:d.color,descSize:d.fontSize,cardRadius:card.borderTopLeftRadius,cardBorder:card.borderTopColor,reusesButton:!!(tr&&tr.shadowRoot),reusesRate:!!(st&&st.shadowRoot)};})()",
-    "expect": { "tileWidth": "48px", "tileBg": "rgb(247, 247, 247)", "tileRadius": "12px", "rowRadius": "12px", "rowPad": "12px", "titleColor": "rgb(26, 26, 26)", "titleSize": "16px", "titleWeight": "600", "titleWrap": "nowrap", "descColor": "rgb(74, 74, 74)", "descSize": "12px", "cardRadius": "8px", "cardBorder": "rgb(227, 227, 227)", "reusesButton": true, "reusesRate": true }
+    "expect": { "tileWidth": "48px", "tileBg": "rgb(247, 247, 247)", "tileRadius": "12px", "rowRadius": "12px", "rowPad": "12px", "titleColor": "rgb(26, 26, 26)", "titleSize": "16px", "titleWeight": "600", "titleWrap": "nowrap", "descColor": "rgb(74, 74, 74)", "descSize": "12px", "cardRadius": "12px", "cardBorder": "rgb(227, 227, 227)", "reusesButton": true, "reusesRate": true }
   }
 }

@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1184.3 — 2026-12-05
+### Fixed
+- `<aha-slide-type-row>` preview card: the card is now radius 12 and the 16:9 media inside it radius 8, so the inner corner is no rounder than the outer one (LASP-111, #828)
+
 ## 0.1184.2 — 2026-12-05
 ### Fixed
 - The render gate no longer fails intermittently on untouched components with `readyExpr never became true within timeout` (DESY-634, #827): the page-ready wait now has its own budget that starts after Chrome has launched and connected, instead of sharing one clock with the launch, and a conformance probe that still hits that timeout is retried once with a fresh Chrome and a visible `retry:` line. A real hang still fails on the second attempt. Test harness only; no rendered component, token or export changes.
