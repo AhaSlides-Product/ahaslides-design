@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1184.2 — 2026-12-05
 ### Fixed
-- The render gate no longer fails intermittently on untouched components with `readyExpr never became true within timeout` (DESY-634, #PRNUM): the page-ready wait now has its own budget that starts after Chrome has launched and connected, instead of sharing one clock with the launch, and a conformance probe that still hits that timeout is retried once with a fresh Chrome and a visible `retry:` line. A real hang still fails on the second attempt. Test harness only; no rendered component, token or export changes.
+- The render gate no longer fails intermittently on untouched components with `readyExpr never became true within timeout` (DESY-634, #827): the page-ready wait now has its own budget that starts after Chrome has launched and connected, instead of sharing one clock with the launch, and a conformance probe that still hits that timeout is retried once with a fresh Chrome and a visible `retry:` line. A real hang still fails on the second attempt. Test harness only; no rendered component, token or export changes.
 
 ## 0.1184.1 — 2026-12-04
 ### Fixed
