@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1184.3 — 2026-12-05
 ### Fixed
-- `<aha-slide-type-row>` preview card: the card is now radius 12 and the 16:9 media inside it radius 8, so the inner corner is no rounder than the outer one (LASP-111, #PR)
+- `<aha-slide-type-row>` preview card: the card is now radius 12 and the 16:9 media inside it radius 8, so the inner corner is no rounder than the outer one (LASP-111, #828)
 
 ## 0.1184.2 — 2026-12-05
 ### Fixed
