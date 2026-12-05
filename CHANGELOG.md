@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1184.2 — 2026-12-05
+### Fixed
+- The render gate no longer fails intermittently on untouched components with `readyExpr never became true within timeout` (DESY-634, #827): the page-ready wait now has its own budget that starts after Chrome has launched and connected, instead of sharing one clock with the launch, and a conformance probe that still hits that timeout is retried once with a fresh Chrome and a visible `retry:` line. A real hang still fails on the second attempt. Test harness only; no rendered component, token or export changes.
+
 ## 0.1184.1 — 2026-12-04
 ### Fixed
 - `--aha-deck-answer-wrong` on a light deck is now deepened 15% toward black like the green, so the cross disc holds 3:1 on a mid-grey deck (WCAG 1.4.11): 2.65:1 on the tinted wrong row and 2.53:1 on a dimmed row before, 3.43 and 3.28:1 after, with the mark at the start or the end. The tick holds 3.2:1 or more on every deck, unchanged; white, light-grey and pastel crosses rise to 4.0:1 or more, dark decks are unchanged, and the white glyph on the disc rises from 5.0 to 5.9:1 (#826)
