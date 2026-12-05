@@ -19,8 +19,8 @@
     { "label": "Hover / focus within", "value": "row bg-accent (Vivid Pink 5%) · tile vivid-pink-5 · secondary sm Try appears 8px to the right · description clamped to its rest line count, so the height holds · motion-mid ease-out" },
     { "label": "Active", "value": "row vivid-pink-30" },
     { "label": "Focus visible", "value": "on the row link: row border focus-ring #E70E68 + 2px focus-ring-soft halo" },
-    { "label": "Preview card", "value": "400px (capped at the window less 32) · padding 16 · gap 16 · 1px border-default · radius 8 · bg-container · shadow 0 8 24 ink-a10 · 8px from the row · aria-hidden, pointer-events none" },
-    { "label": "Card media", "value": "16:9 · 1px border-default · radius 12 · bg-container-secondary · video, else thumbnail, else the 48px icon" },
+    { "label": "Preview card", "value": "400px (capped at the window less 32) · padding 16 · gap 16 · 1px border-default · radius 12 · bg-container · shadow 0 8 24 ink-a10 · 8px from the row · aria-hidden, pointer-events none" },
+    { "label": "Card media", "value": "16:9 · 1px border-default · radius 8 · bg-container-secondary · video, else thumbnail, else the 48px icon" },
     { "label": "Card text", "value": "name 16 SemiBold · description 14 secondary · 8px between" },
     { "label": "Card facts", "value": "16px over a 1px border-default divider · label 12 tertiary · value 14 SemiBold ink · verified seal 16 icon-active · rating number, 16px read-only stars, count Regular tertiary" },
     { "label": "Placement", "value": "right of the row, top-aligned → left of the row → right, bottom-aligned (grows upward) → left, bottom-aligned → below the row → above the row" }
