@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1184.4 — 2026-12-06
+### Changed
+- `<aha-slide-type-row>` hover: the row no longer fills on hover, focus or press; the slide type name turns pink (`--aha-text-link`) with a colour transition instead. The tile pink 5%, Try, preview card and focus ring are unchanged (LASP-118, #PR)
+
 ## 0.1184.3 — 2026-12-05
 ### Fixed
 - `<aha-slide-type-row>` preview card: the card is now radius 12 and the 16:9 media inside it radius 8, so the inner corner is no rounder than the outer one (LASP-111, #828)
