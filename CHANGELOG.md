@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1184.4 — 2026-12-06
 ### Changed
-- `<aha-slide-type-row>` hover: the row no longer fills on hover, focus or press; the slide type name turns pink (`--aha-text-link`) with a colour transition instead. The tile pink 5%, Try, preview card and focus ring are unchanged (LASP-118, #PR)
+- `<aha-slide-type-row>` hover: the row no longer fills on hover, focus or press; the slide type name turns pink (`--aha-text-link`) with a colour transition instead. The tile pink 5%, Try, preview card and focus ring are unchanged (LASP-118, #829)
 
 ## 0.1184.3 — 2026-12-05
 ### Fixed
