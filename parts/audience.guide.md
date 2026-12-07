@@ -278,8 +278,8 @@ indigo `#1A1A2E`, never `#000` for the dark label on the accent.
   image and the answer options, never a hand-built "Click and hold to pause" line: mount it from the
   question phase on (its row and its equal gaps above and below are reserved, so the options never
   move), call `start()` at the reveal and move on at its `aha-timeout`; `hold-anywhere` lets it own
-  the press-and-hold and Space-hold gesture (hold pauses; letting go, leaving the window or a scroll
-  resumes). Same plain body treatment as the instruction line, centred; its texts are built in for
+  the press-and-hold and Space-hold gesture (hold pauses; letting go, leaving the window or a touch
+  that turns into a scroll resumes). Same plain body treatment as the instruction line, centred; its texts are built in for
   40 languages, picked by `lang` or `locale`.
 - **Primary copy stays at 16px (`--aha-size-l`), never `text-sm`.** 14px (`--aha-size-default`)
   is legitimate ONLY on secondary metadata beside a label — a vote-count chip, a percentage, a

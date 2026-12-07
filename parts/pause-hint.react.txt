@@ -5,11 +5,13 @@ import { useEffect, useRef } from 'react';
 export function PauseHint({ locale, revealed, onTimeout }) {
   const ref = useRef(null);
   useEffect(() => {
+    if (revealed) ref.current.start(); else ref.current.reset();
+  }, [revealed]);
+  useEffect(() => {
     const el = ref.current;
-    if (revealed) el.start(); else el.reset();
     el.addEventListener('aha-timeout', onTimeout);
     return () => el.removeEventListener('aha-timeout', onTimeout);
-  }, [revealed, onTimeout]);
+  }, [onTimeout]);
   return (
     <aha-pause-hint ref={ref} seconds="2" hold-anywhere locale={locale} />
   );

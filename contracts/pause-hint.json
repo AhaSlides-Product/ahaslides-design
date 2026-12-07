@@ -10,7 +10,7 @@
   "element": "aha-pause-hint",
   "summary": "The one line a self-paced view shows between the question image and the answer options while the result moves on by itself: \"Click and hold to pause (2s)\", or \"Tap and hold\" on touch, then \"Paused. Release to continue\" while held, in 40 languages. It owns the countdown, the pause and, opt-in, the press-and-hold and Space-hold gesture, and tells the page through aha-pause, aha-resume and aha-timeout.",
   "highlights": [
-        "Press and hold to pause, let go to continue; Space works the same",
+    "Press and hold to pause, let go to continue; Space works the same",
     "Ships its three texts in 40 languages, picked by locale or lang",
     "Click or Tap wording from the last pointer, live seconds, paused state",
     "Row reserved from the question on, with equal gaps above and below"
@@ -54,7 +54,7 @@
     },
     {
       "label": "Gesture (hold-anywhere)",
-      "value": "a primary press (pointerdown) that starts off a control pauses a running countdown. Any of these resumes it with the time left: release (pointerup), pointercancel, a scroll (so a touch that turns into a scroll cancels the hold), the window losing focus (blur), the mouse leaving the document (mouseleave) and the page being hidden (visibilitychange). There is no click toggle. Pointer and scroll listeners are passive and never call preventDefault, so touch scrolling always works. Holding Space when focus is not on a control pauses and keyup resumes (key repeat ignored; Space keydown is prevented so the page does not scroll). Controls are button, a[href], input, textarea, select, summary, label, the button/link/radio/checkbox/switch/option/tab/menuitem/slider roles, contenteditable, aha-button and [data-pause-ignore], across open shadow roots"
+      "value": "a primary press (pointerdown) that starts off a control pauses a running countdown. Any of these resumes it with the time left: release (pointerup), a touch that turns into a scroll (pointercancel), the window losing focus (blur), the mouse leaving the document (mouseleave) and the page being hidden (visibilitychange). There is no click toggle, and a release never undoes the page's own pause(). Pointer listeners are passive and never call preventDefault, so touch scrolling always works; only while a touch hold is on, a contextmenu listener prevents the long-press callout. Holding Space when focus is not on a control or a [tabindex] element pauses and keyup resumes (key repeat ignored; Space with a modifier, while composing or already handled is left alone; Space keydown is prevented, also after blur or a hidden page ends the hold, so the page does not scroll). A disconnect or removing hold-anywhere ends a hold the same way. Controls are button, a[href], input, textarea, select, summary, label, the button/link/radio/checkbox/switch/option/tab/menuitem/slider roles, contenteditable, aha-button and [data-pause-ignore], across open shadow roots"
     },
     {
       "label": "Screen readers",
@@ -126,13 +126,13 @@
       "name": "pause() / resume() / reset() (methods)",
       "type": "function",
       "default": "—",
-      "desc": "pause holds a running countdown with no limit; resume continues with the time left; reset goes back to idle without an event. The hold gesture calls the same pause and resume"
+      "desc": "pause holds a running countdown with no limit until resume, even across a hold; resume continues with the time left (while a hold is on, its release does); reset goes back to idle without an event. start and reset also drop a hold"
     },
     {
-      "name": "remaining / endsAt / inputMode / locale (properties)",
+      "name": "remaining / endsAt / wording / locale (properties)",
       "type": "number / number | null / string / string",
       "default": "—",
-      "desc": "Milliseconds left; the running end instant to store (null when not running); the wording in use, click or tap; the locale in use"
+      "desc": "Milliseconds left; the running end instant to store (null when not running); the wording in use, click or tap (read-only); the locale in use (setting it sets or removes the locale attribute)"
     },
     {
       "name": "aha-pause / aha-resume / aha-timeout (events)",
@@ -247,7 +247,7 @@
       "verdict": "PASS"
     },
     {
-      "label": "hold off a control or hold Space pauses; release, cancel, scroll, blur, mouseleave and hidden resume with the time left; controls ignored; timeout fires once",
+      "label": "hold off a control or hold Space pauses; release, cancel, blur, mouseleave and hidden resume with the time left; controls ignored; timeout fires once",
       "verdict": "PASS"
     },
     {

@@ -4,7 +4,7 @@ import { ref, watch } from 'vue';
 const props = defineProps({ revealed: Boolean, locale: String });
 const emit = defineEmits(['timeout']);
 const hint = ref(null);
-watch(() => props.revealed, (on) => (on ? hint.value.start() : hint.value.reset()));
+watch(() => props.revealed, (on) => (on ? hint.value.start() : hint.value.reset()), { immediate: true, flush: 'post' });
 </script>
 
 <template>
