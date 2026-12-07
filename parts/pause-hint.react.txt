@@ -1,0 +1,18 @@
+import '@ahaslides-product/design/aha-pause-hint';
+import { useEffect, useRef } from 'react';
+
+// React < 19: drive the methods and bind the events through a ref.
+export function PauseHint({ locale, revealed, onTimeout }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (revealed) ref.current.start(); else ref.current.reset();
+  }, [revealed]);
+  useEffect(() => {
+    const el = ref.current;
+    el.addEventListener('aha-timeout', onTimeout);
+    return () => el.removeEventListener('aha-timeout', onTimeout);
+  }, [onTimeout]);
+  return (
+    <aha-pause-hint ref={ref} seconds="2" hold-anywhere locale={locale} />
+  );
+}

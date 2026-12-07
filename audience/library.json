@@ -386,6 +386,23 @@
    }
   },
   {
+   "name": "PauseHint",
+   "element": "<aha-pause-hint>",
+   "kind": "Feedback",
+   "what": "The self-paced \"Click and hold to pause (2s)\" line between the question image and the answer options while a result moves on by itself: \"Tap and hold\" on touch, then \"Paused. Release to continue\" while held, built in for 40 languages. Plain body text like the instruction line (16px regular deck ink, centred, unboxed), with an equal gap above and below. Owns the countdown, the pause, the reserved row and, opt-in, the press-and-hold and Space-hold gesture.",
+   "useWhen": "A self-paced view (audience phone or mode C self-paced desktop view) whose result moves on by itself. Mount it from the question phase on; call `start()` at the reveal, move on at `aha-timeout`. Its texts (`paHoldClick`, `paHoldTap`, `paHeld`) are built in for 40 languages: set `lang` or `locale`.",
+   "notFor": "A hint about how to answer (`<aha-instruction-line>`), or a result that waits for a Next button.",
+   "replaces": "Replaces the pause line, timer and press-and-hold handling each self-paced page built for itself: the first copy was boxed and failed C13, and every copy would drift in wording, row height, gaps and which presses count.",
+   "note": "The texts ship in the DS (PAUSE_HINT_STRINGS); click-label, tap-label and paused-label override one.",
+   "demoLight": "<aha-pause-hint mode=\"tap\" seconds=\"600\" autostart></aha-pause-hint>",
+   "demoDark": "<aha-pause-hint mode=\"click\" seconds=\"600\" autostart></aha-pause-hint>",
+   "snippets": {
+    "html": "<!-- Paste-and-run: save as .html and open it. No build step, nothing to copy.\n     In a Developer Platform slide type, applyDeck() gives every audience element the deck's ink, accent\n     and font from the host's slide props (the host's --aha-* variables never reach the iframe). -->\n<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/tokens.css\">\n<script type=\"module\">\n  import 'https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/aha-pause-hint.js';   // registers <aha-pause-hint>\n  import { applyDeck } from 'https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/audience-deck.js';\n  applyDeck(document.documentElement, window.xprops?.slide ?? { textColour: '#1A1A1A', presentationColorPalette: ['#E70E68'] });\n  const hint = document.querySelector('aha-pause-hint');\n  hint.start();                                                  // call it when the answer is revealed\n  hint.addEventListener('aha-timeout', () => { hint.start(); }); // the page moves on to the next question here\n</script>\n\n<main style=\"max-width:680px;margin:0 auto;padding:16px\">\n  <!-- Mounted from the question phase on, so its row is already reserved when the result shows. -->\n  <!-- Its texts are built in for 40 languages: set lang on the page, or locale=\"vi\" on the element. -->\n  <aha-pause-hint seconds=\"2\" hold-anywhere></aha-pause-hint>\n</main>",
+    "react": "import '@ahaslides-product/design/aha-pause-hint';\nimport { useEffect, useRef } from 'react';\n\n// React < 19: drive the methods and bind the events through a ref.\nexport function PauseHint({ locale, revealed, onTimeout }) {\n  const ref = useRef(null);\n  useEffect(() => {\n    if (revealed) ref.current.start(); else ref.current.reset();\n  }, [revealed]);\n  useEffect(() => {\n    const el = ref.current;\n    el.addEventListener('aha-timeout', onTimeout);\n    return () => el.removeEventListener('aha-timeout', onTimeout);\n  }, [onTimeout]);\n  return (\n    <aha-pause-hint ref={ref} seconds=\"2\" hold-anywhere locale={locale} />\n  );\n}",
+    "vue": "<script setup>\nimport '@ahaslides-product/design/aha-pause-hint';\nimport { ref, watch } from 'vue';\nconst props = defineProps({ revealed: Boolean, locale: String });\nconst emit = defineEmits(['timeout']);\nconst hint = ref(null);\nwatch([() => props.revealed, hint], ([on, el]) => {\n  if (el) { if (on) el.start(); else el.reset(); }\n}, { immediate: true, flush: 'post' });\n</script>\n\n<template>\n  <aha-pause-hint ref=\"hint\" seconds=\"2\" hold-anywhere :locale=\"locale\"\n    @aha-timeout=\"emit('timeout')\" />\n</template>"
+   }
+  },
+  {
    "name": "WaitingForHost",
    "element": "<aha-waiting-for-host>",
    "kind": "Feedback",

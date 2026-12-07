@@ -1,0 +1,15 @@
+<script setup>
+import '@ahaslides-product/design/aha-pause-hint';
+import { ref, watch } from 'vue';
+const props = defineProps({ revealed: Boolean, locale: String });
+const emit = defineEmits(['timeout']);
+const hint = ref(null);
+watch([() => props.revealed, hint], ([on, el]) => {
+  if (el) { if (on) el.start(); else el.reset(); }
+}, { immediate: true, flush: 'post' });
+</script>
+
+<template>
+  <aha-pause-hint ref="hint" seconds="2" hold-anywhere :locale="locale"
+    @aha-timeout="emit('timeout')" />
+</template>
