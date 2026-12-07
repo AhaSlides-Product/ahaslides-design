@@ -435,7 +435,7 @@ ${board('stage', 'stage')}${board('phone', 'phone')}
       const other = getComputedStyle(root.querySelector('li.row:not([data-highlight]) .track'));
       return { marked: marked.length, current: marked[0].getAttribute('aria-current'), id: marked[0].dataset.id,
         ring: [track.outlineStyle, track.outlineWidth, track.outlineColor, track.outlineOffset].join(' '),
-        otherRing: other.outlineColor, fill: getComputedStyle(marked[0].querySelector('.fill')).backgroundColor,
+        otherRing: other.outlineColor, ringFade: track.transitionDuration, fill: getComputedStyle(marked[0].querySelector('.fill')).backgroundColor,
         you: [...root.querySelectorAll('.you')].filter((tag) => !tag.hidden).length, inView: inView(host, 'u40') };
     };
     const before = { stage: read('stage'), phone: read('phone') };
@@ -457,6 +457,7 @@ ${board('stage', 'stage')}${board('phone', 'phone')}
     assert.equal(row.current, 'true');
     assert.equal(row.ring, 'solid 2px rgb(255, 255, 255) 2px', JSON.stringify(row));
     assert.equal(row.otherRing, 'rgba(0, 0, 0, 0)');
+    assert.equal(row.ringFade, '0s', 'the ring does not fade under reduced motion');
     assert.notEqual(row.fill, 'rgba(0, 0, 0, 0)');
     assert.equal(row.you, 0);
     assert.equal(row.inView, true, `${size}: ${JSON.stringify(row)}`);
