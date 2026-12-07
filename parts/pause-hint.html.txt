@@ -13,7 +13,7 @@
 
 <main style="max-width:680px;margin:0 auto;padding:16px">
   <!-- Mounted from the question phase on, so its row is already reserved when the result shows. -->
-  <aha-pause-hint seconds="2" press-anywhere
-    click-label="Click anywhere to pause ({n}s)" click-paused-label="Paused. Click anywhere to continue"
-    tap-label="Tap anywhere to pause ({n}s)" tap-paused-label="Paused. Tap anywhere to continue"></aha-pause-hint>
+  <aha-pause-hint seconds="2" hold-anywhere
+    click-label="Click and hold to pause ({n}s)" tap-label="Tap and hold to pause ({n}s)"
+    paused-label="Paused. Release to continue"></aha-pause-hint>
 </main>

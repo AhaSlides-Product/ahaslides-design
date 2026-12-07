@@ -11,8 +11,8 @@ export function PauseHint({ t, revealed, onTimeout }) {
     return () => el.removeEventListener('aha-timeout', onTimeout);
   }, [revealed, onTimeout]);
   return (
-    <aha-pause-hint ref={ref} seconds="2" press-anywhere
-      click-label={t('paClickToPause')} click-paused-label={t('paClickToContinue')}
-      tap-label={t('paTapToPause')} tap-paused-label={t('paTapToContinue')} />
+    <aha-pause-hint ref={ref} seconds="2" hold-anywhere
+      click-label={t('paClickHoldToPause')} tap-label={t('paTapHoldToPause')}
+      paused-label={t('paHoldPaused')} />
   );
 }

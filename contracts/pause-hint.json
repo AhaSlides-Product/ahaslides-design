@@ -8,19 +8,20 @@
   "tier": "leaf-lit",
   "badge": "shared web component",
   "element": "aha-pause-hint",
-  "summary": "The one line a self-paced view shows above the answer options while the result moves on by itself: \"Click anywhere to pause (2s)\", or \"Tap\" on touch, then \"Paused. Click anywhere to continue\". It owns the countdown, the pause and, opt-in, the press-anywhere and Space gesture, and tells the page through aha-pause, aha-resume and aha-timeout.",
+  "summary": "The one line a self-paced view shows between the question image and the answer options while the result moves on by itself: \"Click and hold to pause (2s)\", or \"Tap and hold\" on touch, then \"Paused. Release to continue\" while held. It owns the countdown, the pause and, opt-in, the press-and-hold and Space-hold gesture, and tells the page through aha-pause, aha-resume and aha-timeout.",
   "highlights": [
     "Self-paced auto-advance hint for every quiz and poll slide type",
+    "Press and hold to pause, let go to continue; Space works the same",
     "Click or Tap wording from the last pointer, live seconds, paused state",
-    "Row reserved from the question on, so the options never move",
-    "Instruction-line type: 16px regular deck ink, centred, unboxed"
+    "Row reserved from the question on, with equal gaps above and below"
   ],
-  "lead": "ONE custom element — <aha-pause-hint> — for a self-paced view (the audience phone and the mode C self-paced desktop view) whose result moves on by itself. Mount it above the answer options from the question phase on; call start() when the answer is revealed and move on at aha-timeout. With press-anywhere it pauses and continues on a press anywhere that is not on a control, or on Space. It is in lib/audience.js, which the self-paced view already loads. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font.",
+  "lead": "ONE custom element — <aha-pause-hint> — for a self-paced view (the audience phone and the mode C self-paced desktop view) whose result moves on by itself. Mount it between the question image and the answer options from the question phase on; call start() when the answer is revealed and move on at aha-timeout. With hold-anywhere, pressing and holding anywhere that is not a control pauses, and letting go continues; holding Space does the same. It is in lib/audience.js, which the self-paced view already loads. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font.",
   "codeNote": "Same element, same shadow-DOM CSS → identical render. React (< 19) calls the methods and binds the events through a ref; Vue binds the custom element natively.",
   "tokensUsed": [
     "text-default",
     "size-l",
-    "weight-regular"
+    "weight-regular",
+    "space-16"
   ],
   "spec": [
     {
@@ -41,11 +42,15 @@
     },
     {
       "label": "Reserved row",
-      "value": "the four labels share one grid cell and only the current one is visible, so the row is as tall as the tallest from mount (idle included: all hidden, height kept) and nothing below moves when it shows, pauses or switches wording"
+      "value": "the three labels share one grid cell and only the current one is visible, so the row is as tall as the tallest from mount (idle included: all hidden, height kept) and nothing below moves when it shows, pauses or switches wording"
     },
     {
-      "label": "Gesture (press-anywhere)",
-      "value": "a primary press that starts and ends off a control toggles pause; Space toggles when focus is not on a control (key repeat ignored); controls are button, a[href], input, textarea, select, summary, label, the button/link/radio/checkbox/switch/option/tab/menuitem/slider roles, contenteditable, aha-button and [data-pause-ignore], across open shadow roots"
+      "label": "Gap",
+      "value": "equal padding above and below the line, --aha-pause-hint-gap (default var(--aha-space-16), 16px), so the gap to the question image equals the gap to the options; set it to another --aha-space-* token, never a bare length"
+    },
+    {
+      "label": "Gesture (hold-anywhere)",
+      "value": "a primary press (pointerdown) that starts off a control pauses a running countdown; release (pointerup), pointercancel, the pointer leaving the window or the window losing focus resumes it with the time left; no click toggle. Holding Space when focus is not on a control pauses and keyup resumes (key repeat ignored, page scroll prevented). While held, the long-press context menu is suppressed. Controls are button, a[href], input, textarea, select, summary, label, the button/link/radio/checkbox/switch/option/tab/menuitem/slider roles, contenteditable, aha-button and [data-pause-ignore], across open shadow roots"
     },
     {
       "label": "Screen readers",
@@ -60,10 +65,10 @@
       "desc": "How long the result shows before aha-timeout, in seconds (fractions allowed); read at start()"
     },
     {
-      "name": "press-anywhere",
+      "name": "hold-anywhere",
       "type": "boolean",
       "default": "off",
-      "desc": "Opt in to the gesture: a press anywhere that is not on a control, or Space when focus is not on a control, toggles the pause while running or paused. Off = the page calls pause() / resume() / toggle() itself"
+      "desc": "Opt in to the gesture: press and hold anywhere that is not a control, or hold Space when focus is not on a control, to pause a running countdown; letting go resumes it. Off = the page calls pause() / resume() itself"
     },
     {
       "name": "mode",
@@ -80,26 +85,20 @@
     {
       "name": "click-label",
       "type": "string",
-      "default": "Click anywhere to pause ({n}s)",
-      "desc": "Running, mouse; {n} is the seconds left. Translated by the page (i18n key paClickToPause)"
+      "default": "Click and hold to pause ({n}s)",
+      "desc": "Running, mouse; {n} is the seconds left. Translated by the page (new i18n key paClickHoldToPause; English only for now)"
     },
     {
-      "name": "click-paused-label",
+      "name": "paused-label",
       "type": "string",
-      "default": "Paused. Click anywhere to continue",
-      "desc": "Paused, mouse. Translated by the page (i18n key paClickToContinue)"
+      "default": "Paused. Release to continue",
+      "desc": "Paused, while held (any input). The final copy is still to come from the requester: the page passes it once decided (suggested i18n key paHoldPaused)"
     },
     {
       "name": "tap-label",
       "type": "string",
-      "default": "Tap anywhere to pause ({n}s)",
-      "desc": "Running, touch or pen; {n} is the seconds left. Translated by the page (i18n key paTapToPause)"
-    },
-    {
-      "name": "tap-paused-label",
-      "type": "string",
-      "default": "Paused. Tap anywhere to continue",
-      "desc": "Paused, touch or pen. Translated by the page (i18n key paTapToContinue)"
+      "default": "Tap and hold to pause ({n}s)",
+      "desc": "Running, touch or pen; {n} is the seconds left. Translated by the page (new i18n key paTapHoldToPause; English only for now)"
     },
     {
       "name": "state",
@@ -114,10 +113,10 @@
       "desc": "Starts or restarts the countdown from seconds, or continues to a stored endsAt (epoch ms) that is still ahead, so a reload does not restart the clock"
     },
     {
-      "name": "pause() / resume() / toggle() / reset() (methods)",
+      "name": "pause() / resume() / reset() (methods)",
       "type": "function",
       "default": "—",
-      "desc": "pause holds a running countdown with no limit; resume continues with the time left; toggle does whichever applies; reset goes back to idle without an event"
+      "desc": "pause holds a running countdown with no limit; resume continues with the time left; reset goes back to idle without an event. The hold gesture calls the same pause and resume"
     },
     {
       "name": "remaining / endsAt / inputMode (properties)",
@@ -142,6 +141,12 @@
       "type": "colour",
       "default": "inherited",
       "desc": "The deck accent (presentationColorPalette[0]) for this element only; normally inherited from applyDeck()"
+    },
+    {
+      "name": "--aha-pause-hint-gap",
+      "type": "CSS custom property",
+      "default": "var(--aha-space-16)",
+      "desc": "The equal gap above and below the line (padding on the host); set it to an --aha-space-* token"
     }
   ],
   "opinion": {
@@ -159,7 +164,7 @@
         "when": "the result waits for a Next button: there is nothing to pause"
       }
     ],
-    "note": "Every text comes from the page's own i18n catalogue (the DS carries none): pass the four labels translated, with the keys paClickToPause, paClickToContinue, paTapToPause and paTapToContinue. Mount it from the question phase on, so its row is reserved before the result shows; the gap above and below it is the page's own column gap. With press-anywhere the page may also set user-select: none on its root while the hint runs, so a long press does not select text. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
+    "note": "Every text comes from the page's own i18n catalogue (the DS carries none): pass the labels translated. The hold copy uses new keys, paClickHoldToPause and paTapHoldToPause, English only for now (the 39 translations of the earlier click/tap-anywhere copy, paClickToPause, paClickToContinue, paTapToPause and paTapToContinue, do not fit and are not reused). The paused copy, \"Paused. Release to continue\", is a placeholder: the final wording is still to come from the requester, so pass it through paused-label once decided. Mount it from the question phase on, so its row is reserved before the result shows; the gap above and below it is --aha-pause-hint-gap, so do not add a column gap on top. With hold-anywhere the page should also set user-select: none and -webkit-touch-callout: none on its root while the hint runs, so a long press does not select text, and touch-action: manipulation, so the browser does not cancel the hold to scroll. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
   },
   "surfaces": [
     "audience"
@@ -198,14 +203,16 @@
     "$about": "Measured by qa.mjs against the RENDERED UI (getComputedStyle via headless CDP), on the running light-deck example with no deck applied (DS defaults).",
     "ready": "!!(function(){var el=document.querySelector('aha-pause-hint[data-probe]');var r=el&&el.shadowRoot;return r&&r.querySelector('.line > span.on')})()",
     "singleUI": true,
-    "measure": "(function(){var el=document.querySelector('aha-pause-hint[data-probe]');var r=el&&el.shadowRoot;function cs(n){return n?getComputedStyle(n):{}}var p=cs(r&&r.querySelector('.line'));return{size:p.fontSize,weight:p.fontWeight,ink:p.color,align:p.textAlign,lineHeight:p.lineHeight,border:p.borderTopWidth};})()",
+    "measure": "(function(){var el=document.querySelector('aha-pause-hint[data-probe]');var r=el&&el.shadowRoot;function cs(n){return n?getComputedStyle(n):{}}var p=cs(r&&r.querySelector('.line'));var h=cs(el);return{size:p.fontSize,weight:p.fontWeight,ink:p.color,align:p.textAlign,lineHeight:p.lineHeight,border:p.borderTopWidth,gapTop:h.paddingTop,gapBottom:h.paddingBottom};})()",
     "expect": {
       "size": "16px",
       "weight": "400",
       "ink": "rgb(26, 26, 26)",
       "align": "center",
       "lineHeight": "24px",
-      "border": "0px"
+      "border": "0px",
+      "gapTop": "16px",
+      "gapBottom": "16px"
     }
   },
   "selfCheck": [
@@ -218,11 +225,11 @@
       "verdict": "PASS"
     },
     {
-      "label": "row reserved while idle and across states; nothing below moves",
+      "label": "row reserved while idle and across states, equal gap above and below; nothing below moves",
       "verdict": "PASS"
     },
     {
-      "label": "press anywhere off a control and Space toggle; timeout fires once; resume keeps the time left",
+      "label": "hold anywhere off a control or hold Space pauses, release resumes with the time left; controls ignored; timeout fires once",
       "verdict": "PASS"
     }
   ]

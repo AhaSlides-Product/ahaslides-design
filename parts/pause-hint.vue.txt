@@ -8,8 +8,8 @@ watch(() => props.revealed, (on) => (on ? hint.value.start() : hint.value.reset(
 </script>
 
 <template>
-  <aha-pause-hint ref="hint" seconds="2" press-anywhere
-    :click-label="labels.paClickToPause" :click-paused-label="labels.paClickToContinue"
-    :tap-label="labels.paTapToPause" :tap-paused-label="labels.paTapToContinue"
+  <aha-pause-hint ref="hint" seconds="2" hold-anywhere
+    :click-label="labels.paClickHoldToPause" :tap-label="labels.paTapHoldToPause"
+    :paused-label="labels.paHoldPaused"
     @aha-timeout="emit('timeout')" />
 </template>

@@ -9,7 +9,7 @@ import { evaluateInPage, resolveChrome } from '../cdp.mjs';
 const skip = existsSync(resolveChrome()) ? false : 'needs headless Chrome (set CHROME_BIN)';
 const lib = pathToFileURL(fileURLToPath(new URL('../lib/aha-pause-hint.js', import.meta.url))).href;
 
-async function run(body, attrs = 'seconds="0.6" press-anywhere mode="click"') {
+async function run(body, attrs = 'seconds="0.6" hold-anywhere mode="click"') {
   const file = join(mkdtempSync(join(tmpdir(), 'pause-hint-')), 'page.html');
   writeFileSync(file, `<!doctype html><html lang="en"><body style="margin:0;width:375px">
 <main style="display:flex;flex-direction:column;padding:16px"><aha-pause-hint ${attrs}></aha-pause-hint>
@@ -18,10 +18,8 @@ async function run(body, attrs = 'seconds="0.6" press-anywhere mode="click"') {
   return evaluateInPage(pathToFileURL(file).href, `(async () => {
     const hint = document.querySelector('aha-pause-hint');
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    const press = (target) => {
-      target.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true, isPrimary: true, pointerType: 'mouse', button: 0 }));
-      target.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, composed: true, isPrimary: true, pointerType: 'mouse', button: 0 }));
-    };
+    const pointer = (type, target) => target.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, isPrimary: true, pointerId: 1, pointerType: 'mouse', button: 0 }));
+    const key = (type, target, repeat = false) => target.dispatchEvent(new KeyboardEvent(type, { key: ' ', bubbles: true, cancelable: true, repeat }));
     const shown = () => [...hint.shadowRoot.querySelectorAll('.line > span.on')].map((s) => s.textContent);
     const events = [];
     for (const type of ['aha-pause', 'aha-resume', 'aha-timeout']) document.addEventListener(type, () => events.push(type));
@@ -29,53 +27,68 @@ async function run(body, attrs = 'seconds="0.6" press-anywhere mode="click"') {
   })()`, { readyExpr: 'window.ready === true' });
 }
 
-test('a press on a control or inside a label leaves the countdown running; a press elsewhere and Space toggle it', { skip }, async () => {
+test('holding anywhere off a control pauses until release; holding a control or Space on a button does nothing', { skip }, async () => {
   const r = await run(`
     hint.start();
-    press(document.getElementById('option'));
-    press(document.getElementById('inner'));
+    for (const id of ['option', 'inner']) { pointer('pointerdown', document.getElementById(id)); pointer('pointerup', document.getElementById(id)); }
     const afterControls = hint.state;
-    press(document.getElementById('blank'));
-    const afterBlank = hint.state;
-    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
-    const afterSpace = hint.state;
+    pointer('pointerdown', document.getElementById('blank'));
+    const held = hint.remaining;
+    await wait(300);
+    const whileHeld = [hint.state, hint.remaining];
+    pointer('pointerup', document.body);
+    const released = hint.state;
+    pointer('pointerdown', document.getElementById('blank'));
+    pointer('pointercancel', document.body);
+    const afterCancel = hint.state;
     document.getElementById('option').focus();
-    document.getElementById('option').dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
-    return { afterControls, afterBlank, afterSpace, afterSpaceOnControl: hint.state, events };`);
+    const onButton = key('keydown', document.getElementById('option'));
+    const afterSpaceOnControl = hint.state;
+    key('keyup', document.getElementById('option'));
+    return { afterControls, held, whileHeld, released, afterCancel, onButton, afterSpaceOnControl, events };`);
   assert.equal(r.afterControls, 'running');
-  assert.equal(r.afterBlank, 'paused');
-  assert.equal(r.afterSpace, 'running');
+  assert.deepEqual(r.whileHeld, ['paused', r.held]);
+  assert.equal(r.released, 'running');
+  assert.equal(r.afterCancel, 'running');
+  assert.equal(r.onButton, true);
   assert.equal(r.afterSpaceOnControl, 'running');
-  assert.deepEqual(r.events, ['aha-pause', 'aha-resume']);
+  assert.deepEqual(r.events, ['aha-pause', 'aha-resume', 'aha-pause', 'aha-resume']);
 });
 
-test('a pause holds with no limit and resume continues with the time that was left; timeout fires once', { skip }, async () => {
+test('holding Space pauses through key repeat and keyup resumes with the time left; timeout fires once', { skip }, async () => {
   const r = await run(`
     hint.start();
     await wait(250);
-    hint.pause();
+    const first = key('keydown', document.body);
     const held = hint.remaining;
+    const repeat = key('keydown', document.body, true);
     await wait(700);
     const stillPaused = hint.state, heldAfter = hint.remaining, pausedText = shown();
-    hint.resume();
+    key('keyup', document.body);
     const resumedAt = performance.now();
     await new Promise((res) => document.addEventListener('aha-timeout', res, { once: true }));
     const ranFor = performance.now() - resumedAt;
+    pointer('pointerdown', document.getElementById('blank'));
     await wait(300);
-    return { held, heldAfter, stillPaused, pausedText, ranFor, state: hint.state, shownAfter: shown(), events };`);
+    return { first, repeat, held, heldAfter, stillPaused, pausedText, ranFor, state: hint.state, shownAfter: shown(), events };`);
+  assert.equal(r.first, false);
+  assert.equal(r.repeat, false);
   assert.equal(r.stillPaused, 'paused');
   assert.equal(r.heldAfter, r.held);
-  assert.deepEqual(r.pausedText, ['Paused. Click anywhere to continue']);
+  assert.deepEqual(r.pausedText, ['Paused. Release to continue']);
   assert.ok(r.held > 200 && r.held < 400, `held ${r.held}ms of 600`);
-  assert.ok(Math.abs(r.ranFor - r.held) < 120, `ran ${r.ranFor}ms after resume, ${r.held}ms were left`);
+  assert.ok(Math.abs(r.ranFor - r.held) < 120, `ran ${r.ranFor}ms after release, ${r.held}ms were left`);
   assert.equal(r.state, 'idle');
   assert.deepEqual(r.shownAfter, []);
   assert.deepEqual(r.events, ['aha-pause', 'aha-resume', 'aha-timeout']);
 });
 
-test('the row keeps its height idle, running and paused, and the wording follows the last pointer', { skip }, async () => {
+test('the row keeps its height idle, running and paused, with equal gaps above and below, and the wording follows the last pointer', { skip }, async () => {
   const r = await run(`
     const height = () => hint.getBoundingClientRect().height;
+    const line = hint.shadowRoot.querySelector('.line').getBoundingClientRect();
+    const box = hint.getBoundingClientRect();
+    const gaps = [line.top - box.top, box.bottom - line.bottom];
     const idle = height();
     hint.start();
     const running = [height(), shown()];
@@ -83,11 +96,12 @@ test('the row keeps its height idle, running and paused, and the wording follows
     const touch = shown();
     hint.pause();
     const paused = [height(), shown()];
-    return { idle, running, touch, paused };`, 'seconds="2" tap-label="Chạm vào bất kỳ đâu để tạm dừng ({n}s)"');
-  assert.ok(r.idle >= 24);
+    return { gaps, idle, running, touch, paused };`, 'seconds="2" tap-label="Chạm và giữ để tạm dừng ({n}s)"');
+  assert.deepEqual(r.gaps, [16, 16]);
+  assert.ok(r.idle >= 56);
   assert.equal(r.running[0], r.idle);
   assert.equal(r.paused[0], r.idle);
   assert.match(r.running[1][0], /^(Click|Chạm) .*\(2s\)$/);
-  assert.deepEqual(r.touch, ['Chạm vào bất kỳ đâu để tạm dừng (2s)']);
-  assert.deepEqual(r.paused[1], ['Paused. Tap anywhere to continue']);
+  assert.deepEqual(r.touch, ['Chạm và giữ để tạm dừng (2s)']);
+  assert.deepEqual(r.paused[1], ['Paused. Release to continue']);
 });

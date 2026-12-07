@@ -1,13 +1,13 @@
 <div class="pad">
-  <div class="lbl">Running, mouse wording: counts down from 2, then starts again (the page would move on). Click anywhere outside a control, or press Space, to pause</div>
+  <div class="lbl">Running, mouse wording: counts down from 2, then starts again (the page would move on). Press and hold anywhere outside a control, or hold Space, to pause; let go to continue</div>
   <div class="row" style="display:block;width:100%">
-    <aha-pause-hint data-probe data-demo="loop" mode="click" press-anywhere></aha-pause-hint>
+    <aha-pause-hint data-probe data-demo="loop" mode="click" hold-anywhere></aha-pause-hint>
   </div>
-  <div class="lbl">Paused, touch wording: no time limit; a tap continues with the time that was left</div>
+  <div class="lbl">Paused while held: no time limit; letting go continues with the time that was left</div>
   <div class="row" style="display:block;width:100%">
     <aha-pause-hint data-demo="paused" mode="tap"></aha-pause-hint>
   </div>
-  <div class="lbl">Idle, during the question: the row is already reserved (outlined here), so the options never move when the hint shows</div>
+  <div class="lbl">Idle, during the question: the row and its equal gaps above and below are already reserved (outlined here), so the options never move when the hint shows</div>
   <div class="row" style="display:block;width:100%;outline:1px dashed var(--aha-border-default);outline-offset:2px">
     <aha-pause-hint mode="tap"></aha-pause-hint>
   </div>
@@ -15,9 +15,9 @@
   <div class="row aud-dark" style="display:block;width:100%;box-sizing:border-box;padding:var(--aha-space-16);background:var(--aha-bg-dark);border-radius:var(--aha-radius-lg)">
     <aha-pause-hint data-demo="paused" mode="click"></aha-pause-hint>
   </div>
-  <div class="lbl">Vietnamese copy from the page (lang="vi")</div>
-  <div class="row" lang="vi" style="display:block;width:100%">
-    <aha-pause-hint data-demo="paused" mode="tap" tap-label="Chạm vào bất kỳ đâu để tạm dừng ({n}s)" tap-paused-label="Đã tạm dừng. Chạm vào bất kỳ đâu để tiếp tục"></aha-pause-hint>
+  <div class="lbl">Paused copy passed by the page (paused-label): the final wording is still to come</div>
+  <div class="row" style="display:block;width:100%">
+    <aha-pause-hint data-demo="paused" mode="tap" paused-label="Paused. Let go to continue"></aha-pause-hint>
   </div>
 </div>
 
