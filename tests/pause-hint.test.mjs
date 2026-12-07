@@ -55,6 +55,30 @@ test('holding anywhere off a control pauses until release; holding a control or 
   assert.deepEqual(r.events, ['aha-pause', 'aha-resume', 'aha-pause', 'aha-resume']);
 });
 
+test('a hold also ends, with the time left, on window blur, the mouse leaving the page, the page hiding and a scroll', { skip }, async () => {
+  const r = await run(`
+    hint.start();
+    const blank = document.getElementById('blank');
+    let hidden = false;
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (hidden ? 'hidden' : 'visible') });
+    const ends = {
+      blur: () => window.dispatchEvent(new Event('blur')),
+      mouseleave: () => document.documentElement.dispatchEvent(new MouseEvent('mouseleave')),
+      hidden: () => { hidden = true; document.dispatchEvent(new Event('visibilitychange')); hidden = false; },
+      scroll: () => document.dispatchEvent(new Event('scroll')),
+    };
+    const after = {};
+    for (const [name, end] of Object.entries(ends)) {
+      pointer('pointerdown', blank);
+      const held = hint.state;
+      end();
+      after[name] = [held, hint.state];
+    }
+    return { after, events };`);
+  for (const name of ['blur', 'mouseleave', 'hidden', 'scroll']) assert.deepEqual(r.after[name], ['paused', 'running'], name);
+  assert.equal(r.events.length, 8);
+});
+
 test('holding Space pauses through key repeat and keyup resumes with the time left; timeout fires once', { skip }, async () => {
   const r = await run(`
     hint.start();
@@ -83,7 +107,7 @@ test('holding Space pauses through key repeat and keyup resumes with the time le
   assert.deepEqual(r.events, ['aha-pause', 'aha-resume', 'aha-timeout']);
 });
 
-test('the row keeps its height idle, running and paused, with equal gaps above and below, and the wording follows the last pointer', { skip }, async () => {
+test('the row keeps its height idle, running and paused, with equal gaps above and below; the wording follows the last pointer and the locale, and a label attribute overrides it', { skip }, async () => {
   const r = await run(`
     const height = () => hint.getBoundingClientRect().height;
     const line = hint.shadowRoot.querySelector('.line').getBoundingClientRect();
@@ -96,12 +120,15 @@ test('the row keeps its height idle, running and paused, with equal gaps above a
     const touch = shown();
     hint.pause();
     const paused = [height(), shown()];
-    return { gaps, idle, running, touch, paused };`, 'seconds="2" tap-label="Chạm và giữ để tạm dừng ({n}s)"');
+    hint.setAttribute('paused-label', 'Held');
+    const overridden = shown();
+    return { gaps, idle, running, touch, paused, overridden };`, 'seconds="2" locale="vi"');
   assert.deepEqual(r.gaps, [16, 16]);
   assert.ok(r.idle >= 56);
   assert.equal(r.running[0], r.idle);
   assert.equal(r.paused[0], r.idle);
-  assert.match(r.running[1][0], /^(Click|Chạm) .*\(2s\)$/);
-  assert.deepEqual(r.touch, ['Chạm và giữ để tạm dừng (2s)']);
-  assert.deepEqual(r.paused[1], ['Paused. Release to continue']);
+  assert.match(r.running[1][0], /^(Nhấp|Chạm) và giữ để tạm dừng \(2 giây\)$/);
+  assert.deepEqual(r.touch, ['Chạm và giữ để tạm dừng (2 giây)']);
+  assert.deepEqual(r.paused[1], ['Đã tạm dừng. Thả ra để tiếp tục']);
+  assert.deepEqual(r.overridden, ['Held']);
 });

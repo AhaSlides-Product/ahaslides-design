@@ -212,7 +212,7 @@
     {
       "ref": "pause-hint",
       "as": "component",
-      "use": "the self-paced \"Click / Tap and hold to pause ({n}s)\" line between the question image and the answer options while a result moves on by itself — <aha-pause-hint>: owns the countdown, the paused state, the click or tap wording, the reserved row with equal gaps above and below and, with hold-anywhere, the press-and-hold and Space-hold gesture; the page passes the labels translated and moves on at aha-timeout",
+      "use": "the self-paced \"Click / Tap and hold to pause ({n}s)\" line between the question image and the answer options while a result moves on by itself — <aha-pause-hint>: owns the countdown, the paused state, the click or tap wording, the reserved row with equal gaps above and below and, with hold-anywhere, the press-and-hold and Space-hold gesture; the texts are built in for 40 languages (lang or locale picks one); the page moves on at aha-timeout",
       "status": "available"
     },
     {
