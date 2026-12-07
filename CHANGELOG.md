@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1185.0 — 2026-12-07
 ### Added
-- `<aha-leaderboard>` `highlight` attribute and property: the entry id of one row to pick out (the player's own row on a results screen), at size="stage" and size="phone". The row keeps its deck palette bar, gets a 2px deck-ink ring 2px outside its track, carries `aria-current="true"` and is scrolled into view on render and when it moves, on the canvas too. Opt-in: a board without `highlight` renders as before, and `me` still adds "(you)" on the phone (DESY-638, #PR)
+- `<aha-leaderboard>` `highlight` attribute and property: the entry id of one row to pick out (the player's own row on a results screen), at size="stage" and size="phone". The row keeps its deck palette bar, gets a 2px deck-ink ring 2px outside its track, carries `aria-current="true"` and is scrolled into view on render and when it moves, on the canvas too. Opt-in: a board without `highlight` renders as before, and `me` still adds "(you)" on the phone (DESY-638, #830)
 
 ## 0.1184.4 — 2026-12-06
 ### Changed
