@@ -15,7 +15,7 @@
       "rankEntries"
     ]
   },
-  "summary": "The ranked score list for the slide canvas and the audience phone, one look after the presenter leaderboard: a neutral rank circle, a deck-palette bar per row inside a full-width track, the score with its unit and points gained, an optional heading, and, on the phone only, the participant's own row marked with a plain \"(you)\" after the name, and, on the canvas only, a Show winner state that covers the list with one rounded banner centring rank 1, with confetti.",
+  "summary": "The ranked score list for the slide canvas and the audience phone, one look after the presenter leaderboard: a neutral rank circle, a deck-palette bar per row inside a full-width track, the score with its unit and points gained, an optional heading, and, on the phone only, the participant's own row marked with a plain \"(you)\" after the name, an opt-in highlight ring on one row at either size (`highlight`), and, on the canvas only, a Show winner state that covers the list with one rounded banner centring rank 1, with confetti.",
   "lead": "ONE custom element — <aha-leaderboard> — for the presenter canvas and the audience phone alike. It draws the list only; place it in a deck container or modal. Themed from the deck: call applyCanvasDeck (canvas) or applyDeck (audience) once, and it reads --aha-deck-* tokens only. Every participant is listed: give it a height and the list scrolls inside it, the heading and count staying put.",
   "codeNote": "Same element, same shadow-DOM CSS, so the canvas and the phone render identically. Set `entries` as a JSON attribute or a property.",
   "tokensUsed": [
@@ -42,7 +42,8 @@
     "size-h4",
     "size-display1",
     "space-32",
-    "motion-slow"
+    "motion-slow",
+    "motion-mid"
   ],
   "spec": [
     {
@@ -71,7 +72,11 @@
     },
     {
       "label": "Own row",
-      "value": "audience phone only: the row for `me` carries a plain \" (you)\" after the name, in the same ink as the name (the palette ink on the bar, the deck ink on the track) and regular weight, with no border, fill or pill and no outline round the track. A long name ellipsises and \"(you)\" stays visible. The canvas is seen by everyone: it never shows \"(you)\" or any own-row marking, whatever `me` is set to. All phone row text is the body default size (14px, --aha-size-default). The own row is scrolled into view on render and when it moves"
+      "value": "audience phone only: the row for `me` carries a plain \" (you)\" after the name, in the same ink as the name (the palette ink on the bar, the deck ink on the track) and regular weight, with no border, fill or pill and no outline round the track. A long name ellipsises and \"(you)\" stays visible. The canvas is seen by everyone: it never shows \"(you)\" or any own-row marking, whatever `me` is set to. All phone row text is the body default size (14px, --aha-size-default). The own row is scrolled into view on render and when it moves. To pick a row out on either size, use `highlight` (below)"
+    },
+    {
+      "label": "Highlight",
+      "value": "opt-in, both sizes: `highlight` is the entry id of one row to pick out (the player's own row on a results screen, say). That row keeps its deck palette bar and name ink (never grey) and gets a 2px ring in the deck ink (--aha-deck-ink), 2px (--aha-space-2) outside its track and following the track radius, so the ring sits on the deck background and has the same contrast as the deck ink on it (light, dark and coloured decks all pass 3:1 for a non-text mark). While `highlight` is set the list gains 4px (--aha-space-4) top and bottom so the ring is never clipped by the scroll edge. The row carries aria-current=\"true\" and is scrolled into view on render and when it moves, on the canvas too; the ring moves to another row with a fade (--aha-motion-mid), none under prefers-reduced-motion. It changes nothing else: no fill, no bold, no \"(you)\". With `me` as well, the phone still adds \"(you)\", and the highlighted row is the one scrolled into view. Without `highlight` the board renders exactly as before"
     },
     {
       "label": "Scroll",
@@ -114,6 +119,12 @@
       "type": "string",
       "default": "—",
       "desc": "The participant's entry id (phone only, ignored on the canvas): its row gets \"(you)\" after the name and is scrolled into view"
+    },
+    {
+      "name": "highlight",
+      "type": "string",
+      "default": "—",
+      "desc": "The entry id of one row to highlight, at size=\"stage\" and size=\"phone\": that row keeps its palette bar, gets a 2px deck-ink ring outside its track and aria-current=\"true\", and is scrolled into view on render and when it moves. Also the `highlight` property; an empty value or null removes it. Combines with `me`"
     },
     {
       "name": "bar",
@@ -303,7 +314,7 @@
   "highlights": [
     "One rank circle, bar, score and gain row on the canvas and the phone",
     "Row n takes deck palette colour n with its matching ink; ties share a rank",
-    "Optional heading with a player count; on the phone the own row carries a plain (you), every participant is listed and the list scrolls",
+    "Optional heading with a player count; on the phone the own row carries a plain (you); an opt-in `highlight` rings one row in the deck ink at either size and scrolls it into view; every participant is listed and the list scrolls",
     "Rank changes slide and scores count up; on the canvas, Show winner reveals rank 1 in a banner over the list at once with an accent glow blooming from the centre, a score count-up and a burst of deck-palette confetti, and a close button in the banner corner; showWinner() again replays it"
   ],
   "composedOf": [
@@ -347,7 +358,7 @@
     }
   ],
   "a11y": {
-    "role": "an ordered list named by `label`; each row reads rank, name, score with its unit and gain, and, on the phone, \"(you)\" after the name; the clipped copy of the name is aria-hidden",
+    "role": "an ordered list named by `label`; each row reads rank, name, score with its unit and gain, and, on the phone, \"(you)\" after the name; a highlighted row carries aria-current=\"true\"; the clipped copy of the name is aria-hidden",
     "keyboard": "the list is not interactive; while the winner shows on the canvas, its close button is in the tab order and Esc closes it",
     "note": "A polite live region announces the participant's own new rank, and the winner (`winner-label`) when it shows. The confetti is aria-hidden. Motion is off under prefers-reduced-motion."
   }
