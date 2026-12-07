@@ -1,0 +1,15 @@
+<script setup>
+import '@ahaslides-product/design/aha-pause-hint';
+import { ref, watch } from 'vue';
+const props = defineProps({ revealed: Boolean, labels: Object });
+const emit = defineEmits(['timeout']);
+const hint = ref(null);
+watch(() => props.revealed, (on) => (on ? hint.value.start() : hint.value.reset()));
+</script>
+
+<template>
+  <aha-pause-hint ref="hint" seconds="2" press-anywhere
+    :click-label="labels.paClickToPause" :click-paused-label="labels.paClickToContinue"
+    :tap-label="labels.paTapToPause" :tap-paused-label="labels.paTapToContinue"
+    @aha-timeout="emit('timeout')" />
+</template>

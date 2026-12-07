@@ -1,0 +1,229 @@
+{
+  "name": "Pause hint",
+  "slug": "pause-hint",
+  "group": "Audience",
+  "environment": [
+    "audience"
+  ],
+  "tier": "leaf-lit",
+  "badge": "shared web component",
+  "element": "aha-pause-hint",
+  "summary": "The one line a self-paced view shows above the answer options while the result moves on by itself: \"Click anywhere to pause (2s)\", or \"Tap\" on touch, then \"Paused. Click anywhere to continue\". It owns the countdown, the pause and, opt-in, the press-anywhere and Space gesture, and tells the page through aha-pause, aha-resume and aha-timeout.",
+  "highlights": [
+    "Self-paced auto-advance hint for every quiz and poll slide type",
+    "Click or Tap wording from the last pointer, live seconds, paused state",
+    "Row reserved from the question on, so the options never move",
+    "Instruction-line type: 16px regular deck ink, centred, unboxed"
+  ],
+  "lead": "ONE custom element — <aha-pause-hint> — for a self-paced view (the audience phone and the mode C self-paced desktop view) whose result moves on by itself. Mount it above the answer options from the question phase on; call start() when the answer is revealed and move on at aha-timeout. With press-anywhere it pauses and continues on a press anywhere that is not on a control, or on Space. It is in lib/audience.js, which the self-paced view already loads. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font.",
+  "codeNote": "Same element, same shadow-DOM CSS → identical render. React (< 19) calls the methods and binds the events through a ref; Vue binds the custom element natively.",
+  "tokensUsed": [
+    "text-default",
+    "size-l",
+    "weight-regular"
+  ],
+  "spec": [
+    {
+      "label": "Text",
+      "value": "16px / 24px, weight 400, centred, deck ink, tabular figures: the <aha-instruction-line> treatment. On a mode C self-paced view from 480px the page steps it like its instruction line through ::part(text) (font-size), never above the 32px body cap (C5)"
+    },
+    {
+      "label": "Box",
+      "value": "none: no pill, card, border, shadow, tint or icon (a boxed hint fails audience C13)"
+    },
+    {
+      "label": "Wording",
+      "value": "\"click\" after a mouse press, \"tap\" after touch or pen; before any press, (hover: hover) and (pointer: fine) picks click, else tap; mode=\"click|tap\" forces one"
+    },
+    {
+      "label": "Countdown",
+      "value": "running shows the label with {n} = whole seconds left (never below 1, Intl.NumberFormat for the nearest lang), updated when the shown second changes; paused shows the paused label with no time limit; resume continues with the time left; aha-timeout fires once"
+    },
+    {
+      "label": "Reserved row",
+      "value": "the four labels share one grid cell and only the current one is visible, so the row is as tall as the tallest from mount (idle included: all hidden, height kept) and nothing below moves when it shows, pauses or switches wording"
+    },
+    {
+      "label": "Gesture (press-anywhere)",
+      "value": "a primary press that starts and ends off a control toggles pause; Space toggles when focus is not on a control (key repeat ignored); controls are button, a[href], input, textarea, select, summary, label, the button/link/radio/checkbox/switch/option/tab/menuitem/slider roles, contenteditable, aha-button and [data-pause-ignore], across open shadow roots"
+    },
+    {
+      "label": "Screen readers",
+      "value": "the visible line is aria-hidden; a visually hidden role=status (polite) line says each state once (started, paused, continued, wording switched), never every second"
+    }
+  ],
+  "props": [
+    {
+      "name": "seconds",
+      "type": "number",
+      "default": "2",
+      "desc": "How long the result shows before aha-timeout, in seconds (fractions allowed); read at start()"
+    },
+    {
+      "name": "press-anywhere",
+      "type": "boolean",
+      "default": "off",
+      "desc": "Opt in to the gesture: a press anywhere that is not on a control, or Space when focus is not on a control, toggles the pause while running or paused. Off = the page calls pause() / resume() / toggle() itself"
+    },
+    {
+      "name": "mode",
+      "type": "\"auto\" | \"click\" | \"tap\"",
+      "default": "auto",
+      "desc": "Which wording: auto follows the last pointer (mouse = click, touch and pen = tap), before any press the (hover: hover) and (pointer: fine) media query"
+    },
+    {
+      "name": "autostart",
+      "type": "boolean",
+      "default": "off",
+      "desc": "Start the countdown when the element is first connected, for a page that mounts the hint at the reveal (its row is then not reserved during the question)"
+    },
+    {
+      "name": "click-label",
+      "type": "string",
+      "default": "Click anywhere to pause ({n}s)",
+      "desc": "Running, mouse; {n} is the seconds left. Translated by the page (i18n key paClickToPause)"
+    },
+    {
+      "name": "click-paused-label",
+      "type": "string",
+      "default": "Paused. Click anywhere to continue",
+      "desc": "Paused, mouse. Translated by the page (i18n key paClickToContinue)"
+    },
+    {
+      "name": "tap-label",
+      "type": "string",
+      "default": "Tap anywhere to pause ({n}s)",
+      "desc": "Running, touch or pen; {n} is the seconds left. Translated by the page (i18n key paTapToPause)"
+    },
+    {
+      "name": "tap-paused-label",
+      "type": "string",
+      "default": "Paused. Tap anywhere to continue",
+      "desc": "Paused, touch or pen. Translated by the page (i18n key paTapToContinue)"
+    },
+    {
+      "name": "state",
+      "type": "\"idle\" | \"running\" | \"paused\"",
+      "default": "idle",
+      "desc": "Reflected by the element (read it, do not set it): idle shows nothing but keeps the row"
+    },
+    {
+      "name": "start({ seconds?, endsAt? }) (method)",
+      "type": "function",
+      "default": "—",
+      "desc": "Starts or restarts the countdown from seconds, or continues to a stored endsAt (epoch ms) that is still ahead, so a reload does not restart the clock"
+    },
+    {
+      "name": "pause() / resume() / toggle() / reset() (methods)",
+      "type": "function",
+      "default": "—",
+      "desc": "pause holds a running countdown with no limit; resume continues with the time left; toggle does whichever applies; reset goes back to idle without an event"
+    },
+    {
+      "name": "remaining / endsAt / inputMode (properties)",
+      "type": "number / number | null / string",
+      "default": "—",
+      "desc": "Milliseconds left; the running end instant to store (null when not running); the wording in use, click or tap"
+    },
+    {
+      "name": "aha-pause / aha-resume / aha-timeout (events)",
+      "type": "CustomEvent",
+      "default": "—",
+      "desc": "Bubble and compose; detail { remaining, endsAt }. aha-timeout fires once per start, and the element is idle again: the page moves on there"
+    },
+    {
+      "name": "ink",
+      "type": "colour",
+      "default": "inherited",
+      "desc": "The deck ink (xprops.slide.textColour) for this element only; normally inherited from applyDeck()"
+    },
+    {
+      "name": "accent",
+      "type": "colour",
+      "default": "inherited",
+      "desc": "The deck accent (presentationColorPalette[0]) for this element only; normally inherited from applyDeck()"
+    }
+  ],
+  "opinion": {
+    "whenToUse": [
+      {
+        "what": "Pause hint",
+        "when": "a self-paced view whose result moves on by itself after a few seconds: the person can stop it to read the result"
+      },
+      {
+        "what": "Instruction line",
+        "when": "a hint about how to answer, with no countdown"
+      },
+      {
+        "what": "Nothing",
+        "when": "the result waits for a Next button: there is nothing to pause"
+      }
+    ],
+    "note": "Every text comes from the page's own i18n catalogue (the DS carries none): pass the four labels translated, with the keys paClickToPause, paClickToContinue, paTapToPause and paTapToContinue. Mount it from the question phase on, so its row is reserved before the result shows; the gap above and below it is the page's own column gap. With press-anywhere the page may also set user-select: none on its root while the hint runs, so a long press does not select text. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
+  },
+  "surfaces": [
+    "audience"
+  ],
+  "reuse": {
+    "entry": "./aha-pause-hint",
+    "registers": "aha-pause-hint",
+    "exportsNamed": [
+      "AhaPauseHint",
+      "defineAhaPauseHint",
+      "isOnControl",
+      "PAUSE_HINT_CONTROLS"
+    ]
+  },
+  "snippets": [
+    {
+      "key": "html",
+      "label": "HTML",
+      "file": "pause-hint.html.txt",
+      "runnable": "paste-and-run",
+      "note": "The native form — a version-pinned CDN import and plain HTML, for a build-less slide page."
+    },
+    {
+      "key": "react",
+      "label": "React",
+      "file": "pause-hint.react.txt"
+    },
+    {
+      "key": "vue",
+      "label": "Vue 3",
+      "file": "pause-hint.vue.txt"
+    }
+  ],
+  "preview": "pause-hint.preview.html",
+  "conformance": {
+    "$about": "Measured by qa.mjs against the RENDERED UI (getComputedStyle via headless CDP), on the running light-deck example with no deck applied (DS defaults).",
+    "ready": "!!(function(){var el=document.querySelector('aha-pause-hint[data-probe]');var r=el&&el.shadowRoot;return r&&r.querySelector('.line > span.on')})()",
+    "singleUI": true,
+    "measure": "(function(){var el=document.querySelector('aha-pause-hint[data-probe]');var r=el&&el.shadowRoot;function cs(n){return n?getComputedStyle(n):{}}var p=cs(r&&r.querySelector('.line'));return{size:p.fontSize,weight:p.fontWeight,ink:p.color,align:p.textAlign,lineHeight:p.lineHeight,border:p.borderTopWidth};})()",
+    "expect": {
+      "size": "16px",
+      "weight": "400",
+      "ink": "rgb(26, 26, 26)",
+      "align": "center",
+      "lineHeight": "24px",
+      "border": "0px"
+    }
+  },
+  "selfCheck": [
+    {
+      "label": "16px / 24px regular deck ink, centred, unboxed, the instruction-line treatment",
+      "verdict": "PASS"
+    },
+    {
+      "label": "click or tap wording from the last pointer, media-query fallback",
+      "verdict": "PASS"
+    },
+    {
+      "label": "row reserved while idle and across states; nothing below moves",
+      "verdict": "PASS"
+    },
+    {
+      "label": "press anywhere off a control and Space toggle; timeout fires once; resume keeps the time left",
+      "verdict": "PASS"
+    }
+  ]
+}

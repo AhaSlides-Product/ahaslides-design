@@ -25,6 +25,11 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1186.0 — 2026-12-07
+### Added
+- **Pause hint: `<aha-pause-hint>`, the "Click anywhere to pause (2s)" line of a self-paced view whose result moves on by itself** (DESY-640, #PR), in `lib/audience.js` and as `@ahaslides-product/design/aha-pause-hint`. Plain body text like `<aha-instruction-line>` (16px / 24px regular deck ink, centred, unboxed, `::part(text)` for the self-paced size steps). It owns the countdown (`seconds`, default 2; `start({ seconds, endsAt })`, `pause()`, `resume()`, `toggle()`, `reset()`, `autostart`), reflects `state` (idle, running, paused), and fires `aha-pause`, `aha-resume` and `aha-timeout` (once) with `{ remaining, endsAt }`. Wording follows the last pointer ("Click" for a mouse, "Tap" for touch and pen; `(hover: hover) and (pointer: fine)` before any press; `mode` forces one). All four labels share one grid cell, so the row is reserved from mount and the options never move. Opt-in `press-anywhere`: a press that starts and ends off a control, or Space with focus off a control, toggles the pause. A polite status line says each state once. The page passes the four labels translated (`click-label`, `click-paused-label`, `tap-label`, `tap-paused-label`; i18n keys paClickToPause, paClickToContinue, paTapToPause, paTapToContinue). To revert, delete `lib/aha-pause-hint.js`, its contract and parts, and its `exports` and `files` lines.
+- Audience judge criterion C13 names `<aha-pause-hint>` as the one self-paced pause hint; the audience guideline and Audience Library list it (DESY-640, #PR).
+
 ## 0.1185.0 — 2026-12-07
 ### Added
 - `<aha-leaderboard>` `highlight` attribute and property: the entry id of one row to pick out (the player's own row on a results screen), at size="stage" and size="phone". The row keeps its deck palette bar, gets a 2px deck-ink ring 2px outside its track, carries `aria-current="true"` and is scrolled into view on render and when it moves, on the canvas too. Opt-in: a board without `highlight` renders as before, and `me` still adds "(you)" on the phone (DESY-638, #830)
