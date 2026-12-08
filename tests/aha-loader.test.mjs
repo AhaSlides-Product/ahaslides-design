@@ -281,3 +281,27 @@ test('look="four-dots" opts into four big dots on a 4000ms loop; <html data-aha-
   for (const p of still.shadowRoot.nodes.petals) assert.equal(p.attrs.get('transform'), 'translate(410 340) rotate(0.00) scale(1.0000) translate(-410 -340)');
   reduced = false;
 });
+
+test('look="six-dots" opts into six smaller dots on a 4000ms loop; four-dots and the default frames are unchanged', async () => {
+  reduced = false; frames.clear();
+  document.documentElement.dataset = {};
+  const plain = mount().shadowRoot.innerHTML;
+  const four = mount({ look: 'four-dots' }).shadowRoot.innerHTML;
+  const el = mount({ look: 'six-dots' });
+  const html = el.shadowRoot.innerHTML;
+  assert.equal((html.match(/class="layer layer-dot layer-dot-\d/g) || []).length, 6);
+  assert.notEqual(html, four);
+  assert.notEqual(html, plain);
+  assert.match(html, /animation-duration:4000ms/);
+  assert.equal(el.cycleMs, 4000);
+  assert.equal(mount({ look: 'four-dots' }).shadowRoot.innerHTML, four);
+  assert.equal(mount({ look: 'eight-dots' }).shadowRoot.innerHTML, plain);
+  document.documentElement.dataset = { ahaLoaderLook: 'six-dots' };
+  assert.equal(mount().shadowRoot.innerHTML, html);
+  assert.equal(mount({ look: 'four-dots' }).shadowRoot.innerHTML, four);
+  document.documentElement.dataset = {};
+  reduced = true;
+  const still = mount({ look: 'six-dots', engine: 'svg' });
+  assert.match(still.shadowRoot.innerHTML, /(<circle class="dot \w+"[^>]*\/>){6}<\/g>/);
+  reduced = false;
+});
