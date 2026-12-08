@@ -77,3 +77,25 @@ test('the fill is the deck accent, the DS primary without a deck; placement bott
   assert.equal(r.height, 4);
   assert.equal(r.hidden, 'true');
 });
+
+test('a pause that lands after the end instant still fires aha-advance instead of holding an empty bar', { skip }, async () => {
+  const r = await run(`
+    bar.start({ duration: 5000 });
+    const realNow = Date.now;
+    Date.now = () => realNow() + 6000;
+    bar.pause();
+    Date.now = realNow;
+    return { state: bar.state, fired: events.length };`);
+  assert.deepEqual(r, { state: 'idle', fired: 1 });
+});
+
+test('resume to an endsAt past the original length keeps fraction in step with the time left', { skip }, async () => {
+  const r = await run(`
+    bar.start({ duration: 400 });
+    bar.pause();
+    bar.resume({ endsAt: Date.now() + 800 });
+    await wait(200);
+    return { fraction: bar.fraction, remaining: bar.remaining };`);
+  assert.ok(r.fraction < 0.9 && r.fraction > 0.6, `fraction ${r.fraction}`);
+  assert.ok(Math.abs(r.fraction - r.remaining / 800) < 0.02);
+});

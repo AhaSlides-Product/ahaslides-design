@@ -407,7 +407,7 @@
    "element": "<aha-auto-advance-bar>",
    "kind": "Feedback",
    "what": "The 4px full-width bar a self-paced view shows on its bottom edge while a result moves on by itself: in the deck accent for every result, draining linearly over the auto-advance time, then firing aha-advance. Pause and resume freeze and continue it, and a 1px deck-ink edge keeps it visible on any deck.",
-   "useWhen": "A self-paced view (audience phone or mode C self-paced desktop view) whose result moves on to the next question by itself, in any slide type. Set `result`, call `start()` at the reveal, move on at `aha-advance`; `placement=\"bottom\"` with `offset` puts it on the top edge of the host's result banner. Forward `<aha-pause-hint>`'s `aha-pause` / `aha-resume` to it.",
+   "useWhen": "A self-paced view (audience phone or mode C self-paced desktop view) whose result moves on to the next question by itself, in any slide type. Call `start()` at the reveal, move on at `aha-advance`; `placement=\"bottom\"` with `offset` puts it on the top edge of the host's result banner. Forward `<aha-pause-hint>`'s `aha-pause` / `aha-resume` to it.",
    "notFor": "The answer timer of a question (`<aha-countdown>`), the points still available (`<aha-countdown variant=\"points\">`), or a result that waits for a Next button.",
    "replaces": "Replaces the draining bar each self-paced slide type would draw for itself, each with its own colours, timer and pause handling.",
    "note": "Hidden from screen readers: the host banner says the result and the pause hint says the timing.",

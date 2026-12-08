@@ -97,7 +97,7 @@
       "name": "pause() / resume({ endsAt? }) / reset() (methods)",
       "type": "function",
       "default": "—",
-      "desc": "pause freezes a running bar at the fraction left; resume continues over the time left, or up to a given endsAt (pass the pause hint's aha-resume detail.endsAt so both end on the same instant); reset goes back to idle without an event"
+      "desc": "pause freezes a running bar at the fraction left (one whose time is already up fires aha-advance instead); resume continues over the time left, or up to a given endsAt (pass the pause hint's aha-resume detail.endsAt so both end on the same instant); reset goes back to idle without an event"
     },
     {
       "name": "remaining / endsAt / fraction (properties)",
