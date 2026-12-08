@@ -216,6 +216,12 @@
       "status": "available"
     },
     {
+      "ref": "auto-advance-bar",
+      "as": "component",
+      "use": "the 4px full-width bar on the bottom edge of a self-paced view while a result moves on by itself, in every slide type — <aha-auto-advance-bar>: coloured by the result (correct, wrong, time's up), drains linearly over the auto-advance time and fires aha-advance once; placement=\"bottom\" with offset puts it on the top edge of the host's result banner; pause() / resume() follow the pause hint's aha-pause / aha-resume",
+      "status": "available"
+    },
+    {
       "ref": "audience-submit",
       "as": "component",
       "use": "the submit action with the busy, locked and closed states and the submission lock that survives an iframe remount",
@@ -725,7 +731,7 @@
     },
     {
       "id": "consume-ds-elements",
-      "rule": "On the Developer Platform the audience iframe loads lib/audience.js, so every control the DS ships is consumed as the element: the audience set (<aha-answer-list>, <aha-rank-list>, <aha-scale-slider>, <aha-audience-chip>, <aha-audience-field> around <aha-counted-input> / <aha-counted-textarea size=\"lg\"> / <aha-select>, <aha-audience-image-upload>, <aha-audience-submit>, <aha-countdown>, <aha-quiz-rules>, <aha-instruction-line>, <aha-pause-hint>, <aha-waiting-for-host>, <aha-submitted-card>, <aha-identity-strip>, <aha-swipe-card>; the Audience Library page maps each upstream component to its element) plus the shared ones (<aha-button>, <aha-stepper>, <aha-autocomplete>) — never 'ported 1:1' by copying its CSS, which freezes the copy at the version of the day it was built. Keep a control custom only where the DS has no element yet, and build it on DS tokens.",
+      "rule": "On the Developer Platform the audience iframe loads lib/audience.js, so every control the DS ships is consumed as the element: the audience set (<aha-answer-list>, <aha-rank-list>, <aha-scale-slider>, <aha-audience-chip>, <aha-audience-field> around <aha-counted-input> / <aha-counted-textarea size=\"lg\"> / <aha-select>, <aha-audience-image-upload>, <aha-audience-submit>, <aha-countdown>, <aha-quiz-rules>, <aha-instruction-line>, <aha-pause-hint>, <aha-auto-advance-bar>, <aha-waiting-for-host>, <aha-submitted-card>, <aha-identity-strip>, <aha-swipe-card>; the Audience Library page maps each upstream component to its element) plus the shared ones (<aha-button>, <aha-stepper>, <aha-autocomplete>) — never 'ported 1:1' by copying its CSS, which freezes the copy at the version of the day it was built. Keep a control custom only where the DS has no element yet, and build it on DS tokens.",
       "ref": [
         "C15",
         "§5"

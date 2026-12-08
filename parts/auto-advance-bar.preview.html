@@ -1,0 +1,57 @@
+<div class="pad">
+  <div class="lbl">Paused at 60% left, the three results on a light deck: correct, wrong, time's up</div>
+  <div class="row" style="display:flex;flex-direction:column;gap:var(--aha-space-16);width:100%">
+    <aha-auto-advance-bar data-probe data-demo="paused" result="correct"></aha-auto-advance-bar>
+    <aha-auto-advance-bar data-demo="paused" result="wrong"></aha-auto-advance-bar>
+    <aha-auto-advance-bar data-demo="paused" result="timeup"></aha-auto-advance-bar>
+  </div>
+  <div class="lbl">Running: drains over 3s, then fires aha-advance (the page would move on; here it starts again)</div>
+  <div class="row" style="display:flex;flex-direction:column;gap:var(--aha-space-16);width:100%">
+    <aha-auto-advance-bar data-demo="loop" result="correct"></aha-auto-advance-bar>
+    <aha-auto-advance-bar data-demo="loop" result="wrong"></aha-auto-advance-bar>
+    <aha-auto-advance-bar data-demo="loop" result="timeup"></aha-auto-advance-bar>
+  </div>
+  <div class="lbl">Dark deck: applyDeck() with a white ink; the 1px ink edge runs along the top of each fill</div>
+  <div class="row aud-dark" style="display:flex;flex-direction:column;gap:var(--aha-space-16);width:100%;box-sizing:border-box;padding:var(--aha-space-16);background:var(--aha-bg-dark);border-radius:var(--aha-radius-lg)">
+    <aha-auto-advance-bar data-demo="paused" result="correct"></aha-auto-advance-bar>
+    <aha-auto-advance-bar data-demo="paused" result="wrong"></aha-auto-advance-bar>
+    <aha-auto-advance-bar data-demo="paused" result="timeup"></aha-auto-advance-bar>
+  </div>
+  <div class="lbl">Coloured deck (a pink background, white ink): the result colours alone fall under 3:1 here, the ink edge carries the contrast</div>
+  <div class="row aud-dark" style="display:flex;flex-direction:column;gap:var(--aha-space-16);width:100%;box-sizing:border-box;padding:var(--aha-space-16);background:var(--aha-color-primary);border-radius:var(--aha-radius-lg)">
+    <aha-auto-advance-bar data-demo="paused" result="correct"></aha-auto-advance-bar>
+    <aha-auto-advance-bar data-demo="paused" result="wrong"></aha-auto-advance-bar>
+    <aha-auto-advance-bar data-demo="paused" result="timeup"></aha-auto-advance-bar>
+  </div>
+  <div class="lbl">placement="bottom" offset="95" in a mock iframe that runs under a 95px host result banner (outlined): the bar's bottom edge meets the banner's top edge. Press and hold anywhere in the frame to pause both the hint and the bar</div>
+  <div class="row" style="display:block;width:100%">
+    <div class="frame" style="position:relative;transform:translateZ(0);height:320px;overflow:hidden;border:1px solid var(--aha-border-default);border-radius:var(--aha-radius-lg);background:var(--aha-white)">
+      <aha-pause-hint seconds="3" mode="click" hold-anywhere></aha-pause-hint>
+      <aha-auto-advance-bar data-demo="paired" result="correct" placement="bottom" offset="95"></aha-auto-advance-bar>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:95px;display:flex;align-items:center;justify-content:center;background:var(--aha-answer-correct-tint-5);outline:1px dashed var(--aha-border-default);outline-offset:-1px;color:var(--aha-text-default)">Host result banner (outside the iframe)</div>
+    </div>
+  </div>
+</div>
+
+<!-- Imports the REAL shipped element, so the preview can never drift from lib/ and qa measures what consumers get. -->
+<script type="module">
+  import '../lib/aha-auto-advance-bar.js';   // registers <aha-auto-advance-bar>
+  import '../lib/aha-pause-hint.js';
+  import { applyDeck } from '../lib/audience-deck.js';
+  for (const deck of document.querySelectorAll('.aud-dark')) applyDeck(deck, { textColour: '#FFFFFF', presentationColorPalette: ['#E70E68'] });
+  for (const bar of document.querySelectorAll('aha-auto-advance-bar[data-demo="loop"]')) {
+    bar.addEventListener('aha-advance', () => bar.start());
+    bar.start();
+  }
+  for (const bar of document.querySelectorAll('aha-auto-advance-bar[data-demo="paused"]')) {
+    bar.start({ duration: 3000, endsAt: Date.now() + 1800 });
+    bar.pause();
+  }
+  const paired = document.querySelector('aha-auto-advance-bar[data-demo="paired"]');
+  const hint = paired.parentElement.querySelector('aha-pause-hint');
+  const reveal = () => { paired.start({ duration: 3000 }); hint.start({ endsAt: paired.endsAt }); };
+  hint.addEventListener('aha-pause', () => paired.pause());
+  hint.addEventListener('aha-resume', (event) => paired.resume({ endsAt: event.detail.endsAt }));
+  paired.addEventListener('aha-advance', () => { hint.reset(); reveal(); });
+  reveal();
+</script>

@@ -142,6 +142,55 @@ here applies to `audience.*` or to modes A and B.
 - **Submit:** full width of its own region, not of the whole view.
 - **Time's up and verdict:** the page draws one of each, from its own timer. The host draws neither here.
 
+## Self-paced auto-advance — the bar, the hint and the banner
+
+A self-paced result that moves on to the next question by itself (any slide type, the audience phone
+and the mode C self-paced desktop view) uses two DS elements and one event:
+
+- **`<aha-auto-advance-bar>`** is the 4px full-width bar that drains over the auto-advance time
+  (Pick Answer uses 3000ms), coloured by the result: `result="correct"` (`--aha-answer-correct`),
+  `"wrong"` (`--aha-answer-wrong`) or `"timeup"` (the deck's secondary ink). A 1px deck-ink edge
+  along its top keeps it visible on a mid-tone coloured deck. Never hand-build the bar, and never
+  restyle the answer countdown or a progress bar into it.
+- **`<aha-pause-hint>`** (optional) is the "Click and hold to pause" line and the hold gesture.
+- **Move on at the bar's `aha-advance`**, fired once from a clock keyed on its end instant, so it
+  also fires in a background tab. With the hint, ignore the hint's `aha-timeout`.
+
+**Placing it on the banner.** The Correct / Incorrect / Time's up banner belongs to the host: it is
+about 95px tall, fixed to the bottom of the host window, outside the slide iframe, and the host adds
+about 90px of bottom padding while it shows. The slide cannot draw inside it, so the bar sits in the
+iframe with `placement="bottom"`, fixed to the iframe's bottom edge (the iframe is sized to its
+content, so its viewport is the whole iframe), and `offset` lifts it so its bottom edge meets the
+banner's top edge:
+
+- The page stretches its own height down to the banner's top at the reveal (it knows the host window
+  height and the banner height): `offset="0"`.
+- The iframe runs under the banner: `offset` = the banner height (95).
+- A long question that scrolls can push the bar under the banner or off screen: drop `placement` and
+  put the bar in the flow, 16px (`--aha-space-16`) below the last option.
+
+```html
+<aha-pause-hint seconds="3" hold-anywhere></aha-pause-hint>
+<!-- question image, options … -->
+<aha-auto-advance-bar placement="bottom" offset="0"></aha-auto-advance-bar>
+<script type="module">
+  const bar = document.querySelector('aha-auto-advance-bar');
+  const hint = document.querySelector('aha-pause-hint');
+  function reveal(result) {                       // 'correct' | 'wrong' | 'timeup'
+    bar.result = result;
+    bar.start({ duration: 3000 });
+    hint.start({ endsAt: bar.endsAt });           // one end instant for both
+  }
+  hint.addEventListener('aha-pause', () => bar.pause());
+  hint.addEventListener('aha-resume', (e) => bar.resume({ endsAt: e.detail.endsAt }));
+  bar.addEventListener('aha-advance', () => { hint.reset(); goToNextQuestion(); });
+</script>
+```
+
+Without the hint, a page that adds its own pause calls `bar.pause()` and `bar.resume()` itself. The bar
+keeps draining under reduced motion (it carries timing), and is hidden from screen readers: the host
+banner says the result and the hint says the timing.
+
 ## Transforms and bounded scrolling stay inside the reported box
 
 `onHeightChange` reports your **resting** layout box; the host paints nothing outside it.

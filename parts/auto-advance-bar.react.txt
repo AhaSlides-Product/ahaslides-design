@@ -1,0 +1,19 @@
+import '@ahaslides-product/design/aha-auto-advance-bar';
+import { useEffect, useRef } from 'react';
+
+// React < 19: drive the methods and bind the event through a ref.
+// result is null during the question, then 'correct', 'wrong' or 'timeup' at the reveal.
+export function AutoAdvanceBar({ result, offset = 0, onAdvance }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (result) ref.current.start({ duration: 3000 }); else ref.current.reset();
+  }, [result]);
+  useEffect(() => {
+    const el = ref.current;
+    el.addEventListener('aha-advance', onAdvance);
+    return () => el.removeEventListener('aha-advance', onAdvance);
+  }, [onAdvance]);
+  return (
+    <aha-auto-advance-bar ref={ref} result={result || 'timeup'} placement="bottom" offset={offset} />
+  );
+}
