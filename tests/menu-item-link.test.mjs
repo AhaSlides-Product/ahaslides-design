@@ -14,6 +14,7 @@ const items = JSON.stringify([
   { key: 'link', ...row, href: '#discover' },
   { key: 'off', label: 'Off', href: '#off', disabled: true },
   { key: 'script', label: 'Script', href: ' JavaScript:alert(1)' },
+  { key: 'data', label: 'Data', href: 'data:text/html,x' },
 ]).replace(/"/g, '&quot;');
 
 const page = `<!doctype html><body style="letter-spacing:2px;text-transform:uppercase">
@@ -25,7 +26,7 @@ test('an href row is a link that looks like a button row and leaves modified cli
   writeFileSync(file, page);
   const result = await evaluateInPage(pathToFileURL(file).href, `(() => {
     const menu = document.getElementById('menu');
-    const [button, link, off, script] = menu.shadowRoot.querySelectorAll('.item');
+    const [button, link, off, script, data] = menu.shadowRoot.querySelectorAll('.item');
     const keys = [];
     let cancel = false;
     menu.addEventListener('select', (e) => { keys.push(e.detail.key); if (cancel) e.preventDefault(); });
@@ -52,13 +53,13 @@ test('an href row is a link that looks like a button row and leaves modified cli
     link.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
     const hash = location.hash;
     return {
-      tags: [button, link, off, script].map((el) => el.localName),
+      tags: [button, link, off, script, data].map((el) => el.localName),
       href: link.getAttribute('href'), role: link.getAttribute('role'),
       modified, afterModified, plain, afterPlain, cancelled, enter, hash,
       sameLook: (() => { menu.setAttribute('value', 'none'); return look(button) === look(link); })(),
     };
   })()`, { readyExpr: '!!window.ready && !!customElements.get("aha-menu")' });
-  assert.deepEqual(result.tags, ['button', 'a', 'button', 'button']);
+  assert.deepEqual(result.tags, ['button', 'a', 'button', 'button', 'button']);
   assert.equal(result.href, '#discover');
   assert.equal(result.role, 'menuitemradio');
   assert.deepEqual(result.modified, [false, false, false, false]);
