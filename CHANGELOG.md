@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1189.0 — 2026-12-08
+### Added
+- `<aha-loader look="six-dots">` (or `<html data-aha-loader-look="six-dots">`): an opt-in look with six smaller dots (radius 60, about 20% under four-dots) that turn one full turn per 4.6s loop (`element.cycleMs` 4000), twice as fast as four-dots. Same gather, bloom and flower close; both engines. `four-dots` and the default `eight-dots` are unchanged (DESY-614, #NNN).
+
 ## 0.1188.0 — 2026-12-08
 ### Changed
 - **Auto-advance bar: no top line, and the fill is the deck ink** (DESY-643, #833). The 1px deck-ink line along the top of `<aha-auto-advance-bar>` is gone, with no option to bring it back. The fill is now the deck ink (`--aha-deck-ink`, `--aha-text-default` without a deck; the `ink` attribute overrides it per element) instead of the deck accent: the audience iframe is never sent the deck background, and without the line the accent falls to 1.00:1 on a deck whose background is its accent and to 1.01:1 to 1.61:1 on mid-tone coloured decks, while the ink keeps 3.39:1 to 21:1 on every measured deck. The host is no longer `aria-hidden`; the fill is.
