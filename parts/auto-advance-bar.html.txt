@@ -1,0 +1,27 @@
+<!-- Paste-and-run: save as .html and open it. No build step, nothing to copy.
+     In a Developer Platform slide type, applyDeck() gives every audience element the deck's ink, accent
+     and font from the host's slide props (the host's --aha-* variables never reach the iframe). -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/tokens.css">
+<script type="module">
+  import 'https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/aha-auto-advance-bar.js';   // registers <aha-auto-advance-bar>
+  import 'https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/aha-pause-hint.js';         // registers <aha-pause-hint>
+  import { applyDeck } from 'https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/audience-deck.js';
+  applyDeck(document.documentElement, window.xprops?.slide ?? { textColour: '#1A1A1A', presentationColorPalette: ['#E70E68'] });
+  const bar = document.querySelector('aha-auto-advance-bar');
+  const hint = document.querySelector('aha-pause-hint');
+
+  function reveal() {                                           // the answer is revealed
+    bar.start({ duration: 3000 });
+    hint.start({ endsAt: bar.endsAt });                         // one end instant for both
+  }
+  hint.addEventListener('aha-pause', () => bar.pause());
+  hint.addEventListener('aha-resume', (event) => bar.resume({ endsAt: event.detail.endsAt }));
+  bar.addEventListener('aha-advance', () => { hint.reset(); reveal(); });          // the page moves on to the next question here
+  reveal();
+</script>
+
+<main style="max-width:680px;margin:0 auto;padding:16px">
+  <aha-pause-hint seconds="3" hold-anywhere></aha-pause-hint>
+</main>
+<!-- Pinned to the iframe's bottom edge; offset lifts it to the top of the host's result banner when the iframe runs under it. -->
+<aha-auto-advance-bar placement="bottom" offset="0"></aha-auto-advance-bar>

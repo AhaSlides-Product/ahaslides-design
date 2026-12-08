@@ -1,0 +1,15 @@
+<script setup>
+import '@ahaslides-product/design/aha-auto-advance-bar';
+import { ref, watch } from 'vue';
+const props = defineProps({ revealed: Boolean, offset: { type: Number, default: 0 } });
+const emit = defineEmits(['advance']);
+const bar = ref(null);
+watch([() => props.revealed, bar], ([revealed, el]) => {
+  if (el) { if (revealed) el.start({ duration: 3000 }); else el.reset(); }
+}, { immediate: true, flush: 'post' });
+</script>
+
+<template>
+  <aha-auto-advance-bar ref="bar" placement="bottom" :offset="offset"
+    @aha-advance="emit('advance')" />
+</template>
