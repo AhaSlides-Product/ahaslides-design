@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1191.0 — 2026-12-08
 ### Added
-- `<aha-loader look="sized-dots">` (or `<html data-aha-loader-look="sized-dots">`): an opt-in look that plays four-dots when the logo (`--aha-loader-size` as drawn, so `min()`/`calc()` values work) is 48px or less and six-dots above, and re-picks on the next frame when the size crosses 48px. With no layout to measure it shows six-dots. Both engines, both entries; `eight-dots`, `four-dots`, `six-dots`, `logo-only` and the tiles are unchanged (DESY-614, #PRNUM).
+- `<aha-loader look="sized-dots">` (or `<html data-aha-loader-look="sized-dots">`): an opt-in look that plays four-dots when the logo (`--aha-loader-size` as drawn, so `min()`/`calc()` values work) is 48px or less and six-dots above, and re-picks on the next frame when the size crosses 48px. With no layout to measure it shows six-dots. Both engines, both entries; `eight-dots`, `four-dots`, `six-dots`, `logo-only` and the tiles are unchanged (DESY-614, #836).
 
 ## 0.1189.0 — 2026-12-08
 ### Added
