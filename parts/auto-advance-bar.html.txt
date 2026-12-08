@@ -10,15 +10,14 @@
   const bar = document.querySelector('aha-auto-advance-bar');
   const hint = document.querySelector('aha-pause-hint');
 
-  function reveal(result) {                                     // the answer is revealed: correct, wrong or timeup
-    bar.result = result;
+  function reveal() {                                           // the answer is revealed
     bar.start({ duration: 3000 });
     hint.start({ endsAt: bar.endsAt });                         // one end instant for both
   }
   hint.addEventListener('aha-pause', () => bar.pause());
   hint.addEventListener('aha-resume', (event) => bar.resume({ endsAt: event.detail.endsAt }));
-  bar.addEventListener('aha-advance', () => { hint.reset(); reveal('correct'); }); // the page moves on to the next question here
-  reveal('correct');
+  bar.addEventListener('aha-advance', () => { hint.reset(); reveal(); });          // the page moves on to the next question here
+  reveal();
 </script>
 
 <main style="max-width:680px;margin:0 auto;padding:16px">

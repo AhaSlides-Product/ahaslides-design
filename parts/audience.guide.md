@@ -148,9 +148,9 @@ A self-paced result that moves on to the next question by itself (any slide type
 and the mode C self-paced desktop view) uses two DS elements and one event:
 
 - **`<aha-auto-advance-bar>`** is the 4px full-width bar that drains over the auto-advance time
-  (Pick Answer uses 3000ms), coloured by the result: `result="correct"` (`--aha-answer-correct`),
-  `"wrong"` (`--aha-answer-wrong`) or `"timeup"` (the deck's secondary ink). A 1px deck-ink edge
-  along its top keeps it visible on a mid-tone coloured deck. Never hand-build the bar, and never
+  (Pick Answer uses 3000ms), in the deck accent (`--aha-deck-accent`, the same for every result: the
+  host banner says the result). A 1px deck-ink edge along its top keeps it visible on a coloured deck,
+  even one whose background is its own accent. Never hand-build the bar, and never
   restyle the answer countdown or a progress bar into it.
 - **`<aha-pause-hint>`** (optional) is the "Click and hold to pause" line and the hold gesture.
 - **Move on at the bar's `aha-advance`**, fired once from a clock keyed on its end instant, so it
@@ -176,8 +176,7 @@ banner's top edge:
 <script type="module">
   const bar = document.querySelector('aha-auto-advance-bar');
   const hint = document.querySelector('aha-pause-hint');
-  function reveal(result) {                       // 'correct' | 'wrong' | 'timeup'
-    bar.result = result;
+  function reveal() {                             // the answer is revealed
     bar.start({ duration: 3000 });
     hint.start({ endsAt: bar.endsAt });           // one end instant for both
   }

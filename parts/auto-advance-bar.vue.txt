@@ -1,16 +1,15 @@
 <script setup>
 import '@ahaslides-product/design/aha-auto-advance-bar';
 import { ref, watch } from 'vue';
-// result is null during the question, then 'correct', 'wrong' or 'timeup' at the reveal.
-const props = defineProps({ result: String, offset: { type: Number, default: 0 } });
+const props = defineProps({ revealed: Boolean, offset: { type: Number, default: 0 } });
 const emit = defineEmits(['advance']);
 const bar = ref(null);
-watch([() => props.result, bar], ([result, el]) => {
-  if (el) { if (result) el.start({ duration: 3000 }); else el.reset(); }
+watch([() => props.revealed, bar], ([revealed, el]) => {
+  if (el) { if (revealed) el.start({ duration: 3000 }); else el.reset(); }
 }, { immediate: true, flush: 'post' });
 </script>
 
 <template>
-  <aha-auto-advance-bar ref="bar" :result="result || 'timeup'" placement="bottom" :offset="offset"
+  <aha-auto-advance-bar ref="bar" placement="bottom" :offset="offset"
     @aha-advance="emit('advance')" />
 </template>

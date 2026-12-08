@@ -27,7 +27,6 @@ async function run(body, attrs = 'duration="400"') {
 
 test('drains to aha-advance once; a pause freezes the fill and the clock until resume', { skip }, async () => {
   const r = await run(`
-    bar.result = 'wrong';
     bar.start();
     const running = [bar.state, fill.getAnimations().length];
     await wait(150);
@@ -46,7 +45,7 @@ test('drains to aha-advance once; a pause freezes the fill and the clock until r
   assert.equal(animations, 0);
   assert.deepEqual(r.afterWait, ['paused', left, 0]);
   assert.equal(r.end, 'idle');
-  assert.deepEqual(r.events, [{ remaining: 0, endsAt: null, result: 'wrong' }]);
+  assert.deepEqual(r.events, [{ remaining: 0, endsAt: null }]);
 });
 
 test('aha-advance comes from the clock, not the animation, and reset fires nothing', { skip }, async () => {
@@ -64,17 +63,16 @@ test('aha-advance comes from the clock, not the animation, and reset fires nothi
   assert.equal(r.state, 'idle');
 });
 
-test('each result takes its fill; placement bottom with offset puts the bottom edge that far above the viewport bottom', { skip }, async () => {
+test('the fill is the deck accent, the DS primary without a deck; placement bottom with offset puts the bottom edge that far above the viewport bottom', { skip }, async () => {
   const r = await run(`
-    const fills = {};
-    for (const result of ['correct', 'wrong', 'timeup', 'other']) { bar.setAttribute('result', result); fills[result] = getComputedStyle(fill).backgroundColor; }
+    const fills = { primary: getComputedStyle(fill).backgroundColor };
+    bar.setAttribute('accent', '#2F6FED');
+    fills.accent = getComputedStyle(fill).backgroundColor;
     const rect = bar.getBoundingClientRect();
     return { fills, bottom: innerHeight - rect.bottom, width: rect.width, height: rect.height, hidden: bar.getAttribute('aria-hidden') };`,
     'placement="bottom" offset="95"');
-  assert.equal(r.fills.correct, 'rgb(0, 138, 5)');
-  assert.equal(r.fills.wrong, 'rgb(199, 64, 30)');
-  assert.equal(r.fills.timeup, r.fills.other);
-  assert.notEqual(r.fills.timeup, r.fills.correct);
+  assert.equal(r.fills.primary, 'rgb(231, 14, 104)');
+  assert.equal(r.fills.accent, 'rgb(47, 111, 237)');
   assert.equal(r.bottom, 95);
   assert.equal(r.height, 4);
   assert.equal(r.hidden, 'true');
