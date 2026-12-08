@@ -51,7 +51,6 @@ test('an href row is a link that looks like a button row and leaves modified cli
     const enter = link.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
     link.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
     const hash = location.hash;
-    button.click(); link.click();
     return {
       tags: [button, link, off, script].map((el) => el.localName),
       href: link.getAttribute('href'), role: link.getAttribute('role'),
