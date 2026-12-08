@@ -53,7 +53,7 @@
     },
     {
       "label": "Screen readers",
-      "value": "the fill is aria-hidden; a visually hidden role=\"status\" (aria-live polite) inside the bar says \"Next question in 3 seconds\" once at start() and at resume(), \"Paused\" at pause(), and empties at reset(), at the end and on disconnect — never a per-frame update. The words come from a built-in table for the same 40 languages as <aha-pause-hint>, picked by locale or the nearest lang, with the seconds phrase from Intl.RelativeTimeFormat; advance-label and paused-label override them"
+      "value": "the fill is aria-hidden; a visually hidden role=\"status\" (aria-live polite) inside the bar says \"Next question in 3 seconds\" once at start() and at resume(), \"Paused\" at pause(), and empties at reset(), at the end and on disconnect — never a per-frame update. Each line is written about 100ms after the call into a cleared region, so a bar inserted and started in one go, or a restart with the same words, is still read. The words come from a built-in table for the same 40 languages as <aha-pause-hint>, picked by locale or the nearest lang, with the seconds phrase from Intl.RelativeTimeFormat; advance-label and paused-label override them"
     }
   ],
   "props": [
@@ -218,7 +218,7 @@
   "preview": "auto-advance-bar.preview.html",
   "conformance": {
     "$about": "Measured by qa.mjs against the RENDERED UI (getComputedStyle via headless CDP), on the paused light-deck example with no deck applied (DS defaults: the fill is --aha-text-default).",
-    "ready": "!!(function(){var el=document.querySelector('aha-auto-advance-bar[data-probe]');return el&&el.getAttribute('state')==='paused'})()",
+    "ready": "!!(function(){var el=document.querySelector('aha-auto-advance-bar[data-probe]');var st=el&&el.shadowRoot.querySelector('[role=\"status\"]');return el&&el.getAttribute('state')==='paused'&&!!(st&&st.textContent)})()",
     "singleUI": true,
     "measure": "(function(){var el=document.querySelector('aha-auto-advance-bar[data-probe]');var f=el&&el.shadowRoot&&el.shadowRoot.querySelector('.fill');var st=el&&el.shadowRoot&&el.shadowRoot.querySelector('[role=\"status\"]');function cs(n){return n?getComputedStyle(n):{}}var h=cs(el),s=cs(f);return{height:h.height,fillColor:s.backgroundColor,radius:s.borderTopLeftRadius,edge:s.boxShadow,pointer:h.pointerEvents,fillHidden:f&&f.getAttribute('aria-hidden'),status:st&&st.getAttribute('aria-live')+'|'+st.textContent};})()",
     "expect": {

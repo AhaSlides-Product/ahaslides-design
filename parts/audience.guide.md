@@ -157,7 +157,7 @@ and the mode C self-paced desktop view) uses one DS element and one event, plus 
   blue, 1.61:1 on orange, 1.00:1 where the background is the accent). Never hand-build the bar, and
   never restyle the answer countdown or a progress bar into it.
 - **The bar is the timing cue for screen readers.** A visually hidden polite status line inside it
-  says "Next question in 3 seconds" once at `start()` and "Paused" at `pause()`, in the same 40
+  says "Next question in 3 seconds" once at `start()` and `resume()`, and "Paused" at `pause()`, in the same 40
   languages as the hint (`locale`, else the nearest `lang`; `advance-label` and `paused-label`
   override the words). Add no other live timing line.
 - **`<aha-pause-hint>`** (optional) is the "Click and hold to pause" line and the hold gesture.

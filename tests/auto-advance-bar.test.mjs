@@ -87,48 +87,56 @@ test('the fill is the deck ink with no edge line, fill="accent" switches it mid-
   assert.equal(r.fillHidden, 'true');
 });
 
-test('the status line says the wait once at start, Paused at pause, and empties at reset and at the end', { skip }, async () => {
+test('the status line says the wait once at start, never in the start tick, again on a same-words restart, Paused at pause, and empties at reset and at the end', { skip }, async () => {
   const r = await run(`
     const status = bar.shadowRoot.querySelector('[role="status"]');
-    let changes = 0;
-    new MutationObserver((m) => { changes += m.length; }).observe(status, { childList: true, characterData: true, subtree: true });
+    const said = [];
+    new MutationObserver(() => said.push(status.textContent)).observe(status, { childList: true, characterData: true, subtree: true });
     bar.start({ duration: 3000 });
-    const started = status.textContent;
+    const startTick = status.textContent;
     await wait(300);
-    const settled = [status.textContent, changes];
+    const settled = [...said];
+    bar.start({ duration: 3000 });
+    await wait(300);
+    const restarted = said.slice(settled.length);
     bar.pause();
+    await wait(300);
     const paused = status.textContent;
     bar.reset();
     const reset = status.textContent;
     bar.start({ duration: 200 });
     await wait(350);
-    return { live: status.getAttribute('aria-live'), started, settled, paused, reset, ended: status.textContent, fired: events.length };`);
+    return { live: status.getAttribute('aria-live'), startTick, settled, restarted, paused, reset, ended: status.textContent, fired: events.length };`);
   assert.equal(r.live, 'polite');
-  assert.equal(r.started, 'Next question in 3 seconds');
-  assert.deepEqual(r.settled, ['Next question in 3 seconds', 1]);
+  assert.equal(r.startTick, '');
+  assert.deepEqual(r.settled, ['Next question in 3 seconds']);
+  assert.deepEqual(r.restarted, ['', 'Next question in 3 seconds']);
   assert.equal(r.paused, 'Paused');
   assert.equal(r.reset, '');
   assert.equal(r.ended, '');
   assert.equal(r.fired, 1);
 });
 
-test('the status follows locale, then the nearest lang, and advance-label overrides the words', { skip }, async () => {
+test('the status follows locale, then the nearest lang across a shadow root, and advance-label overrides the words', { skip }, async () => {
   const r = await run(`
     const status = bar.shadowRoot.querySelector('[role="status"]');
-    bar.start({ duration: 3000 });
-    const vi = status.textContent;
-    bar.reset();
+    const say = async (el) => { el.start({ duration: 3000 }); await wait(150); const text = el.shadowRoot.querySelector('[role="status"]').textContent; el.reset(); return text; };
+    const vi = await say(bar);
     bar.removeAttribute('locale');
     document.documentElement.lang = 'ja';
-    bar.start({ duration: 3000 });
-    const ja = status.textContent;
-    bar.reset();
+    const ja = await say(bar);
+    const outer = document.body.appendChild(document.createElement('div'));
+    outer.lang = 'de';
+    const nested = outer.appendChild(document.createElement('div')).attachShadow({ mode: 'open' })
+      .appendChild(document.createElement('aha-auto-advance-bar'));
+    const de = await say(nested);
     bar.setAttribute('advance-label', 'Moving on in {n}s');
-    bar.start({ duration: 3000 });
-    return { vi, ja, custom: status.textContent };`,
+    const custom = await say(bar);
+    return { vi, ja, de, custom };`,
     'locale="vi"');
   assert.match(r.vi, /^Câu hỏi tiếp theo .*3 giây/);
   assert.match(r.ja, /次の質問/);
+  assert.equal(r.de, 'Nächste Frage in 3 Sekunden');
   assert.equal(r.custom, 'Moving on in 3s');
 });
 
