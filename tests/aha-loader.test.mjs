@@ -305,3 +305,76 @@ test('look="six-dots" opts into six smaller dots on a 4000ms loop; four-dots and
   assert.match(still.shadowRoot.innerHTML, /(<circle class="dot \w+"[^>]*\/>){6}<\/g>/);
   reduced = false;
 });
+
+const sized = (size, attrs = { look: 'sized-dots' }) => {
+  const el = new AhaLoader();
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  el.attachShadow();
+  const query = el.shadowRoot.querySelector;
+  el.shadowRoot.querySelector = s => (s === '.splash' ? {} : query(s));
+  el._logoSize = () => size.value;
+  el.isConnected = true;
+  el.connectedCallback();
+  return el;
+};
+
+test('look="sized-dots" plays four-dots at a logo of 48px or less and six-dots above', () => {
+  reduced = false; frames.clear();
+  document.documentElement.dataset = {};
+  const four = mount({ look: 'four-dots' }).shadowRoot.innerHTML;
+  const six = mount({ look: 'six-dots' }).shadowRoot.innerHTML;
+  for (const px of [16, 24, 32, 48]) assert.equal(sized({ value: px }).shadowRoot.innerHTML, four, `${px}px`);
+  for (const px of [48.5, 72, 78.4, 96, 112]) assert.equal(sized({ value: px }).shadowRoot.innerHTML, six, `${px}px`);
+  assert.equal(sized({ value: 32 }).cycleMs, 4000);
+  document.documentElement.dataset = { ahaLoaderLook: 'sized-dots' };
+  assert.equal(sized({ value: 24 }, {}).shadowRoot.innerHTML, four);
+  assert.equal(sized({ value: 24 }, { look: 'six-dots' }).shadowRoot.innerHTML, six);
+  document.documentElement.dataset = {};
+});
+
+test('look="sized-dots" with no layout to measure shows six-dots, on both engines', () => {
+  reduced = false; frames.clear();
+  document.documentElement.dataset = {};
+  assert.equal(mount({ look: 'sized-dots' }).shadowRoot.innerHTML, mount({ look: 'six-dots' }).shadowRoot.innerHTML);
+  for (const px of [0, NaN]) assert.equal(sized({ value: px }).shadowRoot.innerHTML, mount({ look: 'six-dots' }).shadowRoot.innerHTML);
+  reduced = true;
+  assert.match(mount({ look: 'sized-dots', engine: 'svg' }).shadowRoot.innerHTML, /(<circle class="dot \w+"[^>]*\/>){6}<\/g>/);
+  assert.match(sized({ value: 32 }, { look: 'sized-dots', engine: 'svg' }).shadowRoot.innerHTML, /<g class="dots">(<circle class="dot \w+"[^>]*\/>){4}<\/g>/);
+  reduced = false;
+});
+
+test('look="sized-dots" re-picks when the logo size crosses 48px, and stops watching on disconnect', () => {
+  reduced = false; frames.clear();
+  document.documentElement.dataset = {};
+  const observers = [];
+  globalThis.ResizeObserver = class {
+    constructor(cb) { this.cb = cb; this.watched = []; this.live = true; observers.push(this); }
+    observe(n) { this.watched.push(n); }
+    disconnect() { this.live = false; }
+  };
+  try {
+    const four = mount({ look: 'four-dots' }).shadowRoot.innerHTML;
+    const six = mount({ look: 'six-dots' }).shadowRoot.innerHTML;
+    assert.equal(observers.length, 0);
+    const size = { value: 32 };
+    const el = sized(size);
+    assert.equal(el.shadowRoot.innerHTML, four);
+    assert.equal(observers.length, 1);
+    size.value = 40;
+    observers[0].cb([]); lastTick(performance.now());
+    assert.equal(el.shadowRoot.innerHTML, four);
+    assert.equal(observers.length, 1);
+    size.value = 78.4;
+    observers[0].cb([]); lastTick(performance.now());
+    assert.equal(el.shadowRoot.innerHTML, six);
+    assert.equal(observers[0].live, false);
+    assert.equal(observers.length, 2);
+    size.value = 48;
+    observers[1].cb([]); lastTick(performance.now());
+    assert.equal(el.shadowRoot.innerHTML, four);
+    el.disconnectedCallback();
+    assert.equal(observers.every(o => !o.live), true);
+  } finally {
+    delete globalThis.ResizeObserver;
+  }
+});
