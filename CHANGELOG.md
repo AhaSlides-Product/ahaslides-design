@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1189.0 — 2026-12-08
 ### Added
-- `<aha-loader look="six-dots">` (or `<html data-aha-loader-look="six-dots">`): an opt-in look with six smaller dots (radius 60, about 20% under four-dots) that turn one full turn per 4.6s loop (`element.cycleMs` 4000), twice as fast as four-dots. Same gather, bloom and flower close; both engines. `four-dots` and the default `eight-dots` are unchanged (DESY-614, #NNN).
+- `<aha-loader look="six-dots">` (or `<html data-aha-loader-look="six-dots">`): an opt-in look with six smaller dots (radius 60, about 20% under four-dots) that turn one full turn per 4.6s loop (`element.cycleMs` 4000), twice as fast as four-dots. Same gather, bloom and flower close; both engines. `four-dots` and the default `eight-dots` are unchanged (DESY-614, #834).
 
 ## 0.1188.0 — 2026-12-08
 ### Changed
