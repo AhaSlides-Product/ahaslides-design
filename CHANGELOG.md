@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1190.0 — 2026-12-08
 ### Added
-- **Menu: a leaf with `href` is a real link** (DESY-644, #NNN). `<aha-menu>` draws it as an `<a>` that looks the same as a button row, so a side nav gets the browser's URL preview, open in new tab and Copy link address. A plain click or Enter emits `select` and follows the link; a host that routes in JS calls `preventDefault()` on `select`, now cancelable. Rows without `href` are unchanged. To revert, remove `href` from the items.
+- **Menu: a leaf with `href` is a real link** (DESY-644, #835). `<aha-menu>` draws it as an `<a>` that looks the same as a button row, so a side nav gets the browser's URL preview, open in new tab and Copy link address. A plain click or Enter emits `select` and follows the link; a host that routes in JS calls `preventDefault()` on `select`, now cancelable. Rows without `href` are unchanged. To revert, remove `href` from the items.
 
 ## 0.1188.0 — 2026-12-08
 ### Changed

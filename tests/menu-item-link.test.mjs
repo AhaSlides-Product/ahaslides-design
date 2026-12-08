@@ -49,7 +49,6 @@ test('an href row is a link that looks like a button row and leaves modified cli
     const cancelled = click(link);
     cancel = false;
     const enter = link.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
-    // ' ' follows the link through a real click
     link.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
     const hash = location.hash;
     button.click(); link.click();
