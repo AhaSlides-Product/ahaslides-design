@@ -1,10 +1,10 @@
 <div class="pad">
-  <div class="lbl">Light deck, Vivid Pink accent: paused at 60% left, then running (drains over 3s, fires aha-advance; here it starts again)</div>
+  <div class="lbl">Light deck, dark ink: paused at 60% left, then running (drains over 3s, fires aha-advance; here it starts again). No track, no edge line: the fill is the deck ink</div>
   <div class="row" style="display:flex;flex-direction:column;gap:var(--aha-space-16);width:100%">
     <aha-auto-advance-bar data-probe data-demo="paused"></aha-auto-advance-bar>
     <aha-auto-advance-bar data-demo="loop"></aha-auto-advance-bar>
   </div>
-  <div class="lbl">Dark deck, white ink, Vivid Pink accent: the 1px ink edge runs along the top of the fill</div>
+  <div class="lbl">Dark deck, white ink</div>
   <div class="row" data-deck="dark" style="display:flex;flex-direction:column;gap:var(--aha-space-16);width:100%;box-sizing:border-box;padding:var(--aha-space-16);background:var(--aha-bg-dark);border-radius:var(--aha-radius-lg)">
     <aha-auto-advance-bar data-demo="paused"></aha-auto-advance-bar>
     <aha-auto-advance-bar data-demo="loop"></aha-auto-advance-bar>
@@ -14,15 +14,15 @@
     <aha-auto-advance-bar data-demo="paused"></aha-auto-advance-bar>
     <aha-auto-advance-bar data-demo="loop"></aha-auto-advance-bar>
   </div>
-  <div class="lbl">Accent equals background (a Vivid Pink deck with a Vivid Pink accent): the fill has no contrast of its own, the white ink edge carries it</div>
+  <div class="lbl">Accent equals background (a Vivid Pink deck with a Vivid Pink accent): an accent fill would vanish; the white ink fill stays at 4.51:1</div>
   <div class="row" data-deck="accent-bg" style="display:flex;flex-direction:column;gap:var(--aha-space-16);width:100%;box-sizing:border-box;padding:var(--aha-space-16);background:var(--aha-vivid-pink-100);border-radius:var(--aha-radius-lg)">
     <aha-auto-advance-bar data-demo="paused"></aha-auto-advance-bar>
     <aha-auto-advance-bar data-demo="loop"></aha-auto-advance-bar>
   </div>
-  <div class="lbl">placement="bottom" offset="95" in a mock iframe that runs under a 95px host result banner (outlined): the bar's bottom edge meets the banner's top edge. Press and hold anywhere in the frame to pause both the hint and the bar</div>
+  <div class="lbl">placement="bottom" offset="95" in a mock iframe that runs under a 95px host result banner (outlined): the bar's bottom edge meets the banner's top edge. Press and hold anywhere in the frame to pause it. The line in the frame shows what the bar's hidden status says to a screen reader</div>
   <div class="row" style="display:block;width:100%">
-    <div class="frame" style="position:relative;transform:translateZ(0);height:320px;overflow:hidden;border:1px solid var(--aha-border-default);border-radius:var(--aha-radius-lg);background:var(--aha-white)">
-      <aha-pause-hint seconds="3" mode="click" hold-anywhere></aha-pause-hint>
+    <div class="frame" data-hold style="position:relative;transform:translateZ(0);height:320px;overflow:hidden;border:1px solid var(--aha-border-default);border-radius:var(--aha-radius-lg);background:var(--aha-white)">
+      <p data-said style="margin:0;padding:var(--aha-space-16);color:var(--aha-text-default)">Screen reader hears: —</p>
       <aha-auto-advance-bar data-demo="paired" placement="bottom" offset="95"></aha-auto-advance-bar>
       <div style="position:absolute;left:0;right:0;bottom:0;height:95px;display:flex;align-items:center;justify-content:center;background:var(--aha-bg-layout);outline:1px dashed var(--aha-border-default);outline-offset:-1px;color:var(--aha-text-default)">Host result banner (outside the iframe)</div>
     </div>
@@ -32,7 +32,6 @@
 <!-- Imports the REAL shipped element, so the preview can never drift from lib/ and qa measures what consumers get. -->
 <script type="module">
   import '../lib/aha-auto-advance-bar.js';   // registers <aha-auto-advance-bar>
-  import '../lib/aha-pause-hint.js';
   import { applyDeck } from '../lib/audience-deck.js';
   const decks = {
     dark: { textColour: '#FFFFFF', presentationColorPalette: ['#E70E68'] },
@@ -49,10 +48,13 @@
     bar.pause();
   }
   const paired = document.querySelector('aha-auto-advance-bar[data-demo="paired"]');
-  const hint = paired.parentElement.querySelector('aha-pause-hint');
-  const reveal = () => { paired.start({ duration: 3000 }); hint.start({ endsAt: paired.endsAt }); };
-  hint.addEventListener('aha-pause', () => paired.pause());
-  hint.addEventListener('aha-resume', (event) => paired.resume({ endsAt: event.detail.endsAt }));
-  paired.addEventListener('aha-advance', () => { hint.reset(); reveal(); });
-  reveal();
+  const frame = document.querySelector('[data-hold]');
+  const said = frame.querySelector('[data-said]');
+  const status = paired.shadowRoot.querySelector('[role="status"]');
+  new MutationObserver(() => { said.textContent = `Screen reader hears: ${status.textContent || '—'}`; })
+    .observe(status, { childList: true, characterData: true, subtree: true });
+  frame.addEventListener('pointerdown', () => paired.pause());
+  for (const type of ['pointerup', 'pointercancel', 'pointerleave']) frame.addEventListener(type, () => { if (paired.state === 'paused') paired.resume(); });
+  paired.addEventListener('aha-advance', () => paired.start({ duration: 3000 }));
+  paired.start({ duration: 3000 });
 </script>

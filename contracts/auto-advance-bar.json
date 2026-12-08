@@ -8,32 +8,31 @@
   "tier": "leaf-lit",
   "badge": "shared web component",
   "element": "aha-auto-advance-bar",
-  "summary": "The 4px bar a self-paced view shows on the bottom edge while a result moves on by itself: full width, in the deck accent, draining linearly over the auto-advance time, then firing aha-advance so the page goes to the next question. Pause and resume freeze and continue it, so it pairs with <aha-pause-hint>. Any self-paced slide type uses the same bar.",
+  "summary": "The 4px bar a self-paced view shows on the bottom edge while a result moves on by itself: full width, in the deck ink, draining linearly over the auto-advance time, then firing aha-advance so the page goes to the next question. It says the wait to screen readers itself (\"Next question in 3 seconds\", \"Paused\"), so it needs no other timing cue. Any self-paced slide type uses the same bar.",
   "highlights": [
-    "In the deck accent, with a 1px deck-ink edge for contrast",
+    "In the deck ink, the one deck colour chosen to read on the deck background; no track, no edge line",
     "Drains linearly, one transform animation; pause freezes it",
-    "Pins to the iframe's bottom edge so it meets the host's result banner",
-    "Fires aha-advance once from a clock, also in a background tab"
+    "Its own polite status line says the wait at start and \"Paused\" at pause, in 40 languages",
+    "Pins to the iframe's bottom edge; fires aha-advance once from a clock, also in a background tab"
   ],
-  "lead": "ONE custom element — <aha-auto-advance-bar> — for every self-paced view (the audience phone and the mode C self-paced desktop view) whose result moves on to the next question by itself. Call start() when the answer is revealed and move on at aha-advance. The host's result banner (Correct / Incorrect / Time's up, about 95px tall) lives outside the slide iframe, so the bar is drawn in the iframe, pinned to its bottom edge with placement=\"bottom\" and lifted with offset until its bottom edge meets the banner's top edge. With <aha-pause-hint>, forward the hint's aha-pause and aha-resume to the bar so both stop and continue together. It is in lib/audience.js, which the self-paced view already loads. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element).",
+  "lead": "ONE custom element — <aha-auto-advance-bar> — for every self-paced view (the audience phone and the mode C self-paced desktop view) whose result moves on to the next question by itself. Call start() when the answer is revealed and move on at aha-advance. The host's result banner (Correct / Incorrect / Time's up, about 95px tall) lives outside the slide iframe, so the bar is drawn in the iframe, pinned to its bottom edge with placement=\"bottom\" and lifted with offset until its bottom edge meets the banner's top edge. The bar is the timing cue on its own: a visually hidden polite status line inside it says \"Next question in 3 seconds\" once at start and \"Paused\" at pause. <aha-pause-hint> is optional; with it, forward the hint's aha-pause and aha-resume to the bar so both stop and continue together. It is in lib/audience.js, which the self-paced view already loads. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` on the element).",
   "codeNote": "Same element, same shadow-DOM CSS → identical render. React (< 19) calls the methods and binds the event through a ref; Vue binds the custom element natively.",
   "tokensUsed": [
-    "color-primary",
-    "space-4",
-    "text-default"
+    "text-default",
+    "space-4"
   ],
   "spec": [
     {
       "label": "Bar",
-      "value": "4px tall (--aha-space-4), the full width of its box (with placement=\"bottom\", the full width of the iframe), square ends, no track, no radius, no shadow"
+      "value": "4px tall (--aha-space-4), the full width of its box (with placement=\"bottom\", the full width of the iframe), square ends, no track, no radius, no shadow, no edge line"
     },
     {
       "label": "Colour",
-      "value": "the deck accent (--aha-deck-accent, presentationColorPalette[0], written by applyDeck), falling back to the DS primary (--aha-color-primary) when no deck is applied; the accent attribute overrides it for one element. The same fill for every result: the host banner says correct, incorrect or time's up, so the bar carries no answer colour"
+      "value": "the deck ink (--aha-deck-ink, xprops.slide.textColour, written by applyDeck), falling back to the DS default text colour (--aha-text-default) when no deck is applied; the ink attribute overrides it for one element. The same fill for every result: the host banner says correct, incorrect or time's up, so the bar carries no answer colour"
     },
     {
-      "label": "Contrast edge",
-      "value": "a 1px deck-ink line (--aha-deck-ink) runs along the top of the fill and drains with it, so the bar's edge against the deck background has the deck ink's contrast on every deck. Measured against the deck background with the Vivid Pink accent: the fill alone is 4.51:1 on white, 3.79:1 on a dark navy deck and 4.66:1 on black; on mid-tone coloured decks (a mid blue, a teal green, an orange, a violet) it falls to 1.01:1 to 1.61:1, and on a deck whose background is its own accent it is 1.00:1. The ink edge lifts every one of those to the deck ink's contrast, 3.39:1 to 21:1"
+      "label": "Contrast",
+      "value": "3:1 against the deck background on every deck, with no line and no track. The audience iframe is never sent the deck background (xprops.slide.baseColour is not forwarded), so the bar cannot pick a step against it; the deck ink is the one deck colour the presenter chose to read on that background. Measured against the deck background with the Vivid Pink accent (#E70E68): the deck ink is 17.40:1 on white, 17.06:1 on a dark navy deck, 21:1 on black, 4.51:1 on a pink deck whose background is its accent, 4.55:1 on a mid blue, 3.39:1 on a teal green, 12.21:1 on yellow, 6.21:1 on orange and 7.10:1 on violet. The accent alone falls to 1.00:1 to 1.61:1 on the coloured decks and 1.00:1 where the background is the accent; --aha-deck-accent-mark (a step for a white mark on the accent) and the palette graphic step (held against a surface derived from the ink) also fall under 3:1 on those decks"
     },
     {
       "label": "Drain",
@@ -53,7 +52,7 @@
     },
     {
       "label": "Screen readers",
-      "value": "aria-hidden=\"true\" (set on connect unless the page sets its own): the host banner announces the result and <aha-pause-hint> has the polite timing line, so a progressbar ticking under them would be noise"
+      "value": "the fill is aria-hidden; a visually hidden role=\"status\" (aria-live polite) inside the bar says \"Next question in 3 seconds\" once at start() and at resume(), \"Paused\" at pause(), and empties at reset(), at the end and on disconnect — never a per-frame update. The words come from a built-in table for the same 40 languages as <aha-pause-hint>, picked by locale or the nearest lang, with the seconds phrase from Intl.RelativeTimeFormat; advance-label and paused-label override them"
     }
   ],
   "props": [
@@ -115,13 +114,25 @@
       "name": "ink",
       "type": "colour",
       "default": "inherited",
-      "desc": "The deck ink (xprops.slide.textColour) for this element only: the contrast edge; normally inherited from applyDeck()"
+      "desc": "The deck ink (xprops.slide.textColour) for this element only: the fill; normally inherited from applyDeck()"
     },
     {
-      "name": "accent",
-      "type": "colour",
-      "default": "inherited",
-      "desc": "The deck accent (presentationColorPalette[0]) for this element only: the fill; normally inherited from applyDeck()"
+      "name": "locale",
+      "type": "string",
+      "default": "the nearest lang, else en",
+      "desc": "Language of the status line: one of the same 40 codes as <aha-pause-hint> (a regional tag such as pt-BR or zh-TW matches its base); without it the nearest lang attribute decides"
+    },
+    {
+      "name": "advance-label",
+      "type": "string",
+      "default": "built-in, per locale",
+      "desc": "Overrides the start and resume announcement; {time} becomes the localised \"in 3 seconds\" phrase and {n} the number of seconds"
+    },
+    {
+      "name": "paused-label",
+      "type": "string",
+      "default": "built-in, per locale",
+      "desc": "Overrides the \"Paused\" announcement"
     },
     {
       "name": "--aha-auto-advance-bar-offset",
@@ -134,6 +145,12 @@
       "type": "CSS part",
       "default": "—",
       "desc": "The draining fill, for a test or a probe; do not recolour it"
+    },
+    {
+      "name": "::part(status)",
+      "type": "CSS part",
+      "default": "—",
+      "desc": "The visually hidden status line, for a test; keep it visually hidden"
     }
   ],
   "opinion": {
@@ -148,10 +165,10 @@
       },
       {
         "what": "Pause hint",
-        "when": "beside the bar, when the person may hold to stop the result moving on"
+        "when": "optional, beside the bar, when the person may hold to stop the result moving on; the bar already says the wait to screen readers"
       }
     ],
-    "note": "Call start() at the reveal; move on at aha-advance, the one event the page needs. The banner is the host's, outside the iframe: give the bar placement=\"bottom\" and an offset that brings its bottom edge to the banner's top edge (offset 0 when the page has stretched its own height to the banner top, as Pick Answer does; the banner height, about 95px, when the iframe runs under the banner). With <aha-pause-hint hold-anywhere>, start both with the same endsAt and forward aha-pause to bar.pause() and aha-resume to bar.resume({ endsAt: event.detail.endsAt }); move on at the bar's aha-advance and ignore the hint's aha-timeout. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element)."
+    "note": "Call start() at the reveal; move on at aha-advance, the one event the page needs. The banner is the host's, outside the iframe: give the bar placement=\"bottom\" and an offset that brings its bottom edge to the banner's top edge (offset 0 when the page has stretched its own height to the banner top, as Pick Answer does; the banner height, about 95px, when the iframe runs under the banner). The bar owns the accessible wait: do not add another live timing line. With the optional <aha-pause-hint hold-anywhere>, start both with the same endsAt and forward aha-pause to bar.pause() and aha-resume to bar.resume({ endsAt: event.detail.endsAt }); move on at the bar's aha-advance and ignore the hint's aha-timeout. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` on the element)."
   },
   "surfaces": [
     "audience"
@@ -161,7 +178,9 @@
     "registers": "aha-auto-advance-bar",
     "exportsNamed": [
       "AhaAutoAdvanceBar",
-      "defineAhaAutoAdvanceBar"
+      "defineAhaAutoAdvanceBar",
+      "autoAdvanceBarText",
+      "AUTO_ADVANCE_BAR_STRINGS"
     ]
   },
   "snippets": [
@@ -185,25 +204,27 @@
   ],
   "preview": "auto-advance-bar.preview.html",
   "conformance": {
-    "$about": "Measured by qa.mjs against the RENDERED UI (getComputedStyle via headless CDP), on the paused light-deck example with no deck applied (DS defaults).",
+    "$about": "Measured by qa.mjs against the RENDERED UI (getComputedStyle via headless CDP), on the paused light-deck example with no deck applied (DS defaults: the fill is --aha-text-default).",
     "ready": "!!(function(){var el=document.querySelector('aha-auto-advance-bar[data-probe]');return el&&el.getAttribute('state')==='paused'})()",
     "singleUI": true,
-    "measure": "(function(){var el=document.querySelector('aha-auto-advance-bar[data-probe]');var f=el&&el.shadowRoot&&el.shadowRoot.querySelector('.fill');var t=document.createElement('div');t.style.color='var(--aha-color-primary)';document.body.appendChild(t);var primary=getComputedStyle(t).color;t.remove();function cs(n){return n?getComputedStyle(n):{}}var h=cs(el),s=cs(f);return{height:h.height,fillIsPrimary:s.backgroundColor===primary,radius:s.borderTopLeftRadius,edge:s.boxShadow,pointer:h.pointerEvents};})()",
+    "measure": "(function(){var el=document.querySelector('aha-auto-advance-bar[data-probe]');var f=el&&el.shadowRoot&&el.shadowRoot.querySelector('.fill');var st=el&&el.shadowRoot&&el.shadowRoot.querySelector('[role=\"status\"]');function cs(n){return n?getComputedStyle(n):{}}var h=cs(el),s=cs(f);return{height:h.height,fillColor:s.backgroundColor,radius:s.borderTopLeftRadius,edge:s.boxShadow,pointer:h.pointerEvents,fillHidden:f&&f.getAttribute('aria-hidden'),status:st&&st.getAttribute('aria-live')+'|'+st.textContent};})()",
     "expect": {
       "height": "4px",
-      "fillIsPrimary": true,
+      "fillColor": "rgb(26, 26, 26)",
       "radius": "0px",
-      "edge": "rgb(26, 26, 26) 0px 1px 0px 0px inset",
-      "pointer": "none"
+      "edge": "none",
+      "pointer": "none",
+      "fillHidden": "true",
+      "status": "polite|Paused"
     }
   },
   "selfCheck": [
     {
-      "label": "4px, full width, square, no track; deck accent fill, the DS primary without a deck",
+      "label": "4px, full width, square, no track, no edge line; deck ink fill, the DS default text colour without a deck",
       "verdict": "PASS"
     },
     {
-      "label": "1px deck-ink edge keeps 3:1 against light, dark, mid-tone coloured and accent-coloured decks",
+      "label": "the fill keeps 3:1 against light, dark, mid-tone coloured and accent-coloured decks with no line",
       "verdict": "PASS"
     },
     {
@@ -212,6 +233,10 @@
     },
     {
       "label": "aha-advance fires once from a timer keyed on endsAt",
+      "verdict": "PASS"
+    },
+    {
+      "label": "a polite status line says the wait once per start, \"Paused\" at pause, and empties at reset, end and disconnect; 40 languages, overridable",
       "verdict": "PASS"
     },
     {

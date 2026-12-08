@@ -218,7 +218,7 @@
     {
       "ref": "auto-advance-bar",
       "as": "component",
-      "use": "the 4px full-width bar on the bottom edge of a self-paced view while a result moves on by itself, in every slide type — <aha-auto-advance-bar>: in the deck accent for every result, drains linearly over the auto-advance time and fires aha-advance once; placement=\"bottom\" with offset puts it on the top edge of the host's result banner; pause() / resume() follow the pause hint's aha-pause / aha-resume",
+      "use": "the 4px full-width bar on the bottom edge of a self-paced view while a result moves on by itself, in every slide type — <aha-auto-advance-bar>: in the deck ink for every result, with no track or edge line, drains linearly over the auto-advance time and fires aha-advance once; its own polite status line says the wait (\"Next question in 3 seconds\", \"Paused\") in 40 languages, so it needs no other timing cue; placement=\"bottom\" with offset puts it on the top edge of the host's result banner; pause() / resume() follow the optional pause hint's aha-pause / aha-resume",
       "status": "available"
     },
     {
