@@ -2,7 +2,7 @@ import '@ahaslides-product/design/aha-auto-advance-bar';
 import { useEffect, useRef } from 'react';
 
 // React < 19: drive the methods and bind the event through a ref.
-export function AutoAdvanceBar({ revealed, offset = 0, onAdvance }) {
+export function AutoAdvanceBar({ revealed, offset = 0, fill = 'ink', onAdvance }) {
   const ref = useRef(null);
   useEffect(() => {
     if (revealed) ref.current.start({ duration: 3000 }); else ref.current.reset();
@@ -13,6 +13,6 @@ export function AutoAdvanceBar({ revealed, offset = 0, onAdvance }) {
     return () => el.removeEventListener('aha-advance', onAdvance);
   }, [onAdvance]);
   return (
-    <aha-auto-advance-bar ref={ref} placement="bottom" offset={offset} />
+    <aha-auto-advance-bar ref={ref} placement="bottom" offset={offset} fill={fill} />
   );
 }

@@ -63,15 +63,24 @@ test('aha-advance comes from the clock, not the animation, and reset fires nothi
   assert.equal(r.state, 'idle');
 });
 
-test('the fill is the deck ink with no edge line; placement bottom with offset puts the bottom edge that far above the viewport bottom', { skip }, async () => {
+test('the fill is the deck ink with no edge line, fill="accent" switches it mid-run and an unknown value is the ink; placement bottom with offset puts the bottom edge that far above the viewport bottom', { skip }, async () => {
   const r = await run(`
+    bar.start({ duration: 5000 });
     const fills = { ink: getComputedStyle(fill).backgroundColor, edge: getComputedStyle(fill).boxShadow };
+    bar.setAttribute('fill', 'accent');
+    fills.accent = getComputedStyle(fill).backgroundColor;
+    bar.setAttribute('accent', '#2F6FED');
+    fills.override = getComputedStyle(fill).backgroundColor;
+    const drain = [bar.state, fill.getAnimations().length, bar.fraction > 0.9];
+    bar.setAttribute('fill', 'brand');
+    fills.unknown = getComputedStyle(fill).backgroundColor;
     bar.setAttribute('ink', '#FFFFFF');
     fills.white = getComputedStyle(fill).backgroundColor;
     const rect = bar.getBoundingClientRect();
-    return { fills, bottom: innerHeight - rect.bottom, height: rect.height, hostHidden: bar.getAttribute('aria-hidden'), fillHidden: fill.getAttribute('aria-hidden') };`,
+    return { fills, drain, bottom: innerHeight - rect.bottom, height: rect.height, hostHidden: bar.getAttribute('aria-hidden'), fillHidden: fill.getAttribute('aria-hidden') };`,
     'placement="bottom" offset="95"');
-  assert.deepEqual(r.fills, { ink: 'rgb(26, 26, 26)', edge: 'none', white: 'rgb(255, 255, 255)' });
+  assert.deepEqual(r.fills, { ink: 'rgb(26, 26, 26)', edge: 'none', accent: 'rgb(231, 14, 104)', override: 'rgb(47, 111, 237)', unknown: 'rgb(26, 26, 26)', white: 'rgb(255, 255, 255)' });
+  assert.deepEqual(r.drain, ['running', 1, true]);
   assert.equal(r.bottom, 95);
   assert.equal(r.height, 4);
   assert.equal(r.hostHidden, null);

@@ -1,23 +1,39 @@
 <div class="pad">
-  <div class="lbl">Light deck, dark ink: paused at 60% left, then running (drains over 3s, fires aha-advance; here it starts again). No track, no edge line: the fill is the deck ink</div>
+  <div class="lbl">Light deck, dark ink, Vivid Pink accent: each pair is paused at 60% left, then running (drains over 3s, fires aha-advance; here it starts again). No track, no edge line. Ink is the default fill; fill="accent" is the candidate look</div>
   <div class="row" style="display:flex;flex-direction:column;gap:var(--aha-space-16);width:100%">
+    <span style="font-size:12px;color:var(--aha-deck-ink, var(--aha-text-default))">Ink (default)</span>
     <aha-auto-advance-bar data-probe data-demo="paused"></aha-auto-advance-bar>
     <aha-auto-advance-bar data-demo="loop"></aha-auto-advance-bar>
+    <span style="font-size:12px;color:var(--aha-deck-ink, var(--aha-text-default))">fill="accent"</span>
+    <aha-auto-advance-bar fill="accent" data-demo="paused"></aha-auto-advance-bar>
+    <aha-auto-advance-bar fill="accent" data-demo="loop"></aha-auto-advance-bar>
   </div>
-  <div class="lbl">Dark deck, white ink</div>
+  <div class="lbl">Dark deck, white ink, Vivid Pink accent</div>
   <div class="row" data-deck="dark" style="display:flex;flex-direction:column;gap:var(--aha-space-16);width:100%;box-sizing:border-box;padding:var(--aha-space-16);background:var(--aha-bg-dark);border-radius:var(--aha-radius-lg)">
+    <span style="font-size:12px;color:var(--aha-deck-ink, var(--aha-text-default))">Ink (default)</span>
     <aha-auto-advance-bar data-demo="paused"></aha-auto-advance-bar>
     <aha-auto-advance-bar data-demo="loop"></aha-auto-advance-bar>
+    <span style="font-size:12px;color:var(--aha-deck-ink, var(--aha-text-default))">fill="accent"</span>
+    <aha-auto-advance-bar fill="accent" data-demo="paused"></aha-auto-advance-bar>
+    <aha-auto-advance-bar fill="accent" data-demo="loop"></aha-auto-advance-bar>
   </div>
   <div class="lbl">Pink deck, white ink, white accent</div>
   <div class="row" data-deck="pink" style="display:flex;flex-direction:column;gap:var(--aha-space-16);width:100%;box-sizing:border-box;padding:var(--aha-space-16);background:var(--aha-vivid-pink-100);border-radius:var(--aha-radius-lg)">
+    <span style="font-size:12px;color:var(--aha-deck-ink, var(--aha-text-default))">Ink (default)</span>
     <aha-auto-advance-bar data-demo="paused"></aha-auto-advance-bar>
     <aha-auto-advance-bar data-demo="loop"></aha-auto-advance-bar>
+    <span style="font-size:12px;color:var(--aha-deck-ink, var(--aha-text-default))">fill="accent"</span>
+    <aha-auto-advance-bar fill="accent" data-demo="paused"></aha-auto-advance-bar>
+    <aha-auto-advance-bar fill="accent" data-demo="loop"></aha-auto-advance-bar>
   </div>
-  <div class="lbl">Accent equals background (a Vivid Pink deck with a Vivid Pink accent): an accent fill would vanish; the white ink fill stays at 4.51:1</div>
+  <div class="lbl">Accent equals background (a Vivid Pink deck with a Vivid Pink accent): the accent fill vanishes (1.00:1); the default white ink fill stays at 4.51:1</div>
   <div class="row" data-deck="accent-bg" style="display:flex;flex-direction:column;gap:var(--aha-space-16);width:100%;box-sizing:border-box;padding:var(--aha-space-16);background:var(--aha-vivid-pink-100);border-radius:var(--aha-radius-lg)">
+    <span style="font-size:12px;color:var(--aha-deck-ink, var(--aha-text-default))">Ink (default)</span>
     <aha-auto-advance-bar data-demo="paused"></aha-auto-advance-bar>
     <aha-auto-advance-bar data-demo="loop"></aha-auto-advance-bar>
+    <span style="font-size:12px;color:var(--aha-deck-ink, var(--aha-text-default))">fill="accent"</span>
+    <aha-auto-advance-bar fill="accent" data-demo="paused"></aha-auto-advance-bar>
+    <aha-auto-advance-bar fill="accent" data-demo="loop"></aha-auto-advance-bar>
   </div>
   <div class="lbl">placement="bottom" offset="95" in a mock iframe that runs under a 95px host result banner (outlined): the bar's bottom edge meets the banner's top edge. Press and hold anywhere in the frame to pause it. The line in the frame shows what the bar's hidden status says to a screen reader</div>
   <div class="row" style="display:block;width:100%">

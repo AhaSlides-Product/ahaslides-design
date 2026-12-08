@@ -8,17 +8,18 @@
   "tier": "leaf-lit",
   "badge": "shared web component",
   "element": "aha-auto-advance-bar",
-  "summary": "The 4px bar a self-paced view shows on the bottom edge while a result moves on by itself: full width, in the deck ink, draining linearly over the auto-advance time, then firing aha-advance so the page goes to the next question. It says the wait to screen readers itself (\"Next question in 3 seconds\", \"Paused\"), so it needs no other timing cue. Any self-paced slide type uses the same bar.",
+  "summary": "The 4px bar a self-paced view shows on the bottom edge while a result moves on by itself: full width, in the deck ink by default (fill=\"accent\" switches it to the deck accent), draining linearly over the auto-advance time, then firing aha-advance so the page goes to the next question. It says the wait to screen readers itself (\"Next question in 3 seconds\", \"Paused\"), so it needs no other timing cue. Any self-paced slide type uses the same bar.",
   "highlights": [
-    "In the deck ink, the one deck colour chosen to read on the deck background; no track, no edge line",
+    "In the deck ink by default, 3.39:1 to 21:1 on every deck tested; fill=\"accent\" switches to the deck accent; no track, no edge line",
     "Drains linearly, one transform animation; pause freezes it",
     "Its own polite status line says the wait at start and \"Paused\" at pause, in 40 languages",
     "Pins to the iframe's bottom edge; fires aha-advance once from a clock, also in a background tab"
   ],
-  "lead": "ONE custom element — <aha-auto-advance-bar> — for every self-paced view (the audience phone and the mode C self-paced desktop view) whose result moves on to the next question by itself. Call start() when the answer is revealed and move on at aha-advance. The host's result banner (Correct / Incorrect / Time's up, about 95px tall) lives outside the slide iframe, so the bar is drawn in the iframe, pinned to its bottom edge with placement=\"bottom\" and lifted with offset until its bottom edge meets the banner's top edge. The bar is the timing cue on its own: a visually hidden polite status line inside it says \"Next question in 3 seconds\" once at start and \"Paused\" at pause. <aha-pause-hint> is optional; with it, forward the hint's aha-pause and aha-resume to the bar so both stop and continue together. It is in lib/audience.js, which the self-paced view already loads. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` on the element).",
+  "lead": "ONE custom element — <aha-auto-advance-bar> — for every self-paced view (the audience phone and the mode C self-paced desktop view) whose result moves on to the next question by itself. Call start() when the answer is revealed and move on at aha-advance. The host's result banner (Correct / Incorrect / Time's up, about 95px tall) lives outside the slide iframe, so the bar is drawn in the iframe, pinned to its bottom edge with placement=\"bottom\" and lifted with offset until its bottom edge meets the banner's top edge. The bar is the timing cue on its own: a visually hidden polite status line inside it says \"Next question in 3 seconds\" once at start and \"Paused\" at pause. <aha-pause-hint> is optional; with it, forward the hint's aha-pause and aha-resume to the bar so both stop and continue together. It is in lib/audience.js, which the self-paced view already loads. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). The fill is the deck ink by default; fill=\"accent\" switches the same bar to the deck accent with one attribute.",
   "codeNote": "Same element, same shadow-DOM CSS → identical render. React (< 19) calls the methods and binds the event through a ref; Vue binds the custom element natively.",
   "tokensUsed": [
     "text-default",
+    "color-primary",
     "space-4"
   ],
   "spec": [
@@ -28,11 +29,11 @@
     },
     {
       "label": "Colour",
-      "value": "the deck ink (--aha-deck-ink, xprops.slide.textColour, written by applyDeck), falling back to the DS default text colour (--aha-text-default) when no deck is applied; the ink attribute overrides it for one element. The same fill for every result: the host banner says correct, incorrect or time's up, so the bar carries no answer colour"
+      "value": "fill=\"ink\" (the default, and what any unknown value means): the deck ink (--aha-deck-ink, xprops.slide.textColour, written by applyDeck), falling back to the DS default text colour (--aha-text-default) without a deck; the ink attribute overrides it for one element. fill=\"accent\": the deck accent (--aha-deck-accent, presentationColorPalette[0]), falling back to the DS primary (--aha-color-primary); the accent attribute overrides it for one element. Switching fill mid-run recolours the persistent node without restarting the drain. The same fill for every result: the host banner says correct, incorrect or time's up, so the bar carries no answer colour"
     },
     {
       "label": "Contrast",
-      "value": "3:1 against the deck background on every deck, with no line and no track. The audience iframe is never sent the deck background (xprops.slide.baseColour is not forwarded), so the bar cannot pick a step against it; the deck ink is the one deck colour the presenter chose to read on that background. Measured against the deck background with the Vivid Pink accent (#E70E68): the deck ink is 17.40:1 on white, 17.06:1 on a dark navy deck, 21:1 on black, 4.51:1 on a pink deck whose background is its accent, 4.55:1 on a mid blue, 3.39:1 on a teal green, 12.21:1 on yellow, 6.21:1 on orange and 7.10:1 on violet. The accent alone falls to 1.00:1 to 1.61:1 on the coloured decks and 1.00:1 where the background is the accent; --aha-deck-accent-mark (a step for a white mark on the accent) and the palette graphic step (held against a surface derived from the ink) also fall under 3:1 on those decks"
+      "value": "With no line and no track. The audience iframe is never sent the deck background (xprops.slide.baseColour is not forwarded), so the bar cannot pick a step against it; the deck ink is the one deck colour the presenter chose to read on that background, so it is the default. Measured against the deck background with the Vivid Pink accent (#E70E68). Ink (default): 17.40:1 on white, 17.06:1 on a dark navy deck, 21:1 on black, 4.51:1 on a pink deck whose background is its accent, 4.55:1 on a mid blue, 3.39:1 on a teal green, 12.21:1 on yellow, 6.21:1 on orange, 7.10:1 on violet. fill=\"accent\": 4.51:1 on white, 3.79:1 on dark navy, 4.66:1 on black and 3.16:1 on yellow, but 1.01:1 on mid blue, 1.33:1 on teal green, 1.61:1 on orange, 1.58:1 on violet, and 1.00:1 where the background is the accent; pick it only for a deck known to keep 3:1"
     },
     {
       "label": "Drain",
@@ -111,10 +112,22 @@
       "desc": "Bubbles and composes; detail { remaining: 0, endsAt: null }. Fires once per start: the page moves on to the next question here"
     },
     {
+      "name": "fill",
+      "type": "\"ink\" | \"accent\"",
+      "default": "ink",
+      "desc": "Which deck colour paints the bar: ink (3:1 on every deck tested) or accent (the deck accent; under 3:1 on mid-tone coloured decks). Any other value is ink. Switching it mid-run recolours the bar without restarting the drain"
+    },
+    {
       "name": "ink",
       "type": "colour",
       "default": "inherited",
-      "desc": "The deck ink (xprops.slide.textColour) for this element only: the fill; normally inherited from applyDeck()"
+      "desc": "The deck ink (xprops.slide.textColour) for this element only: the default fill; normally inherited from applyDeck()"
+    },
+    {
+      "name": "accent",
+      "type": "colour",
+      "default": "inherited",
+      "desc": "The deck accent (presentationColorPalette[0]) for this element only: the fill with fill=\"accent\"; normally inherited from applyDeck()"
     },
     {
       "name": "locale",
@@ -168,7 +181,7 @@
         "when": "optional, beside the bar, when the person may hold to stop the result moving on; the bar already says the wait to screen readers"
       }
     ],
-    "note": "Call start() at the reveal; move on at aha-advance, the one event the page needs. The banner is the host's, outside the iframe: give the bar placement=\"bottom\" and an offset that brings its bottom edge to the banner's top edge (offset 0 when the page has stretched its own height to the banner top, as Pick Answer does; the banner height, about 95px, when the iframe runs under the banner). The bar owns the accessible wait: do not add another live timing line. With the optional <aha-pause-hint hold-anywhere>, start both with the same endsAt and forward aha-pause to bar.pause() and aha-resume to bar.resume({ endsAt: event.detail.endsAt }); move on at the bar's aha-advance and ignore the hint's aha-timeout. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` on the element)."
+    "note": "Call start() at the reveal; move on at aha-advance, the one event the page needs. The banner is the host's, outside the iframe: give the bar placement=\"bottom\" and an offset that brings its bottom edge to the banner's top edge (offset 0 when the page has stretched its own height to the banner top, as Pick Answer does; the banner height, about 95px, when the iframe runs under the banner). The bar owns the accessible wait: do not add another live timing line. With the optional <aha-pause-hint hold-anywhere>, start both with the same endsAt and forward aha-pause to bar.pause() and aha-resume to bar.resume({ endsAt: event.detail.endsAt }); move on at the bar's aha-advance and ignore the hint's aha-timeout. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Keep the default ink fill unless the design asks for the accent: fill=\"accent\" falls under 3:1 on mid-tone coloured decks."
   },
   "surfaces": [
     "audience"
@@ -220,11 +233,11 @@
   },
   "selfCheck": [
     {
-      "label": "4px, full width, square, no track, no edge line; deck ink fill, the DS default text colour without a deck",
+      "label": "4px, full width, square, no track, no edge line; deck ink fill by default (the DS default text colour without a deck); fill=\"accent\" switches to the deck accent mid-run; an unknown value is ink",
       "verdict": "PASS"
     },
     {
-      "label": "the fill keeps 3:1 against light, dark, mid-tone coloured and accent-coloured decks with no line",
+      "label": "the default ink fill keeps 3:1 against light, dark, mid-tone coloured and accent-coloured decks with no line; fill=\"accent\" is documented as under 3:1 on mid-tone decks",
       "verdict": "PASS"
     },
     {

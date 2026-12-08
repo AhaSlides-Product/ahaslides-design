@@ -151,8 +151,11 @@ and the mode C self-paced desktop view) uses one DS element and one event, plus 
   (Pick Answer uses 3000ms), in the deck ink (`--aha-deck-ink`, the same for every result: the host
   banner says the result), with no track and no edge line. The iframe is never sent the deck
   background, and the ink is the one deck colour chosen to read on it, so the fill keeps 3:1 on every
-  deck, even one whose background is its own accent. Never hand-build the bar, and never
-  restyle the answer countdown or a progress bar into it.
+  deck, even one whose background is its own accent (3.39:1 to 21:1 on every deck tested).
+  `fill="accent"` switches the same bar to the deck accent with one attribute (the `accent` attribute
+  still overrides it per element); it falls under 3:1 on mid-tone coloured decks (1.01:1 on a mid
+  blue, 1.61:1 on orange, 1.00:1 where the background is the accent). Never hand-build the bar, and
+  never restyle the answer countdown or a progress bar into it.
 - **The bar is the timing cue for screen readers.** A visually hidden polite status line inside it
   says "Next question in 3 seconds" once at `start()` and "Paused" at `pause()`, in the same 40
   languages as the hint (`locale`, else the nearest `lang`; `advance-label` and `paused-label`
