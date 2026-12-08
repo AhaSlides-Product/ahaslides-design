@@ -145,13 +145,21 @@ here applies to `audience.*` or to modes A and B.
 ## Self-paced auto-advance — the bar, the hint and the banner
 
 A self-paced result that moves on to the next question by itself (any slide type, the audience phone
-and the mode C self-paced desktop view) uses two DS elements and one event:
+and the mode C self-paced desktop view) uses one DS element and one event, plus an optional hint:
 
 - **`<aha-auto-advance-bar>`** is the 4px full-width bar that drains over the auto-advance time
-  (Pick Answer uses 3000ms), in the deck accent (`--aha-deck-accent`, the same for every result: the
-  host banner says the result). A 1px deck-ink edge along its top keeps it visible on a coloured deck,
-  even one whose background is its own accent. Never hand-build the bar, and never
-  restyle the answer countdown or a progress bar into it.
+  (Pick Answer uses 3000ms), in the deck ink (`--aha-deck-ink`, the same for every result: the host
+  banner says the result), with no track and no edge line. The iframe is never sent the deck
+  background, and the ink is the one deck colour chosen to read on it, so the fill keeps 3:1 on every
+  deck, even one whose background is its own accent (3.39:1 to 21:1 on every deck tested).
+  `fill="accent"` switches the same bar to the deck accent with one attribute (the `accent` attribute
+  still overrides it per element); it falls under 3:1 on mid-tone coloured decks (1.01:1 on a mid
+  blue, 1.61:1 on orange, 1.00:1 where the background is the accent). Never hand-build the bar, and
+  never restyle the answer countdown or a progress bar into it.
+- **The bar is the timing cue for screen readers.** A visually hidden polite status line inside it
+  says "Next question in 3 seconds" once at `start()` and `resume()`, and "Paused" at `pause()`, in the same 40
+  languages as the hint (`locale`, else the nearest `lang`; `advance-label` and `paused-label`
+  override the words). Add no other live timing line.
 - **`<aha-pause-hint>`** (optional) is the "Click and hold to pause" line and the hold gesture.
 - **Move on at the bar's `aha-advance`**, fired once from a clock keyed on its end instant, so it
   also fires in a background tab. With the hint, ignore the hint's `aha-timeout`.
@@ -168,6 +176,8 @@ banner's top edge:
 - The iframe runs under the banner: `offset` = the banner height (95).
 - A long question that scrolls can push the bar under the banner or off screen: drop `placement` and
   put the bar in the flow, 16px (`--aha-space-16`) below the last option.
+
+With the optional hint:
 
 ```html
 <aha-pause-hint seconds="3" hold-anywhere></aha-pause-hint>
@@ -186,9 +196,10 @@ banner's top edge:
 </script>
 ```
 
-Without the hint, a page that adds its own pause calls `bar.pause()` and `bar.resume()` itself. The bar
-keeps draining under reduced motion (it carries timing), and is hidden from screen readers: the host
-banner says the result and the hint says the timing.
+Without the hint, call `bar.start()` at the reveal and move on at `aha-advance`; a page that adds its own
+pause calls `bar.pause()` and `bar.resume()` itself. The bar keeps draining under reduced motion (it
+carries timing). Its fill is hidden from screen readers; its status line says the wait, and the host
+banner says the result.
 
 ## Transforms and bounded scrolling stay inside the reported box
 

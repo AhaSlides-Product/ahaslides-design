@@ -63,19 +63,81 @@ test('aha-advance comes from the clock, not the animation, and reset fires nothi
   assert.equal(r.state, 'idle');
 });
 
-test('the fill is the deck accent, the DS primary without a deck; placement bottom with offset puts the bottom edge that far above the viewport bottom', { skip }, async () => {
+test('the fill is the deck ink with no edge line, fill="accent" switches it mid-run and an unknown value is the ink; placement bottom with offset puts the bottom edge that far above the viewport bottom', { skip }, async () => {
   const r = await run(`
-    const fills = { primary: getComputedStyle(fill).backgroundColor };
-    bar.setAttribute('accent', '#2F6FED');
+    bar.start({ duration: 5000 });
+    const fills = { ink: getComputedStyle(fill).backgroundColor, edge: getComputedStyle(fill).boxShadow };
+    bar.setAttribute('fill', 'accent');
     fills.accent = getComputedStyle(fill).backgroundColor;
+    bar.setAttribute('accent', '#2F6FED');
+    fills.override = getComputedStyle(fill).backgroundColor;
+    const drain = [bar.state, fill.getAnimations().length, bar.fraction > 0.9];
+    bar.setAttribute('fill', 'brand');
+    fills.unknown = getComputedStyle(fill).backgroundColor;
+    bar.setAttribute('ink', '#FFFFFF');
+    fills.white = getComputedStyle(fill).backgroundColor;
     const rect = bar.getBoundingClientRect();
-    return { fills, bottom: innerHeight - rect.bottom, width: rect.width, height: rect.height, hidden: bar.getAttribute('aria-hidden') };`,
+    return { fills, drain, bottom: innerHeight - rect.bottom, height: rect.height, hostHidden: bar.getAttribute('aria-hidden'), fillHidden: fill.getAttribute('aria-hidden') };`,
     'placement="bottom" offset="95"');
-  assert.equal(r.fills.primary, 'rgb(231, 14, 104)');
-  assert.equal(r.fills.accent, 'rgb(47, 111, 237)');
+  assert.deepEqual(r.fills, { ink: 'rgb(26, 26, 26)', edge: 'none', accent: 'rgb(231, 14, 104)', override: 'rgb(47, 111, 237)', unknown: 'rgb(26, 26, 26)', white: 'rgb(255, 255, 255)' });
+  assert.deepEqual(r.drain, ['running', 1, true]);
   assert.equal(r.bottom, 95);
   assert.equal(r.height, 4);
-  assert.equal(r.hidden, 'true');
+  assert.equal(r.hostHidden, null);
+  assert.equal(r.fillHidden, 'true');
+});
+
+test('the status line says the wait once at start, never in the start tick, again on a same-words restart, Paused at pause, and empties at reset and at the end', { skip }, async () => {
+  const r = await run(`
+    const status = bar.shadowRoot.querySelector('[role="status"]');
+    const said = [];
+    new MutationObserver(() => said.push(status.textContent)).observe(status, { childList: true, characterData: true, subtree: true });
+    bar.start({ duration: 3000 });
+    const startTick = status.textContent;
+    await wait(300);
+    const settled = [...said];
+    bar.start({ duration: 3000 });
+    await wait(300);
+    const restarted = said.slice(settled.length);
+    bar.pause();
+    await wait(300);
+    const paused = status.textContent;
+    bar.reset();
+    const reset = status.textContent;
+    bar.start({ duration: 200 });
+    await wait(350);
+    return { live: status.getAttribute('aria-live'), startTick, settled, restarted, paused, reset, ended: status.textContent, fired: events.length };`);
+  assert.equal(r.live, 'polite');
+  assert.equal(r.startTick, '');
+  assert.deepEqual(r.settled, ['Next question in 3 seconds']);
+  assert.deepEqual(r.restarted, ['', 'Next question in 3 seconds']);
+  assert.equal(r.paused, 'Paused');
+  assert.equal(r.reset, '');
+  assert.equal(r.ended, '');
+  assert.equal(r.fired, 1);
+});
+
+test('the status follows locale, then the nearest lang across a shadow root, and advance-label overrides the words', { skip }, async () => {
+  const r = await run(`
+    const status = bar.shadowRoot.querySelector('[role="status"]');
+    const say = async (el) => { el.start({ duration: 3000 }); await wait(150); const text = el.shadowRoot.querySelector('[role="status"]').textContent; el.reset(); return text; };
+    const vi = await say(bar);
+    bar.removeAttribute('locale');
+    document.documentElement.lang = 'ja';
+    const ja = await say(bar);
+    const outer = document.body.appendChild(document.createElement('div'));
+    outer.lang = 'de';
+    const nested = outer.appendChild(document.createElement('div')).attachShadow({ mode: 'open' })
+      .appendChild(document.createElement('aha-auto-advance-bar'));
+    const de = await say(nested);
+    bar.setAttribute('advance-label', 'Moving on in {n}s');
+    const custom = await say(bar);
+    return { vi, ja, de, custom };`,
+    'locale="vi"');
+  assert.match(r.vi, /^Câu hỏi tiếp theo .*3 giây/);
+  assert.match(r.ja, /次の質問/);
+  assert.equal(r.de, 'Nächste Frage in 3 Sekunden');
+  assert.equal(r.custom, 'Moving on in 3s');
 });
 
 test('a pause that lands after the end instant still fires aha-advance instead of holding an empty bar', { skip }, async () => {
