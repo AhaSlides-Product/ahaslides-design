@@ -166,7 +166,7 @@
     {
       "ref": "numbered-item",
       "as": "component",
-      "use": "NumberedItem — repeatable numbered SECTION wrapper for composite items (chip + '<Label> N' header + hover delete + grey container); body is a slot",
+      "use": "NumberedItem — repeatable numbered SECTION wrapper for composite items such as a Card or a Round (chip + '<Label> N' header + Question-list style caret and corner delete + grey container); body is a slot. Never for a list of questions: that is QuestionList",
       "status": "available"
     },
     {
@@ -194,7 +194,7 @@
       "status": "available"
     }
   ],
-  "entryExtras": ["achievement-badge", "add-item-button", "alert", "answer-result", "audio-player", "audio-track", "avatar", "background-task", "badge", "breadcrumb", "card", "close-button", "collapse", "color-picker", "composer", "image-preview", "illustration", "image-resize-frame", "palette-swatch", "csat", "descriptions", "divider", "aha-drawer", "aha-form", "aha-form-item", "input-number-field", "datepicker-field", "timepicker-field", "slider-field", "aha-carousel", "aha-modal", "aha-notification", "aha-popconfirm", "aha-toast", "empty", "error-page", "flex", "grid", "image", "list", "loader", "pagination", "paywall", "poll", "post", "popover", "product-lockup", "profile-header", "progress", "progress-toast", "progressbar", "question-nav", "rate", "result", "screen-heading", "search-result", "section-header", "segmented", "setting-group", "setting-row", "skeleton", "space", "spin", "split-button", "stat-tile", "statistic", "status-badge", "sub-setting-group", "tabs", "tag", "text", "topic-row", "uploader", "user-info", "viewport-switch"],
+  "entryExtras": ["achievement-badge", "add-item-button", "alert", "answer-result", "audio-player", "audio-track", "avatar", "background-task", "badge", "breadcrumb", "card", "close-button", "collapse", "color-picker", "composer", "image-preview", "illustration", "image-resize-frame", "palette-swatch", "csat", "descriptions", "divider", "aha-drawer", "aha-form", "aha-form-item", "input-number-field", "datepicker-field", "timepicker-field", "slider-field", "aha-carousel", "aha-modal", "aha-notification", "aha-popconfirm", "aha-toast", "empty", "error-page", "flex", "grid", "image", "list", "loader", "pagination", "paywall", "upgrade-mark", "poll", "post", "popover", "product-lockup", "profile-header", "progress", "progress-toast", "progressbar", "question-nav", "rate", "result", "screen-heading", "search-result", "section-header", "segmented", "setting-group", "setting-row", "skeleton", "slide-type-row", "space", "spin", "split-button", "stat-tile", "statistic", "status-badge", "sub-setting-group", "tabs", "tag", "text", "topic-row", "uploader", "user-info", "viewport-switch"],
   "componentBacklog": "Cleared — every settings-lab composed control now ships in the DS as a first-class artifact (contract + lib + parts + conformance): CountedInput, CountedTextarea, NumberWithUnit, CardSelect, ModeField, InfoBox, NumberedItem, ImageActionButton, ImageDropzone, OptionRow and QuestionList, alongside the atomic controls (Switch, Select, Input, Tooltip=HelpTooltip, Dropdown=DropdownMenu) and <aha-settings-list> (SectionHeader + SettingRow + SubSettingGroup). Every composedOf entry now resolves to a real contract, so a fully-compliant settings surface is buildable purely by reuse. See the canonical settings-lab → DS mapping in parts/settings.guide.md.",
   "rules": [
     {
@@ -286,7 +286,7 @@
     },
     {
       "id": "numbered-item-chip-stock",
-      "rule": "Never restyle or replace the NumberedItem number chip. It stays the stock muted-grey 22px pill: no ::part(chip) override of its size, colour, ring or shadow, and no custom badge standing in for it. The number in a settings row is a plain ordinal; it never mirrors the canvas marker (e.g. a navy pin badge). Configure NumberedItem only through its real attributes (n, label, variant, deletable, candelete) and its default body slot.",
+      "rule": "Never restyle or replace the NumberedItem number chip. It stays the stock muted-grey 22px pill: no ::part(chip) override of its size, colour, ring or shadow, and no custom badge standing in for it. The number in a settings row is a plain ordinal; it never mirrors the canvas marker (e.g. a navy pin badge). Configure NumberedItem only through its real attributes (n, label, variant, deletable, candelete, collapsible) and its default body slot. A list of QUESTIONS (a prompt plus answer choices) is always QuestionList, never NumberedItem.",
       "ref": [
         "SETTINGS-15",
         "SETTINGS-43"

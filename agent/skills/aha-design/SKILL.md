@@ -111,6 +111,11 @@ Read the list from the DS each time — surfaces get added.
    hand-roll a look-alike. Status takes no hue: error text stays the default ink in
    `<aha-field-error>` or `<aha-alert type="error">`, never a `text-red-*` or other status-hue
    utility class (the `status-hue-class` lint, colour rules 7.1 and 7.2).
+   A standalone HTML page (a report or dashboard page a routine publishes, a demo) loads the DS
+   in its `<head>` (`https://assets-cdn-public.ahaslides.com/ahaslides-design/latest/lib/tokens.css`
+   and `lib/all.js`) and takes every colour and its font from the tokens: no private palette of
+   raw hex custom properties, no system font stack (the `ds-not-loaded`, `custom-property-hex` and
+   `off-ds-font` lints).
 4. Every logo (the AhaSlides logo / The Splash, or a third-party brand such as Google, Zoom or
    Microsoft) comes from the DS: the AhaSlides logo from the Logo library
    (`https://design.ahaslides.io/foundations/logo.html`), a third-party brand from the Brand icons in
@@ -162,7 +167,11 @@ Read the list from the DS each time — surfaces get added.
     No `tertiary-deck` directly on a deck photo; on a filled card or panel over the photo it is
     allowed when its glyph clears 3:1 against that surface. Text on a deck palette colour uses the
     `--aha-deck-palette-<n>` / `-ink` pair `applyCanvasDeck` writes from `palette:`, never a hand-rolled
-    luminance flip. Detail in the `canvas` guideline.
+    luminance flip. Pass the deck font in the same call, `font: xprops.presentation.fontFamily`:
+    it writes `--aha-deck-font`, which every DS element reads inside its shadow root (a
+    `font-family` on the slide root never reaches it); check it with `getComputedStyle` inside the
+    shadow roots on a serif and a display deck, and `screen-lint --surface=canvas` hard-fails
+    `canvas-deck-font` without it. Detail in the `canvas` guideline.
 11. Actions on a slide type's audience phone are `<aha-audience-submit>` for the submit and
     `<aha-button size="touch">` in `primary`, `secondary-deck` or `tertiary-deck` for the rest, from
     `lib/audience.js`, never a raw `<button>`. A modal or sheet closes with the ✕ `<aha-button variant="tertiary-deck" size="md" icon-only>` (36px drawn, 44px hit area, `sheet` on white), not the 48px icon-only. Detail in the `audience` guideline.

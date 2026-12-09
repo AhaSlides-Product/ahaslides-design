@@ -1,0 +1,23 @@
+<!-- Paste-and-run: save as .html and open in a browser. No build step.
+     <aha-slide-type-row> is the SAME shared custom element React and Vue consume. Theming comes only
+     from the --aha-* tokens in tokens.css. Lay the rows out in your own grid; hover or focus one for
+     Try and the preview card. compact-below + compact-within turn on compact mode (Try always
+     visible, no card) while the named container is narrower than the given width. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/tokens.css">
+<script type="module">
+  import 'https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/aha-slide-type-row.js'; // registers <aha-slide-type-row> (+ <aha-button>, <aha-icon>, <aha-rate>)
+</script>
+
+<section class="slide-types">
+  <div role="list" aria-label="Slide types" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px">
+    <aha-slide-type-row role="listitem" compact-below="840" compact-within=".slide-types"
+      type-title="Correct Order" description="Arrange items in the correct order"
+      href="/library/slide-types/correct-order/" icon="slidetype-correct-order"
+      video="https://example.com/correct-order.mp4" thumbnail="https://example.com/correct-order.webp"
+      developer="AhaSlides Official" verified rating="4.2" rating-count="30"></aha-slide-type-row>
+    <aha-slide-type-row role="listitem" compact-below="840" compact-within=".slide-types"
+      type-title="Poll" description="Ask a multiple-choice question for opinions or preferences"
+      href="/library/slide-types/poll/" icon="slidetype-poll"
+      developer="AhaSlides Official" verified rating="4.6" rating-count="112"></aha-slide-type-row>
+  </div>
+</section>

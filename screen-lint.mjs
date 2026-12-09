@@ -49,6 +49,19 @@
  * row, in a file whose other buttons set a size, or icon-only (header and toolbar actions are size="md", app-shell C7).
  * --surface=product also hard-fails stat-tile-accent: a second <aha-stat-tile look="accent"> in one file (the accent look is the emphasis look, at most one per screen, colour rules 3.7 and 6.8).
  *
+ * A complete standalone HTML page (it has a doctype, <html> or <head>: a report or dashboard page, a demo)
+ * gets three more hard rules (lib/screen-lint-document.js). ds-not-loaded, on every surface: a page that styles
+ * itself but never loads the DS (no tokens.css, variables.css, all.js or other lib/ file from the AhaSlides CDN,
+ * jsDelivr or @ahaslides-product/design, and no var(--aha-…)); the finding sits on the <head> line and names the
+ * report-images guideline and the two AhaSlides CDN head lines (…/ahaslides-design/latest/lib/tokens.css and
+ * lib/all.js). A page with a local script or stylesheet entry, an app shell (an empty #app or #root mount, a
+ * build template) and an email are skipped, since their DS arrives from a bundle or cannot arrive at all.
+ * Off the slide surfaces, two more: custom-property-hex, raw hex declared as a custom property that is not an
+ * --aha-* token (--ink: #1d1d1f; the raw-hex rule never reads custom properties, so a private palette passed it),
+ * in group hex; and off-ds-font, a font-family or font shorthand that names a family without Plus Jakarta Sans
+ * (a system stack, Inter, Roboto; var(--aha-font-product), monospace and @font-face are fine), in group font.
+ * A snippet or component file is not a standalone page and is never checked by these three.
+ *
  * UX writing: on every surface, four hard rules read the user-visible UI strings only (HTML text nodes,
  * the title, aria-label, aria-description, placeholder, alt, label and heading attributes, and string literals
  * under UI-text keys in scripts; never comments, CSS, URLs, identifiers, <code>, <pre> or <kbd>):
@@ -207,6 +220,24 @@ async function copyRuleSelfTest() {
   return broken;
 }
 
+/* The Article body layer is a host page's own stylesheet and markup, linted on both surfaces it serves. */
+function articleSelfTest() {
+  const examples = JSON.parse(readFileSync(join(root, 'guidelines', 'article-prose.json'), 'utf8')).examples;
+  const sources = [
+    ['lib/article.css', readFileSync(join(root, 'lib', 'article.css'), 'utf8')],
+    ['guidelines/article-prose.json examples', `<link rel="stylesheet" href="lib/article.css">\n<link rel="stylesheet" href="lib/marketing/cards.css">\n${examples.map(example => example.html).join('\n')}`],
+  ];
+  let hard = 0;
+  for (const surf of ['product', 'website'])
+    for (const [path, source] of sources)
+      for (const finding of lintHtml(source, { surface: surf, path }).findings.filter(x => x.severity === 'hard')) {
+        hard++;
+        console.log(`  ✗ ${path} (${surf}) L${finding.line || '—'} [${finding.rule}] ${finding.message}`);
+      }
+  console.log(`Self-test: Article body layer (lib/article.css + its examples) on product and website: ${hard} hard finding(s).`);
+  return hard;
+}
+
 /* ---- self-test: dogfood the material/a11y rules over the repo's own snippets + previews ---- */
 if (selfTest) {
   const partsDir = join(root, 'parts');
@@ -224,7 +255,7 @@ if (selfTest) {
     .filter(f => { const slug = f.replace('.html.txt', ''); return !composite.has(slug) && !canvasSlugs.has(slug); });
   console.log(`Self-test: linting ${leaf.length} leaf paste-and-run snippet(s) as product-UI (composite theme pages + preview harnesses excluded).`);
   const hard = run(leaf.map(f => join(partsDir, f)), 'product');
-  process.exit(hard + await slideRuleSelfTest() + await copyRuleSelfTest() > 0 ? 1 : 0);
+  process.exit(hard + articleSelfTest() + await slideRuleSelfTest() + await copyRuleSelfTest() > 0 ? 1 : 0);
 }
 
 /* ---- normal CLI ---- */

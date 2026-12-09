@@ -17,7 +17,7 @@
 .aha-numbers--accent .aha-numbers__icon{background:var(--aha-white)}
 :where(.aha-numbers) :is(h2,h3,p,ul,ol,figure){margin:0;padding:0}
 :where(.aha-numbers) :is(ul,ol){list-style:none}
-.aha-numbers__inner{--aha-web-gutter:var(--aha-space-64);max-width:var(--aha-breakpoint-desktop);margin:0 auto;padding:var(--aha-section-space-block) var(--aha-web-gutter)}
+.aha-numbers__inner{max-width:calc(var(--aha-web-content-max) + 2 * var(--aha-web-gutter));margin:0 auto;padding:var(--aha-section-space-block) var(--aha-web-gutter)}
 .aha-numbers__header{max-width:720px;margin:0 0 var(--aha-section-space-header)}
 .aha-numbers__header--center{margin-inline:auto;text-align:center}
 .aha-numbers__title{display:block;text-align:inherit;
@@ -76,11 +76,7 @@
 @container aha-numbers (max-width:991px){
   .aha-numbers__title{font-size:var(--aha-size-h3)}
 }
-@container aha-numbers (max-width:767px){
-  .aha-numbers__inner{--aha-web-gutter:var(--aha-space-24);padding-inline:var(--aha-web-gutter)}
-}
 @container aha-numbers (max-width:479px){
-  .aha-numbers__inner{--aha-web-gutter:var(--aha-space-16)}
   .aha-numbers__title{font-size:var(--aha-size-h4)}
   .aha-numbers__actions{margin-top:var(--aha-space-24)}
 }

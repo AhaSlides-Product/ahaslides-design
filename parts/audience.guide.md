@@ -142,6 +142,65 @@ here applies to `audience.*` or to modes A and B.
 - **Submit:** full width of its own region, not of the whole view.
 - **Time's up and verdict:** the page draws one of each, from its own timer. The host draws neither here.
 
+## Self-paced auto-advance — the bar, the hint and the banner
+
+A self-paced result that moves on to the next question by itself (any slide type, the audience phone
+and the mode C self-paced desktop view) uses one DS element and one event, plus an optional hint:
+
+- **`<aha-auto-advance-bar>`** is the 4px full-width bar that drains over the auto-advance time
+  (Pick Answer uses 3000ms), in the deck ink (`--aha-deck-ink`, the same for every result: the host
+  banner says the result), with no track and no edge line. The iframe is never sent the deck
+  background, and the ink is the one deck colour chosen to read on it, so the fill keeps 3:1 on every
+  deck, even one whose background is its own accent (3.39:1 to 21:1 on every deck tested).
+  `fill="accent"` switches the same bar to the deck accent with one attribute (the `accent` attribute
+  still overrides it per element); it falls under 3:1 on mid-tone coloured decks (1.01:1 on a mid
+  blue, 1.61:1 on orange, 1.00:1 where the background is the accent). Never hand-build the bar, and
+  never restyle the answer countdown or a progress bar into it.
+- **The bar is the timing cue for screen readers.** A visually hidden polite status line inside it
+  says "Next question in 3 seconds" once at `start()` and `resume()`, and "Paused" at `pause()`, in the same 40
+  languages as the hint (`locale`, else the nearest `lang`; `advance-label` and `paused-label`
+  override the words). Add no other live timing line.
+- **`<aha-pause-hint>`** (optional) is the "Click and hold to pause" line and the hold gesture.
+- **Move on at the bar's `aha-advance`**, fired once from a clock keyed on its end instant, so it
+  also fires in a background tab. With the hint, ignore the hint's `aha-timeout`.
+
+**Placing it on the banner.** The Correct / Incorrect / Time's up banner belongs to the host: it is
+about 95px tall, fixed to the bottom of the host window, outside the slide iframe, and the host adds
+about 90px of bottom padding while it shows. The slide cannot draw inside it, so the bar sits in the
+iframe with `placement="bottom"`, fixed to the iframe's bottom edge (the iframe is sized to its
+content, so its viewport is the whole iframe), and `offset` lifts it so its bottom edge meets the
+banner's top edge:
+
+- The page stretches its own height down to the banner's top at the reveal (it knows the host window
+  height and the banner height): `offset="0"`.
+- The iframe runs under the banner: `offset` = the banner height (95).
+- A long question that scrolls can push the bar under the banner or off screen: drop `placement` and
+  put the bar in the flow, 16px (`--aha-space-16`) below the last option.
+
+With the optional hint:
+
+```html
+<aha-pause-hint seconds="3" hold-anywhere></aha-pause-hint>
+<!-- question image, options … -->
+<aha-auto-advance-bar placement="bottom" offset="0"></aha-auto-advance-bar>
+<script type="module">
+  const bar = document.querySelector('aha-auto-advance-bar');
+  const hint = document.querySelector('aha-pause-hint');
+  function reveal() {                             // the answer is revealed
+    bar.start({ duration: 3000 });
+    hint.start({ endsAt: bar.endsAt });           // one end instant for both
+  }
+  hint.addEventListener('aha-pause', () => bar.pause());
+  hint.addEventListener('aha-resume', (e) => bar.resume({ endsAt: e.detail.endsAt }));
+  bar.addEventListener('aha-advance', () => { hint.reset(); goToNextQuestion(); });
+</script>
+```
+
+Without the hint, call `bar.start()` at the reveal and move on at `aha-advance`; a page that adds its own
+pause calls `bar.pause()` and `bar.resume()` itself. The bar keeps draining under reduced motion (it
+carries timing). Its fill is hidden from screen readers; its status line says the wait, and the host
+banner says the result.
+
 ## Transforms and bounded scrolling stay inside the reported box
 
 `onHeightChange` reports your **resting** layout box; the host paints nothing outside it.
@@ -213,7 +272,7 @@ The same two-jobs split as the canvas, with less theme forwarded.
 
 - **One accent per deck.** `presentationColorPalette[0]` is published as `--aha-color-primary`
   on the iframe's `:root` (with `--aha-button-primary-bg-hover` / `-bg-press` / `-text`) — the
-  same value and the same code as the presenter canvas (see the `canvas` guide). `applyDeck` also writes `--aha-deck-palette-<n>` and `--aha-deck-palette-<n>-ink` for every palette colour, so a team bar or chip filled with a palette colour takes its text from the `-ink` token, never a hand-rolled flip. A checked
+  same value and the same code as the presenter canvas (see the `canvas` guide). `applyDeck` also writes `--aha-deck-palette-<n>` and `--aha-deck-palette-<n>-ink` for every palette colour, so a team bar or chip filled with a palette colour takes its text from the `-ink` token, never a hand-rolled flip. A thin non-text mark in a palette colour on the row surface (the answer list's `option-colours` strip) takes `--aha-deck-palette-<n>-graphic`, the same colour held at 3:1 against the surface. A checked
   **Radio / Checkbox**, a selected chip and the submit fill all read it, never Ant's fixed
   `colorPrimary` purple and never a 'toward-ink' selection variant. A local alias such as
   `--aha-control-accent` must be set from that same value. Only the label ink is picked by
@@ -274,6 +333,13 @@ indigo `#1A1A2E`, never `#000` for the dark label on the accent.
   never a full-width pill, tinted card, shadowed chip or button-shaped box, and never semibold
   or muted-grey. Use **ONE shared instruction component** across every slide so the line never
   drifts in size / weight / colour between slides.
+- **A self-paced result that moves on by itself** shows `<aha-pause-hint>` between the question
+  image and the answer options, never a hand-built "Click and hold to pause" line: mount it from the
+  question phase on (its row and its equal gaps above and below are reserved, so the options never
+  move), call `start()` at the reveal and move on at its `aha-timeout`; `hold-anywhere` lets it own
+  the press-and-hold and Space-hold gesture (hold pauses; letting go, leaving the window or a touch
+  that turns into a scroll resumes). Same plain body treatment as the instruction line, centred; its texts are built in for
+  40 languages, picked by `lang` or `locale`.
 - **Primary copy stays at 16px (`--aha-size-l`), never `text-sm`.** 14px (`--aha-size-default`)
   is legitimate ONLY on secondary metadata beside a label — a vote-count chip, a percentage, a
   counter — never on the answer-option label, a chip label or the question restatement. And

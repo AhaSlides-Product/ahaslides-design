@@ -14,6 +14,7 @@
   "spec": [
     { "label": "Container", "value": "white surface, 1px border #E3E3E3, radius 8, 6 padding, min-width 200" },
     { "label": "Row", "value": "height 36 · radius 8 · Regular 400, the selected row SemiBold 600 · 10px gap to a 16px leading icon" },
+    { "label": "Link rows", "value": "optional `href` on a leaf: the row is a real <a> with the same classes, parts, role, state, data-key, testid, attrs, slots, badge, description and shortcut, and looks the same as a button row. A plain click or Enter emits `select` and the browser follows the link; Space does the same. A meta, ctrl, shift, alt or middle click is the browser's own (new tab, new window, download) and leaves the selection alone. A host that routes in JS calls preventDefault() on `select`. A relative, http, https, mailto or tel href is a link; a disabled row and any other scheme (javascript:, data:) render as a button with no link; submenu parents are always buttons. The anchors are drawn by the element, so they are not in server-rendered HTML" },
     { "label": "Group title", "value": "11px uppercase, text-tertiary #616161, non-interactive section header" },
     { "label": "Nav rail", "value": "`nav-rail`: the app-shell side nav. No frame (the shell column frames it). Group titles are section headers: sentence case, 14px / 20px SemiBold 600, text-tertiary #616161, no uppercase or letter-spacing, 16px above (4px above the first) and 4px below. Rows, icons, hover and the selected row are the Menu's own: 36 high, 16px icon in the row ink, bg-hover #F7F7F7 on hover, bg-accent #E70E680D with SemiBold ink when selected" },
     { "label": "Badge", "value": "optional `badge` on a leaf: the slot name of a light-DOM child (an <aha-badge>: a black count, a dot or a New badge) drawn at the row's trailing edge, before a shortcut chip; part=badge; rows without one are unchanged" },
@@ -30,14 +31,14 @@
     { "label": "Discourse sidebar", "value": "lib/discourse-sidebar.css restyles Discourse's core sidebar (#d-sidebar and the mobile hamburger panel) to the nav rail values: .sidebar-section-header-text → section header, .sidebar-section-link → row (.active → selected), .sidebar-section-link-prefix → 16px icon in the row ink (the inline category colour is overridden), .sidebar-section-link-content-badge → black count bubble 18 high, .sidebar-section-link-suffix → 6px ink dot, no rule between sections. Load tokens.css first" }
   ],
   "props": [
-    { "name": "items", "type": "JSON tree", "default": "[]", "desc": "Rows. Leaf {key,label,description?,shortcut?,icon?,disabled?,danger?,testid?,attrs?,slot?,badge?}; submenu {key,label,icon?,children:[],testid?,attrs?,slot?}; section {type:'group',label,children:[]}; rule {type:'divider'}. `shortcut` draws the key as the DS shortcut chip on the row's trailing edge (display only; the row gets aria-keyshortcuts); `testid` is rendered as data-testid; `attrs` passes data-* and aria-label to the row; `slot` projects the light-DOM child with that slot name in place of the label; `badge` projects the light-DOM child with that slot name at the row's trailing edge" },
+    { "name": "items", "type": "JSON tree", "default": "[]", "desc": "Rows. Leaf {key,label,href?,description?,shortcut?,icon?,disabled?,danger?,testid?,attrs?,slot?,badge?}; submenu {key,label,icon?,children:[],testid?,attrs?,slot?}; section {type:'group',label,children:[]}; rule {type:'divider'}. `href` renders the row as a real <a> (see Link rows); `shortcut` draws the key as the DS shortcut chip on the row's trailing edge (display only; the row gets aria-keyshortcuts); `testid` is rendered as data-testid; `attrs` passes data-* and aria-label to the row; `slot` projects the light-DOM child with that slot name in place of the label; `badge` projects the light-DOM child with that slot name at the row's trailing edge" },
     { "name": "value", "type": "string", "default": "—", "desc": "The selected item's key (brand-tinted row)" },
     { "name": "mode", "type": "'vertical' | 'inline' | 'horizontal'", "default": "vertical", "desc": "Layout: compact list · indented sidebar tree · top nav bar" },
     { "name": "borderless", "type": "boolean", "default": "false", "desc": "Drop the container's border, radius, fill and padding, for a side nav inside a surface that already frames it (a settings modal's left column). Rows, group titles and dividers are unchanged" },
     { "name": "nav-rail", "type": "boolean", "default": "false", "desc": "The app-shell side nav: no frame, and group titles become sentence-case section headers (14px SemiBold 600). Use with mode=\"inline\"" },
-    { "name": "slot=\"<name>\"", "type": "light-DOM child", "default": "—", "desc": "Rich content for the row whose `slot` field matches: text, an <aha-tag>, an <aha-icon>. Never a button or link (the row is a button)" },
+    { "name": "slot=\"<name>\"", "type": "light-DOM child", "default": "—", "desc": "Rich content for the row whose `slot` field matches: text, an <aha-tag>, an <aha-icon>. Never a button or link (the row is a button or a link)" },
     { "name": "slot=\"<badge name>\"", "type": "light-DOM child", "default": "—", "desc": "An <aha-badge> for the row whose `badge` field matches, drawn at the row's trailing edge" },
-    { "name": "select", "type": "CustomEvent", "default": "—", "desc": "Composed event on selection, detail { key }" }
+    { "name": "select", "type": "CustomEvent", "default": "—", "desc": "Composed, cancelable event on selection, detail { key }. On an `href` row, preventDefault() stops the browser following the link" }
   ],
   "opinion": {
     "whenToUse": [
@@ -96,6 +97,7 @@
     { "label": "disabled rows carry aria-disabled and are skipped by the arrow keys", "verdict": "PASS" },
     { "label": "nav-rail drops the frame and draws group titles as 14px SemiBold sentence-case headers; badge projects its slot at the trailing edge; menus without them are unchanged", "verdict": "PASS" },
     { "label": "discourse-sidebar.css gives Discourse sidebar rows 36px, ink icons over the inline category colour, sentence-case headers and the selected tint", "verdict": "PASS" },
+    { "label": "href leaf rows are real links that look like button rows; plain click emits select and follows, preventDefault on select cancels, modified clicks are left to the browser", "verdict": "PASS" },
     { "label": "roving arrow-key nav; select event composed", "verdict": "PASS" }
   ],
   "conformance": {

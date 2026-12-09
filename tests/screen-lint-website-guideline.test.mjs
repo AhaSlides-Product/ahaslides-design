@@ -28,12 +28,28 @@ test('W3: only the subject of a selector is judged', () => {
 });
 
 test('every shipped Marketing layout snippet passes the guideline rules', () => {
-  const rules = new Set(['content-width-uncapped', 'missing-h1', 'multiple-h1', 'multiple-primary-buttons', 'img-empty-alt', 'stock-photo', 'brand-not-lockup', 'missing-navigation', 'motion-library', 'motion-own-script', 'motion-own-animation', 'card-link-same-tab', 'new-tab-on-sign-up']);
+  const rules = new Set(['content-width-uncapped', 'frame-off-gutter', 'missing-h1', 'multiple-h1', 'multiple-primary-buttons', 'img-empty-alt', 'stock-photo', 'brand-not-lockup', 'missing-navigation', 'motion-library', 'motion-own-script', 'motion-own-animation', 'card-link-same-tab', 'new-tab-on-sign-up']);
   const snippets = [];
   const collect = (value) => { if (typeof value === 'string') { if (/<(section|header|footer|aha-)/.test(value)) snippets.push(value); } else if (value && typeof value === 'object') Object.values(value).forEach(collect); };
   for (const file of readdirSync(new URL('../marketing/', import.meta.url)).filter((name) => name.endsWith('.json'))) collect(JSON.parse(readFileSync(new URL(`../marketing/${file}`, import.meta.url), 'utf8')));
   assert.ok(snippets.length > 50);
   for (const snippet of snippets) assert.deepEqual(lintHtml(snippet, { surface: 'website' }).findings.filter((f) => rules.has(f.rule)), []);
+});
+
+test('W3: a section frame or the Navigation keeps the page gutter as its side padding, and no page redeclares the gutter', () => {
+  const rule = (css) => hits(`<style>${css}</style>`, 'frame-off-gutter').length;
+  assert.equal(rule('.aha-features__inner{padding:var(--aha-section-space-block) var(--aha-web-gutter)}'), 0);
+  assert.equal(rule('.aha-header__nav{padding:0 var(--aha-web-gutter)}'), 0);
+  assert.equal(rule('.aha-features__inner{padding-block:var(--aha-space-48)}'), 0);
+  assert.equal(rule('.aha-features__card{padding:var(--aha-space-24)}'), 0);
+  assert.equal(rule('.aha-features__inner{padding:96px 64px}'), 1);
+  assert.equal(rule('.aha-pricing__inner{padding-inline:var(--aha-space-24)}'), 1);
+  assert.equal(rule('.aha-header__nav{padding-left:var(--aha-space-24)}'), 1);
+  assert.equal(rule('.page{--aha-web-gutter:var(--aha-space-24)}'), 1);
+  assert.equal(rule(readFileSync(new URL('../lib/tokens.css', import.meta.url), 'utf8')), 0);
+  assert.equal(hits('<style>.aha-features{container: aha-features / inline-size}.aha-features__inner{padding:0 64px}</style>', 'frame-off-gutter').length, 0);
+  assert.ok(hits(fixture('fail-w2-section-gaps'), 'frame-off-gutter').length > 0);
+  assert.equal(hits(fixture('pass-landing-page'), 'frame-off-gutter').length, 0);
 });
 
 test('W3: a shipped section style block is not judged', () => {

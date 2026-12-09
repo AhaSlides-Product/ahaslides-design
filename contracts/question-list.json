@@ -268,7 +268,7 @@
     "whenToUse": [
       {
         "what": "Question list",
-        "when": "an editable set of questions, each with its own prompt + choices (a quiz builder, a survey)"
+        "when": "an editable set of questions, each with its own prompt + choices (a quiz builder, a survey) — never a Numbered item list labelled \"Question N\""
       },
       {
         "what": "Option row list",

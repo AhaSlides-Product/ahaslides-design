@@ -6,7 +6,7 @@
   applyCanvasDeck(document.querySelector('.stage'), { ink: '#FFFFFF', background: '#1A1A1A' });
 </script>
 
-<div class="stage" style="display:flex; gap:24px; padding:40px; background:#1A1A1A">
+<div class="stage" style="display:flex; gap:24px; padding:40px; background:var(--aha-bg-dark)">
   <aha-canvas-count correct="12" wrong="3"></aha-canvas-count>
   <aha-canvas-count answered="24"></aha-canvas-count>
   <aha-canvas-count size="sm" correct="12" wrong="3"></aha-canvas-count>
