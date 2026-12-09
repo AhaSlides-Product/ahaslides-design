@@ -87,7 +87,9 @@ test('engine="svg" under reduced motion draws the finished logo once and never l
   reduced = true; frames.clear();
   const el = mount({ engine: 'svg', label: 'Opening the editor…' });
   assert.equal(frames.size, 0);
-  const { petals, dots, liquid } = el.shadowRoot.nodes;
+  const { petals, liquid } = el.shadowRoot.nodes;
+  const dots = el.shadowRoot.querySelectorAll('.dot');
+  assert.equal(dots.length, 6);
   for (const p of petals) assert.equal(p.attrs.get('transform'), 'translate(410 340) rotate(0.00) scale(1.0000) translate(-410 -340)');
   for (const d of dots) assert.equal(d.attrs.get('r'), '0.00');
   assert.equal(liquid.attrs.has('filter'), false);
@@ -115,7 +117,7 @@ test('logo-only paints the finished logo first, never draws the dot ring, and lo
 
 test('cycleDone resolves after one full splash cycle and aha-loader-cycle fires per cycle', async () => {
   reduced = false; frames.clear();
-  assert.equal(AhaLoader.CYCLE_MS, 3652);
+  assert.equal(AhaLoader.CYCLE_MS, 4000);
   const el = mount();
   const t0 = performance.now();
   let done = false;
@@ -154,10 +156,10 @@ test('the splash defaults to layers: each petal and dot its own layer, moved onl
   const el = mount();
   const html = el.shadowRoot.innerHTML;
   assert.equal((html.match(/class="layer layer-svg layer-petal-\d/g) || []).length, 4);
-  assert.equal((html.match(/class="layer layer-dot layer-dot-\d/g) || []).length, 8);
+  assert.equal((html.match(/class="layer layer-dot layer-dot-\d/g) || []).length, 6);
   assert.doesNotMatch(html, /<filter|<circle|stdDeviation/);
   const keyframes = [...html.matchAll(/@keyframes [\w-]+\{((?:[\d.]+%\{[^}]*\})+)\}/g)];
-  assert.equal(keyframes.length, 13);
+  assert.equal(keyframes.length, 11);
   const props = new Set(keyframes.flatMap(k => [...k[1].matchAll(/\{([a-z-]+):/g)].map(m => m[1])));
   assert.deepEqual([...props].sort(), ['opacity', 'transform']);
   assert.match(html, /@keyframes aha-loader-layer-petal-0\{0\.000%\{transform:rotate\(0\.00deg\) scale\(1\.0000\)\}/);
@@ -246,11 +248,12 @@ test('the splash entry warns once per page when tiles are asked for, and never f
   }
 });
 
-test('look="four-dots" opts into four big dots on a 4000ms loop; <html data-aha-loader-look> picks it page-wide and the attribute wins', async () => {
+test('look="four-dots" asks for four big dots on a 4000ms loop; <html data-aha-loader-look> picks it page-wide and the attribute wins', async () => {
   reduced = false; frames.clear();
   document.documentElement.dataset = {};
   const plain = mount().shadowRoot.innerHTML;
-  assert.equal(mount({ look: 'eight-dots' }).shadowRoot.innerHTML, plain);
+  const eight = mount({ look: 'eight-dots' }).shadowRoot.innerHTML;
+  assert.notEqual(eight, plain);
   assert.equal(mount({ look: 'unknown' }).shadowRoot.innerHTML, plain);
   for (const key of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
     assert.equal(mount({ look: key }).shadowRoot.innerHTML, plain);
@@ -273,7 +276,7 @@ test('look="four-dots" opts into four big dots on a 4000ms loop; <html data-aha-
   assert.equal(mount().cycleMs, AhaLoader.CYCLE_MS);
   document.documentElement.dataset = { ahaLoaderLook: 'four-dots' };
   assert.equal(mount().shadowRoot.innerHTML, html);
-  assert.equal(mount({ look: 'eight-dots' }).shadowRoot.innerHTML, plain);
+  assert.equal(mount({ look: 'eight-dots' }).shadowRoot.innerHTML, eight);
   document.documentElement.dataset = {};
   reduced = true;
   const still = mount({ look: 'four-dots', engine: 'svg' });
@@ -282,20 +285,20 @@ test('look="four-dots" opts into four big dots on a 4000ms loop; <html data-aha-
   reduced = false;
 });
 
-test('look="six-dots" opts into six smaller dots on a 4000ms loop; four-dots and the default frames are unchanged', async () => {
+test('look="six-dots" asks for six smaller dots on a 4000ms loop; four-dots and eight-dots frames are unchanged', async () => {
   reduced = false; frames.clear();
   document.documentElement.dataset = {};
-  const plain = mount().shadowRoot.innerHTML;
   const four = mount({ look: 'four-dots' }).shadowRoot.innerHTML;
+  const eight = mount({ look: 'eight-dots' }).shadowRoot.innerHTML;
   const el = mount({ look: 'six-dots' });
   const html = el.shadowRoot.innerHTML;
   assert.equal((html.match(/class="layer layer-dot layer-dot-\d/g) || []).length, 6);
   assert.notEqual(html, four);
-  assert.notEqual(html, plain);
+  assert.notEqual(html, eight);
   assert.match(html, /animation-duration:4000ms/);
   assert.equal(el.cycleMs, 4000);
   assert.equal(mount({ look: 'four-dots' }).shadowRoot.innerHTML, four);
-  assert.equal(mount({ look: 'eight-dots' }).shadowRoot.innerHTML, plain);
+  assert.equal(mount({ look: 'eight-dots' }).shadowRoot.innerHTML, eight);
   document.documentElement.dataset = { ahaLoaderLook: 'six-dots' };
   assert.equal(mount().shadowRoot.innerHTML, html);
   assert.equal(mount({ look: 'four-dots' }).shadowRoot.innerHTML, four);
@@ -303,5 +306,100 @@ test('look="six-dots" opts into six smaller dots on a 4000ms loop; four-dots and
   reduced = true;
   const still = mount({ look: 'six-dots', engine: 'svg' });
   assert.match(still.shadowRoot.innerHTML, /(<circle class="dot \w+"[^>]*\/>){6}<\/g>/);
+  reduced = false;
+});
+
+const sized = (size, attrs = { look: 'sized-dots' }) => {
+  const el = new AhaLoader();
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  el.attachShadow();
+  const query = el.shadowRoot.querySelector;
+  el.shadowRoot.querySelector = s => (s === '.splash' ? {} : query(s));
+  el._logoSize = () => size.value;
+  el.isConnected = true;
+  el.connectedCallback();
+  return el;
+};
+
+test('look="sized-dots" plays four-dots at a logo of 48px or less and six-dots above', () => {
+  reduced = false; frames.clear();
+  document.documentElement.dataset = {};
+  const four = mount({ look: 'four-dots' }).shadowRoot.innerHTML;
+  const six = mount({ look: 'six-dots' }).shadowRoot.innerHTML;
+  for (const px of [16, 24, 32, 48]) assert.equal(sized({ value: px }).shadowRoot.innerHTML, four, `${px}px`);
+  for (const px of [48.5, 72, 78.4, 96, 112]) assert.equal(sized({ value: px }).shadowRoot.innerHTML, six, `${px}px`);
+  assert.equal(sized({ value: 32 }).cycleMs, 4000);
+  document.documentElement.dataset = { ahaLoaderLook: 'sized-dots' };
+  assert.equal(sized({ value: 24 }, {}).shadowRoot.innerHTML, four);
+  assert.equal(sized({ value: 24 }, { look: 'six-dots' }).shadowRoot.innerHTML, six);
+  document.documentElement.dataset = {};
+});
+
+test('look="sized-dots" with no layout to measure shows six-dots, on both engines', () => {
+  reduced = false; frames.clear();
+  document.documentElement.dataset = {};
+  assert.equal(mount({ look: 'sized-dots' }).shadowRoot.innerHTML, mount({ look: 'six-dots' }).shadowRoot.innerHTML);
+  for (const px of [0, NaN]) assert.equal(sized({ value: px }).shadowRoot.innerHTML, mount({ look: 'six-dots' }).shadowRoot.innerHTML);
+  reduced = true;
+  assert.match(mount({ look: 'sized-dots', engine: 'svg' }).shadowRoot.innerHTML, /(<circle class="dot \w+"[^>]*\/>){6}<\/g>/);
+  assert.match(sized({ value: 32 }, { look: 'sized-dots', engine: 'svg' }).shadowRoot.innerHTML, /<g class="dots">(<circle class="dot \w+"[^>]*\/>){4}<\/g>/);
+  reduced = false;
+});
+
+test('look="sized-dots" re-picks when the logo size crosses 48px, and stops watching on disconnect', () => {
+  reduced = false; frames.clear();
+  document.documentElement.dataset = {};
+  const observers = [];
+  globalThis.ResizeObserver = class {
+    constructor(cb) { this.cb = cb; this.watched = []; this.live = true; observers.push(this); }
+    observe(n) { this.watched.push(n); }
+    disconnect() { this.live = false; }
+  };
+  try {
+    const four = mount({ look: 'four-dots' }).shadowRoot.innerHTML;
+    const six = mount({ look: 'six-dots' }).shadowRoot.innerHTML;
+    assert.equal(observers.length, 0);
+    const size = { value: 32 };
+    const el = sized(size);
+    assert.equal(el.shadowRoot.innerHTML, four);
+    assert.equal(observers.length, 1);
+    size.value = 40;
+    observers[0].cb([]); lastTick(performance.now());
+    assert.equal(el.shadowRoot.innerHTML, four);
+    assert.equal(observers.length, 1);
+    size.value = 78.4;
+    observers[0].cb([]); lastTick(performance.now());
+    assert.equal(el.shadowRoot.innerHTML, six);
+    assert.equal(observers[0].live, false);
+    assert.equal(observers.length, 2);
+    size.value = 48;
+    observers[1].cb([]); lastTick(performance.now());
+    assert.equal(el.shadowRoot.innerHTML, four);
+    el.disconnectedCallback();
+    assert.equal(observers.every(o => !o.live), true);
+  } finally {
+    delete globalThis.ResizeObserver;
+  }
+});
+
+test('with no look the default is sized-dots; look="eight-dots" is the explicit way back, on both engines', () => {
+  reduced = false; frames.clear();
+  document.documentElement.dataset = {};
+  const four = mount({ look: 'four-dots' }).shadowRoot.innerHTML;
+  const six = mount({ look: 'six-dots' }).shadowRoot.innerHTML;
+  const eight = mount({ look: 'eight-dots' }).shadowRoot.innerHTML;
+  assert.equal(mount().shadowRoot.innerHTML, six);
+  assert.notEqual(eight, six);
+  assert.equal(sized({ value: 32 }, {}).shadowRoot.innerHTML, four);
+  assert.equal(sized({ value: 112 }, {}).shadowRoot.innerHTML, six);
+  assert.equal(sized({ value: 32 }, { look: 'nope' }).shadowRoot.innerHTML, four);
+  assert.equal(sized({ value: 32 }, { look: 'eight-dots' }).shadowRoot.innerHTML, eight);
+  document.documentElement.dataset = { ahaLoaderLook: 'eight-dots' };
+  assert.equal(sized({ value: 32 }, {}).shadowRoot.innerHTML, eight);
+  document.documentElement.dataset = {};
+  assert.equal(mount({ look: 'eight-dots' }).cycleMs, 3652);
+  assert.equal(mount().cycleMs, AhaLoader.CYCLE_MS);
+  reduced = true;
+  assert.match(mount({ look: 'eight-dots', engine: 'svg' }).shadowRoot.innerHTML, /(<circle class="dot \w+"[^>]*\/>){8}<\/g>/);
   reduced = false;
 });

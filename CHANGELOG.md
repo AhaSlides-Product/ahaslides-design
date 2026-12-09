@@ -25,6 +25,12 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1193.0 — 2026-12-09
+### Added
+- `<aha-loader look="sized-dots">`: plays four-dots when the logo is 48px or less and six-dots above, picked from `--aha-loader-size` as drawn. It is the new default (below) and can also be set explicitly or page-wide with `<html data-aha-loader-look="sized-dots">` (DESY-614, #836).
+### Changed
+- **`<aha-loader>` now plays `look="sized-dots"` by default** (DESY-614, #836). With no `look` attribute and no `<html data-aha-loader-look>`, the splash draws four dots when the logo (`--aha-loader-size` as drawn, so `min()`/`calc()` values work) is 48px or less and six dots above, and re-picks on the next frame when the size crosses 48px. With no layout to measure it shows six dots. Every consumer app sees this on its next bump of the DS; the loop is 4000ms for both rings, so `AhaLoader.CYCLE_MS` is now 4000 (it was 3652) and `element.cycleMs` is 4000. A `look` value that is not a look shows the new default. Both engines, both entries (`aha-loader`, `aha-loader-splash`); `logo-only`, `variant="tiles"`, `four-dots` and `six-dots` are unchanged. To go back, set `look="eight-dots"` on a loader (or `<html data-aha-loader-look="eight-dots">` for the page), which keeps the previous ring of eight small dots and its 3652ms `cycleMs`, or revert this release.
+
 ## 0.1191.1 — 2026-12-09
 ### Fixed
 - **Interactive-states gate: a page whose React demo never rendered is no longer judged** (DESY-645, #837). When a CDN script (antd, React) failed to load, `state-check.mjs` measured the empty page, so baselined controls such as the Slider handle and the Data table sort headers read as fixed and the gate went red on unrelated commits. It now reloads the page and, if `#react-root` is still empty, reports the page as not measurable. No component change.

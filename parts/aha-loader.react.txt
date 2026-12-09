@@ -32,6 +32,8 @@ function EnvironmentTransition({ loading, children }) {
 // before the loaders mount. A variant="tiles" attribute on one loader does the same for that one.
 if (!flags.newLoader) document.documentElement.dataset.ahaLoader = 'tiles';
 
-// Opt in to the four-dot look for every loader at one entry point, before the loaders mount
-// (look="four-dots" or "six-dots" on one loader does the same for that one; its cycle is loader.cycleMs = 4000).
+// The default look picks four dots at a logo of 48px or less (--aha-loader-size) and six dots above.
+// Pin one ring for every loader at one entry point, before the loaders mount
+// (look="four-dots" or "six-dots" on one loader does the same for that one; its cycle is loader.cycleMs = 4000);
+// look="eight-dots" brings back the previous ring of eight small dots (cycleMs 3652).
 if (flags.fourDotLoader) document.documentElement.dataset.ahaLoaderLook = 'four-dots';
