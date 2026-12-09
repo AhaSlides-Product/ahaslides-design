@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1191.1 — 2026-12-09
+### Fixed
+- **Interactive-states gate: a page whose React demo never rendered is no longer judged** (DESY-645, #PRNUM). When a CDN script (antd, React) failed to load, `state-check.mjs` measured the empty page, so baselined controls such as the Slider handle and the Data table sort headers read as fixed and the gate went red on unrelated commits. It now reloads the page and, if `#react-root` is still empty, reports the page as not measurable. No component change.
+
 ## 0.1190.0 — 2026-12-08
 ### Added
 - **Menu: a leaf with `href` is a real link** (DESY-644, #835). `<aha-menu>` draws it as an `<a>` that looks the same as a button row, so a side nav gets the browser's URL preview, open in new tab and Copy link address. A plain click or Enter emits `select` and follows the link; a host that routes in JS calls `preventDefault()` on `select`, now cancelable. Rows without `href` are unchanged. To revert, remove `href` from the items.
