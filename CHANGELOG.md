@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1195.0 — 2026-12-10
+### Removed
+- `<aha-loader look="eight-dots">` and its 3652ms loop are gone, together with the eight-dot code path. `look="eight-dots"` and `<html data-aha-loader-look="eight-dots">` now show the default sized-dots like any unknown value; every element's `cycleMs` and `AhaLoader.CYCLE_MS` are 4000. The only known consumer, stpancras-presenter-app PR #7845, is updated in the same task (DESY-614, #PRNUM).
+
 ## 0.1193.0 — 2026-12-09
 ### Added
 - `<aha-loader look="sized-dots">`: plays four-dots when the logo is 48px or less and six-dots above, picked from `--aha-loader-size` as drawn. It is the new default (below) and can also be set explicitly or page-wide with `<html data-aha-loader-look="sized-dots">` (DESY-614, #836).
