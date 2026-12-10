@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1195.0 — 2026-12-10
 ### Removed
-- `<aha-loader look="eight-dots">` and its 3652ms loop are gone, together with the eight-dot code path. `look="eight-dots"` and `<html data-aha-loader-look="eight-dots">` now show the default sized-dots like any unknown value; every element's `cycleMs` and `AhaLoader.CYCLE_MS` are 4000. The only known consumer, stpancras-presenter-app PR #7845, is updated in the same task (DESY-614, #PRNUM).
+- `<aha-loader look="eight-dots">` and its 3652ms loop are gone, together with the eight-dot code path. `look="eight-dots"` and `<html data-aha-loader-look="eight-dots">` now show the default sized-dots like any unknown value; every element's `cycleMs` and `AhaLoader.CYCLE_MS` are 4000. The only known consumer, stpancras-presenter-app PR #7845, is updated in the same task (DESY-614, #838).
 
 ## 0.1193.0 — 2026-12-09
 ### Added
