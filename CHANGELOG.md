@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1196.0 — 2026-12-10
 ### Fixed
-- Nine slide-type icons (`slidetype-spinner-wheel`, `-qa`, `-poll`, `-youtube`, `-qr`, `-image`, `-list`, `-document`, `-ranking`) are redrawn on whole-pixel coordinates (24 grid, 2px stroke, same shapes), so they render as crisp as the rest at 24px instead of grey and soft. (#PRNUM)
+- Nine slide-type icons (`slidetype-spinner-wheel`, `-qa`, `-poll`, `-youtube`, `-qr`, `-image`, `-list`, `-document`, `-ranking`) are redrawn on whole-pixel coordinates (24 grid, 2px stroke, same shapes), so they render as crisp as the rest at 24px instead of grey and soft. (#839)
 
 ## 0.1195.0 — 2026-12-10
 ### Removed
