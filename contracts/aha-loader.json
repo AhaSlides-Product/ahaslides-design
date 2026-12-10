@@ -12,11 +12,11 @@
   "highlights": [
     "Animated AhaSlides splash logo, centred at a fixed size",
     "Shown while a new environment boots; await cycleDone so the splash always plays in full once",
-    "logo-only shows the finished logo alone for short loads; look=\"four-dots\" opts into four bigger dots, \"six-dots\" six smaller ones",
+    "logo-only shows the finished logo alone for short loads; by default the dots follow the logo size: four at 48px or less and six above (look=\"sized-dots\"); look=\"four-dots\", \"six-dots\" or \"eight-dots\" pin one ring",
     "variant=\"tiles\" keeps the previous five-tile look for a flagged rollout"
   ],
-  "lead": "ONE custom element — <aha-loader> — the branded loading SCREEN for an environment transition (landing in the editor, opening the presenting view). It fills its container on a white ground and centres the animated AhaSlides splash at a fixed size: a ring of eight brand dots gathers into the centre, the four logo petals bloom out of it with a quarter-turn, hold, then close one by one and throw the dots back out (a 3.65s loop that opens on the finished logo). The petals are the DS splash logo (logo/thesplash.svg) verbatim, filled from the --aha-vivid-pink-100 and --aha-logo-purple tokens; the logo is --aha-loader-size wide (default 112px) whatever the container, so it fits a small inline box as well as a full screen. One requestAnimationFrame loop per element, started on connect and cancelled on disconnect; under prefers-reduced-motion it shows the finished logo, still. logo-only drops the dot ring and the bloom: the very first frame is the finished logo, which holds, turns once with a gentle shrink and settles upright again (a 2.2s loop); its drawing box is exactly --aha-loader-size with no min-height, so it reads at 16–48px in a short or inline load that ends before a bloom would. variant=\"tiles\" keeps the previous look (five <aha-illustration> loader-* tiles cycling with a staggered soft-flow); with no attribute, <html data-aha-loader=\"tiles\"> picks the tiles for every loader on the page, so an app can switch all of them at one entry point behind a flag (the attribute wins). Show it until the app is ready: a loader swapped out mid-bloom reads as a glitch, so wait for `await loader.cycleDone` (resolves after one full cycle since connect, at once under reduced motion, tiles and logo-only) as well as for the data; AhaLoader.CYCLE_MS is the cycle length and an `aha-loader-cycle` event fires at each completed cycle. The splash plays on compositor layers: each petal and dot is its own layer moved only by CSS transform and opacity keyframes sampled from the splash timeline, so the browser keeps it moving while the page's main thread is busy booting an app. Layers cannot blur the petals together as they open, so the petals cross-fade into the finished logo instead of melting. look=\"four-dots\" is an opt-in look of the same splash: four bigger dots (radius 74.4 against 30 in drawing units, about 2.5×) turning at a steady two dot spacings per loop, on a 4s loop that keeps the ring spinning for about a second before it gathers again (element.cycleMs = 4000; AhaLoader.CYCLE_MS stays the default 3652); the bloom and the flower close are unchanged. With no attribute, <html data-aha-loader-look=\"four-dots\"> picks it for every loader on the page, read when each loader connects, so an app switches it on at one entry point (the attribute wins; look=\"eight-dots\" is the default spelled out; any other value shows the default). engine=\"svg\" restores the previous renderer (one SVG with a goo filter, redrawn every frame by the page) for comparison or revert. This is the full-screen SCREEN — for an inline indeterminate spinner reach for <aha-spin>.",
-  "codeNote": "Same element, same shadow-DOM CSS → identical render. React (< 19) and Vue both render <aha-loader> directly via attributes. Defined once in @ahaslides-product/design; the splash petals are the DS logo's own paths and the tiles variant reuses the DS's <aha-illustration> spot art (registry family `loader`), never redrawn here. To switch every loader in an app back to the tiles at one entry point, set document.documentElement.dataset.ahaLoader = 'tiles' before the loaders connect. Two entries register the element: @ahaslides-product/design/aha-loader (the splash and the tiles; the first tiles render loads the illustration catalogue, which a bundler emits as a chunk of its own) and @ahaslides-product/design/aha-loader-splash (the splash only: it never refers to an illustration, so the bundle gets no illustration chunk, and variant=\"tiles\" or <html data-aha-loader=\"tiles\"> shows the splash). Both define the same <aha-loader> tag and export the same names, so an app imports only one of them: the first to load defines the element and the other is a no-op. To opt every loader into the four-dot look at one entry point, set document.documentElement.dataset.ahaLoaderLook = 'four-dots' before the loaders connect, or put look=\"four-dots\" on one loader; both entries honour it.",
+  "lead": "ONE custom element — <aha-loader> — the branded loading SCREEN for an environment transition (landing in the editor, opening the presenting view). It fills its container on a white ground and centres the animated AhaSlides splash at a fixed size: a ring of brand dots gathers into the centre, the four logo petals bloom out of it with a quarter-turn, hold, then close one by one and throw the dots back out (a 4s loop that opens on the finished logo). The petals are the DS splash logo (logo/thesplash.svg) verbatim, filled from the --aha-vivid-pink-100 and --aha-logo-purple tokens; the logo is --aha-loader-size wide (default 112px) whatever the container, so it fits a small inline box as well as a full screen. One requestAnimationFrame loop per element, started on connect and cancelled on disconnect; under prefers-reduced-motion it shows the finished logo, still. logo-only drops the dot ring and the bloom: the very first frame is the finished logo, which holds, turns once with a gentle shrink and settles upright again (a 2.2s loop); its drawing box is exactly --aha-loader-size with no min-height, so it reads at 16–48px in a short or inline load that ends before a bloom would. variant=\"tiles\" keeps the previous look (five <aha-illustration> loader-* tiles cycling with a staggered soft-flow); with no attribute, <html data-aha-loader=\"tiles\"> picks the tiles for every loader on the page, so an app can switch all of them at one entry point behind a flag (the attribute wins). Show it until the app is ready: a loader swapped out mid-bloom reads as a glitch, so wait for `await loader.cycleDone` (resolves after one full cycle since connect, at once under reduced motion, tiles and logo-only) as well as for the data; AhaLoader.CYCLE_MS is the cycle length and an `aha-loader-cycle` event fires at each completed cycle. The splash plays on compositor layers: each petal and dot is its own layer moved only by CSS transform and opacity keyframes sampled from the splash timeline, so the browser keeps it moving while the page's main thread is busy booting an app. Layers cannot blur the petals together as they open, so the petals cross-fade into the finished logo instead of melting. With no look the splash plays look=\"sized-dots\": four-dots when the logo is 48px or less, six-dots above (element.cycleMs = 4000 either way, and AhaLoader.CYCLE_MS = 4000). look=\"four-dots\" is a look of the same splash: four bigger dots (radius 74.4 against 30 in drawing units, about 2.5×) turning at a steady two dot spacings per loop, on a 4s loop that keeps the ring spinning for about a second before it gathers again; the bloom and the flower close are unchanged. With no attribute, <html data-aha-loader-look=\"four-dots\"> picks it for every loader on the page, read when each loader connects, so an app switches it on at one entry point (the attribute wins; any other value shows the default, sized-dots). look=\"six-dots\" is a finer ring of six dots turning a full turn per loop; look=\"sized-dots\", the default, picks four-dots when the logo (--aha-loader-size as drawn) is 48px or less and six-dots above, and re-picks when the size crosses 48px. look=\"eight-dots\" is the previous default (a ring of eight small dots, a 3.65s loop, element.cycleMs = 3652), kept as an explicit opt-out. engine=\"svg\" restores the previous renderer (one SVG with a goo filter, redrawn every frame by the page) for comparison or revert. This is the full-screen SCREEN — for an inline indeterminate spinner reach for <aha-spin>.",
+  "codeNote": "Same element, same shadow-DOM CSS → identical render. React (< 19) and Vue both render <aha-loader> directly via attributes. Defined once in @ahaslides-product/design; the splash petals are the DS logo's own paths and the tiles variant reuses the DS's <aha-illustration> spot art (registry family `loader`), never redrawn here. To switch every loader in an app back to the tiles at one entry point, set document.documentElement.dataset.ahaLoader = 'tiles' before the loaders connect. Two entries register the element: @ahaslides-product/design/aha-loader (the splash and the tiles; the first tiles render loads the illustration catalogue, which a bundler emits as a chunk of its own) and @ahaslides-product/design/aha-loader-splash (the splash only: it never refers to an illustration, so the bundle gets no illustration chunk, and variant=\"tiles\" or <html data-aha-loader=\"tiles\"> shows the splash). Both define the same <aha-loader> tag and export the same names, so an app imports only one of them: the first to load defines the element and the other is a no-op. To pin every loader to the four-dot look at one entry point, set document.documentElement.dataset.ahaLoaderLook = 'four-dots' before the loaders connect, or put look=\"four-dots\" on one loader; both entries honour it. The default look, sized-dots (or dataset.ahaLoaderLook = 'sized-dots'), plays four-dots at a logo of 48px or less and six-dots above: it reads the logo's computed size on connect (so min()/calc() values work) and watches it with a ResizeObserver; with no layout to measure it shows six-dots.",
   "tokensUsed": [
     "white",
     "bg-container",
@@ -40,7 +40,7 @@
     },
     {
       "label": "Motion",
-      "value": "8 dots gather (0.43s) → petals bloom with a -70° to 0° turn → hold → petals close one by one, each sweeping 35° → dots fly back out and turn once; 3.65s loop, opens on the finished logo"
+      "value": "the dot ring (four, six or eight dots by look) gathers (0.43s) → petals bloom with a -70° to 0° turn → hold → petals close one by one, each sweeping 35° → dots fly back out and turn once; 4s loop (3.65s with look=\"eight-dots\"), opens on the finished logo"
     },
     {
       "label": "Loop lifecycle",
@@ -52,19 +52,23 @@
     },
     {
       "label": "Full cycle",
-      "value": "AhaLoader.CYCLE_MS = 3652 (one loop at 1.15x); element.cycleDone resolves once one full cycle has played since connect (at once under prefers-reduced-motion, variant=\"tiles\" and logo-only); aha-loader-cycle fires at each completed cycle with detail.count, bubbling and composed"
+      "value": "AhaLoader.CYCLE_MS = 4000 (the default look's loop at 1.15x; look=\"eight-dots\" alone runs 3652); element.cycleDone resolves once one full cycle has played since connect (at once under prefers-reduced-motion, variant=\"tiles\" and logo-only); aha-loader-cycle fires at each completed cycle with detail.count, bubbling and composed"
     },
     {
       "label": "Renderer",
-      "value": "default (engine unset or \"layers\"): 4 petal layers, 1 finished-logo layer and 8 dot layers, each with its own @keyframes on transform or opacity only (180 samples of the splash timeline per 3652ms cycle, linear between them), so the compositor plays them while the main thread is blocked; no SVG attribute animation and no filter, so the petals cross-fade into the finished logo over the last of the bloom instead of melting. engine=\"svg\": the previous renderer, one SVG whose petal transforms, dot positions and goo filter are set every frame. CYCLE_MS, cycleDone, aha-loader-cycle and reduced motion behave the same on both; logo-only and tiles ignore engine"
+      "value": "default (engine unset or \"layers\"): 4 petal layers, 1 finished-logo layer and a dot layer per dot (4, 6 or 8 by look), each with its own @keyframes on transform or opacity only (180 samples of the splash timeline per cycle, linear between them), so the compositor plays them while the main thread is blocked; no SVG attribute animation and no filter, so the petals cross-fade into the finished logo over the last of the bloom instead of melting. engine=\"svg\": the previous renderer, one SVG whose petal transforms, dot positions and goo filter are set every frame. CYCLE_MS, cycleDone, aha-loader-cycle and reduced motion behave the same on both; logo-only and tiles ignore engine"
     },
     {
       "label": "Four-dot look",
-      "value": "look=\"four-dots\" (or <html data-aha-loader-look=\"four-dots\">, read on connect; the attribute wins): 4 dots at 90° steps (pink, purple alternating), radius 74.4 viewBox units (the default's 8 dots are 30), same 310 ring distance; they turn at a constant 2 dot spacings per loop; 4.6s loop at 1.15x = 4000ms (element.cycleMs), about 1s of it the settled ring spinning, opens on the finished logo; same bloom and flower close; both engines; logo-only and tiles ignore it"
+      "value": "look=\"four-dots\" (or <html data-aha-loader-look=\"four-dots\">, read on connect; the attribute wins): 4 dots at 90° steps (pink, purple alternating), radius 74.4 viewBox units (eight-dots are 30), same 310 ring distance; they turn at a constant 2 dot spacings per loop; 4.6s loop at 1.15x = 4000ms (element.cycleMs), about 1s of it the settled ring spinning, opens on the finished logo; same bloom and flower close; both engines; logo-only and tiles ignore it"
     },
     {
       "label": "Six-dot look",
       "value": "look=\"six-dots\" (or <html data-aha-loader-look=\"six-dots\">, read on connect; the attribute wins): 6 dots at 60° steps (pink, purple alternating), radius 60 viewBox units, same 310 ring distance; they turn one full turn (6 dot spacings) per loop, twice as fast as four-dots; 4.6s loop at 1.15x = 4000ms (element.cycleMs); same bloom and flower close; both engines; logo-only and tiles ignore it"
+    },
+    {
+      "label": "Sized-dot look",
+      "value": "look=\"sized-dots\", the default with no look attribute and no <html data-aha-loader-look> (the attribute wins; an unknown value shows it too): four-dots when the logo's drawn size (--aha-loader-size, read as a computed width) is 48px or less, six-dots above; a ResizeObserver on the drawing box re-picks on the next frame when the size crosses 48px (the loop restarts); no layout or a size of 0 shows six-dots; cycleMs 4000 either way; both engines; logo-only and tiles ignore it"
     },
     {
       "label": "Reduced motion",
@@ -102,9 +106,9 @@
     },
     {
       "name": "look",
-      "type": "'eight-dots' | 'four-dots' | 'six-dots'",
-      "default": "eight-dots",
-      "desc": "Which dot ring the full splash plays. eight-dots (default) is the ring of eight small dots; four-dots opts into four bigger dots turning at a steady speed on its own loop (element.cycleMs 4000); six-dots opts into six smaller dots turning a full turn per loop (cycleMs 4000). Unset, it follows <html data-aha-loader-look>, read when the loader connects; an unknown value shows the default. Ignored by logo-only and the tiles variant"
+      "type": "'eight-dots' | 'four-dots' | 'six-dots' | 'sized-dots'",
+      "default": "sized-dots",
+      "desc": "Which dot ring the full splash plays. sized-dots (default) plays four-dots when the logo is 48px or less and six-dots above, re-picked when the size crosses 48px (six-dots with no layout to measure); eight-dots is the previous look, a ring of eight small dots (cycleMs 3652); four-dots pins four bigger dots turning at a steady speed on its own loop (element.cycleMs 4000); six-dots pins six smaller dots turning a full turn per loop (cycleMs 4000). Unset, it follows <html data-aha-loader-look>, read when the loader connects; an unknown value shows sized-dots. Ignored by logo-only and the tiles variant"
     }
   ],
   "opinion": {
@@ -123,7 +127,7 @@
       }
     ],
     "note": "One Loader per transition, filling the whole surface. It is decorative brand motion, not a progress bar — don't pair it with a percentage. Keep the `label` a short present-tense phrase naming the destination (\"Opening the editor…\"). Size it with --aha-loader-size, never by scaling the element. Do not swap the loader out before `await loader.cycleDone`, so the splash always plays through once.",
-    "dsv3": "COVERED — the default look is the animated AhaSlides splash (design: Trang, logo animation option 1 v5, final pick: bloom, flower close, gathering ring of 8 dots, no circle). The previous look, ported from the product Loader (stpancras-storybook UI/AhaLoader: five icon-cards, 7.5s soft-flow, 1.5s stagger), stays as variant=\"tiles\". a11y: host role=status + aria-live=polite + aria-label from `label`; reduced motion shows the still logo."
+    "dsv3": "COVERED — the default look is the animated AhaSlides splash (design: Trang, logo animation option 1 v5, final pick: bloom, flower close, gathering ring of dots, no circle). The previous look, ported from the product Loader (stpancras-storybook UI/AhaLoader: five icon-cards, 7.5s soft-flow, 1.5s stagger), stays as variant=\"tiles\". a11y: host role=status + aria-live=polite + aria-label from `label`; reduced motion shows the still logo."
   },
   "surfaces": [
     "editor",
@@ -228,7 +232,7 @@
         "label": "Look",
         "options": [
           {
-            "label": "Eight dots (default)",
+            "label": "Sized dots (default)",
             "value": null
           },
           {
@@ -238,6 +242,10 @@
           {
             "label": "Six dots",
             "value": "six-dots"
+          },
+          {
+            "label": "Eight dots (previous)",
+            "value": "eight-dots"
           }
         ]
       }
@@ -281,16 +289,20 @@
       "verdict": "PASS"
     },
     {
-      "label": "look=\"four-dots\" and <html data-aha-loader-look=\"four-dots\"> opt in; with neither the default output is unchanged",
+      "label": "look=\"four-dots\" and <html data-aha-loader-look=\"four-dots\"> pin it; with neither the default is sized-dots",
       "verdict": "PASS"
     },
     {
-      "label": "look=\"six-dots\" and <html data-aha-loader-look=\"six-dots\"> opt in the same way; four-dots and the default are unchanged",
+      "label": "look=\"six-dots\" and <html data-aha-loader-look=\"six-dots\"> pin it the same way; look=\"eight-dots\" brings back the previous eight-dot ring",
+      "verdict": "PASS"
+    },
+    {
+      "label": "the default look, sized-dots, plays four-dots at a logo of 48px or less and six-dots above, re-picks on crossing 48px, and shows six-dots with no layout; the pinned looks are unchanged",
       "verdict": "PASS"
     }
   ],
   "conformance": {
-    "$about": "Measured by qa.mjs against the RENDERED UI (getComputedStyle via headless CDP). Leaf = ONE shared element, single render. Probes the default (layers) splash: white ground, the drawing box at 1.5 × the default 112px logo size, four petals and eight dots, and the two petal fills resolving to the brand tokens. Per-frame transforms are NOT measured — size, colour and counts are stable across the loop.",
+    "$about": "Measured by qa.mjs against the RENDERED UI (getComputedStyle via headless CDP). Leaf = ONE shared element, single render. Probes the default (layers) splash: white ground, the drawing box at 1.5 × the default 112px logo size, four petals and six dots (the default sized-dots look at 112px), and the two petal fills resolving to the brand tokens. Per-frame transforms are NOT measured — size, colour and counts are stable across the loop.",
     "ready": "!!(document.querySelector('aha-loader[data-probe]') && document.querySelector('aha-loader[data-probe]').shadowRoot && document.querySelector('aha-loader[data-probe]').shadowRoot.querySelector('.splash'))",
     "singleUI": true,
     "measure": "(function(){var el=document.querySelector('aha-loader[data-probe]');var host=el?getComputedStyle(el):null;var r=el&&el.shadowRoot;var svg=r&&r.querySelector('.splash');var cs=svg?getComputedStyle(svg):null;var p=r?r.querySelectorAll('.petal'):[];return{hostBg:host?host.backgroundColor:null,splashW:cs?cs.width:null,splashH:cs?cs.height:null,petals:p.length,dots:r?r.querySelectorAll('.dot').length:0,pinkFill:p[0]?getComputedStyle(p[0]).fill:null,purpleFill:p[1]?getComputedStyle(p[1]).fill:null};})()",
@@ -299,7 +311,7 @@
       "splashW": "168px",
       "splashH": "168px",
       "petals": 4,
-      "dots": 8,
+      "dots": 6,
       "pinkFill": "rgb(231, 14, 104)",
       "purpleFill": "rgb(106, 30, 187)"
     }

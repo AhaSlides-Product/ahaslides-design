@@ -31,9 +31,11 @@
   <aha-loader engine="svg" label="Loading"></aha-loader>
 </div>
 
-<!-- Opt-in look: four bigger dots turning at a steady speed, a 4s loop (cycleMs 4000).
-     To switch every loader on the page at once, set <html data-aha-loader-look="four-dots"> before the
-     loaders connect; look="six-dots" is a finer ring of six dots; a look attribute on one loader wins over it (look="eight-dots" is the default). -->
+<!-- The default look, sized-dots, plays four dots at a logo of 48px or less and six dots above (re-picked
+     when the size crosses 48px), a 4s loop (cycleMs 4000). Pin one ring with look="four-dots" or
+     look="six-dots", or put it on every loader at once with <html data-aha-loader-look="four-dots"> before the
+     loaders connect; look="eight-dots" brings back the previous ring of eight small dots (cycleMs 3652).
+     A look attribute on one loader wins over the page setting. -->
 <div style="width:100%; height:240px">
   <aha-loader look="four-dots" label="Loading"></aha-loader>
 </div>
