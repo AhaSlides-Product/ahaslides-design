@@ -252,8 +252,6 @@ test('look="four-dots" asks for four big dots on a 4000ms loop; <html data-aha-l
   reduced = false; frames.clear();
   document.documentElement.dataset = {};
   const plain = mount().shadowRoot.innerHTML;
-  const eight = mount({ look: 'eight-dots' }).shadowRoot.innerHTML;
-  assert.notEqual(eight, plain);
   assert.equal(mount({ look: 'unknown' }).shadowRoot.innerHTML, plain);
   for (const key of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
     assert.equal(mount({ look: key }).shadowRoot.innerHTML, plain);
@@ -276,7 +274,6 @@ test('look="four-dots" asks for four big dots on a 4000ms loop; <html data-aha-l
   assert.equal(mount().cycleMs, AhaLoader.CYCLE_MS);
   document.documentElement.dataset = { ahaLoaderLook: 'four-dots' };
   assert.equal(mount().shadowRoot.innerHTML, html);
-  assert.equal(mount({ look: 'eight-dots' }).shadowRoot.innerHTML, eight);
   document.documentElement.dataset = {};
   reduced = true;
   const still = mount({ look: 'four-dots', engine: 'svg' });
@@ -285,20 +282,17 @@ test('look="four-dots" asks for four big dots on a 4000ms loop; <html data-aha-l
   reduced = false;
 });
 
-test('look="six-dots" asks for six smaller dots on a 4000ms loop; four-dots and eight-dots frames are unchanged', async () => {
+test('look="six-dots" asks for six smaller dots on a 4000ms loop; the four-dots frame is unchanged', async () => {
   reduced = false; frames.clear();
   document.documentElement.dataset = {};
   const four = mount({ look: 'four-dots' }).shadowRoot.innerHTML;
-  const eight = mount({ look: 'eight-dots' }).shadowRoot.innerHTML;
   const el = mount({ look: 'six-dots' });
   const html = el.shadowRoot.innerHTML;
   assert.equal((html.match(/class="layer layer-dot layer-dot-\d/g) || []).length, 6);
   assert.notEqual(html, four);
-  assert.notEqual(html, eight);
   assert.match(html, /animation-duration:4000ms/);
   assert.equal(el.cycleMs, 4000);
   assert.equal(mount({ look: 'four-dots' }).shadowRoot.innerHTML, four);
-  assert.equal(mount({ look: 'eight-dots' }).shadowRoot.innerHTML, eight);
   document.documentElement.dataset = { ahaLoaderLook: 'six-dots' };
   assert.equal(mount().shadowRoot.innerHTML, html);
   assert.equal(mount({ look: 'four-dots' }).shadowRoot.innerHTML, four);
@@ -382,24 +376,23 @@ test('look="sized-dots" re-picks when the logo size crosses 48px, and stops watc
   }
 });
 
-test('with no look the default is sized-dots; look="eight-dots" is the explicit way back, on both engines', () => {
+test('with no look the default is sized-dots; the removed look="eight-dots" shows it like any unknown value', () => {
   reduced = false; frames.clear();
   document.documentElement.dataset = {};
   const four = mount({ look: 'four-dots' }).shadowRoot.innerHTML;
   const six = mount({ look: 'six-dots' }).shadowRoot.innerHTML;
-  const eight = mount({ look: 'eight-dots' }).shadowRoot.innerHTML;
   assert.equal(mount().shadowRoot.innerHTML, six);
-  assert.notEqual(eight, six);
+  assert.equal(mount({ look: 'eight-dots' }).shadowRoot.innerHTML, six);
   assert.equal(sized({ value: 32 }, {}).shadowRoot.innerHTML, four);
   assert.equal(sized({ value: 112 }, {}).shadowRoot.innerHTML, six);
   assert.equal(sized({ value: 32 }, { look: 'nope' }).shadowRoot.innerHTML, four);
-  assert.equal(sized({ value: 32 }, { look: 'eight-dots' }).shadowRoot.innerHTML, eight);
+  assert.equal(sized({ value: 32 }, { look: 'eight-dots' }).shadowRoot.innerHTML, four);
   document.documentElement.dataset = { ahaLoaderLook: 'eight-dots' };
-  assert.equal(sized({ value: 32 }, {}).shadowRoot.innerHTML, eight);
+  assert.equal(sized({ value: 32 }, {}).shadowRoot.innerHTML, four);
   document.documentElement.dataset = {};
-  assert.equal(mount({ look: 'eight-dots' }).cycleMs, 3652);
+  assert.equal(mount({ look: 'eight-dots' }).cycleMs, 4000);
   assert.equal(mount().cycleMs, AhaLoader.CYCLE_MS);
   reduced = true;
-  assert.match(mount({ look: 'eight-dots', engine: 'svg' }).shadowRoot.innerHTML, /(<circle class="dot \w+"[^>]*\/>){8}<\/g>/);
+  assert.match(mount({ look: 'eight-dots', engine: 'svg' }).shadowRoot.innerHTML, /(<circle class="dot \w+"[^>]*\/>){6}<\/g>/);
   reduced = false;
 });
