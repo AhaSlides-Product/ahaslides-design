@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1198.0 — 2026-12-11
+### Changed
+- Voice rules, brand director calls from the BRGO-43 retro: 10.6 governs spelling, not word choice ("co-worker" is fine when spelled the British way). New 10.11: greet people as "Hi {first name}", "Hi there" with no name, never an invented group name. New 9.11: community replies may be looser, as long as nothing is completely outrageous. 10.10: a newsletter may carry one clear call to action per section. Colour rule 2.11: a requester who insists may use the partner logo in full colour as an exception, raised with the brand director first. (#PRNUM)
+
 ## 0.1197.0 — 2026-12-11
 ### Changed
 - Voice rules: the discount wording (say what it is off, "up to" only across several discounts, compare like with like) is now a suggestion anyone may overrule without sign-off (13.28, out of 13.27; 16.5 says so). New rule 13.29: an AI-made presenter is labelled on YouTube, in the description and with the "altered or synthetic content" setting. (#840)

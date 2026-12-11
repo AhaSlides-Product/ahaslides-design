@@ -704,6 +704,11 @@
       {
        "id": "9.10",
        "text": "Raise the bar with thoughtful words, not loud ones."
+      },
+      {
+       "id": "9.11",
+       "text": "Community replies (the AhaSlides Community board and similar forums) may be looser than other copy: a casual tone and a casual sign-off are fine, as long as nothing is completely outrageous. Every other rule, spelling and the retired wording included, still applies.",
+       "origin": "Brand director call, 11 December 2026 (BRGO-43 retro)"
       }
      ]
     },
@@ -814,8 +819,8 @@
      "rules": [
       {
        "id": "10.6",
-       "text": "Write British English everywhere, the blog included: colour, organise, centre, behaviour, licence (the noun), programme. Keep an American spelling only where it is a code identifier, an API field or a third-party product name, or in a search keyword field or hashtag (rule 14.3).",
-       "origin": "Decided on 23 October 2026, not in brand guidelines v2.2. Keyword and hashtag exception: Brand director decision, 29 October 2026 (BRGO-20 retro)"
+       "text": "Write British English spelling everywhere, the blog included: colour, organise, centre, behaviour, licence (the noun), programme. This rule governs spelling, not word choice: an everyday word that leans American, such as \"co-worker\", is fine when it is spelled the British way. Keep an American spelling only where it is a code identifier, an API field or a third-party product name, or in a search keyword field or hashtag (rule 14.3).",
+       "origin": "Decided on 23 October 2026, not in brand guidelines v2.2. Keyword and hashtag exception: Brand director decision, 29 October 2026 (BRGO-20 retro). Spelling, not word choice: Brand director call, 11 December 2026 (BRGO-43 retro)"
       },
       {
        "id": "10.7",
@@ -831,6 +836,11 @@
        "id": "10.9",
        "text": "Spell the name AhaSlides: one word, capital A and capital S.",
        "origin": "Existing house rule (guidelines/page-title-favicon.json)"
+      },
+      {
+       "id": "10.11",
+       "text": "Greet a person by name: \"Hi {first name}\". When no name is known, write \"Hi there\". Never invent a group name for our users, such as \"Hi AhaSlider,\".",
+       "origin": "Brand director call, 11 December 2026 (BRGO-43 retro)"
       }
      ]
     },
@@ -844,8 +854,8 @@
      "rules": [
       {
        "id": "10.10",
-       "text": "Every piece of external communication carries one clear, specific call to action: say what to try, why it is worth trying and where to find it. Never a hard sell: no pressure, no hype, no stacked asks, and no hesitant wording such as \"if you fancy trying it\".",
-       "origin": "Decided on 23 October 2026, not in brand guidelines v2.2",
+       "text": "Every piece of external communication carries one clear, specific call to action: say what to try, why it is worth trying and where to find it. Never a hard sell: no pressure, no hype, no stacked asks, and no hesitant wording such as \"if you fancy trying it\". A newsletter may carry one clear call to action per section; every other piece keeps one.",
+       "origin": "Decided on 23 October 2026, not in brand guidelines v2.2. Newsletter exception: Brand director call, 11 December 2026 (BRGO-43 retro)",
        "kinds": [
         "external"
        ],
@@ -1362,6 +1372,11 @@
   }
  ],
  "changes": [
+  {
+   "version": "v12",
+   "date": "11 Dec",
+   "text": "Brand director calls of 11 December (BRGO-43 retro). Rule 10.6 governs spelling, not word choice: an American-leaning word such as \"co-worker\" is fine when spelled the British way. New 10.11: greet a person as \"Hi {first name}\", \"Hi there\" with no name, never an invented group name such as \"Hi AhaSlider,\". New 9.11: community replies may be looser, with casual sign-offs, as long as nothing is completely outrageous. Rule 10.10: a newsletter may carry one clear call to action per section."
+  },
   {
    "version": "v11",
    "date": "11 Dec",
