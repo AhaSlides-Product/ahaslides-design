@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1198.2 — 2026-12-11
+### Changed
+- CDN `latest/` files add `stale-while-revalidate=86400`: CloudFront serves them with an `Age` past the 10-minute browser lifetime, so browsers re-fetched every module on each load; now they use the cached copy and refresh it in the background (#843)
+
 ## 0.1198.1 — 2026-12-11
 ### Fixed
 - `<aha-checkbox>` no longer holds a hidden native `<input>` inside its `role="checkbox"` host, so axe no longer reports `nested-interactive` (WCAG 4.1.2) and a screen reader meets one control. Clicking the label and Space still toggle; `change` fires as before. (#842)
