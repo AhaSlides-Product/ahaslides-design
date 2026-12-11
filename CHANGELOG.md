@@ -25,11 +25,19 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1194.0 — 2026-12-10
+## 0.1197.0 — 2026-12-11
 
 ### Added
 
 - `aha-uploader` `size="lg"`: a larger text-mode drop zone for zones that fill a modal body or large panel (image and audio upload modals). 48px icon, 18px prompt, 16px description, 16px gap and 48/24 padding, all from DS type and spacing tokens; the neutral icon colour and the 4px description gap are kept. The default zone is unchanged (DESY-570, #776).
+
+## 0.1196.0 — 2026-12-10
+### Fixed
+- Nine slide-type icons (`slidetype-spinner-wheel`, `-qa`, `-poll`, `-youtube`, `-qr`, `-image`, `-list`, `-document`, `-ranking`) are redrawn on whole-pixel coordinates (24 grid, 2px stroke, same shapes), so they render as crisp as the rest at 24px instead of grey and soft. (#839)
+
+## 0.1195.0 — 2026-12-10
+### Removed
+- `<aha-loader look="eight-dots">` and its 3652ms loop are gone, together with the eight-dot code path. `look="eight-dots"` and `<html data-aha-loader-look="eight-dots">` now show the default sized-dots like any unknown value; every element's `cycleMs` and `AhaLoader.CYCLE_MS` are 4000. The only known consumer, stpancras-presenter-app PR #7845, is updated in the same task (DESY-614, #838).
 
 ## 0.1193.0 — 2026-12-09
 ### Added
