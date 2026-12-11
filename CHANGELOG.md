@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1198.0 — 2026-12-11
 ### Changed
-- Voice rules, brand director calls from the BRGO-43 retro: 10.6 governs spelling, not word choice ("co-worker" is fine when spelled the British way). New 10.11: greet people as "Hi {first name}", "Hi there" with no name, never an invented group name. New 9.11: community replies may be looser, as long as nothing is completely outrageous. 10.10: a newsletter may carry one clear call to action per section. Colour rule 2.11: a requester who insists may use the partner logo in full colour as an exception, raised with the brand director first. (#PRNUM)
+- Voice rules, brand director calls from the BRGO-43 retro: 10.6 governs spelling, not word choice ("co-worker" is fine when spelled the British way). New 10.11: greet people as "Hi {first name}", "Hi there" with no name, never an invented group name. New 9.11: community replies may be looser, as long as nothing is completely outrageous. 10.10: a newsletter may carry one clear call to action per section. Colour rule 2.11: a requester who insists may use the partner logo in full colour as an exception, raised with the brand director first. (#841)
 
 ## 0.1197.0 — 2026-12-11
 ### Changed
