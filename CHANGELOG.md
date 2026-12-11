@@ -28,7 +28,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 ## 0.1198.1 — 2026-12-11
 ### Fixed
 - `<aha-checkbox>` no longer holds a hidden native `<input>` inside its `role="checkbox"` host, so axe no longer reports `nested-interactive` (WCAG 4.1.2) and a screen reader meets one control. Clicking the label and Space still toggle; `change` fires as before. (#842)
-- `<aha-popover>` sets `aria-haspopup` and `aria-expanded` on the focusable control in its trigger slot (a slotted `<button>`, the control inside an `<aha-tooltip>`, or the inner button of an `<aha-button>`) instead of the role-less `span.trigger`, which axe reported as `aria-allowed-attr`. The state is kept when an `<aha-button>` re-forwards its own host attributes. (#842)
+- `<aha-popover>` sets `aria-haspopup` and `aria-expanded` on the focusable control in its trigger slot (a slotted `<button>`, the control inside an `<aha-tooltip>`, or the inner button of an `<aha-button>`) instead of the role-less `span.trigger`, which axe reported as `aria-allowed-attr`. The state is kept when an `<aha-button>` re-forwards its own host attributes or swaps its inner element, and `<aha-modal>` still takes Escape while a hover or focus popover's trigger is expanded. (#842)
 
 ## 0.1198.0 — 2026-12-11
 ### Changed

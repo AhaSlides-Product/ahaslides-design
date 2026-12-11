@@ -14,6 +14,7 @@ const page = `<!doctype html><body>
 <aha-checkbox id="off" disabled>Disabled</aha-checkbox>
 <aha-popover id="plain" title="Share"><button id="plain-btn" slot="trigger">Share</button><p>Body</p></aha-popover>
 <aha-popover id="wrapped" title="Share"><aha-tooltip slot="trigger" text="Share"><aha-button id="wrapped-btn" icon-only aria-label="Share">S</aha-button></aha-tooltip><p>Body</p></aha-popover>
+<aha-popover id="linked" title="Help"><aha-button id="linked-btn" slot="trigger" href="/help">Help</aha-button><p>Body</p></aha-popover>
 <script type="module">
 import '${lib('aha-checkbox')}'; import '${lib('aha-popover')}'; import '${lib('aha-tooltip')}'; import '${lib('aha-button')}';
 window.ready = true;
@@ -48,6 +49,11 @@ test('checkbox has no focusable node inside its role=checkbox host and still tog
     $('wrapped-btn').setAttribute('aria-current', 'true');
     await frame();
     out.keptAfterForward = inner.getAttribute('aria-expanded');
+    const linked = $('linked-btn');
+    linked.setAttribute('disabled', ''); await frame();
+    linked.removeAttribute('disabled'); await frame();
+    const anchor = linked.shadowRoot.querySelector('a, button');
+    out.afterReplace = { haspopup: anchor.getAttribute('aria-haspopup'), expanded: anchor.getAttribute('aria-expanded') };
     return out;
   })()`, { readyExpr: '!!window.ready && !!customElements.get("aha-popover") && !!customElements.get("aha-button")' });
 
@@ -59,4 +65,5 @@ test('checkbox has no focusable node inside its role=checkbox host and still tog
   assert.deepEqual(result.wrapped, { haspopup: 'dialog', expanded: 'false', host: false, wrapper: false });
   assert.deepEqual(result.wrappedOpen, { open: true, expanded: 'true' });
   assert.equal(result.keptAfterForward, 'true');
+  assert.deepEqual(result.afterReplace, { haspopup: 'dialog', expanded: 'false' });
 });
