@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1197.0 — 2026-12-11
 ### Changed
-- Voice rules: the discount wording (say what it is off, "up to" only across several discounts, compare like with like) is now a suggestion anyone may overrule without sign-off (13.28, out of 13.27; 16.5 says so). New rule 13.29: an AI-made presenter is labelled on YouTube, in the description and with the "altered or synthetic content" setting. (#PRNUM)
+- Voice rules: the discount wording (say what it is off, "up to" only across several discounts, compare like with like) is now a suggestion anyone may overrule without sign-off (13.28, out of 13.27; 16.5 says so). New rule 13.29: an AI-made presenter is labelled on YouTube, in the description and with the "altered or synthetic content" setting. (#840)
 
 ## 0.1196.0 — 2026-12-10
 ### Fixed
