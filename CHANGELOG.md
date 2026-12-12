@@ -25,11 +25,28 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1197.0 — 2026-12-11
+## 0.1198.4 — 2026-12-11
 
 ### Added
 
-- `aha-uploader` `size="lg"`: a larger text-mode drop zone for zones that fill a modal body or large panel (image and audio upload modals). 48px icon, 18px prompt, 16px description, 16px gap and 48/24 padding, all from DS type and spacing tokens; the neutral icon colour and the 4px description gap are kept. The default zone is unchanged (DESY-570, #776).
+- `aha-uploader` `size="lg"`: a larger text-mode drop zone for zones that fill a modal body or large panel (image and audio upload modals). 48px icon, 18px prompt, 16px description, 16px gap and 48/24 padding, all from DS type and spacing tokens; the neutral icon colour and the 4px description gap are kept. The default zone is unchanged (DESY-570, #776). (#776)
+
+## 0.1198.2 — 2026-12-11
+### Changed
+- CDN `latest/` files add `stale-while-revalidate=86400`: CloudFront serves them with an `Age` past the 10-minute browser lifetime, so browsers re-fetched every module on each load; now they use the cached copy and refresh it in the background (#843)
+
+## 0.1198.1 — 2026-12-11
+### Fixed
+- `<aha-checkbox>` no longer holds a hidden native `<input>` inside its `role="checkbox"` host, so axe no longer reports `nested-interactive` (WCAG 4.1.2) and a screen reader meets one control. Clicking the label and Space still toggle; `change` fires as before. (#842)
+- `<aha-popover>` sets `aria-haspopup` and `aria-expanded` on the focusable control in its trigger slot (a slotted `<button>`, the control inside an `<aha-tooltip>`, or the inner button of an `<aha-button>`) instead of the role-less `span.trigger`, which axe reported as `aria-allowed-attr`. The state is kept when an `<aha-button>` re-forwards its own host attributes or swaps its inner element, and `<aha-modal>` still takes Escape while a hover or focus popover's trigger is expanded. (#842)
+
+## 0.1198.0 — 2026-12-11
+### Changed
+- Voice rules, brand director calls from the BRGO-43 retro: 10.6 governs spelling, not word choice ("co-worker" is fine when spelled the British way). New 10.11: greet people as "Hi {first name}", "Hi there" with no name, never an invented group name. New 9.11: community replies may be looser, as long as nothing is completely outrageous. 10.10: a newsletter may carry one clear call to action per section. Colour rule 2.11: a requester who insists may use the partner logo in full colour as an exception, raised with the brand director first. (#841)
+
+## 0.1197.0 — 2026-12-11
+### Changed
+- Voice rules: the discount wording (say what it is off, "up to" only across several discounts, compare like with like) is now a suggestion anyone may overrule without sign-off (13.28, out of 13.27; 16.5 says so). New rule 13.29: an AI-made presenter is labelled on YouTube, in the description and with the "altered or synthetic content" setting. (#840)
 
 ## 0.1196.0 — 2026-12-10
 ### Fixed
