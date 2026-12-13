@@ -1,0 +1,258 @@
+{
+  "name": "Pause hint",
+  "slug": "pause-hint",
+  "group": "Audience",
+  "environment": [
+    "audience"
+  ],
+  "tier": "leaf-lit",
+  "badge": "shared web component",
+  "element": "aha-pause-hint",
+  "summary": "The one line a self-paced view shows between the question image and the answer options while the result moves on by itself: \"Click and hold to pause (2s)\", or \"Tap and hold\" on touch, then \"Paused. Release to continue\" while held, in 40 languages. It owns the countdown, the pause and, opt-in, the press-and-hold and Space-hold gesture, and tells the page through aha-pause, aha-resume and aha-timeout.",
+  "highlights": [
+    "Press and hold to pause, let go to continue; Space works the same",
+    "Ships its three texts in 40 languages, picked by locale or lang",
+    "Click or Tap wording from the last pointer, live seconds, paused state",
+    "Row reserved from the question on, with equal gaps above and below"
+  ],
+  "lead": "ONE custom element — <aha-pause-hint> — for a self-paced view (the audience phone and the mode C self-paced desktop view) whose result moves on by itself. Mount it between the question image and the answer options from the question phase on; call start() when the answer is revealed and move on at aha-timeout. With hold-anywhere, pressing and holding anywhere that is not a control pauses, and letting go continues; holding Space does the same. Its three texts ship in 40 languages (the AhaSlides app locales plus English), picked by the locale attribute or the nearest lang, so the page passes nothing. It is in lib/audience.js, which the self-paced view already loads. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font.",
+  "codeNote": "Same element, same shadow-DOM CSS → identical render. React (< 19) calls the methods and binds the events through a ref; Vue binds the custom element natively.",
+  "tokensUsed": [
+    "text-default",
+    "size-l",
+    "weight-regular",
+    "space-16"
+  ],
+  "spec": [
+    {
+      "label": "Text",
+      "value": "16px / 24px, weight 400, centred, deck ink, tabular figures: the <aha-instruction-line> treatment. On a mode C self-paced view from 480px the page steps it like its instruction line through ::part(text) (font-size), never above the 32px body cap (C5)"
+    },
+    {
+      "label": "Box",
+      "value": "none: no pill, card, border, shadow, tint or icon (a boxed hint fails audience C13)"
+    },
+    {
+      "label": "Wording",
+      "value": "\"click\" after a mouse press, \"tap\" after touch or pen; before any press, (hover: hover) and (pointer: fine) picks click, else tap; mode=\"click|tap\" forces one"
+    },
+    {
+      "label": "Countdown",
+      "value": "running shows the label with {n} = whole seconds left (never below 1, Intl.NumberFormat for the nearest lang), updated when the shown second changes; paused shows the paused label with no time limit; resume continues with the time left; aha-timeout fires once"
+    },
+    {
+      "label": "Languages",
+      "value": "PAUSE_HINT_STRINGS carries paHoldClick, paHoldTap and paHeld for en plus the 39 AhaSlides app locales (ar az bg br bs cs da de el es et fi fr hr hu id is it ja kr lt lv mk nl no pl pt ro ru se si sk sq sr-cyrl sr-latn tr uk vi zh). The locale attribute, else the nearest lang, picks: an exact code, then its first two subtags, then its language; BCP 47 aliases ko, sv, sl, pt-BR, nb, nn and sr map to kr, se, si, br, no and sr-latn; anything else falls back to English. {n} is formatted with Intl.NumberFormat for the same locale"
+    },
+    {
+      "label": "Reserved row",
+      "value": "the three labels share one grid cell and only the current one is visible, so the row is as tall as the tallest from mount (idle included: all hidden, height kept) and nothing below moves when it shows, pauses or switches wording"
+    },
+    {
+      "label": "Gap",
+      "value": "equal padding above and below the line, --aha-pause-hint-gap (default var(--aha-space-16), 16px), so the gap to the question image equals the gap to the options; set it to another --aha-space-* token, never a bare length"
+    },
+    {
+      "label": "Gesture (hold-anywhere)",
+      "value": "a primary press (pointerdown) that starts off a control pauses a running countdown. Any of these resumes it with the time left: release (pointerup), a touch that turns into a scroll (pointercancel), the window losing focus (blur), the mouse leaving the document (mouseleave) and the page being hidden (visibilitychange). There is no click toggle, and a release never undoes the page's own pause(). Pointer listeners are passive and never call preventDefault, so touch scrolling always works; only while a touch hold is on, a contextmenu listener prevents the long-press callout. Holding Space when focus is not on a control or a [tabindex] element pauses and keyup resumes (key repeat ignored; Space with a modifier, while composing or already handled is left alone; Space keydown is prevented, also after blur or a hidden page ends the hold, so the page does not scroll). A disconnect or removing hold-anywhere ends a hold the same way. Controls are button, a[href], input, textarea, select, summary, label, the button/link/radio/checkbox/switch/option/tab/menuitem/slider roles, contenteditable, aha-button and [data-pause-ignore], across open shadow roots"
+    },
+    {
+      "label": "Screen readers",
+      "value": "the visible line is aria-hidden; a visually hidden role=status (polite) line says each state once (started, paused, continued, wording switched), never every second"
+    }
+  ],
+  "props": [
+    {
+      "name": "seconds",
+      "type": "number",
+      "default": "2",
+      "desc": "How long the result shows before aha-timeout, in seconds (fractions allowed); read at start()"
+    },
+    {
+      "name": "hold-anywhere",
+      "type": "boolean",
+      "default": "off",
+      "desc": "Opt in to the gesture: press and hold anywhere that is not a control, or hold Space when focus is not on a control, to pause a running countdown; letting go resumes it. Off = the page calls pause() / resume() itself"
+    },
+    {
+      "name": "mode",
+      "type": "\"auto\" | \"click\" | \"tap\"",
+      "default": "auto",
+      "desc": "Which wording: auto follows the last pointer (mouse = click, touch and pen = tap), before any press the (hover: hover) and (pointer: fine) media query"
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "default": "nearest lang",
+      "desc": "Which built-in language: a BCP 47 tag or an AhaSlides locale code (kr, se, si, br, sr-cyrl…). Unset = the nearest lang attribute, else the document's"
+    },
+    {
+      "name": "autostart",
+      "type": "boolean",
+      "default": "off",
+      "desc": "Start the countdown when the element is first connected, for a page that mounts the hint at the reveal (its row is then not reserved during the question)"
+    },
+    {
+      "name": "click-label",
+      "type": "string",
+      "default": "Click and hold to pause ({n}s)",
+      "desc": "Overrides the running, mouse text; {n} is the seconds left. Unset = PAUSE_HINT_STRINGS paHoldClick for the locale"
+    },
+    {
+      "name": "paused-label",
+      "type": "string",
+      "default": "Paused. Release to continue",
+      "desc": "Overrides the paused (held) text, any input. Unset = PAUSE_HINT_STRINGS paHeld for the locale"
+    },
+    {
+      "name": "tap-label",
+      "type": "string",
+      "default": "Tap and hold to pause ({n}s)",
+      "desc": "Overrides the running, touch or pen text; {n} is the seconds left. Unset = PAUSE_HINT_STRINGS paHoldTap for the locale"
+    },
+    {
+      "name": "state",
+      "type": "\"idle\" | \"running\" | \"paused\"",
+      "default": "idle",
+      "desc": "Reflected by the element (read it, do not set it): idle shows nothing but keeps the row"
+    },
+    {
+      "name": "start({ seconds?, endsAt? }) (method)",
+      "type": "function",
+      "default": "—",
+      "desc": "Starts or restarts the countdown from seconds, or continues to a stored endsAt (epoch ms) that is still ahead, so a reload does not restart the clock"
+    },
+    {
+      "name": "pause() / resume() / reset() (methods)",
+      "type": "function",
+      "default": "—",
+      "desc": "pause holds a running countdown with no limit until resume, even across a hold; resume continues with the time left (while a hold is on, its release does); reset goes back to idle without an event. start and reset also drop a hold"
+    },
+    {
+      "name": "remaining / endsAt / wording / locale (properties)",
+      "type": "number / number | null / string / string",
+      "default": "—",
+      "desc": "Milliseconds left; the running end instant to store (null when not running); the wording in use, click or tap (read-only); the locale in use (setting it sets or removes the locale attribute)"
+    },
+    {
+      "name": "aha-pause / aha-resume / aha-timeout (events)",
+      "type": "CustomEvent",
+      "default": "—",
+      "desc": "Bubble and compose; detail { remaining, endsAt }. aha-timeout fires once per start, and the element is idle again: the page moves on there"
+    },
+    {
+      "name": "ink",
+      "type": "colour",
+      "default": "inherited",
+      "desc": "The deck ink (xprops.slide.textColour) for this element only; normally inherited from applyDeck()"
+    },
+    {
+      "name": "accent",
+      "type": "colour",
+      "default": "inherited",
+      "desc": "The deck accent (presentationColorPalette[0]) for this element only; normally inherited from applyDeck()"
+    },
+    {
+      "name": "--aha-pause-hint-gap",
+      "type": "CSS custom property",
+      "default": "var(--aha-space-16)",
+      "desc": "The equal gap above and below the line (padding on the host); set it to an --aha-space-* token"
+    },
+    {
+      "name": "PAUSE_HINT_STRINGS / pauseHintStrings(locale) (exports)",
+      "type": "object / function",
+      "default": "—",
+      "desc": "The built-in texts by locale code, and the lookup the element uses (returns { paHoldClick, paHoldTap, paHeld }, English when nothing matches)"
+    }
+  ],
+  "opinion": {
+    "whenToUse": [
+      {
+        "what": "Pause hint",
+        "when": "a self-paced view whose result moves on by itself after a few seconds: the person can stop it to read the result"
+      },
+      {
+        "what": "Instruction line",
+        "when": "a hint about how to answer, with no countdown"
+      },
+      {
+        "what": "Nothing",
+        "when": "the result waits for a Next button: there is nothing to pause"
+      }
+    ],
+    "note": "The three texts ship in the DS, in 40 languages, with the page's own keys: paHoldClick (\"Click and hold to pause ({n}s)\"), paHoldTap (\"Tap and hold to pause ({n}s)\") and paHeld (\"Paused. Release to continue\"). Set lang on the page or locale on the element; click-label, tap-label and paused-label override one text. Mount it from the question phase on, so its row is reserved before the result shows; the gap above and below it is --aha-pause-hint-gap, so do not add a column gap on top. With hold-anywhere the page should also set user-select: none and -webkit-touch-callout: none on its root while the hint runs, so a long press does not select text or open the callout; the element never prevents a touch, so a scroll still works and cancels the hold. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
+  },
+  "surfaces": [
+    "audience"
+  ],
+  "reuse": {
+    "entry": "./aha-pause-hint",
+    "registers": "aha-pause-hint",
+    "exportsNamed": [
+      "AhaPauseHint",
+      "defineAhaPauseHint",
+      "isOnControl",
+      "pauseHintStrings",
+      "PAUSE_HINT_CONTROLS",
+      "PAUSE_HINT_STRINGS"
+    ]
+  },
+  "snippets": [
+    {
+      "key": "html",
+      "label": "HTML",
+      "file": "pause-hint.html.txt",
+      "runnable": "paste-and-run",
+      "note": "The native form — a version-pinned CDN import and plain HTML, for a build-less slide page."
+    },
+    {
+      "key": "react",
+      "label": "React",
+      "file": "pause-hint.react.txt"
+    },
+    {
+      "key": "vue",
+      "label": "Vue 3",
+      "file": "pause-hint.vue.txt"
+    }
+  ],
+  "preview": "pause-hint.preview.html",
+  "conformance": {
+    "$about": "Measured by qa.mjs against the RENDERED UI (getComputedStyle via headless CDP), on the running light-deck example with no deck applied (DS defaults).",
+    "ready": "!!(function(){var el=document.querySelector('aha-pause-hint[data-probe]');var r=el&&el.shadowRoot;return r&&r.querySelector('.line > span.on')})()",
+    "singleUI": true,
+    "measure": "(function(){var el=document.querySelector('aha-pause-hint[data-probe]');var r=el&&el.shadowRoot;function cs(n){return n?getComputedStyle(n):{}}var p=cs(r&&r.querySelector('.line'));var h=cs(el);return{size:p.fontSize,weight:p.fontWeight,ink:p.color,align:p.textAlign,lineHeight:p.lineHeight,border:p.borderTopWidth,gapTop:h.paddingTop,gapBottom:h.paddingBottom};})()",
+    "expect": {
+      "size": "16px",
+      "weight": "400",
+      "ink": "rgb(26, 26, 26)",
+      "align": "center",
+      "lineHeight": "24px",
+      "border": "0px",
+      "gapTop": "16px",
+      "gapBottom": "16px"
+    }
+  },
+  "selfCheck": [
+    {
+      "label": "16px / 24px regular deck ink, centred, unboxed, the instruction-line treatment",
+      "verdict": "PASS"
+    },
+    {
+      "label": "click or tap wording from the last pointer, media-query fallback",
+      "verdict": "PASS"
+    },
+    {
+      "label": "row reserved while idle and across states, equal gap above and below; nothing below moves",
+      "verdict": "PASS"
+    },
+    {
+      "label": "hold off a control or hold Space pauses; release, cancel, blur, mouseleave and hidden resume with the time left; controls ignored; timeout fires once",
+      "verdict": "PASS"
+    },
+    {
+      "label": "40 languages built in, picked by locale or lang; a label attribute overrides",
+      "verdict": "PASS"
+    }
+  ]
+}

@@ -62,11 +62,6 @@
    "reason": "Near-identical because filetype-lesson reuses the system-file-text glyph (DESY-378); the system variant already differs from it by a small mark."
   },
   {
-   "first": "slidetype-youtube",
-   "second": "system-youtube-logo",
-   "reason": "Same YouTube mark in two families: slidetype-youtube is the 24px stroke slide-type glyph, system-youtube-logo is the Phosphor bold fill. Social-media rows use the Brand family, brand-youtube (colour rule 2.6a)."
-  },
-  {
    "first": "system-caret-circle-down",
    "second": "system-minus-circle",
    "reason": "Same circle frame by design, as in the Phosphor set both come from; the inner mark carries the meaning (a down caret opens a reveal, a minus marks not applicable), so the two are never used for the same thing."
@@ -90,11 +85,6 @@
    "first": "system-check-circle-filled",
    "second": "system-smiley-filled",
    "reason": "Same solid disc by design, as their outline twins share one circle; the knocked-out mark carries the meaning (a tick is success or a submitted form, a face is a selected smiley rating), so the two are never used for the same thing."
-  },
-  {
-   "first": "brand-youtube",
-   "second": "slidetype-youtube",
-   "reason": "The YouTube slide type draws the YouTube mark itself. The slide-type icon names a slide; brand-youtube names the service (a social link, an import source), so both stay."
   },
   {
    "first": "brand-facebook",

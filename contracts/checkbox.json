@@ -36,12 +36,12 @@
       { "what": "Switch", "when": "a single setting that takes effect immediately" }
     ],
     "note": "Labels are sentence case and state what the control does — 'Let participants join anonymously', not 'Join Anonymously'. Keep product nouns: Q&A, Word cloud.",
-    "dsv3": "COVERED — enumerated from the DS V3 Checkbox component-set taxonomy (Checkbox · Checkbox-Input · Form-Item/Checkbox · TableCellControl): the family carries the three ticks (unchecked · checked · indeterminate/mixed) × rest/hover/disabled. The measured reference (contract.json cells checkbox|rest, |rest|hover, |checked, |disabled) enumerates NO size axis — DS V3 Checkbox is single-size (16×16 r4), so no `size` prop is stubbed. Token layer: white surface, checked fill color-primary #E70E68 + white 12px tick, hover border border-hover #E70E68, disabled bg-container-disabled #F1F1F1 / border-disabled #EBEBEB. a11y: host role=checkbox with aria-checked true/false/mixed synced from observedAttributes; the native <input> is aria-hidden so AT announces once; Space on the focusable host toggles. Motion on the persistent .box (never rebuilt on toggle)."
+    "dsv3": "COVERED — enumerated from the DS V3 Checkbox component-set taxonomy (Checkbox · Checkbox-Input · Form-Item/Checkbox · TableCellControl): the family carries the three ticks (unchecked · checked · indeterminate/mixed) × rest/hover/disabled. The measured reference (contract.json cells checkbox|rest, |rest|hover, |checked, |disabled) enumerates NO size axis — DS V3 Checkbox is single-size (16×16 r4), so no `size` prop is stubbed. Token layer: white surface, checked fill color-primary #E70E68 + white 12px tick, hover border border-hover #E70E68, disabled bg-container-disabled #F1F1F1 / border-disabled #EBEBEB. a11y: host role=checkbox with aria-checked true/false/mixed synced from observedAttributes; the shadow root holds no native <input> or other focusable node, so the host is the only interactive control (axe nested-interactive); a click anywhere on the label or Space on the focusable host toggles. Motion on the persistent .box (never rebuilt on toggle)."
   },
   "a11y": {
     "role": "checkbox on the host; aria-checked reflects true / false / mixed (indeterminate)",
     "keyboard": "host is focusable (tabindex 0, -1 when disabled); Space toggles",
-    "note": "The visually-hidden native <input> is aria-hidden=true so screen readers announce the control once via the host role."
+    "note": "There is no native <input> in the shadow root: the host is the single focusable checkbox, so screen readers announce it once and axe finds no nested interactive control."
   },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./aha-checkbox", "registers": "aha-checkbox", "exportsNamed": ["AhaCheckbox", "defineAhaCheckbox"] },

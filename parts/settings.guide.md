@@ -102,7 +102,9 @@ Hierarchy comes from the gap size, on the `--aha-size*` scale — monotonic so w
 
 ## NumberedItem chip is never restyled
 
-The number chip on `NumberedItem` is stock: a muted-grey 22px pill. Never override it with `::part(chip)` or replace it with a custom badge. The settings number is a plain ordinal and never mirrors the canvas marker (for example a navy pin badge with a white ring). Configure the item only through `n`, `label`, `variant`, `deletable`, `candelete` and the default body slot.
+The number chip on `NumberedItem` is stock: a muted-grey 22px pill. Never override it with `::part(chip)` or replace it with a custom badge. The settings number is a plain ordinal and never mirrors the canvas marker (for example a navy pin badge with a white ring). Configure the item only through `n`, `label`, `variant`, `deletable`, `candelete`, `collapsible` and the default body slot.
+
+A list of QUESTIONS (a prompt plus answer choices) is always `QuestionList`, never `NumberedItem`. `NumberedItem` is for composite items such as a Card, a Round or a Team. Its collapse and delete match a Question list item: a caret at the start of a header that toggles as a whole, and a secondary icon delete on the top-right corner that needs a 14px gap around the list.
 
 ## Sub-settings
 
@@ -148,7 +150,7 @@ the library already defines.
 | **CardSelect** | *single-select icon+label card grid* | **mapped** → `card-select` |
 | **NumberWithUnit** | *digit input + hover stepper (clamped, maxDigits) + unit-in-full + optional error line* | **mapped** → `number-with-unit` |
 | **OptionRow** | *repeatable option row: drag handle, correct toggle, optional deck-palette colour dot, borderless textarea + counter, image, delete* | **mapped** → `option-row` |
-| **NumberedItem** | *numbered composite-item wrapper: chip + `<Label> N` header + hover delete + grey container* | **mapped** → `numbered-item` |
+| **NumberedItem** | *numbered composite-item wrapper: chip + `<Label> N` header + caret and corner delete as on a Question list item + grey container; never for a list of questions* | **mapped** → `numbered-item` |
 | **QuestionList** | *collapsible questions (prompt + OptionRow choices, header slots at every position, status line with warning/error border, delete revealed on hover or keyboard focus); composes Collapse, SettingRow, CountedInput, OptionRow, AddItemButton and FieldError* | **mapped** → `question-list` |
 | **ImageDropzone** | *full-width settings-only image field; emits intents, host runs the upload modals* | **mapped** → `image-dropzone` |
 | **ImageActionButton** | *per-option image control (empty/loading/thumbnail + Change/Edit/Delete)* | **mapped** → `image-action-button` |

@@ -37,6 +37,30 @@ export function resolveChrome() {
 const CHROME = resolveChrome();
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
+export const READY_TIMEOUT_MESSAGE = 'readyExpr never became true within timeout';
+
+/* The readiness budget starts after Chrome has launched and connected, so a slow boot on a loaded
+   runner cannot eat the time the page needs to mount. */
+export async function pollUntilReady(probe, budget, interval = 200) {
+  const start = Date.now();
+  while (Date.now() - start < budget) {
+    if (await probe()) return;
+    await sleep(interval);
+  }
+  throw new Error(READY_TIMEOUT_MESSAGE);
+}
+
+/* One fresh attempt, only when the first died on the readiness timeout; any other error, and a
+   second readiness timeout, still fail. */
+export async function retryOnReadyTimeout(attempt, label = '') {
+  try { return await attempt(); }
+  catch (e) {
+    if (!String(e && e.message).includes(READY_TIMEOUT_MESSAGE)) throw e;
+    console.log(`  retry: ${label || 'probe'} hit "${READY_TIMEOUT_MESSAGE}", retrying once with a fresh Chrome`);
+    return attempt();
+  }
+}
+
 function httpGet(port, path) {
   return new Promise((res, rej) => {
     const req = http.get({ host: '127.0.0.1', port, path }, r => {
@@ -146,13 +170,10 @@ export async function evaluateInPage(fileUrl, expression, { timeout = 30000, rea
     // so an exact colour expect passes or fails on render timing — flaky across machines and CI.
     try { await cmd('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }); } catch {}
     if (readyExpr) {
-      let ready = false;
-      while (Date.now() - t0 < timeout) {
+      await pollUntilReady(async () => {
         const r = await cmd('Runtime.evaluate', { expression: readyExpr, returnByValue: true });
-        if (r.result && r.result.result && r.result.result.value) { ready = true; break; }
-        await sleep(200);
-      }
-      if (!ready) throw new Error('readyExpr never became true within timeout');
+        return r.result && r.result.result && r.result.result.value;
+      }, timeout);
     }
     const r = await cmd('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
     conn.close();
@@ -198,13 +219,10 @@ export async function measureAtViewports(fileUrl, expression, { timeout = 45000,
     });
     await cmd('Runtime.enable');
     if (readyExpr) {
-      let ready = false;
-      while (Date.now() - t0 < timeout) {
+      await pollUntilReady(async () => {
         const r = await cmd('Runtime.evaluate', { expression: readyExpr, returnByValue: true });
-        if (r.result && r.result.result && r.result.result.value) { ready = true; break; }
-        await sleep(200);
-      }
-      if (!ready) throw new Error('readyExpr never became true within timeout');
+        return r.result && r.result.result && r.result.result.value;
+      }, timeout);
     }
     const out = {};
     for (const vp of viewports) {
@@ -258,13 +276,10 @@ export async function withPage(fileUrl, use, { timeout = 45000, readyExpr = null
     await command('Runtime.enable');
     try { await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }); } catch {}
     if (readyExpr) {
-      let ready = false;
-      while (Date.now() - t0 < timeout) {
+      await pollUntilReady(async () => {
         const r = await command('Runtime.evaluate', { expression: readyExpr, returnByValue: true });
-        if (r.result && r.result.value) { ready = true; break; }
-        await sleep(200);
-      }
-      if (!ready) throw new Error('readyExpr never became true within timeout');
+        return r.result && r.result.value;
+      }, timeout);
     }
     const result = await use(command);
     conn.close();

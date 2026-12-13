@@ -1,0 +1,18 @@
+<!-- Paste-and-run: save as .html and open it. No build step, nothing to copy.
+     In a Developer Platform slide type, applyDeck() gives every audience element the deck's ink
+     and font from the host's slide props (the host's --aha-* variables never reach the iframe). -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/tokens.css">
+<script type="module">
+  import 'https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/aha-auto-advance-bar.js';   // registers <aha-auto-advance-bar>
+  import { applyDeck } from 'https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/audience-deck.js';
+  applyDeck(document.documentElement, window.xprops?.slide ?? { textColour: '#1A1A1A', presentationColorPalette: ['#E70E68'] });
+  const bar = document.querySelector('aha-auto-advance-bar');
+
+  bar.addEventListener('aha-advance', () => bar.start({ duration: 3000 }));   // the page moves on to the next question here
+  bar.start({ duration: 3000 });                                              // the answer is revealed; the bar says "Next question in 3 seconds"
+</script>
+
+<main style="max-width:680px;margin:0 auto;padding:16px"></main>
+<!-- Pinned to the iframe's bottom edge; offset lifts it to the top of the host's result banner when the iframe runs under it.
+     The fill is the deck ink; fill="accent" switches it to the deck accent (under 3:1 on mid-tone coloured decks). -->
+<aha-auto-advance-bar placement="bottom" offset="0"></aha-auto-advance-bar>

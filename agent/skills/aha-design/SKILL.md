@@ -111,6 +111,11 @@ Read the list from the DS each time — surfaces get added.
    hand-roll a look-alike. Status takes no hue: error text stays the default ink in
    `<aha-field-error>` or `<aha-alert type="error">`, never a `text-red-*` or other status-hue
    utility class (the `status-hue-class` lint, colour rules 7.1 and 7.2).
+   A standalone HTML page (a report or dashboard page a routine publishes, a demo) loads the DS
+   in its `<head>` (`https://assets-cdn-public.ahaslides.com/ahaslides-design/latest/lib/tokens.css`
+   and `lib/all.js`) and takes every colour and its font from the tokens: no private palette of
+   raw hex custom properties, no system font stack (the `ds-not-loaded`, `custom-property-hex` and
+   `off-ds-font` lints).
 4. Every logo (the AhaSlides logo / The Splash, or a third-party brand such as Google, Zoom or
    Microsoft) comes from the DS: the AhaSlides logo from the Logo library
    (`https://design.ahaslides.io/foundations/logo.html`), a third-party brand from the Brand icons in
@@ -128,7 +133,8 @@ Read the list from the DS each time — surfaces get added.
    brand-colour file or `icon-maintain-color` at rest.
    The top-left brand of any site, microsite, docs site, careers, landing or pricing page, internal
    tool or app header is `<aha-product-lockup product="<name>">` (no `product` when no name is
-   approved), never the logo file hand-set beside a text span; the header is judged on `app-shell` C1.
+   approved), never the logo file hand-set beside a text span, and the word AhaSlides is always the
+   wordmark artwork, never typed text; the header is judged on `app-shell` C1.
 5. Any data or result chart (bar, column, stacked, donut / pie, radial, treemap, quadrant, bell,
    radar, word cloud, mind map, line) is `<aha-chart>` from the DS: read
    `https://design.ahaslides.io/chart.agent.json` first, use
@@ -161,7 +167,11 @@ Read the list from the DS each time — surfaces get added.
     No `tertiary-deck` directly on a deck photo; on a filled card or panel over the photo it is
     allowed when its glyph clears 3:1 against that surface. Text on a deck palette colour uses the
     `--aha-deck-palette-<n>` / `-ink` pair `applyCanvasDeck` writes from `palette:`, never a hand-rolled
-    luminance flip. Detail in the `canvas` guideline.
+    luminance flip. Pass the deck font in the same call, `font: xprops.presentation.fontFamily`:
+    it writes `--aha-deck-font`, which every DS element reads inside its shadow root (a
+    `font-family` on the slide root never reaches it); check it with `getComputedStyle` inside the
+    shadow roots on a serif and a display deck, and `screen-lint --surface=canvas` hard-fails
+    `canvas-deck-font` without it. Detail in the `canvas` guideline.
 11. Actions on a slide type's audience phone are `<aha-audience-submit>` for the submit and
     `<aha-button size="touch">` in `primary`, `secondary-deck` or `tertiary-deck` for the rest, from
     `lib/audience.js`, never a raw `<button>`. A modal or sheet closes with the ✕ `<aha-button variant="tertiary-deck" size="md" icon-only>` (36px drawn, 44px hit area, `sheet` on white), not the 48px icon-only. Detail in the `audience` guideline.
@@ -188,7 +198,10 @@ Read the list from the DS each time — surfaces get added.
    `<button>` or `role="button"`, `<aha-button size="xl">`, sizing through `::part(button)` or an
    inline style, and a `<kbd>` inside `<aha-button>` are HARD. A control the DS does not ship (a
    draggable tile, a seek-bar grip) keeps its tag with `ds-lint-allow: raw-button (why)` on that
-   line; never use the marker to keep a hand-made action button. Three UX writing rules are HARD on every surface, in UI text only: `no-dash-punctuation` (UXW-8, no em or en dash), `vague-error-copy` (UXW-2, no "Something went wrong", "An error occurred", "Oops", "Unexpected error", "Some items could not be loaded") and `title-case-slide-name` (UXW-1, "Multiple choice" not "Multiple Choice"). Rewrite the string; `ds-lint-allow: <rule> (why)` only for a quoted example.
+   line; never use the marker to keep a hand-made action button. The slide-type minimum sizes (the
+   16px canvas floor, the audience type scale and 48px touch actions) are build defaults: build at them, and
+   go smaller only when the slide-type developer explicitly asks, marking that line
+   `ds-lint-allow: size (developer request: <their words>)`; lint and judge then pass that size. Three UX writing rules are HARD on every surface, in UI text only: `no-dash-punctuation` (UXW-8, no em or en dash), `vague-error-copy` (UXW-2, no "Something went wrong", "An error occurred", "Oops", "Unexpected error", "Some items could not be loaded") and `title-case-slide-name` (UXW-1, "Multiple choice" not "Multiple Choice"). Rewrite the string; `ds-lint-allow: <rule> (why)` only for a quoted example.
 2. **Binary judge**, per surface: for every criterion, read its `test`, find the evidence in the
    code (`file:line`) and decide **PASS**, **FAIL**, or **N/A** (only when the criterion cannot
    apply to this code). No partial credit. **Burden of proof is on PASS** — a criterion you cannot
@@ -207,10 +220,10 @@ Read the list from the DS each time — surfaces get added.
 ## 4b. Usability review
 
 The anti-slop judge says how the screen looks and is built; the `usability` surface (U1 to U10, one per
-Nielsen Norman Group heuristic) says whether people can use it. Judge it on **every** UI change, in the
+Nielsen Norman Group heuristic, plus U11, the AhaSlides rule that no popup or popover opens uninvited) says whether people can use it. Judge it on **every** UI change, in the
 same pass as §4, with the same PASS / FAIL / N/A report and one line of evidence per row.
 
-1. **Tier 1, every UI change, from the diff.** All ten rows. N/A is expected on a small edit (a
+1. **Tier 1, every UI change, from the diff.** All eleven rows. N/A is expected on a small edit (a
    colour, a label): write N/A with the reason, not a long justification. Costs a few hundred tokens.
 2. **Tier 2, only when the change adds or reshapes a screen, dialog, form or multi-step flow.**
    Judge U1, U3, U5 and U9 from a real screenshot (`fleet-browser`, or the Storybook / DS preview when
@@ -218,8 +231,8 @@ same pass as §4, with the same PASS / FAIL / N/A report and one line of evidenc
    it for copy, colour and spacing edits.
 3. **Fix every FAIL and re-judge.** A FAIL that needs a product decision (a missing confirmation
    step, an undefined error path) goes to the human as a question; do not guess.
-4. **Report.** Put the 10-row table in the PR body and one line in the reply: "Usability review:
-   10/10 pass" (N/A counts as pass), or which rows failed.
+4. **Report.** Put the 11-row table in the PR body and one line in the reply: "Usability review:
+   11/11 pass" (N/A counts as pass), or which rows failed.
 
 The Stop hook adds the surface automatically. `AHA_DESIGN_USABILITY_DISABLE=1` turns off only this
 review and leaves the DS judge on.

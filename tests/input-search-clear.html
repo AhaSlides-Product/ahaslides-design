@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Input search clear</title>
+</head>
+<body>
+  <aha-input id="search-clearable" type="search" clearable value="safety" aria-label="Search"></aha-input>
+  <aha-input id="search-plain" type="search" value="safety" aria-label="Search"></aha-input>
+  <aha-input id="text-plain" value="safety" aria-label="Name"></aha-input>
+  <script type="module">
+    await import('../lib/aha-input.js');
+    await customElements.whenDefined('aha-input');
+    window.inputSearchFixtureReady = true;
+  </script>
+</body>
+</html>

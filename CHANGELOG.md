@@ -2,26 +2,18 @@
 
 All notable changes to `@ahaslides-product/design`, **newest first**.
 
-**The rule:** every merge adds one entry here. Who sets the version depends on the repo variable
-`AUTO_VERSION`:
+**The rule:** every merge adds one entry here, and you bump the version by hand. The entry heads as
+`## X.Y.Z — YYYY-MM-DD` and the PR sets `version` in `package.json` and `agent/.claude-plugin/plugin.json`
+to the same `X.Y.Z`. The top entry's version MUST equal `package.json` → `version` — `standards.mjs`
+enforces it, so a PR that forgets either goes red. The `v<version>` release tag (what `npm publish`
+ships) matches too. An undated or unnumbered heading fails the gate.
 
-- **Off (the default): you bump it.** The entry heads as `## X.Y.Z — YYYY-MM-DD` and the PR sets
-  `version` in `package.json` and `agent/.claude-plugin/plugin.json` to the same `X.Y.Z`. The top
-  entry's version MUST equal `package.json` → `version` — `standards.mjs` enforces it, so a PR that
-  forgets either goes red. The `v<version>` release tag (what `npm publish` ships) matches too.
-- **On: the merge bumps it.** The entry heads as `## Unreleased` and the PR never touches a version
-  file. On merge, `publish.yml` (`auto-version.mjs`) picks the number (an entry with only `### Fixed`
-  is a patch, anything else a minor; a `Version-bump: patch|minor|major|none` line in the PR body
-  overrides it), turns the heading into `## X.Y.Z — YYYY-MM-DD`, fills each `(#504)` with the real
-  number and commits `chore(release): X.Y.Z` to master. Run the gate locally as `AUTO_VERSION=on npm run check`.
-
-The gate rejects an unfilled `(#129)` placeholder in every released entry: link the **real** PR number
-(under `## Unreleased`, `(#518)` is fine; the release fills it in).
+The gate rejects an unfilled `(#129)` placeholder in every released entry: link the **real** PR number.
 
 **Format** — one entry per version:
 
 ```
-## X.Y.Z — YYYY-MM-DD   ← "## Unreleased" instead while AUTO_VERSION is on
+## X.Y.Z — YYYY-MM-DD
 ### Added        ← new component / prop / token / export
 ### Changed      ← behaviour or API change to something that already shipped
 ### Fixed        ← bug / gate / doc fix, no API change
@@ -33,9 +25,641 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1049.0 — 2026-11-05
+## 0.1199.0 — 2026-12-13
 ### Added
 - Blog article website section family (`marketing/article.json`): post header, article body that styles plain CMS HTML (headings, lists, quote, figure, code, table, callout), the `aha-text-link` class with the Button text-link values, a table of contents that sticks on desktop and folds into a button on a phone, a share row with brand icons and Copy link, and the Article page layout that ties them together at a 720px measure; category and post tags use `aha-tag` link mode (#684)
+
+## 0.1198.3 — 2026-12-11
+### Fixed
+- `<aha-tooltip>` no longer measures its trigger or places its bubble when it connects closed: it does both on first show (hover, focus, tap, click or `open`). A list of 50 closed tooltips now connects with 1 layout instead of 101, in about half the time; position, `data-placement`, a11y and events are unchanged (#844)
+
+## 0.1198.2 — 2026-12-11
+### Changed
+- CDN `latest/` files add `stale-while-revalidate=86400`: CloudFront serves them with an `Age` past the 10-minute browser lifetime, so browsers re-fetched every module on each load; now they use the cached copy and refresh it in the background (#843)
+
+## 0.1198.1 — 2026-12-11
+### Fixed
+- `<aha-checkbox>` no longer holds a hidden native `<input>` inside its `role="checkbox"` host, so axe no longer reports `nested-interactive` (WCAG 4.1.2) and a screen reader meets one control. Clicking the label and Space still toggle; `change` fires as before. (#842)
+- `<aha-popover>` sets `aria-haspopup` and `aria-expanded` on the focusable control in its trigger slot (a slotted `<button>`, the control inside an `<aha-tooltip>`, or the inner button of an `<aha-button>`) instead of the role-less `span.trigger`, which axe reported as `aria-allowed-attr`. The state is kept when an `<aha-button>` re-forwards its own host attributes or swaps its inner element, and `<aha-modal>` still takes Escape while a hover or focus popover's trigger is expanded. (#842)
+
+## 0.1198.0 — 2026-12-11
+### Changed
+- Voice rules, brand director calls from the BRGO-43 retro: 10.6 governs spelling, not word choice ("co-worker" is fine when spelled the British way). New 10.11: greet people as "Hi {first name}", "Hi there" with no name, never an invented group name. New 9.11: community replies may be looser, as long as nothing is completely outrageous. 10.10: a newsletter may carry one clear call to action per section. Colour rule 2.11: a requester who insists may use the partner logo in full colour as an exception, raised with the brand director first. (#841)
+
+## 0.1197.0 — 2026-12-11
+### Changed
+- Voice rules: the discount wording (say what it is off, "up to" only across several discounts, compare like with like) is now a suggestion anyone may overrule without sign-off (13.28, out of 13.27; 16.5 says so). New rule 13.29: an AI-made presenter is labelled on YouTube, in the description and with the "altered or synthetic content" setting. (#840)
+
+## 0.1196.0 — 2026-12-10
+### Fixed
+- Nine slide-type icons (`slidetype-spinner-wheel`, `-qa`, `-poll`, `-youtube`, `-qr`, `-image`, `-list`, `-document`, `-ranking`) are redrawn on whole-pixel coordinates (24 grid, 2px stroke, same shapes), so they render as crisp as the rest at 24px instead of grey and soft. (#839)
+
+## 0.1195.0 — 2026-12-10
+### Removed
+- `<aha-loader look="eight-dots">` and its 3652ms loop are gone, together with the eight-dot code path. `look="eight-dots"` and `<html data-aha-loader-look="eight-dots">` now show the default sized-dots like any unknown value; every element's `cycleMs` and `AhaLoader.CYCLE_MS` are 4000. The only known consumer, stpancras-presenter-app PR #7845, is updated in the same task (DESY-614, #838).
+
+## 0.1193.0 — 2026-12-09
+### Added
+- `<aha-loader look="sized-dots">`: plays four-dots when the logo is 48px or less and six-dots above, picked from `--aha-loader-size` as drawn. It is the new default (below) and can also be set explicitly or page-wide with `<html data-aha-loader-look="sized-dots">` (DESY-614, #836).
+### Changed
+- **`<aha-loader>` now plays `look="sized-dots"` by default** (DESY-614, #836). With no `look` attribute and no `<html data-aha-loader-look>`, the splash draws four dots when the logo (`--aha-loader-size` as drawn, so `min()`/`calc()` values work) is 48px or less and six dots above, and re-picks on the next frame when the size crosses 48px. With no layout to measure it shows six dots. Every consumer app sees this on its next bump of the DS; the loop is 4000ms for both rings, so `AhaLoader.CYCLE_MS` is now 4000 (it was 3652) and `element.cycleMs` is 4000. A `look` value that is not a look shows the new default. Both engines, both entries (`aha-loader`, `aha-loader-splash`); `logo-only`, `variant="tiles"`, `four-dots` and `six-dots` are unchanged. To go back, set `look="eight-dots"` on a loader (or `<html data-aha-loader-look="eight-dots">` for the page), which keeps the previous ring of eight small dots and its 3652ms `cycleMs`, or revert this release.
+
+## 0.1191.1 — 2026-12-09
+### Fixed
+- **Interactive-states gate: a page whose React demo never rendered is no longer judged** (DESY-645, #837). When a CDN script (antd, React) failed to load, `state-check.mjs` measured the empty page, so baselined controls such as the Slider handle and the Data table sort headers read as fixed and the gate went red on unrelated commits. It now reloads the page and, if `#react-root` is still empty, reports the page as not measurable. No component change.
+
+## 0.1190.0 — 2026-12-08
+### Added
+- **Menu: a leaf with `href` is a real link** (DESY-644, #835). `<aha-menu>` draws it as an `<a>` that looks the same as a button row, so a side nav gets the browser's URL preview, open in new tab and Copy link address. A plain click or Enter emits `select` and follows the link; a host that routes in JS calls `preventDefault()` on `select`, now cancelable. Rows without `href` are unchanged. To revert, remove `href` from the items.
+
+## 0.1189.0 — 2026-12-08
+### Added
+- `<aha-loader look="six-dots">` (or `<html data-aha-loader-look="six-dots">`): an opt-in look with six smaller dots (radius 60, about 20% under four-dots) that turn one full turn per 4.6s loop (`element.cycleMs` 4000), twice as fast as four-dots. Same gather, bloom and flower close; both engines. `four-dots` and the default `eight-dots` are unchanged (DESY-614, #834).
+
+## 0.1188.0 — 2026-12-08
+### Changed
+- **Auto-advance bar: no top line, and the fill is the deck ink** (DESY-643, #833). The 1px deck-ink line along the top of `<aha-auto-advance-bar>` is gone, with no option to bring it back. The fill is now the deck ink (`--aha-deck-ink`, `--aha-text-default` without a deck; the `ink` attribute overrides it per element) instead of the deck accent: the audience iframe is never sent the deck background, and without the line the accent falls to 1.00:1 on a deck whose background is its accent and to 1.01:1 to 1.61:1 on mid-tone coloured decks, while the ink keeps 3.39:1 to 21:1 on every measured deck. The host is no longer `aria-hidden`; the fill is.
+### Added
+- **Auto-advance bar: `fill="ink|accent"`** (DESY-643, #833). `fill="accent"` paints the deck accent (`--aha-deck-accent`, the DS primary without a deck; the `accent` attribute still overrides it), so a page can switch the look with one attribute; switching it mid-run recolours the bar without restarting the drain. Ink stays the default, and any other value is ink. The accent falls under 3:1 on mid-tone coloured decks (1.01:1 on a mid blue, 1.33:1 on teal green, 1.61:1 on orange, 1.58:1 on violet, 1.00:1 where the background is the accent).
+- **Auto-advance bar: it says the wait to screen readers itself** (DESY-643, #833), so it needs no `<aha-pause-hint>` for an accessible timing cue. A visually hidden polite `role="status"` (`::part(status)`) says "Next question in 3 seconds" once at `start()` and `resume()`, "Paused" at `pause()`, and empties at `reset()`, at the end and on disconnect. Built-in words for the same 40 languages as the pause hint, picked by the new `locale` attribute or the nearest `lang`, with the seconds phrase from `Intl.RelativeTimeFormat`; `advance-label` (`{time}`, `{n}`) and `paused-label` override them. New exports `autoAdvanceBarText` and `AUTO_ADVANCE_BAR_STRINGS`. MINOR, not a patch, because it adds attributes (`fill`, `locale`, `advance-label`, `paused-label`), a part and exports.
+
+## 0.1187.0 — 2026-12-08
+### Added
+- **Auto-advance bar: `<aha-auto-advance-bar>`, the 4px full-width bar a self-paced view shows while a result moves on to the next question by itself** (DESY-643, #832), in `lib/audience.js` and as `@ahaslides-product/design/aha-auto-advance-bar`. The fill is the deck accent (`--aha-deck-accent`, the DS primary without a deck; `accent` and `ink` override per element), the same for every result; a 1px deck-ink edge along its top keeps 3:1 against coloured decks, including a deck whose background is its own accent. It drains as one linear scaleX animation on a persistent node over `duration` (default 3000ms), keeps draining under reduced motion, and fires `aha-advance` once (`{ remaining, endsAt }`) from a timer keyed on `endsAt`, so a background tab still moves on. `start({ duration, endsAt })`, `pause()`, `resume({ endsAt })`, `reset()`, `autostart`, reflected `state`, `remaining`, `endsAt` and `fraction`. `placement="bottom"` fixes it to the iframe's bottom edge and `offset` (or `--aha-auto-advance-bar-offset`) lifts it to the top edge of the host's result banner. Hidden from screen readers. Pairs with `<aha-pause-hint>`: forward its `aha-pause` and `aha-resume`. To revert, delete `lib/aha-auto-advance-bar.js`, its contract and parts, and its `exports` and `files` lines.
+- Audience guide section "Self-paced auto-advance" (placing the bar on the host banner, wiring it to the pause hint); audience judge criterion C15 names `<aha-auto-advance-bar>` as the one auto-advance bar; the audience guideline and Audience Library list it (DESY-643, #832).
+
+## 0.1186.0 — 2026-12-07
+### Added
+- **Pause hint: `<aha-pause-hint>`, the "Click and hold to pause (2s)" line of a self-paced view whose result moves on by itself** (DESY-640, #831), in `lib/audience.js` and as `@ahaslides-product/design/aha-pause-hint`. Plain body text like `<aha-instruction-line>` (16px / 24px regular deck ink, centred, unboxed, `::part(text)` for the self-paced size steps), with an equal gap above and below from `--aha-pause-hint-gap` (default `--aha-space-16`). It owns the countdown (`seconds`, default 2; `start({ seconds, endsAt })`, `pause()`, `resume()`, `reset()`, `autostart`), reflects `state` (idle, running, paused), and fires `aha-pause`, `aha-resume` and `aha-timeout` (once) with `{ remaining, endsAt }`. Wording follows the last pointer ("Click" for a mouse, "Tap" for touch and pen; `(hover: hover) and (pointer: fine)` before any press; `mode` forces one). All three labels share one grid cell, so the row is reserved from mount and the options never move. Opt-in `hold-anywhere`: pressing and holding off a control pauses, and pointer up, a touch that turns into a scroll (pointercancel), losing focus, the pointer leaving the document, the page going hidden, a disconnect or removing `hold-anywhere` resumes with the time left; holding Space with focus off a control does the same (key repeat ignored; Space with a modifier or while composing is left alone). A release never undoes the page's own `pause()`. Pointer listeners are passive and never call `preventDefault`, so touch scrolling still works; a touch hold only blocks the long-press menu. A polite status line says each state once. The texts are built in for 40 languages ("Click and hold to pause ({n}s)", "Tap and hold to pause ({n}s)", "Paused. Release to continue"; i18n keys `paHoldClick`, `paHoldTap`, `paHeld`), picked by the `locale` attribute or the nearest `lang`, with `{n}` formatted for the locale (the `locale` property sets the attribute; `wording` reads click or tap); `click-label`, `tap-label` and `paused-label` override one. Also exported: `PAUSE_HINT_STRINGS`, `pauseHintStrings(locale)`, `isOnControl` and `PAUSE_HINT_CONTROLS`. To revert, delete `lib/aha-pause-hint.js`, its contract and parts, and its `exports` and `files` lines.
+- Audience judge criterion C13 names `<aha-pause-hint>` as the one self-paced pause hint; the audience guideline and Audience Library list it (DESY-640, #831).
+
+## 0.1185.0 — 2026-12-07
+### Added
+- `<aha-leaderboard>` `highlight` attribute and property: the entry id of one row to pick out (the player's own row on a results screen), at size="stage" and size="phone". The row keeps its deck palette bar, gets a 2px deck-ink ring 2px outside its track, carries `aria-current="true"` and is scrolled into view on render and when it moves, on the canvas too. Opt-in: a board without `highlight` renders as before, and `me` still adds "(you)" on the phone (DESY-638, #830)
+
+## 0.1184.4 — 2026-12-06
+### Changed
+- `<aha-slide-type-row>` hover: the row no longer fills on hover, focus or press; the slide type name turns pink (`--aha-text-link`) with a colour transition instead. The tile pink 5%, Try, preview card and focus ring are unchanged (LASP-118, #829)
+
+## 0.1184.3 — 2026-12-05
+### Fixed
+- `<aha-slide-type-row>` preview card: the card is now radius 12 and the 16:9 media inside it radius 8, so the inner corner is no rounder than the outer one (LASP-111, #828)
+
+## 0.1184.2 — 2026-12-05
+### Fixed
+- The render gate no longer fails intermittently on untouched components with `readyExpr never became true within timeout` (DESY-634, #827): the page-ready wait now has its own budget that starts after Chrome has launched and connected, instead of sharing one clock with the launch, and a conformance probe that still hits that timeout is retried once with a fresh Chrome and a visible `retry:` line. A real hang still fails on the second attempt. Test harness only; no rendered component, token or export changes.
+
+## 0.1184.1 — 2026-12-04
+### Fixed
+- `--aha-deck-answer-wrong` on a light deck is now deepened 15% toward black like the green, so the cross disc holds 3:1 on a mid-grey deck (WCAG 1.4.11): 2.65:1 on the tinted wrong row and 2.53:1 on a dimmed row before, 3.43 and 3.28:1 after, with the mark at the start or the end. The tick holds 3.2:1 or more on every deck, unchanged; white, light-grey and pastel crosses rise to 4.0:1 or more, dark decks are unchanged, and the white glyph on the disc rises from 5.0 to 5.9:1 (#826)
+
+## 0.1184.0 — 2026-12-04
+### Changed
+- Website > Cards is split into two groups, Library and General: a marketing page's `groups` list and each snippet's `group` field drive the headings in the grid and list views, the Markdown and the agent feed (#817)
+- Website > Cards, Library: the Slide type row card is the shared `<aha-slide-type-row>` web component (#818), so the row the library profile page shows is documented in one place (#817)
+### Removed
+- Website > Cards: the standalone Slide type card snippet and its Developer and Rating facts strip (`aha-marketing-card__facts`, `__fact`, `__count`). Breaking for a page that pasted the old card; use `<aha-slide-type-row>` (#817)
+
+## 0.1183.0 — 2026-12-04
+### Fixed
+- `<aha-answer-option>` reveal: the tick and cross discs now hold 3:1 against the tinted correct and wrong rows (WCAG 1.4.11), including the self-paced view with `result-position="end"`. `applyDeck` writes `--aha-deck-answer-correct` and `--aha-deck-answer-wrong`: on a dark deck both are the fixed answer colours lifted 25% toward white; on a light or pastel deck the green is deepened 15% toward black and the red is unchanged. Measured on decks from near-black to mid-grey, dark before to after: cross on the picked row 2.52 to 3.79, tick on the picked row 2.77 to 4.08; light, light-grey and pastel tick on the picked row 3.67 to 3.94 before, 4.80 to 5.16 after (#822)
+- `control-at-reveal="keep"`: a picked control stays at full strength on the tinted verdict row (it was faded to 70%), lifting the checkbox fill from 2.85 to 3.0:1 on light and pastel decks in our rendering to 3.6 to 3.9:1 (#822)
+- `control-at-reveal="keep"` on a dark deck: the picked control gets a deck-ink border (`--aha-deck-control-ring`, written by `applyDeck`; none on a light deck), so its edge holds 12.7 to 13.8:1 against the tinted wrong row on near-black and mid-grey decks whatever the accent. The fill alone cannot reach both 3:1 on the row and 4.5:1 for the white tick (#822)
+- A count slot with no votes yet is empty until the reveal: with `count-mode` set from the open state and `count` absent or 0, the slot no longer shows "0" before the reveal; a live count above 0 and a revealed 0 still show (#822)
+
+## 0.1181.0 — 2026-12-04
+### Added
+- **`control-at-reveal="keep"` on `aha-answer-list` and `aha-answer-option`** (opt-in, forwarded to every row): the radio or checkbox control stays at the reveal, disabled (no pointer events, `.7` opacity, `.55` on a dimmed row) with a picked row still checked, for single and multi select. With the mark at the start the order is control, mark, text, and the mark slot is reserved from the open state so the label never moves at the reveal; with `result-position="end"` the control shows in the slot it already keeps. Image-only and `no-control` rows are unchanged. The default is unchanged: the control disappears at the reveal. DESY-631 (#825)
+### Fixed
+- The count slot is reserved for `result-position="start"` too whenever `count-mode` is set from the open state, so a long label no longer rewraps when counts arrive at the reveal (320px to 284px, a 150-character row 112px to 136px before). The slot is now 6ch, right-aligned, for both positions: 4ch was 2px short of a two-digit people count, which still rewrapped a long row at the reveal. DESY-631 (#825)
+
+## 0.1179.1 — 2026-12-04
+### Changed
+- CDN `latest/` files are cached for 10 minutes in browsers and 1 day at the CloudFront edge (was 5 minutes for both); every publish already invalidates `latest/*` (#824)
+### Fixed
+- `standards.baseline.json` lowers `lib/aha-counted-textarea.js` from 5 to 3 raw spacing px, matching its source since #806 (#824)
+
+## 0.1179.0 — 2026-12-04
+
+- **`strip-at-reveal="keep"` on `aha-answer-list` and `aha-answer-option`** (opt-in, forwarded to every row): the deck-palette colour strip stays on the row's leading edge at the reveal, on correct, wrong and unpicked rows, beside the green or red tint. The default is unchanged: the strip fades so only the answer colours show the result. The strip still uses `--aha-deck-palette-N-graphic`, and a dimmed row keeps its `.55` opacity. DESY-630 (#823)
+- **Result at the end holds the row still when counts arrive:** with `result-position="end"` the count slot is reserved (4ch, right-aligned, hidden until the reveal), so a 2-line row never becomes 3 lines at the reveal. The host keeps `count-mode` set from the open state. DESY-630 (#823)
+- **A dimmed row keeps its text readable:** the row surface, picture and pick control dim to `.55`; the label, count and cross stay at full ink, so they hold 4.5:1 (text) and 3:1 (glyph) on dark, light and pastel decks, where the label measured 3.6 to 3.9:1 on light and pastel before. DESY-630 (#823)
+
+## 0.1176.0 — 2026-12-04
+### Added
+- `<aha-answer-list option-colours="palette">` (and `<aha-answer-option colour-index="N">`): a 6px strip on each row's leading edge in the next deck palette colour, cycling over `palette-size` (default: the colours the deck defines). Tile, border and label are unchanged; at the reveal the strip fades out on every row, so only the answer green and red show the result. Off by default (#820)
+- The strip takes the new `--aha-deck-palette-<n>-graphic` that `applyDeck` writes: the palette colour verbatim when it already holds 3:1 against the row surface (WCAG 1.4.11 non-text contrast), else moved toward the deck ink until it does. Measured on the composite tile, raw → shipped: dark deck #E70E68 2.93 → 3.04 (#F5A524 6.47, #4CC9F0 6.87, #9B5DE5 3.20 unchanged); light deck #A8A8A8 2.38 → 3.28, #F8B7D2 1.65 → 3.23 (#E70E68 4.51, #303030 13.20 unchanged); pastel deck #F28FAD 2.17 → 3.10, #8EC5FC 1.75 → 3.10, #9ADBB4 1.53 → 3.09, #F9D976 1.33 → 3.07 (#820)
+- `result-position="end"` on `<aha-answer-list>` and `<aha-answer-option>`: the reveal tick or cross sits after the text on the trailing edge, its slot reserved from the start, so the row height and text position never move when it appears. Off by default (#820)
+
+## 0.1174.0 — 2026-12-04
+### Added
+- Canvas DS elements take the deck font. `applyCanvasDeck` takes an optional `font` (`font: xprops.presentation.fontFamily`) and writes `--aha-deck-font`; `<aha-segmented>`, `<aha-button>`, `<aha-tooltip>`, `<aha-canvas-count>`, `<aha-canvas-status>`, `<aha-stepper>`, `<aha-chart>`, `<aha-autocomplete>`, the shortcut chip and `<aha-leaderboard>` read it inside their shadow roots, which a font-family on the slide root never reaches. With the variable unset (every product screen, and a canvas that does not pass `font`) they render exactly as before.
+- `screen-lint --surface=canvas` rule `canvas-deck-font` (hard): a file with an `<aha-*>` that draws text and no deck-font binding (`applyCanvasDeck` with `font`, or `--aha-deck-font` set) fails; a child component bound in another file carries `ds-lint-allow: deck-font (bound in <file>)`. A slide type that passes no `font` today goes red after this bump: add `font: xprops.presentation.fontFamily` to its `applyCanvasDeck` call.
+### Changed
+- Canvas C1 (no hard-coded colours or fonts) now judges the deck font on every DS element: verified on a serif (Lora) and a display (Bebas Neue) deck by reading `getComputedStyle(…).fontFamily` inside the shadow roots, never by eye on the default deck; canvas evals 83 and 84 cover it. The canvas guideline, canvas components snippets, Deck tokens "Role to token" table, the nine contracts, AGENTS.md and the aha-design skill say the same, and the presenter control-bar tooltip guidance (app-shell C6) names the `deck-font` opt-out for host chrome (DESY-628) (#822).
+
+## 0.1171.0 — 2026-12-03
+### Added
+- `<aha-segmented>` options take an optional `shortcut` (`[{"value":"whole","label":"Whole quiz","shortcut":"1"}, …]`): it draws the shared keyboard chip (`lib/shortcut-key.js`) inside that option's button, after its label, 18px with a 12px key at small and medium and 24px with a 14px key at large and canvas, in the tab's own label ink so it reads on the selected thumb and on the track. Display only: it binds no key (the host app handles the keydown), the chip is aria-hidden, the button carries `aria-keyshortcuts`, and an `ariaLabel` on a labelled option with a shortcut now names its button (`Whole quiz (1)`). Options without a shortcut render as before; changing `options` now updates the segment nodes in place instead of rebuilding the shadow DOM. Canvas C10 and the canvas guideline say a segmented tab with its own key shows it this way (DESY-625) (#819).
+- `<aha-segmented size="canvas">`: a slide-canvas size of the Segmented switch, 48px track with 40px segments, 18px / 600 labels and 20px icons, the height of the lg presenter controls. It is inked by applyCanvasDeck's `--aha-deck-*` ladder (container fill track, 16% fill thumb with a 20% ring, ink and ink-secondary labels), so it reads on light, dark and photo decks, and falls back to the product colours with no deck applied. The small, medium and large sizes render exactly as before. To move a canvas switch back, set its `size` to the previous value (DESY-623, DESY-625) (#819).
+- Canvas components: a "Segmented switch" section with when to use it (2–4 live modes such as a leaderboard's Rank by) and a spacing rule (at least 24px from the title, the content and a player count on the same row); `lib/canvas.js` now registers `<aha-segmented>` (DESY-623, DESY-625) (#819).
+
+## 0.1170.0 — 2026-12-03
+### Added
+- **Slide type row, `<aha-slide-type-row>`** (LASP-100, #818). One slide type in a library list: a 48px icon tile, the name on one line and the description. Hover or focus fills the row Vivid Pink at 5%, turns the tile pink, shows a secondary sm Try button with the description held to its rest line count (the row never changes height), and opens a 400px preview card beside the row through CSS anchor positioning, flipping to the other side, then below or above: 16:9 media (the video plays only while the card shows, never under reduced motion; else the thumbnail; else the icon), name, description, Developer with the verified seal and Rating with the stars and count. The card is aria-hidden with no pointer events. Try stays visible on touch screens; Try stays visible and the card stays closed without anchor positioning and in compact mode (`compact`, or `compact-below` measured on the `compact-within` ancestor).
+
+## 0.1169.0 — 2026-12-03
+### Changed
+- **Voice rules v10: the opinion bank is opt-in** (BRGO-42, #816). Rule 7.2 now says most copy needs no opinion: use one only when a team member asks for a more opinionated piece, or when the writer judges it genuinely adds to that piece; never add one to fill a slot, and no need to note that none was used. The sheet link and the existing lines (lead with the supporting opinion, at most one per piece, check the product, reword cells that break the voice rules) stay.
+
+## 0.1168.0 — 2026-12-03
+### Added
+- Website > Cards: a Slide type card (16:9 preview, name, one-line description, Developer with the verified badge, Rating with read-only `aha-rate` stars in the default ink (colour rule 6.9) and the count, a secondary View details button) and its compact Slide type row for lists (icon tile, name as the row link, star rating line, small Try button, a divider between rows), plus a Slide type rows layout (`aha-marketing-cards__grid--rows`) that lays rows in columns of three, one column below 992px (#815).
+
+## 0.1167.2 — 2026-12-02
+### Fixed
+- `system-user` icon is now drawn inside the same 2px margin as the other system icons, with Phosphor User proportions (head radius 4, shoulders to x 2 and 14), so it no longer looks larger than its neighbours at the same size (#813). `system-user-plus` and the other person icons were already inset and are unchanged.
+
+## 0.1167.1 — 2026-12-02
+### Changed
+- `<aha-loader look="four-dots">` spins longer before it gathers into the logo: its loop is 4s (`element.cycleMs` 4000, was 2957), and the extra second is the settled ring of four dots turning, at two dot spacings per loop as before. The default eight-dot splash, `AhaLoader.CYCLE_MS` (3652), `logo-only` and the tiles do not change. An app that waits on `cycleDone` with this look waits about 1s longer for a full cycle. To get the old timing back, revert this release (DESY-614) (#812).
+## 0.1167.0 — 2026-12-02
+### Changed
+- `aha-numbered-item`: collapse and delete now match a Question list item. With `collapsible` the whole header is the toggle (button semantics, Enter/Space, `aria-expanded`) with a caret at its start that turns down when open. The delete is the secondary small icon-only trash button in a tooltip on the card's top-right corner (-14px), shown on card hover or focus and a Tab stop; the list needs a 14px gap or padding. New `deletelabel` attribute for the tooltip text. The `delete` and `toggle` events and every other attribute are unchanged (DESY-617) (#807).
+- Guidance: a list of questions is always `aha-question-list`, never Numbered item; the Numbered item docs, settings guideline, settings guide, anti-slop C13 and the settings-design skill now use a Card, a Round or a Team as the examples (DESY-617) (#807).
+- Docs: the Numbered item page demo now shows real fields inside each card (a Match Pairs "Pair" with a Prompt and an Answer field in `aha-setting-row` stack rows), in the live preview and the HTML snippet (DESY-617) (#807).
+
+## 0.1166.0 — 2026-12-02
+### Added
+- `<aha-loader look="four-dots">`: an opt-in look of the splash with four bigger dots (about 2.5× the default dot) turning at a steady speed, on a shorter loop (2.96s; `element.cycleMs` is 2957). The bloom and the flower close are the same. To switch it on for every loader in an app at one entry point, set `document.documentElement.dataset.ahaLoaderLook = 'four-dots'` (`<html data-aha-loader-look="four-dots">`) before the loaders connect; a `look` attribute on one loader wins over it. Both entries (`aha-loader`, `aha-loader-splash`) and both engines draw it, and it honours `prefers-reduced-motion`. Without the attribute nothing changes: the default eight-dot splash, `AhaLoader.CYCLE_MS` (3652), `logo-only` and the tiles render exactly as before. To turn it off, remove the attribute (DESY-614) (#811).
+
+## 0.1165.1 — 2026-12-01
+### Fixed
+- `<aha-input type="search">` shows one clear ✕, the DS one. Chromium drew its own blue search ✕ beside the DS circled ✕ (and WebKit its own cancel glyph); the browser's search cancel button is now hidden. A search field is always clearable, with or without `clearable`, so it keeps a way to clear in every browser (Firefox had none without `clearable`). It keeps the searchbox role, and other input types do not change. To get the old look back, revert this release (DESY-620) (#810).
+
+## 0.1164.1 — 2026-12-01
+### Fixed
+- `node screen-lint.mjs --self-test` passes again (it exited 1, so `npm run check` was red on master). No rendered change. `alert-button-link` no longer reads an `<aha-alert>` or `<aha-button>` named in an HTML comment or a `//` note as markup. The product `raw-hex` rule no longer counts a deck's own colours (the theme handed to `applyDeck()` / `applyCanvasDeck()`, or `ink` / `accent` on a `palette="deck"` element) as UI hex; a hex in the same element's `style` still fails. The Canvas count snippet's stage background binds to `var(--aha-bg-dark)` (the same #1A1A1A). The Article body self-test page loads `lib/marketing/cards.css`, as the guideline tells a host page with content cards to (DESY-619) (#809).
+
+## 0.1164.0 — 2026-11-30
+### Added
+- **One website page frame**: tokens `--aha-web-content-max` (1280 px) and `--aha-web-gutter` (32 px, 24 px at 767 px and below, 16 px at 479 px and below), stepped by the token layer. The Navigation, every Hero, every Marketing section and the Footer now share it (`max-width: calc(var(--aha-web-content-max) + 2 * var(--aha-web-gutter))`, centred, side padding the gutter), so headings, text, buttons and images line up on the nav's logo and last button at every width. Before, sections sat 32 to 88 px inside the nav at 1440 and 40 px inside at 1024 (DESY-618) (#808).
+- `screen-lint --surface=website` hard-fails `frame-off-gutter`: page CSS that gives a section frame (`__inner`, `__wrap`) or the Navigation side padding other than `var(--aha-web-gutter)`, or redeclares the gutter (W3).
+### Changed
+- Website guideline W3 restated: every section's content sits in the same frame as the Navigation and the Footer (max 1280 px, centred, one gutter 32/24/16). W2's desktop gutter is 32 px (was 64 px), and the Navigation keeps 32 px from 992 to 1099 px (was 24 px).
+
+## 0.1162.0 — 2026-11-30
+### Fixed
+- `aha-counted-textarea`: the counter's room is padding on the wrap instead of inside the scrolling textarea, so scrolled text no longer runs under the count (and Safari caret scrolling keeps clear of it). The box keeps its size. (#806)
+
+## 0.1161.0 — 2026-11-29
+### Added
+- **Four panel-position icons**: `system-dock-float`, `system-dock-right`, `system-dock-left` and `system-dock-bottom`, a window outline with the panel's spot shaded in, for a "Panel position" picker (DESY-611) (#805).
+
+## 0.1160.0 — 2026-11-28
+### Added
+- **Article body: content cards, call to action, playable game and poll or quiz** in `lib/article.css`. `div.aha-article-cards` lays 1 to 3 Marketing Cards in the 720 px column (one on its side, two or three in a row, stacked below 768 px) and resets the body rules for them; the Marketing Cards gain a **Course card** (`aha-marketing-card--course`: lessons, author, Take the course) and a **Game card** (`aha-marketing-card--game`: one line, Play) beside the Template and Article cards, all opening in a new tab (W15). `aside.aha-article-cta` holds an optional heading, one line and a primary plus optional secondary `<aha-button>`, and replaces the promo box. `figure.aha-article-game` is a cover with a Play panel, and the new `lib/article-game.js` (`@ahaslides-product/design/article-game`) loads the game iframe on click from `https://audience.ahaslides.com` only. `div.aha-article-poll` (a labelled region; add `--quiz`) renders the open, answered and pending states with `<aha-chart type="bar" number-format="percent">` results, `aha-answer-mark` on the right option and a wrong pick, and an explanation. The [Article body](https://design.ahaslides.io/guidelines/article-prose/index.html) page documents the markup and states, and screen-lint checks the new class families (DESY-608) (#804).
+
+## 0.1159.0 — 2026-11-28
+### Added
+- **Article body: click-to-load video and chart figure** in `lib/article.css`. `figure.aha-article-video` is a facade, one `button.aha-article-video__play` with a YouTube poster or a neutral tile, a play circle and the title, and the new `lib/article-video.js` (`@ahaslides-product/design/article-video`) swaps it for a youtube-nocookie, Vimeo or Loom player on click, with `articleVideoEmbedUrl` and `articleVideoPosterUrl` for hosts that render the player themselves. `figure.aha-article-chart` holds a title, an optional unit, `<aha-chart palette="brand">`, the server-rendered numbers under a Show data `<details>` (shown open before the chart upgrades) and a `Source:` line. The [Article body](https://design.ahaslides.io/guidelines/article-prose/index.html) page has markup, states and the embed URLs per provider, and screen-lint checks both class families (DESY-608) (#803).
+
+## 0.1158.0 — 2026-11-28
+### Added
+- **Article body: image gallery, picture sizes and pull quote** in `lib/article.css`. `figure.aha-article-gallery` lays 2 to 4 pictures in `.aha-article-gallery__grid` (one column below 480px); `.aha-article-figure--wide`, `--full` and `--small` size a figure, with wide and full bleed needing the new `.aha-article-frame` wrapper; `blockquote.aha-article-pullquote` sets a sentence from the article large and centred with an optional cite. The [Article body](https://design.ahaslides.io/guidelines/article-prose/index.html) page has markup examples, and screen-lint checks the new class families (DESY-607) (#802).
+
+## 0.1157.0 — 2026-11-28
+### Added
+- **Article body class layer: `lib/article.css`** (`@ahaslides-product/design/article.css`, and the same rules as a string from `@ahaslides-product/design/article-css`). One `.aha-article-prose` root styles long-form article text on the library article page and the article editor canvas: paragraphs, `h2` with a 96px anchor offset, `h3`, lists, quotes with a cite, figures with a caption, a 16:9 video frame, `hr`, code and inline marks (`b`, `i`, `s`, `code`, links with visited, hover, active and focus states). Callouts take `.aha-article-callout--info`, `--tip` or `--warning`, each carried by a DS icon; a table sits in `.aha-article-prose__table`, which scrolls sideways inside its own frame. Values come from the blog article section in #684. New [Article body](https://design.ahaslides.io/guidelines/article-prose/index.html) guideline page, a `llms.txt` line, and screen-lint checks the layer's classes on a page that links it (DESY-606) (#801).
+
+## 0.1156.0 — 2026-11-27
+### Added
+- **Dropdown: `badgeKind` on leaf and switch rows** ('new' or 'beta') sets the badge kind outright, so a translated label such as "Neu" or "Mới" keeps the pink New tag instead of falling back to the grey Beta one. Without it, the text decides as before (DESY-597) (#799).
+
+## 0.1155.1 — 2026-11-27
+### Fixed
+- **`<aha-popover>` `placement="right"` and `placement="left"` centre the panel on the trigger** (#800). The cardinal side placements now sit level with the middle of the trigger, as AntD and Floating UI do, with `flip` and without; the arrow stays centred and the viewport clamp still keeps the panel 8px inside the edges. `-start`/`-end` stay edge-aligned, and `top`/`bottom` are unchanged.
+
+## 0.1155.0 — 2026-11-26
+### Changed
+- **Voice rules v9 and colour rules v44: the brand director's rulings of 26 November** (BRGO-38). New rule 13.27 (a "was" price must be a price really charged; "up to N% off" only across several different discounts). Rule 10.8 also bans a spaced hyphen used as a dash and writes ranges in words. Rule 13.20: "Warm up the room" is fine, only a room that acts is out. Rule 10.7 covers ad headlines and template titles. Rule 14.2 adds the homepage title as a keyword example. New rule 16.6 and colour rules 3.8 and 4.2: a black ground is allowed for Black Friday pieces only, replacing the 29 October ruling; rule 16.5's example updated.
+
+## 0.1154.0 — 2026-11-26
+### Changed
+- **Voice rules v8: rule 10.8 is for customer-facing copy** (#797). No em or en dashes as punctuation in anything people outside AhaSlides read; internal messages, such as the fleet bot's Slack status lines, may use them.
+
+## 0.1153.0 — 2026-11-25
+### Added
+- `<aha-upgrade-mark>` (`@ahaslides-product/design/aha-upgrade-mark`): the paywall's 16px Vivid Pink circle with a white crown as the `slot="icon"` of an `<aha-button>`; inside a primary button it inverts itself to a white circle with a pink crown, `inverse` forces it elsewhere (DESY-594) (#796)
+
+## 0.1152.0 — 2026-11-25
+### Changed
+- screen-lint: a report page declares itself with `<meta name="aha-surface" content="report">` and may then carry as many accent Stat tiles as it needs (colour rule 3.11); the one-accent-tile limit stays on app screens. The report page head guide lists the line (#794)
+
+## 0.1151.1 — 2026-11-25
+### Changed
+- Site navbar: the Products, Solutions, Resources and language menus open 8 px below their menu item (`--aha-space-8`, was 0 px, flush with the item). An invisible strip fills the gap, so a hover-opened menu stays open while the pointer moves from the item into it. The 991 px and below drawer is unchanged (#793)
+- Site navbar: every dropdown entry and every language entry is now a DS Menu row: 36 px minimum height (was 34 px for a text row, 40 px for a row with an app logo), 12 px side padding (was 8 px), a 20 px line (was 1.3) and an 8 px radius (was 4 px). The top-level items were already 36 px (#793)
+
+## 0.1151.0 — 2026-11-25
+### Added
+- screen-lint: three hard rules for a complete standalone HTML page (a report or dashboard page, a demo), in `lib/screen-lint-document.js`. `ds-not-loaded` fails a page that styles itself but never loads the DS (no tokens.css, all.js or other `lib/` file, no `var(--aha-…)`), naming the report-images guideline and the AhaSlides CDN head lines; a page with a local script or stylesheet entry, an app shell and an email are skipped. Off the slide surfaces, `custom-property-hex` (group `hex`) fails raw hex in a custom property that is not an `--aha-*` token, the private palette the raw-hex rule never read, and `off-ds-font` (group `font`) fails a `font-family` or `font` that names a family without Plus Jakarta Sans. Snippets and component files are not checked. Revert: drop the `documentFindings` loop in `lib/screen-lint.js` (#790)
+- Report images guideline: a "page head" rule, self-check line and guide section with a minimal report page head on the AhaSlides CDN `latest` paths; the `report-image` lint route and the aha-design skill name the new rules (#790)
+- `lib/fonts.css` (`@ahaslides-product/design/fonts.css`): the Plus Jakarta Sans `@font-face` rules (400, 600, relative `../fonts/` URLs, so it works from the CDN and node_modules). tokens.css only names the family, so a page that loaded just tokens.css and all.js still rendered in a system font; the report page head, the `ds-not-loaded` message and the llms.txt line now include it (#790)
+
+## 0.1150.0 — 2026-11-25
+### Added
+- `lib/marketing-motion.js` reveals every section below the hero as it scrolls into view: Comparison (header, table, call to action), Logos (label and strip as one block each, the loop keeps running) and Footer banner (the card as one block) join Features, Numbers, Testimonials, FAQ, Pricing and Cards. The Hero stays still, and so does a Logos strip nested in a Vivid Pink hero (`aha-logos--brand`). A Footer banner with the `--reveal` modifier keeps its own reveal script; the motion script leaves it alone so nothing animates twice. Same once-only, reduced-motion, no-IntersectionObserver and `data-aha-motion="off"` behaviour (#792)
+
+## 0.1149.2 — 2026-11-25
+### Fixed
+- Every Hero layout title (the page h1) was 32 px on tablet and 24 px on a phone, the same as a section heading. It is now 40 px at 991 px and below and 32 px at 479 px and below, so the h1 stays one step above the h2 at every width. Desktop 48 px and the gallery and page-header titles are unchanged. The website type ramp (W14) and its criterion state the Hero title sizes. (#788)
+
+## 0.1149.1 — 2026-11-25
+### Fixed
+- Site navbar: View all integrations links to `https://ahaslides.com/marketplace/`, the page live headers already use (`/integrations/` redirects there) (#791)
+
+## 0.1148.0 — 2026-11-25
+### Changed
+- Site navbar (Marketing > Navigation): menu items take the DS Menu row states. Top links and the language button are 36px tall with 0 12px padding, 14px SemiBold, text-default, 4px apart; hover and open use the hover fill, the current page the accent fill, focus a 2px inset ring; the carets are 12px and follow the text colour; dividers use border-secondary; mega-menu entries fade their fill; the language menu has an 8px padded 1px-bordered large-radius panel with Regular entries (current one accent and SemiBold). The drawer below 992px keeps its row style (#789)
+### Added
+- Site navbar: a View all integrations entry after MCP Server in the Solutions panel, reusing the `system-plus` icon (#789)
+
+## 0.1146.0 — 2026-11-23
+### Changed
+- Behaviour change: OptionRow Enter now moves focus to the next option row (caret at the end) and fires a cancelable `enter-next`, on by default. In multi-line rows Enter no longer inserts a newline; Shift+Enter does. The last row stays put. `enternext="false"` on a row, or on QuestionList for all its rows, restores the old behaviour. (#787)
+
+## 0.1144.1 — 2026-11-23
+### Fixed
+- Audience Submit and every primary button on an audience page: the hover glow now takes the deck accent, like the fill, instead of a fixed Vivid Pink. `deckVars()` / `applyDeck()` publish `--aha-button-elevate-primary-hover` from the accent (#786)
+
+## 0.1144.0 — 2026-11-21
+### Added
+- New icon `system-circle` (16 grid, 1.5 stroke, same weight and grid as `system-rectangle`), meaning: circle, oval, ellipse, shape, round, draw circle. For the Oval tool in a sketch board toolbar, instead of the dashed circle that reads as pending (#785)
+
+## 0.1143.0 — 2026-11-21
+### Added
+- New icon `system-rectangle` (16 grid, 1.5 stroke, rounded corners like `system-square-split-horizontal`), meaning: rectangle, box, draw shape, frame, wireframe block. For the Box tool in a sketch board toolbar (#784)
+
+## 0.1142.0 — 2026-11-20
+### Added
+- New icon `system-headphones` (16 grid, 1.5 stroke, same style as `system-user-headset`), meaning: audio, listening. For the Audio Quiz slide type (#783)
+
+## 0.1141.0 — 2026-11-20
+### Added
+- New guideline page "Popups and interruptions": a popup, popover, modal, drawer, toast, coachmark, tour or announcement opens only as the direct result of an explicit user action, never on load, a timer, scroll, idle, exit intent, sign-in or a first visit; a timer the user set (a slide timer closing submissions with Time's up) is their own action; two exceptions (obvious damage; a promotional popup for a free-plan user past 14 days); the rule never asks to change an existing feature. Usability U11 now points to it as its check and the overlays guideline links to it (#782)
+
+## 0.1140.0 — 2026-11-20
+### Added
+- Usability criterion U11, "No uninvited popup or popover", judged on every UI change: an overlay opens only from an explicit user action, never on load, a timer, scroll, sign-in or a first visit, with two exceptions (information whose absence causes obvious damage; a promotional popup for free users past 14 days). Added to the overlays guidelines and the overlay nudge, per product leadership (#781)
+
+## 0.1139.0 — 2026-11-19
+### Added
+- Colour rule 1.2a: the colour standard for house-style 3D icons (five reference icons, body pink with lilac, within ΔE 3.65, lilac at least 3.5%, no other variation); rules 1.1 and 1.2 point to it (#780)
+
+## 0.1138.0 — 2026-11-19
+
+### Added
+- `aha-setting-row`: a `required` attribute puts a neutral `<aha-tag>` "Required" after the label's "?" help (or the locked crown) and sets `aria-required="true"` on the slotted control, removing both when the attribute goes. Replaces a plain-text "Required" line or a bare asterisk; `required-label` sets the tag text for a translated app. The Settings guideline says so (DESY-574, #779)
+
+## 0.1137.1 — 2026-11-19
+
+### Fixed
+- `aha-segmented`: with `block`, every option is now the same width (`flex: 1 1 0`) as the contract says; before, options sized to their label (127, 111 and 108px in the Radar slide type). A segmented control in a stacked `aha-setting-row` now fills the row width (DESY-574, #778)
+
+## 0.1137.0 — 2026-11-18
+
+### Fixed
+- `aha-poll`: `value`, `options` and `counts` set on the element before its tag was defined are now applied when it connects, where they sat as own properties and shadowed the setters. Every form control with a `value` property now does this (the shared `upgrade-properties.js` helper), and a new test fails the build if one is added without it. A page on a release before 0.581.1 still needs the DS upgraded for `aha-counted-textarea` and the other controls. (#773)
+
+## 0.1136.0 — 2026-11-18
+
+### Added
+- `<aha-audio-player>` (`@ahaslides-product/design/aha-audio-player`): play and pause, a seek bar with current and total time, mute and volume around one audio file, built from `<aha-button>` and `<aha-slider>`. `compact`, or any box under 400px, is one 56px row (play, name over time, seek, mute, volume) for a 300px side panel or a table row. Attributes `src`, `track-title`, `compact`, `muted`; events `play`, `pause`, `ended`, `timeupdate` and `volumechange` (with `muted` in the detail). Replaces the native `<audio controls>` (DESY-568, #774)
+- `<aha-audio-track>` (`@ahaslides-product/design/aha-audio-track`): one row of an audio track list in the compact player's layout: a preview play and pause button, the file name over its duration and a check when selected; emits `play`, `pause` and `select`, and the consumer plays the audio (DESY-568, #774)
+- `empty-audio` illustration for "no audio tracks yet": the empty-files document with a music note in place of the text lines; the Empty state guideline lists it (DESY-568, #774)
+
+## 0.1134.0 — 2026-11-18
+
+### Added
+
+- Screen-reader fixes found in the Correct Order self-paced audit (DESY-571, #777). `aha-rank-list` takes `move-up-label`, `move-down-label` (both with {name}), `moved-label` (with {name}, {position}, {total}) and `image-option-label`, English defaults kept. `aha-answer-list` takes `position-label`; once `revealed` it is a plain list and each row a list item named with its state ("Venus, correct, position 2"). `aha-quiz-rules` keeps the Play now button's name stable ("Play now") while the count ticks and takes `heading-level` (1 to 6) for its title. `aha-option-row` names its drag handle and Delete with the row's text ("Delete Venus"), and its label attributes take {label}.
+
+## 0.1129.1 — 2026-11-18
+
+### Changed
+
+- Audience judge C3 Mode C adds the capped quiz column exception: with no question image, one centred column with a max-width from 560px to 720px (Pick Answer about 680px) passes from 960px; a stretched, uncapped, over-720px, under-560px or image-question column still fails. The audience guideline and guide match, eval 96 now fails for its 1120px width, and evals 115 and 116 are the bad and good pair (#775).
+
+## 0.1128.0 — 2026-11-18
+
+### Changed
+- `aha-uploader`: the drop-zone upload icon takes the zone's neutral text colour (`currentColor`: tertiary at rest, default on hover) instead of the brand pink; only the "Click to upload" link stays primary. The description line sits 4px (`space-4`) below the prompt, where it touched it (DESY-566, #772).
+
+## 0.1127.0 — 2026-11-18
+
+### Changed
+- `aha-setting-group`: the gap from a labelled heading to its first setting now equals the group's own row gap (24px; 8px for the `data-option-rows` layout), where it was a fixed 8px. Contract text updated. Every labelled `aha-setting-group` in a settings panel changes visibly, with the heading-to-first-setting gap growing from 8px to 24px; groups of Option Rows and groups with no label render as before. Requested by Lan (DESY-565) (#771).
+
+## 0.1126.0 — 2026-11-18
+### Added
+- **Screen lint `tooltip-size`** (hard, every surface but canvas) (#767): a literal `size="lg"` on `<aha-tooltip>`, `<AhaTooltip>` or any tag whose name contains tooltip (a wrapper such as `<DesignSystemTooltip size="lg">`) fails, since lg is the canvas tooltip (16px name) and renders larger than every other tooltip on an editor screen. A presenting-view control-bar line opts out with `ds-lint-allow: tooltip-size (presenter control bar)`; the in-canvas Button snippet carries that marker. New overlays criterion C10 and guideline rule OVERLAY-11, the tooltip contract's `size` prop says where lg belongs.
+- **Screen lint `button-size-unset`** (warning, `--surface=product`): an `<aha-button>` (or `AhaButton`, `DesignSystemButton`, `ds-button`) with no `size` inside a header or toolbar row (`<header>`, `role="toolbar"`, a header/toolbar/top-bar class or tag), in a file whose other buttons set a size, or icon-only. New app-shell rule and criterion C7: header and toolbar actions are `size="md"` (36px), set on every button. A bound or spread size is skipped; opt out per line with `ds-lint-allow: button-size-unset (why)`.
+- One bad eval case each (app-shell C7, overlays C10), modelled on the presenter editor's Virtual host entry, which shipped with both mistakes while screen-lint passed it (PRE-332). To revert, drop `lib/screen-lint-control-size.js` and its two calls in `lib/screen-lint.js`.
+
+## 0.1125.0 — 2026-11-18
+### Added
+- **`aha-uploader` takes a `description` attribute** for the accepted formats and size limit, shown inside the drop zone under "Click to upload or drag files here": `<aha-uploader accept="image/png,image/jpeg,image/gif,image/svg+xml" description="PNG, JPEG, GIF or SVG, up to 15 MB">`. One 14/21 line in text-secondary (the image dropzone's detail line), escaped, in the text-mode zone only (not in picture-card mode or at the upload limit); without it the zone renders exactly as before. Put format and size text here, never in a line under the zone (DESY-563, #769).
+- **Overlays rule `focus-ring-never-clipped` (OVERLAY-10) and judge criterion overlays C9: a focus ring is never clipped by an overflow container.** DS rings reach out 4px at most (2px `--aha-border-focus` outline at a 2px offset; a field's 2px `--aha-focus-ring-soft` shadow), so a scroll container pads 4px (`--aha-space-4`) and pulls back with an equal negative margin. `screen-lint.mjs --measure` hard-fails `focus-ring-clip`: it focuses every reachable control on the screen and fails a ring an overflow container cuts off, and warns (never fails) when a screen has more than 200 reachable controls and only the first 200 were checked (DESY-563, #769).
+### Fixed
+- `<aha-modal>`: a control at the edge of the body (a search field on its first line) no longer loses the top and side of its focus ring. The scrolling body pads 4px and pulls back 4px, so content and the body's own ring stay where they were. A consumer that sets both `padding` and `margin` on `::part(body)` keeps its own values; one that sets only `padding` should also set `margin: 0` (or keep the 4px inset) (DESY-563, #769).
+- Revert: revert the PR; it touches `lib/aha-uploader.js`, `lib/aha-modal.js`, `lib/focus-ring-clip.js`, `lib/clip-geometry.js`, `lib/overlay-clip.js`, `screen-lint.mjs`, the uploader and modal contracts and parts, `guidelines/overlays.json` and `anti-slop/criteria.json`.
+
+## 0.1124.0 — 2026-11-18
+
+### Changed
+- `<aha-submitted-card>` shows no icon unless the caller passes `icon`; the default `system-check-circle` is gone. Visible change: every consumer that relied on the default (the audience submitted state in `audience/library.json`, its html, React and Vue snippets and the preview) now renders heading and subtitle only. The card's own submitted and waiting state stays (#770)
+- Audience criterion C4 and the `self-render-states` guideline no longer ask for a ✓ on the just-submitted state; the plugin still renders its own submitted and waiting state. Quiz correct and incorrect marks and any ✓ that carries information, such as a selected option, are unchanged (#770)
+
+## 0.1121.0 — 2026-11-18
+### Changed
+- **Quiz rules screen v2: one scoring line, Play now, new sizes** (DESY-562, #768), for Lan's self-paced build skill (SLPV-315). A rule line carries no icon by default: pages pass one scoring line (the time line is dropped) and a list whose lines all lack an icon is centred; the `icon` field stays optional. Rule text is regular weight (400). Sizes step once at 960px: title 24px (h4) then 32px (h3), rule text 16px then 20px, optional icons 24px at every width, gaps 24px, list gap 16px, rule gap 12px. The Play now button is as wide as the rule line at every width, including phones (240 to 480px, never wider than the view). The fallback `skip-label` is "Play now" (countdown kept: "Play now (5)"). Doc, contract, preview, snippets, guideline `self-paced-rules-screen`, criterion C15 and the tests follow.
+
+## 0.1119.0 — 2026-11-17
+### Added
+- **Quiz rules: `<aha-quiz-rules>`, the rules (Get ready) screen of a mode C self-paced quiz** (DESY-559, #766), in `lib/audience.js` and as `@ahaslides-product/design/aha-quiz-rules`. One block centred in the page's height: the title (20px, 24px from 480px, 48px from 960px), the rule lines (icon and text, 16px with 24px icons, 24px with 32px icons from 960px, left-aligned together, the list centred) and Skip rules (`<aha-button variant="secondary-deck" size="touch" block>`, full width on a phone, from 480px as wide as the rule list, 240 to 480px) counting down "Skip rules (N)" off `ends-at` or `seconds`. The page passes `heading`, `rules` (`[{ icon, text }]`, attribute or property), `skip-label` and `skip-testid`, and gets a `skip` event. Deck ink, `dir="auto"` text, the arrow mirrors right to left. Self-paced quiz pages that adopt it get every later fix from `latest` without a resubmit. To revert, delete `lib/aha-quiz-rules.js`, its contract and parts, and its `exports` and `files` lines.
+- Audience guideline rule `self-paced-rules-screen` and judge criterion C15: a mode C rules screen is `<aha-quiz-rules>`; a hand-built one fails unless its declaring line carries `ds-lint-allow: rules-screen (developer request: <their words>)`. Three new audience eval cases (110 to 112) (DESY-559, #766).
+
+## 0.1118.0 — 2026-11-17
+### Added
+- screen-lint hard-fails `audience-field-size`: on the audience surface, and on any page named `self-paced-view.*` whatever its surface, an `aha-input`, `aha-counted-input`, `aha-counted-textarea`, `aha-select` or `aha-autocomplete` without `size="lg"` (or `large`) fails, in markup, in `el('…', { size })` and through `setAttribute`. A line marked `ds-lint-allow: size (developer request: …)` keeps another size (DESY-559, #765).
+- Audience criterion C5 names the 48px field size and the lint rule as its mechanical twin, with a bad and a good eval pair (DESY-559, #765).
+
+## 0.1116.4 — 2026-11-17
+### Changed
+- **Button: a `text-link` has a transparent background** (DESY-557, #763). `:host([variant=text-link]) button` drew `var(--aha-button-default-bg, #FFFFFF)`, a white box carried over from the antd port; only `tone="ink"` overrode it. It is now `transparent` for every text-link (inline size already was); disabled was already transparent, and a text-link on white looks unchanged.
+- **Alert: a `banner` action is the pink text-link button; colour rule 6.7 covers it** (DESY-557, #763). The trailing action of a full-width banner is `<aha-button slot="action" variant="text-link" size="sm">` (Darker Pink `#DB005B`, 4.65:1 on the branding fill, 4.55:1 on grey); rule 6.7 is extended in place (requested by UKVEE87DY). Guidance only: the element does not force a variant. In a banner the heading runs on in the same line as the message as one paragraph, at the message's 14px / 21px and still weight 600; the inline alert keeps its stacked heading.
+- **Alert: the action is a secondary button, centred on the text, and the banner has a hairline shadow** (DESY-557, #763). A button in `slot="action"` of an inline alert is `<aha-button variant="secondary" size="sm">` in every example, snippet and in Feedback criterion C4; the element does not restyle a primary a consumer passes. Beside the text the action is now centred vertically on the text block (`.main` `align-items: center`, was `flex-start`); on a one-line message the 28px button overhangs the line by 3.5px each way (5px on small), so the icon, the text and the ✕ stay on one line. When the action wraps below the text it stays left-aligned, 8px under it (6 small), as before. `banner` adds `box-shadow: 0 2px 8px var(--aha-ink-a10)` and makes the host `position: relative`, so the shadow paints over the page content that follows; inline alerts stay flat. To revert, restore `lib/aha-alert.js` from 0.1116.1.
+
+## 0.1116.3 — 2026-11-17
+### Fixed
+- Answer option and Answer result: a wrong answer now has the same 1px `--aha-answer-wrong` edge as a right one, with the cross mark and the 5% tint; the 2px ring (3px in the audience row) is gone. Colour rule 11.5, the contracts, the feedback guide and the answer criteria say so (DESY-558, #764).
+
+## 0.1116.1 — 2026-11-16
+### Fixed
+- Modal, Drawer, Toast and Notification: the ✕ close button is now a Tab stop, so forward Tab reaches it inside antd's focus trap (DESY-541, #761).
+- antd controls (Cancel, Apply and every other antd button or input) draw the 2px DS focus ring instead of antd's 3px default (DESY-541, #761).
+
+## 0.1116.0 — 2026-11-16
+### Added
+- **Loader: a splash-only entry, `@ahaslides-product/design/aha-loader-splash`** (DESY-539, #760). It registers the same `<aha-loader>` with the same exports (`AhaLoader`, `defineAhaLoader`, default) and never refers to an illustration, so a bundler adds no illustration chunk: importing `aha-loader` emits the 166 KB gzip catalogue chunk for its tiles even in an app that never shows them. On this entry `variant="tiles"` and `<html data-aha-loader="tiles">` show the splash. `@ahaslides-product/design/aha-loader` is unchanged: the tiles still load the catalogue on first render, so current consumers see no change when they bump. On the splash entry, an element that asks for the tiles logs one `console.warn` per page naming `@ahaslides-product/design/aha-loader`. Both entries define the same tag, so an app imports only one of them; the first to load defines the element and the other is a no-op. The shared element moved to `lib/aha-loader-core.js`, which is not an entry. To revert, delete `lib/aha-loader-splash.js` and its `exports` and `sideEffects` lines.
+
+## 0.1115.0 — 2026-11-16
+### Changed
+- **Audience criterion C32 allows a 2px selected-answer ring** (#762). The picked answer option may draw one solid ring of at most 2px in the deck text colour (C17), with an optional small gap, matching the native quiz option; every other outline stays a 1px hairline, and a 2px border on a card, chip or input still fails. C17 states the 1px to 2px width, the audience guide and guideline carry the same rule, and two evals (a 2px picked ring passes, a 2px card or chip border fails) cover it.
+
+## 0.1113.0 — 2026-11-16
+### Changed
+- **Slide-type minimum sizes are build defaults, not hard floors** (#758). The 16px canvas floor, the audience type scale and the 48px audience touch actions stay the default every build and judge applies. When the slide-type developer explicitly asks for smaller, mark the declaring line `ds-lint-allow: size (developer request: <their words>)` (`/* … */` in CSS or JS, `<!-- … -->` in HTML): `screen-lint.mjs` group `size` then silences `canvas-tiny-font` and `audience-button-size`, and the judges pass that size (canvas C13 and C5's size axis; audience C5, C9, C19 and C28; the canvas and audience guidelines). A `size` marker whose reason does not name a developer request suppresses nothing and warns (`ds-lint-allow-size-reason`); viewport-unit fonts, contrast, deck ink and font family are unchanged. Six matched bad/good eval pairs plus one bad case for a marker without a developer request. To revert, drop the `size` group in `lib/screen-lint.js` and the carve-out sentences.
+
+## 0.1112.0 — 2026-11-16
+### Removed
+- Footer: remove the WhatsApp contact icon and link, leaving seven contact and social icons (LAPA-577, #759).
+
+## 0.1111.0 — 2026-11-13
+### Changed
+- **Stat tile: the plain look draws a soft grey top bar; the pink bar is the accent look's** (#757). `<aha-stat-tile>` (look `plain`, the default) and the `.aha-stat-strip__item` and Discourse `.about__stats-item` tiles in `lib/stat-strip.css` now draw the 4px top bar in `--aha-border-strong` (`#D4D4D4`, a soft grey) instead of Vivid Pink, so a row of six to eight tiles stays quiet. `look="accent"` is unchanged (Vivid Pink at 5% with the Vivid Pink bar) and is the emphasis look; report number plates (rule 3.11) stay accent. No new attribute. Every consumer sees the soft grey bar on its next DS bump; to revert, restore `--aha-color-primary` in the plain look's `box-shadow`.
+- **Colour rule 6.8** names the accent Stat tile's bar instead of "the Stat tile bar", and says the accent tile on an app screen is still the one highlighted panel of rule 3.7 (colour-rules v40, requested by Dave Bui, DESY-549; no rule id changed).
+### Added
+- **Screen lint `stat-tile-accent`** (`--surface=product`): a second `<aha-stat-tile look="accent">` (or `<AhaStatTile>`, Vue `:look`) in one file hard-fails, citing rules 3.7 and 6.8; opt out per line with `ds-lint-allow: stat-tile-accent (why)`. Tiles inside HTML comments are not counted.
+
+## 0.1110.0 — 2026-11-13
+### Changed
+- **aha-loader: the splash now plays on compositor layers by default, so it keeps moving while an app boots** (#756). Each petal and dot is its own layer moved only by CSS transform and opacity keyframes sampled from the same timeline, so the browser plays the motion even while an app's startup code blocks the page (measured on a page blocked 150 ms every 180 ms: 49 moving frames a second, longest freeze 33 ms, against 17 a second and 167 ms before). The petals cross-fade into the finished logo as they open instead of melting together. `engine="svg"` restores the previous renderer; `engine="layers"` names the default. `CYCLE_MS`, `cycleDone`, `aha-loader-cycle`, reduced motion, logo-only and tiles are unchanged.
+
+## 0.1109.0 — 2026-11-12
+### Changed
+- **Product lockup: the word AhaSlides is the official wordmark artwork** (#753). `<aha-product-lockup>` no longer types AhaSlides in Plus Jakarta Sans 600, which drew a heavier A and S than the logo. It now draws `logo/ahaslides-wordmark.svg` (white: `ahaslides-wordmark-white.svg`), the official logo's own paths in its ink `#1A1A2E`, with capitals level with the product name, and the official logo's Splash-to-word gap (0.188em, was 0.36em). With no product the lockup matches the logo file. The product name stays live Plus Jakarta Sans. Attributes, sizes, variants and the accessible name are unchanged.
+- Product lockup contract, app-shell C1, the C1 criterion, the logo page, the agent nudge and the prompt mandate now say the word AhaSlides is always the wordmark artwork, never typed text.
+### Added
+- screen-lint `typed-wordmark` (warning): the word AhaSlides typed as text beside The Splash or in a header brand slot. `ds-lint-allow: lockup` covers it.
+
+## 0.1108.0 — 2026-11-12
+### Added
+- **aha-loader waits for one full splash cycle** (#752). `AhaLoader.CYCLE_MS` (3652) is the length of one cycle, `loader.cycleDone` is a Promise that resolves once the splash has played in full since it connected (at once under reduced motion, for variant="tiles" and for logo-only), and an `aha-loader-cycle` event (detail.count) fires at each completed cycle. An app that wants the splash to finish a bloom before it lifts can await it. Default rendering is unchanged.
+### Changed
+- aha-loader loads the illustration catalogue only when `variant="tiles"` renders, so the default splash no longer downloads it (about 166 KB gzipped). Importing `aha-loader` alone no longer registers `<aha-illustration>`; import `@ahaslides-product/design/illustrations` where you use it (#752).
+
+## 0.1106.1 — 2026-11-12
+### Fixed
+- AnswerOption: hovering an enabled row you have not picked now draws the row hairline at 40% ink and the control outline at full ink (radio, checkbox and letter chip), so the hover reads on a white panel; every hover rule sits in `@media (hover: hover)`, so a tap on touch no longer leaves a row looking hovered; picked and verdict rows keep their own edge (#754)
+
+## 0.1106.0 — 2026-11-12
+
+- **G2 brand colour for the G2 rating badge stars (DESY-544).** New colour token `color.primitives.g2Orange` (`--aha-g2-orange`, #FF492C, G2's published colour from `logo/original/g2.svg`) and `<aha-rate brand="g2">`, which draws the filled stars and focus ring in it. New colour rule 2.6c (colour rules v39) allows it only on a G2 rating badge on hover and keyboard focus; rules 2.6 and 2.6b are unchanged, and `standards.mjs` allows the hex at that token path only. Existing ratings are unchanged without the attribute. Revert: remove the token, the `brand` styles in `lib/aha-rate.js`, rule 2.6c and the standards allowance. (#751)
+
+## 0.1105.0 — 2026-11-12
+### Changed
+- Audience judge C9 lets a mode C self-paced view centre its submit from 600px wide at `max(240px, 50%)` of the answer area, with Skip and Next question the same width, so it no longer stretches across a wide answer grid. The full-width block still passes there and is the only pass below 600px. The `submit-button-spec` guideline and the `aha-audience-submit` spec say the same. Two new audience eval cases. (#755)
+
+## 0.1102.0 — 2026-11-12
+### Added
+- **Voice rules v7: eyebrows and rule breaches** (#750). Rule 10.7 now puts eyebrows in sentence case, never all capitals. New rule 16.5: a piece that breaks a voice rule or a brand director call waits for the brand director's OK, and without it goes back to its creator to be brought in line before it ships.
+
+## 0.1101.2 — 2026-11-12
+### Changed
+- `system-user-headset` now draws the Phosphor Regular headset (band, two ear cups, mic boom) on the 16 grid with the DS 1.5 stroke, in place of the person-with-headset glyph. The name is unchanged, so consumers need no rename. (#749)
+
+## 0.1101.1 — 2026-11-12
+### Changed
+- Audience judge C3: from 960px a mode C self-paced view may keep a single centred column with a bounded max-width when the interaction maps a primary object to the controls directly below it (a swipe card above the True and False buttons its swipe directions match, a gesture surface above its legend). The reviewer must name the object and the control; no max-width, unscaled type or a tap-only stack still FAILs. `guidelines/audience.json` `self-paced-mode-c` and the audience guide say the same; eval cases 96 and 97 cover it (#748)
+
+## 0.1101.0 — 2026-11-12
+### Added
+- `<aha-loader logo-only>`: the finished AhaSlides logo alone, with no dot ring or bloom, for short and inline loads at 16–48px. The first frame is the logo; it holds, turns once with a gentle shrink and settles upright again (2.2s loop). Its drawing box is exactly `--aha-loader-size` with no min-height; reduced motion shows it still. Without the attribute the splash is unchanged. (#747)
+
+## 0.1100.0 — 2026-11-11
+### Removed
+- Auto-versioning: `auto-version.mjs`, its tests, the `AUTO_VERSION` switch and the `AUTO_VERSION_PUSH_TOKEN` release step are gone from `publish.yml`, `ci.yml` and `standards.mjs`. Every PR bumps the version by hand: head the entry `## X.Y.Z — YYYY-MM-DD` and set `package.json` and `agent/.claude-plugin/plugin.json` to the same version. A PR whose entry is headed with an undated placeholder now fails the gate. Revert the PR to bring the code back (still gated by the `AUTO_VERSION` variable) (#734)
+
+## 0.1099.1 — 2026-11-11
+### Fixed
+- `<aha-loader>` splash no longer throws on connect in jsdom-based app test suites (Vitest, Jest): the blur filter is found by class, not by its camelCase SVG tag name. (#744)
+
+## 0.1099.0 — 2026-11-11
+### Added
+- Button `tone="ink"` for `variant="text-link"`, at every size including `inline`: the link in the default ink `#1A1A1A`, underlined at rest, Darker Pink `#DB005B` on hover and press. Use it where a page or region has many links (link lists, footers, long articles) and for links on grey or Vivid Pink at 5%; one or two links on white stay pink. Colour rules 6.5, 6.6, 6.8 and 6.9 name it. The pink default is unchanged (#743)
+
+## 0.1098.0 — 2026-11-11
+### Changed
+- `<aha-loader>` now shows the animated AhaSlides splash by default: a ring of eight brand dots gathers, the four logo petals bloom with a quarter-turn, hold, then close one by one (3.65s loop). The logo is `--aha-loader-size` wide (default 112px), centred on the same white ground, so it also fits small inline boxes (min-height 240px stays); under `prefers-reduced-motion` it shows the finished logo, still (#741)
+### Added
+- `<aha-loader variant="tiles">` keeps the previous five-tile look, and `<html data-aha-loader="tiles">` (read when each loader connects) switches every loader on the page to it at one entry point, for a flagged rollout; the attribute wins (#741)
+
+## 0.1097.0 — 2026-11-11
+### Removed
+- Audience criterion C5 no longer judges touch targets (~44-48px height, 8px between tappables): its title is now "WCAG AA contrast + mobile readability", and the clause is gone from the criteria store, the agent copy, `guidelines/audience.json` (the `touch-targets` rule), the audience guide and the C5 eval, since slides use the DS components. The `touch` variants of `aha-rank-list`, `aha-button` and the slider field stay available (#738)
+
+## 0.1096.0 — 2026-11-11
+### Added
+- `aha-tooltip` fires `aha-tooltip-room` (bubbles, composed) with detail `{ open, bottom, top }`: the y of the bubble's bottom edge placed below the trigger and of its top edge placed above. An auto-height embed (an iframe sized to its content, such as a slide-type settings panel) grows to at least `bottom` while `open` is true, so a `?` hint is no longer cut off in a one-row panel. The tooltip re-places itself on window resize. (#735)
+
+### Changed
+- Audience typography (criterion C5, rules `native-type-scale` and `primary-copy-16px`): a section title or result headline the slide paints itself ("Voting results", a rank, "Correct!") may now use 20px (`--aha-size-xl`) at weight 600 or 700, as the native audience app does. 16px stays the minimum for text a participant must read; option labels and body copy never go to 20px, and any other size (18px included) still fails. C10c and `weight-400-600` allow weight 700 for that tier only. Three new audience evals cover the tier (#736)
+
+### Fixed
+- A closed `aha-tooltip` bubble (and so the `?` hint of `aha-setting-row`) no longer adds to its panel's scrollable overflow: it is taken out of layout once its fade-out ends, so a one-row panel measures its real 56px, not 80px at rest and 99px after a hover. (#735)
+
+## 0.1095.0 — 2026-11-10
+### Added
+- `<aha-button wrap>`: opt-in boolean attribute for a long or translated label. It wraps onto two or more lines and the button grows from the size's own height; a one-line label renders exactly as without it. Ignored by `icon-only` and `size=inline`; the hand-rolled-button lint message now points to it instead of `::part(button)` height and white-space overrides (#730)
+- `<aha-tooltip shortcut="…">` now works on the default (foundation) size, no `size="lg"` needed: the bubble keeps its 12px type and 30px height and the chip scales to 18 × 18 (12px key, 12px return icon). `size="lg"` is unchanged. For the editor header: Undo `Mod+Z`, Redo `Mod+Shift+Z`, Present `Shift+P`. (#732)
+- `aha-tabs` gets `size="large"` (16px SemiBold label, 24px line height, roomier padding and gap) for line, primary and card types in both tab positions; default and small are unchanged. Contract, docs and the Vue example updated (#731)
+### Fixed
+- The Hero G2 reviews row shows AhaSlides' real G2 figures: 4.7 stars and "on G2 from 380+ reviews", not 4.8 and 1,000+ (#729)
+
+## 0.1094.0 — 2026-11-09
+### Added
+- `<aha-canvas-count size="sm">`: one smaller step (32px tall, 16px verdict discs, 14px count, 12px person glyph) sanctioned for the audience phone and the self-paced phone. Omitting `size` keeps the 40px default unchanged; presenter canvases keep the default. (#727)
+- `aha-csat` `confirmation-sent`: text shown after a feedback Send instead of `confirmation-like` / `confirmation-dislike` / `confirmation`; unset, those show as before (#720)
+### Changed
+- `aha-csat` with `feedback-display="inline"` has no feedback close button: Send or Escape closes it; the default popover keeps its X (#720)
+- `aha-csat` with `feedback-display="inline"`: the Feedback button only opens the field; clicked while it is open, it keeps it open and focuses the textarea instead of closing it (the popover is unchanged) (#720)
+- `aha-csat` confirmation (`confirmation`, `confirmation-like`, `confirmation-dislike`) is text only: the 16px `system-check` icon in front of it is gone, and the text is regular weight (400, was semibold) at 14px; with `layout="stacked"` it gets an 8px top margin, 10px below the buttons with the 2px row gap (#720)
+- The Hero G2 reviews row drops the G2 logo and its white tile: five stars, then "4.8 on G2 from 1,000+ reviews" in the default ink, on every hero and gallery layout that carries the row (#724)
+### Fixed
+- `AGENTS.md` says how to tell whether `AUTO_VERSION` is on: master's log shows a `chore(release): X.Y.Z` commit after each merge (#725)
+- Marketing Testimonials (case study cards) and Features (compact scrollers): a linked card's hover lift and shadow are no longer cropped by the sideways card scroller; the scroller keeps room above and below it (#723)
+### Removed
+- `marketing/images/reviews/g2-logo.png` and the unused `__reviews-logo` CSS (#724)
+
+## 0.1092.8 — 2026-11-09
+### Changed
+- A plan badge with `cycle` follows the plan name: "Pro Yearly" and "Essential Monthly", with no separator between the plan and the cycle (#722)
+
+## 0.1092.5 — 2026-11-09
+### Fixed
+- The AUTO_VERSION switch reads as on for `on` in any case, with spaces or quotes around it, or the literal `AUTO_VERSION=on`; `publish.yml` gates on that one reading, and CI and publish print the raw variable for diagnosis (#726)
+
+## 0.1092.1 — 2026-11-09
+### Fixed
+- `<aha-countdown variant="points">` keeps its fill in the deck accent all the way down to `min`: `urgent-below-ms` no longer turns the points bar to the error colour near the end, which on a dark deck made it a near-black fill that almost disappeared. The timer (no variant) is unchanged (#721)
+
+## 0.1092.0 — 2026-11-09
+### Added
+- `aha-select` takes `max-tag-count="responsive"` with `mode="multiple"`: chips that do not fit collapse into a "+N" tag and the control stays one row; `more-label` names the tag (#713)
+
+## 0.1090.0 — 2026-11-09
+
+### Changed
+- **Default change: Paywall hides See all plans unless `show-plans` is set.** `<aha-paywall>` now shows only the Upgrade button by default; the new boolean `show-plans` adds the secondary See all plans button back, with `plans-label`, `plans-url` and the `paywall-plans` event working as before. Consumers that want See all plans must add `show-plans` after bumping to this version. A locked Dropdown row does not pass `show-plans`, so its popover is Upgrade alone. The crown mark's default accessible name is now "Upgrade required. See details", since See all plans is no longer there by default (#686)
+
+## 0.1089.2 — 2026-11-08
+### Fixed
+- 20 `empty-*` illustrations drop their dashed lines, so each drawing is simpler: copy lines are solid rounded bars, and a line, ring or wave that only added detail is gone (`empty-groups` loses its dashed ring, `empty-voice` its outer wave, `empty-fields` its placeholder line). `empty-presentation-list` is redrawn as a deck of three 16:9 slides with the title slide in front. Names, canvases and colours are unchanged (#719)
+### Changed
+- `standards.mjs` fails an `empty-*` drawing with a dashed stroke (`stroke-dasharray`); the Empty state guideline and the Illustration contract say each drawing uses solid lines (#719)
+
+## 0.1089.1 — 2026-11-07
+### Fixed
+- `empty-presentation-list`, `empty-templates`, `empty-trash` and `empty-feedback` are redrawn flat, in the same family as the other `empty-*` art, so each shows what is missing: a row of presentation cards, a gallery of slide layouts, a plain bin and a speech bubble of five unrated stars. The names are unchanged, so every call site picks up the new drawings (#718)
+### Changed
+- `standards.mjs` fails an `empty-*` drawing with a gradient, filter, mask, pattern, opacity or any colour but the Illustration tints and white; the Empty state guideline and the Illustration contract say the same. (#718)
+
+## 0.1089.0 — 2026-11-07
+### Added
+- 23 empty-state illustrations, so each state's art names what is missing: `empty-files`, `empty-folder`, `empty-search`, `empty-shared`, `empty-notifications`, `empty-document`, `empty-surveys`, `empty-lessons`, `empty-knowledge-base`, `empty-learners`, `empty-groups`, `empty-team`, `empty-certificates`, `empty-activity`, `empty-fields`, `empty-domains`, `empty-sign-in`, and for the brand kit `empty-logos`, `empty-colours`, `empty-fonts`, `empty-images`, `empty-themes`, `empty-voice` (#717)
+### Changed
+- EMPTY-03 lists the new names, says `empty-search` covers a no-match on any list, and says only `empty-table` and `empty-list` repeat by design (#717)
+
+## 0.1088.0 — 2026-11-07
+### Added
+- CSAT `confirmation-like` and `confirmation-dislike` say which rating was given (for example "You liked this. Thanks for letting us know!"); `confirmation` stays the fallback and the only text after a Feedback-button Send with no rating, so existing consumers read the same (#714)
+### Changed
+- CSAT confirmation line is now 14px semibold in the default text colour, led by a 16px check icon, instead of the 12px muted caption (#714)
+### Fixed
+- CSAT `feedback-display="inline"` fits its container: the panel, field and Send take the CSAT's width (no 220px minimum) and the close X sits inside the edge, so nothing spills out of a narrow popover or card (#714)
+
+## 0.1085.0 — 2026-11-06
+### Added
+- `aha-dropdown` rows take `attrs`: `data-*` (not `data-key`) and `aria-label` reach the row, the same rule as `aha-menu`, so each item can carry its own `data-tracking-name` (#712)
+
+## 0.1083.1 — 2026-11-06
+### Fixed
+- Landing Webflow scan records why the Webflow secondary buttons drifted from the DS and the full measured delta (label, border, weight, shadow, hover, press, focus, XL size, Vivid Pink sections), and marks the purple-era secondary-button items superseded (#715)
+
+## 0.1083.0 — 2026-11-06
+### Added
+- Twelve slide-type icons for AhaSlides Games formats that had none: `slidetype-annotate`, `slidetype-escape-room`, `slidetype-halloween-race`, `slidetype-duck-race`, `slidetype-photo-share`, `slidetype-interactive-image`, `slidetype-true-or-false`, `slidetype-2x2-matrix`, `slidetype-missing-letters`, `slidetype-pin-on-image-quiz`, `slidetype-pumpkin-head-swap` and `slidetype-team-retro`, each with search words in `icons/meaning.json` (#716)
+
+## 0.1078.1 — 2026-11-06
+### Fixed
+- Footer award badges are sized by height, 80px (64px at 767px and below), width auto, so the G2 and Training Magazine Network row follows colour rule 2.6b at every width (#711)
+
+## 0.1078.0 — 2026-11-05
+### Added
+- Colour rule 2.6b and exemption 9.6: third-party award badges (G2, Capterra and similar) sit only in an award row at one fixed height (80px, 64px on mobile), always in the issuer's full colour as published, with the colour criterion C7, the Footer rule and two eval cases updated to match (#696)
+
+## 0.1059.0 — 2026-11-05
+
+### Added
+- CSAT: opt-in `feedback-display="inline"` (default `popover`) opens the feedback field in flow under the buttons, in the same card, instead of a second popover, for a CSAT that already sits inside a popover. Same opening rules, once-per-rating rule, confirmation and `rate`/`feedback` events; the X, Send, or Escape with focus inside collapses it; the panel is a labelled group (no dialog role), the opener carries `aria-expanded` and `aria-controls`, and its height animates on the motion tokens (none under reduced motion) (#700)
+
+### Changed
+- CSAT: the Good, Not good and Feedback buttons are now the DS icon button, `<aha-button variant="tertiary" icon-only size="sm">` (28×28, 16px icons), with the chosen thumb in its `pressed` state; the bespoke button CSS is gone. At rest the icon is `text-default` #1A1A1A (was #4A4A4A) and on hover it turns #DB005B on the ghost fill, as every tertiary icon button does. `::part(button)` now names the `<aha-button>` host (#700)
+
+## 0.1054.0 — 2026-11-05
+
+### Added
+- Avatar: a Third-party initials rule. Any initials avatar on a host the DS does not own (a Discourse letter avatar) uses the Initials style already on the contract (bg-accent ground, ink #1A1A1A, SemiBold 600), never a hashed colour; no new value. A new Discourse theme tab carries an initializer that swaps each server-rendered letter-avatar `<img>` for `<aha-avatar name>` (#695)
+
+## 0.1051.1 — 2026-11-05
+
+### Fixed
+- Dropdown: a `danger` row (Delete) hovers on the same light `bg-hover` #F7F7F7 surface as every other row, keeping `color-error` on its text and icon only; it no longer fills solid `button-danger-bg` #1A1A1A with white text, and its shortcut chip and description keep their rest colours (#694)
+
+## 0.1051.0 — 2026-11-05
+
+### Added
+- `screen-lint --surface=website` reports `img-letterbox`: a picture whose `width` and `height` differ in ratio from the forced-ratio slot around it (a DS ratio class, page CSS or an inline `aspect-ratio`), so bars of the slot's background show around it. Slots whose pictures must line up (slideshow, carousel, case study track, marquee, Gallery and Features tabs) and screenshots in the Vivid Pink frame are exempt. New W6 eval case 35 and fixture `fail-w6-letterboxed-photo` (DESY-509, #693)
+
+### Changed
+- **A photo fills its slot, with no visible letterbox and no crop.** Website rule W6 and its anti-slop criterion (both copies) now fail a photo contained in a fixed-ratio slot of another ratio; a fixed ratio with `object-fit: contain` stays only for slots that must line up and for screenshots in the Vivid Pink frame (DESY-509, #693)
+- The Testimonials split portrait (Simple left aligned, `aha-testimonials__frame--square`) and the Numbers split image (`aha-numbers__frame`) take the photo's own ratio: no forced 3:4 or 4:3, height auto, no grey slot background. The Features photo (Icon list with photo) uses `aha-features__photo--fill`. A re-exported page shows its photo edge to edge instead of between grey bars (DESY-509, #693)
+- Revert: revert the PR; the three slot rules, the W6 text, the criterion, the lint rule and its tests, and eval 35 go back together
+
+## 0.1050.5 — 2026-11-05
+
+### Fixed
+- **Site navbar no longer clips "Sign up" from 992px to 1099px.** In that band the bar gets 24px side padding, 8px link padding and 8px action gaps, so the Log in and Sign up buttons stay inside it; 1100px and wider is unchanged. The inline script now asks whether the hamburger toggle is displayed instead of comparing against a fixed 991px, so a host page that raises the breakpoint keeps click-to-open in the drawer. Copy: the Solutions menu and the Footer say "Microsoft Teams" instead of "MS Teams"; "Reports & analytics" and "Training & workshops" were already plural on master (DESY-505, #692)
+
+## 0.1050.4 — 2026-11-05
+
+### Fixed
+- **Paywall regression test no longer flakes on a busy machine.** The narrowed-viewport cases wait for the resize to land before measuring the popover. Test only, no component change (DESY-504, #690)
+
+## 0.1050.3 — 2026-11-05
+
+### Fixed
+- **Navigation: the open Solutions panel is one column of sections again, 642px wide.** 0.1047.0 left a stray `nn` in front of the `.aha-header__panel--solutions` rule, so the selector matched nothing and the Use cases and Integrations sections sat side by side at their natural width (DESY-505, #688)
+
+## 0.1050.1 — 2026-11-05
+
+### Fixed
+- **Autoplay marketing videos follow Reduce Motion switched on or off while the page is open.** The preference was read once at start, so loops kept playing and later in-view entries could restart them. It is now re-checked on every observer entry and on the preference's change event: reduce pauses the videos and shows their controls, and turning it off resumes only those in view and restores their controls (DESY-508, #691)
+
+## 0.1048.3 — 2026-11-05
+
+### Added
+- `fitPaywallFromAnchor` is a new named export of the paywall (DESY-504, #689)
+
+### Fixed
+- **A stale open paywall refits when keyboard focus reaches it, and clicking its text keeps it open.** Tabbing from a locked radio to Upgrade after the viewport narrowed left the popover off-screen; clicking popover text in a locked row closed it (DESY-504, #689)
+
+## 0.1048.1 — 2026-11-05
+
+### Fixed
+- **Upgrade and See all plans work in a locked row, settings-list item, radio and checkbox.** Pressing a button inside the open paywall re-fitted it and rewrote the button text, so the browser dropped the click. The paywall now writes text only when it changed, and the locked-row listeners skip events from inside the popover (DESY-504, #687)
 
 ## 0.1048.0 — 2026-11-05
 ### Added
@@ -3436,163 +4060,49 @@ Revert: restore rules 5.3 and 5.4 from git and delete `splash.cssRecipe`, the `c
 - **Releases now publish automatically on merge — the registry can't drift behind master again.** `publish.yml` previously fired only on a hand-pushed `v*` tag, which nobody did, so GitHub Packages stalled at `v0.41.0` while `master` climbed to `0.53.x` (12 unpublished minor versions; `npm i` resolved a months-old build). It now runs on every push to `master`: it builds + runs the standards gate, and if `package.json` → `version` has no matching tag yet, publishes it, creates the `v<version>` tag, and verifies the version resolves in the registry (a silent publish failure turns the run red). Idempotent — a merge that didn't bump the version is a no-op; manual re-publish/backfill via `workflow_dispatch`. No more manual `git tag`; a correct version bump (already gated per PR) is the whole release. (#101)
 
 ## 0.53.1 — 2026-09-17
+
+## 0.1077.0 — 2026-11-05
+### Added
+- **Search result** (`<aha-search-result>`, `@ahaslides-product/design/aha-search-result`): one row of a search results list, the title with the searched words marked on Vivid Pink at 5% in ink, a category tag and date, and a two-line plain-text blurb with URLs stripped (`stripUrls()` is exported). Ships with the class layer `lib/search-result.css` (`@ahaslides-product/design/search-result.css`), which maps Discourse full-page search (`.fps-result`, `.search-highlight`, `.blurb`) onto the same rules and shows its result count as the default black Badge count, plus a Discourse theme tab (#702)
+- **Stat strip** (`lib/stat-strip.css`, `@ahaslides-product/design/stat-strip.css`): a row of up to 5 stat tiles that wraps as it narrows and never scrolls sideways, with classes for host markup. It maps the Discourse About page stats (`.about__stats`, registry glyphs) onto the plain stat tile and lets the older `.about-stats-table` scroll in its own box; the Stat tile page gains a Discourse theme tab (#702)
+
+## 0.1076.0 — 2026-11-06
 ### Fixed
-- **Agent onboarding docs** — `AGENTS.md` and `README.md` now name the correct host for each surface: docs + feeds are read from **GitHub Pages** at the site root (`https://ahaslides-product.github.io/ahaslides-design/llms.txt` is the single entry point — no `dist/` prefix), while jsDelivr `/gh/@master/lib/*.js` serves only the element source imported at runtime. Removes the misleading `dist/…`-path and "feeds on jsDelivr" wording that led agents to fetch 404 URLs. Adds a `lib/README.md` pointer so a wrong guess at that path redirects to the index. (#100)
+- Audience C5, C7 and C23 and canvas C7 and C12 no longer send a Developer Platform judge to `manifest.json`, which those pages do not have. They read the flag from `entry_setting` in the judge brief. (#710)
 
-## 0.53.0 — 2026-09-16
-### Changed
-- **Leaf components now inherit the host app's typography (library-wide).** A leaf that pinned the product font on its shadow content (`font-family:var(--aha-font-product,…)` on a `.class`) couldn't be re-themed — its text drifted off a host app's own font even when both used Plus Jakarta Sans (the `aha-alert`-in-AntD case, first fixed in #98). The product font is now set **once on `:host`** and every text-bearing content element uses `font-family:inherit`, so a themed host that sets `--aha-font-product` (or inherits a font into the element) gets matching text with **zero per-component config**. Standalone usage is unchanged — `:host` still supplies Plus Jakarta Sans. Normalized across 23 more leaves: `aha-add-item-button`, `aha-avatar`, `aha-badge`, `aha-button`, `aha-card`, `aha-card-select`, `aha-checkbox`, `aha-counted-input`, `aha-counted-textarea`, `aha-image`, `aha-image-action-button`, `aha-input`, `aha-number-with-unit`, `aha-progress`, `aha-radio`, `aha-rate`, `aha-segmented`, `aha-select`, `aha-status-badge`, `aha-switch`, `aha-tag`, `aha-tooltip`, `aha-user-info`. Font size/weight/line-height are unchanged. (#99)
+## 0.1074.0 — 2026-11-05
+
 ### Added
-- **Font-inheritance gate in `standards.mjs`.** The per-leaf source scan now hard-fails a `font-family` that pins `--aha-font-product` (or a bare literal font stack) on any selector other than `:host`, so the anti-pattern (the one #98 fixed) can't regress anywhere in the library. Allowed: `font-family:inherit` on content, the font on `:host`, and the mono/display/secondary tokens; a justified deviation carries a per-line `ds-lint-allow: font (why)`. Ships hard-fail with an empty `FONT_DEBT` grandfather map (same idiom as the motion/a11y/responsive gates). Plan: `plans/font-inheritance-normalization.md`. (#99)
+- Achievement badge: `<aha-achievement-badge>`, one badge a community member earned or can earn, as a card: a 32px registry glyph in ink, the title with its tier (Gold, Silver, Bronze) as a neutral `<aha-tag>`, a plain-text description and a meta row ("Granted 3 Oct 2026", "12 granted"). A tier is a label, never a gold, silver or bronze hue (#706)
+- `lib/achievement-badge.css`, the same card as a class layer, whose Discourse half restyles Discourse's own `.badge-card`, `.badge-icon`, `.badge-type-*`, `.user-badge` and `.grant-count` markup and paints registry glyphs over its Font Awesome badge icons; the page's Discourse tab also paints the sidebar unread marker as the Badge dot (#706)
 
-## 0.52.1 — 2026-09-16
 ### Changed
-- **Alert — inherit the host app's font instead of pinning it on the content.** `aha-alert`
-  was the only leaf that set `font-family:var(--aha-font-product,…)` directly on `.alert`, so it
-  could not pick up a consuming app's typography and its text drifted from the surrounding UI
-  (different fallback chain / spacing) inside themed apps. Moved the branded default to `:host`
-  and set the content to `font-family:inherit`, matching the `tabs`/`collapse`/`segmented` idiom —
-  standalone alerts still get the DS product font, and host apps can now theme it via
-  `--aha-font-product` (or plain inheritance). (#98)
+- Badge: an unread or new marker beside a navigation label is `<aha-badge dot>` at the default status, never an icon-font circle (#706)
 
-## 0.52.0 — 2026-09-15
-### Changed
-- **Landing Button — tertiary is now the DS ghost button, and the page is restructured.** The
-  Landing → Button page follows the requested structure: a short intro, then a Primary, Secondary
-  and Tertiary section, each showing all three control sizes (sm 28px / md 36px / lg 40px) with its
-  own paste-and-run snippet. The tertiary variant (`aha-btn--tertiary`) replaces the 0.51
-  `aha-btn--text-link`: it now follows the product Button's `variant=tertiary` (a ghost — transparent,
-  purple label, soft purple hover fill `#F9F5FF` / active `#F0E4FF`, per-tone soft focus ring), the
-  shape the requester accepted, rather than the live Text link's colour-only hover. `landing/SCAN.md`'s
-  Text link section is re-reconciled against the ghost tertiary — hover fill, active fill, focus style
-  and focus radius are the Webflow-to-update deltas; label weight and hover colour are now matches. (#96)
+## 0.1061.0 — 2026-11-05
+
+## 0.1073.0 — 2026-11-05
+
 ### Added
-- **Landing blocks — per-variant / per-size sections.** A landing block may declare a `variants`
-  array (each with `sizes`) in `landing/<slug>.json`; `renderLandingBlock` renders one section per
-  variant, each previewing every size with its own copy-paste snippet. Blocks without `variants`
-  render exactly as before. (#96)
+- Profile header: `<aha-profile-header>`, the top of a person's profile page (144px avatar, 96px under 600px wide; the name at the h3 size, SemiBold 600; the username in text-secondary; a sentence-case details list) with `actions`, `stats` and `nav` slots for `<aha-button>`, a row of `<aha-statistic>` and `<aha-tabs>`. `variant="card"` is the same header as a user card. It reuses `<aha-avatar>` (#703)
+- `lib/discourse-profile.css` restyles Discourse's own profile page and user card on the same values (names and stat figures SemiBold, never Bold; section titles without uppercase); the Profile header page has a Discourse tab with the class map and the Admin text overrides that make the profile labels sentence case (#703)
 
-## 0.51.0 — 2026-09-15
+## 0.1059.1 — 2026-11-05
+
+## 0.1072.0 — 2026-11-05
+
 ### Added
-- **Landing Button — fourth `text-link` variant.** Webflow's "Text link" component (the live
-  site's tertiary CTA, `.text-link-wrapper`) is now reflected in `landing/button.json` as
-  `aha-btn--text-link`: transparent, borderless, brand-purple label, bound to the product
-  text-link colour tokens (`--aha-color-primary` / `--aha-text-link-hover`) and the shared
-  `--aha-button-focus-ring`, at the landing button family's semibold weight. `landing/SCAN.md`
-  gets a new Text link subsection (round 4) logging three Webflow-to-update deltas: the live
-  label weight (`600` vs the DS text-link contract's `400`), the hover colour (one shade too
-  dark), and the hard-border focus style (vs the DS soft ring). (#96)
-
-## 0.50.1 — 2026-09-15
-### Fixed
-- **Landing Section container — definition pass against the live homepage.** Re-scanned the live
-  marketing site's `--_spacing---section-p-*` custom properties: max-width and the padding-x cap
-  already matched the DS tokens exactly, so fixed a one-token-off mobile padding-x floor
-  (`--aha-space-20` &rarr; `--aha-space-16`, matching the live `1rem` mobile value) and a stale
-  title font-family/line-height pair left over from before the round-3 Fonts decision (the title
-  was forcing the H1/Display treatment onto what is an H2; now inherits the body face and
-  `--aha-line-height-heading` like `landing/fonts.json`'s own H2). No Webflow-to-update items —
-  the live geometry already agreed with the DS tokens everywhere a live counterpart exists.
-  `landing/SCAN.md`'s Section container entry expanded to a full deep-pass table. (#97)
-## 0.50.0 — 2026-09-15
-### Changed
-- **Landing Button preview — annotated items, no container box.** The Preview drops the bordered
-  `landing-stage` container, and each variant now carries a caption annotation naming its class and
-  role (`aha-btn--primary` — one main call-to-action per section, etc.). Annotations render in the
-  Preview only via a new optional `previewHtml` field on landing blocks; the paste-and-run snippet
-  stays the clean block. The annotated items stack vertically, one per row. Landing **Fonts** gets a
-  `previewHtml` too — a Role/Size type-scale specimen table (each role rendered at its `--aha-size-*`
-  token, with a size pill), mirroring the Foundations typography table. (#94)
-
-## 0.49.0 — 2026-09-15
-### Changed
-- **CSAT — borderless single row only, with a thumbs-down feedback popover** (**breaking**, pre-1.0). `<aha-csat>` now renders one layout: the canonical borderless surface — prompt + two 16px thumb icons on one line, no chrome, a 400-weight prompt. The old boxed form is gone (the `card` attribute is removed), and the legacy `inline` attribute stays a no-op (a stray `<aha-csat inline>` renders the same row). **Thumbs-up** rates instantly (emits `rate`); **thumbs-down** registers the down rating (emits `rate`) *and* opens a feedback popover anchored to the down thumb — a short prompt, a free-text field and a primary Send button — reusing the shared `<aha-popover>` + `<aha-counted-textarea>` + `<aha-button>`; dismissing it (Esc / outside-click) keeps the down rating. New optional `feedback-prompt` / `feedback-placeholder` attributes theme the popover copy. Submitting emits a dedicated composed **`feedback`** event `{ rating: 'down', source, feedback }` (mapping to the pattern's distinct `CSAT_FEEDBACK_SUBMITTED`), then the opt-in `thanks` line cross-fades in over the same cell — replacing the prompt + thumbs in place rather than sitting beside them — shown instantly on an up rating, after submit on a down rating. (#90)
-### Fixed
-- **Popover — clicking inside the panel no longer closes it when the popover is nested in another element's shadow root.** The outside-click guard used `contains(event.target)`, but a document-level click is retargeted to the shadow host, so any click read as "outside" — closing the popover before an interactive control inside it (e.g. the CSAT feedback field) could be used. It now tests the composed event path. (#90)
-
-## 0.48.0 — 2026-09-15
-### Added
-- **Responsive gate — one UI, every device.** Device responsiveness is now a house non-negotiable with a rule + gates, so a new component/pattern/screen can't ship a layout that traps on a phone. Product UI must be **fluid from a 360px floor up** (reflow, never a horizontal scroll) with **≥ 24px** touch targets (WCAG 2.5.8 AA). `standards.mjs` (component source) and `screen-lint.mjs` (consumer screens) now **hard-fail a fixed `min-width` ≥ 360px trap** — the zero-interpretation source tell that a layout can't fit a phone (a fixed *width* below the floor is fine; a per-line `ds-lint-allow: responsive (why)` overrides). `screen-lint.mjs` also gains an opt-in **`--measure`** pass that renders a real screen at **360 / 768 / 1200** and hard-fails a horizontal overflow — the render-side twin, Chrome-gated so the static path stays dependency-free for consumer CI. New **`measureAtViewports()`** in `cdp.mjs` sweeps several viewports in one Chrome launch. (The measured pass is scoped to *screens*, not component showcases — a single composed screen must fit a phone, whereas a doc/showcase page legitimately packs many wide variants; a wide data table that scrolls is the one exception.) (#95)
-
-## 0.47.3 — 2026-09-15
-### Changed
-- **Landing Button — matches the buttons the site ships today.** `landing/button.json` reverts the
-  round-3 XL-pill styling: the block now uses the DS default `8px` radius (`--aha-radius-default`)
-  and the large control height (`--aha-control-height-button-lg`, 40px) with `20px` padding — the
-  same shape and size as both the product `aha-button` and the live `.btn`, so the docs preview reads
-  as the real buttons. The pink-accent variant now uses `--aha-pink-60` (`#FF4081`, the live bold
-  pink) resting and `--aha-pink-50` on hover. The state fixes from 0.47.2 (focus ring, secondary
-  hover/press) are kept. `landing/SCAN.md`'s radius/size/pink rows and Webflow-to-update items 2 and
-  8 are corrected accordingly (`#ff4081` is on the DS pink scale; no pill to apply in Webflow).
-- **Landing docs — preview labels + no block badge.** The Button preview now labels each variant by
-  name (Primary / Secondary / Pink), and the `landing block` badge is removed from every landing
-  page heading in `generate.mjs`. (#93)
+- Composer: new `<aha-composer>`, the reply box of a forum or comment thread. Collapsed it is a real 40px `<aha-input>` (radius 8), never a div painted as a field; a click, Enter, Space or typing (not focus alone) opens an editor box (Input border, hover and focus ring) with a toolbar of tertiary icon-only `<aha-button>`s on registry glyphs, an uncapped `<aha-counted-textarea>`, an optional preview pane in post-body type (16/24 Regular ink, the host renders the Markdown) and primary Reply / tertiary Cancel. Composed, cancelable `submit` and `cancel` events, plus `open`, `input` and `upload`; Mod+B, Mod+I and Mod+Enter (#705)
+- `lib/discourse-composer.css` (export `./discourse-composer.css`): restyles Discourse's own composer (`#reply-control`) on the same values and paints the registry glyphs over its toolbar icons; the Composer page's Discourse theme tab swaps a theme's collapsed pill for `<aha-input>` (#705)
 
 ### Fixed
-- **Landing Button — re-scanned against the live Webflow homepage, closed the completeness gaps.**
-  `landing/button.json`'s secondary variant was missing the hover text-colour and press-border
-  states, and used a plain `outline` for focus instead of the product `aha-button.js`'s soft
-  box-shadow ring (`--aha-button-focus-ring`) — both now match the canonical Button primitive
-  exactly. `landing/SCAN.md`'s Buttons section is rewritten with a full per-property verdict table
-  and 14 new Webflow-to-update deltas (primary press colour, focus-ring colour, pill radius vs the
-  live site's square `8px`, label weight, and the secondary border/hover/font-size shades) — DS
-  wins every one, nothing was reconciled down to the live site. (#92)
+- The countdown points-drain test measures against the time actually left when it reads the value, so a slow CI runner no longer fails it (#705)
 
-## 0.47.1 — 2026-09-15
-### Fixed
-- **Modal — responsive width on mobile.** `modalWidth(size)` capped the dialog at a fixed viewport fraction (`35vw`/`50vw`/`90vw`), so on a phone a `simple` modal collapsed to ~135px. It now resolves to `min(<target px>, calc(100vw − 32px))` — the tier's px width on desktop, and near-full-width (16px gutter each side) on mobile. Height caps (`75/80/90vh`) are unchanged. `modalMaxWidth` stays exported as the per-tier desktop reference (no longer used to compute the width). (#91)
-
-## 0.47.0 — 2026-09-15
-### Added
-- **Modal — two types + viewport size cap.** Reworked the shared Modal to the DS V3 spec: **two types** (a Confirmation modal — five contexts default/confirm/warning/info/danger with a status icon, copy, a Learn-more link and Cancel/Apply — and an Action modal — a task surface with an optional divider), each **capped to the viewport in both axes** so it never grows bigger than the screen. New `modalWidth(size)`, `modalStyles(size)`, `modalMaxWidth`, `modalMaxHeight` exports on `@ahaslides-product/design/modal-theme` keyed by three sizes — **simple 504·35vw·75vh · complexity 720·50vw·80vh · rich 1280·90vw·90vh**: `width={modalWidth('complexity')}` caps the width (`min(target px, vw)`, stays centred) and `styles={modalStyles('complexity')}` caps the height (`auto` up to the cap, then the body scrolls while title + footer stay pinned). Every modal opens as a real overlay — portals to `<body>`, an always-on mask, page scroll locked, closes on mask/Esc/✕ (a destructive confirmation overrides to non-mask-closable). The Learn-more link is a `--aha-text-link` anchor whose external-link glyph shows only when it leaves AhaSlides. The doc playground **triggers each variant with a button**, and the HTML/React/Vue snippets show both types. (#89)
-
-## 0.46.1 — 2026-09-14
-### Fixed
-- **Landing area links 404** — the Landing index page linked to its block pages with a doubled `landing/landing/<slug>/` path (it rendered as if hosted at the site root, one level too shallow), so every block link and the page's own nav/fonts 404'd. The index now resolves links from its real `landing/` depth. (#88)
-
-## 0.46.0 — 2026-09-14
-### Added
-- **Landing basics** — the framework-free landing tier gains its core marketing blocks alongside Hero: **Section container** and **Grid** (Layout), **Button** and **Link** (Elements), and the **Spacing** and **Fonts** Foundations-usage references. Each is a paste-and-run `landing/<slug>.json` bound entirely to the shared `--aha-*` tokens (no second brand source): Button follows the product `aha-button` contract in an XL marketing register, Spacing/Fonts reference the shared scales, and every value was grounded against the live AhaSlides Webflow homepage (see `landing/SCAN.md`). (#87)
-
-## 0.45.0 — 2026-09-14
-### Added
-- **Landing** — a new top-level area for the AhaSlides landing/marketing sites, alongside Components and Patterns. It shares Foundations (the same `--aha-*` tokens) and is a separate tier from the product-app Patterns: framework-free, paste-and-run HTML+CSS marketing sections a landing builder drops into Webflow/WordPress/a static page. One artifact per block in `landing/<slug>.json`; the generator emits the scoped sidebar, a gallery, a doc page per block, and the `landing.llms.txt` / `landing.agent.json` feeds. First block: **Hero**. (#87)
-- **Type & spacing tokens as CSS vars** — the canonical `size`, `space`, `weight`, `lineHeight`, `letterSpacing`, `controlHeight` and `breakpoints` scales are now emitted as `--aha-*` custom properties (e.g. `--aha-size-h1`, `--aha-space-24`, `--aha-weight-semibold`, `--aha-radius-marketing`, `--aha-font-secondary`), so framework-free surfaces and components can bind every dimension to a token instead of hardcoding px. Values are derived from `tokens.canonical.json`; no new numbers authored. (#87)
-
-## 0.44.0 — 2026-09-14
-### Added
-- **Screen-lint** — a mechanical composition gate (`node screen-lint.mjs --surface=product|canvas <files>`; `./screen-lint` export, `npm run lint:screen`, now in `npm run check`). It's the **static companion to the anti-slop self-judge**: before the binary judge, it hard-fails the zero-interpretation defects on a consumer screen — raw hex / off-scale radius / off-scale font-weight / gradient fills / icon-only-without-an-accessible-name (product surface); hardcoded colour / sub-16px + viewport-unit fonts (canvas surface). `--surface` routes the world first, like the judge. Statically-undecidable rules (token-layer contrast, copy, right-instrument) stay the self-judge's job. (#86)
+## 0.1071.0 — 2026-11-05
 ### Changed
-- **Type scale** — weights are now **400/600 only**; `700` is dropped from the product type scale (Display uses 600, not Bold). The one remaining literal `font-weight:700` is the measured `aha-tabs` primary-tab label, grandfathered pending re-measure; screen-lint hard-fails any other weight. (#86)
-### Fixed
-- **Badge snippet** — the paste-and-run example set a raw `background:#fff`; now bound to `var(--aha-bg-container,#fff)` (the first defect screen-lint caught). (#86)
+- Audience judge C3, C5, C9, C13, C14, C19 and C28 now scope a mode C self-paced view (`setting.audienceQuizSelfPaced: true`). Below 480px wide the phone values hold; from 480px type may scale to set caps (question 48px, option labels 40px, scene titles 56px, body 32px, controls and metadata 20px) (a self-painted question is 22px on a phone), the layout may leave one column, and from 960px a stretched phone column fails. The page draws its own single Time's up notice and verdict, because the host draws neither there. `audience.*` and modes A and B do not change. Eight new audience eval cases. (#709)
 
-## 0.43.2 — 2026-09-14
-### Fixed
-- **Foundations · Typography** — the ROLE column specimen font-size was capped at 28px, so display1/display2/h1/h2/h3/h4 all rendered at the same size and the type scale looked flat; each role now renders at its true token size (display1 64px down to bodySM 12px). (#85)
-
-## 0.43.1 — 2026-09-11
-### Fixed
-- **Tooltip** — a full-sentence `?` help hint now wraps inside the bubble's 240px max-width instead of laying out as one long `nowrap` line that overflowed and got clipped near a panel edge (the settings-label help tooltip, e.g. on Mode field, was getting cut off). (#83)
-### Changed
-- **Mode field** — the active option's body now renders as de-emphasised help text (secondary colour, regular weight, 13/20) so the field label stays the primary line; and its `?` help tooltip now opens below the label (`bottom-start`) so it clears the panel top instead of being clipped above. (#83)
-
-## 0.43.0 — 2026-09-11
+## 0.1064.0 — 2026-11-05
 ### Added
-- **Anti-slop consumer feeds** — the DS now ships the official AhaSlides build→judge→fix loop to any agent that connects: `anti-slop.md` + `anti-slop.agent.json` carry, per surface, the composition rules and a **binary self-judge** (PASS/FAIL each, no partial credit), and `llms.txt` points a connecting agent at them first. A new **App shell** guideline closes the screen-composition gap (real brand mark, no dead placeholders, deliberate hierarchy, tokenised chrome, animated nav state). Criteria live in the DS-owned `anti-slop/criteria.json` — the DS is the single source of truth for anti-slop, seeded once from the aha-design skills. `standards.mjs` gains a consistency gate over the store + feeds. (#82)
-
-## 0.42.0 — 2026-09-11
-### Added
-- **Loader** — `<aha-loader>`, the full-surface branded loading *screen* shown while a new environment boots (workspace → editor, editor → presenting). Fills its container on a white ground and cycles five branded illustration tiles with a staggered soft-flow (fade + slide + unblur in, hold, out). Reuses the shared `<aha-illustration>` spot art (`loader-award`/`-wand`/`-plane`/`-ballot`/`-chart`, added to the illustration registry), themed by `--aha-*` tokens, `role="status"`, and stills under `prefers-reduced-motion`. Lands under **Patterns · AhaSlides surfaces**. Distinct from `<aha-spin>` (the inline indeterminate spinner). (#78)
-
-## 0.41.0 — 2026-09-11
-### Changed
-- **Screen heading** — the page title now renders via the reused `<aha-breadcrumb size="page-title">` instead of a hand-rolled `<h1>`, for BOTH a plain `title` (a single-crumb page title) and a `breadcrumb` trail (the heading with its ancestor path in front) — so a sub-page header is now a real page-title-size heading, not a 13px default trail. The DS's single page-heading owner is the breadcrumb; the only local `<h1>` left is the accent-name greeting (`highlight`), which the breadcrumb can't express. No API change. (#81)
-
-## 0.40.0 — 2026-09-11
-### Added
-- **Settings list — `visible_if` conditional visibility (the Shopify model).** A schema row can declare a trigger: it is shown ONLY when its trigger setting is on and hidden when off, updating live as the trigger changes. Structured form `visibleIf: { key, equals?, in?, not? }` or the Shopify string `visible_if: "{{ settings.<key> }}"` / `"{{ settings.mode == 'advanced' }}"`. A dependent row renders NESTED — indented 24, bound tighter to its parent, de-emphasised label — and when hidden is `display:none` so it leaves no phantom gap (SETTINGS-07/14/19). (#80)
-
-## 0.39.1 — 2026-09-11
-### Changed
-- **Settings — setting label weight.** A member setting's label is now regular (400), not semibold — only the group/section header (`aha-section-header` / `aha-setting-group` / `settings-list` group header) carries weight (600). Restores the header-vs-member hierarchy (SETTINGS-37) on `aha-setting-row` and `<aha-settings-list>` rows. (#79)
+- `<aha-poll>` (`@ahaslides-product/design/aha-poll`): a poll or vote block built from `<aha-radio>` or `<aha-checkbox>` rows, a primary `<aha-button>` Vote and `<aha-progressbar>` results with a percent and a vote count, a 14px tertiary voter line, `results="always|on-vote|on-close"` and a closed state. Fires `vote`; the host sets `voted`, `counts` and `voters` (#707)
+- `lib/discourse-poll.css` (`@ahaslides-product/design/discourse-poll.css`): a class layer that restyles the Discourse poll plugin's own markup to the Poll values, with a Discourse theme tab mapping each plugin class (#707)

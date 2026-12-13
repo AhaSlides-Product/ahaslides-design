@@ -24,10 +24,16 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectUnstyledHooks } from './lib/collect-unstyled-hooks.js';
 import { antdBaseTheme, dsAntdTheme } from './lib/antd-base-theme.js';
+import { ACHIEVEMENT_BADGE_CSS, ACHIEVEMENT_BADGE_DISCOURSE_CSS } from './lib/achievement-badge-css.js';
+import { TOPIC_ROW_CSS } from './lib/topic-row-css.js';
+import { POST_CSS, DISCOURSE_POST_CSS } from './lib/post-css.js';
+import { ARTICLE_PROSE_CSS } from './lib/article-css.js';
 import { ILLUSTRATION_TINTS } from './recolour-art.mjs';
+import { ALTERNATIVE_ENTRIES } from './loader-entries.mjs';
 import { loadEnvironmentTable, routeLines, withRouteHeader } from './environments.mjs';
 import { documentTitle, documentHead, withDocumentHead, uniqueTitleRegistry, FAVICON_FOLDER, ROOT_FAVICON_FILE } from './document-head.mjs';
 import { COLOUR_RULES_FILE, COLOUR_RULES_TEMPLATE_FILE, COLOUR_RULES_PAGE, BACKGROUND_LIBRARY_PAGE, loadColourRules, loadBackgrounds, renderColourRulesPage, splitFragment, renderColourRulesAgent, renderColourRulesMd, renderBackgroundLibrary, colourRulesIndexLines, answerSection, markupToHtml } from './colour-rules.mjs';
+import { SEARCH_RESULT_HOST_CSS } from './lib/search-result-css.js';
 import { VOICE_RULES_FILE, VOICE_RULES_TEMPLATE_FILE, VOICE_RULES_PAGE, loadVoiceRules, renderVoiceRulesPage, renderVoiceRulesAgent, renderVoiceRulesMd, voiceRulesIndexLines } from './voice-rules.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -379,9 +385,11 @@ function tokenVars(t) {
   L.push(`--aha-motion-viz-enter:.6s; --aha-motion-viz-update:.4s; --aha-motion-viz-reorder:.35s; --aha-motion-viz-stagger:40ms; --aha-ease-viz:cubic-bezier(0.2,0.7,0.4,1);`);
   const sectionLevels = Object.entries(t.sectionSpace).filter(([k]) => !k.startsWith('$'));
   const sectionVars = (step) => sectionLevels.map(([level, steps]) => `--aha-section-space-${level}:${cssValue(`sectionSpace.${level}.${step}`, `${steps[step]}px`)};`).join(' ');
+  const webGutter = (step) => `--aha-web-gutter:${cssValue(`webFrame.gutter.${step}`, `${t.webFrame.gutter[step]}px`)};`;
   L.push(sectionVars('desktop'));
+  L.push(`--aha-web-content-max:${t.webFrame.contentMax}px; ${webGutter('desktop')}`);
   /* unnamed @container: every element steps the levels by its nearest container's width, so no section switches them itself */
-  const sectionSteps = [['tablet', 767], ['phone', 479]].map(([step, width]) => `@container (max-width:${width}px){:where(*){${sectionVars(step)}}}`).join('\n');
+  const sectionSteps = [['tablet', 767], ['phone', 479]].map(([step, width]) => `@container (max-width:${width}px){:where(*){${sectionVars(step)} ${webGutter(step)}}}`).join('\n');
   return `:root{\n  ${L.join('\n  ')}\n}\n${sectionSteps}${sectionAdjacencyCss()}${logosInsideBrandHeroCss()}`;
 }
 
@@ -1596,12 +1604,21 @@ const marketingCardHeaderHtml = (card) => card.header ? `  <header class="aha-ma
     <p class="aha-marketing-cards__lead">${card.header.lead}</p>
   </header>\n` : '';
 const marketingCardCtaHtml = (card) => card.header?.cta ? `  <div class="aha-marketing-cards__cta"><aha-button variant="primary" size="xl" href="${card.header.cta.href}">${card.header.cta.label}</aha-button></div>\n` : '';
-const marketingCardSnippet = (b, card) => `<style>\n${b.baseCss || ''}${card.css || ''}</style>\n<section class="aha-marketing-cards">\n${marketingCardHeaderHtml(card)}  <ul class="${marketingCardGridClass(card)}">\n${marketingCardItems(card)}\n  </ul>\n${marketingCardCtaHtml(card)}</section>\n`;
+const marketingCardScriptHtml = (scripts) => [...new Set(scripts.filter(Boolean))].map(script => `  <script>\n${script.split('\n').map(line => '    ' + line).join('\n')}\n  </script>\n`).join('');
+const marketingCardSnippet = (b, card) => `<style>\n${b.baseCss || ''}${card.css || ''}</style>\n<section class="aha-marketing-cards">\n${marketingCardHeaderHtml(card)}  <ul class="${marketingCardGridClass(card)}">\n${marketingCardItems(card)}\n  </ul>\n${marketingCardCtaHtml(card)}${marketingCardScriptHtml([card.script])}</section>\n`;
+function marketingCardGroups(b) {
+  if (!b.groups) return [{ group: null, cards: b.snippets }];
+  for (const card of b.snippets) {
+    if (!b.groups.some(group => group.slug === card.group)) throw new Error(`marketing/${b.slug}.json: snippet "${card.slug}" has group "${card.group}", not one of ${b.groups.map(group => group.slug).join(', ')}`);
+  }
+  return b.groups.map(group => ({ group, cards: b.snippets.filter(card => card.group === group.slug) }));
+}
 function composeMarketingComponent(b) {
   if (!b.snippets) return b;
-  const grid = b.snippets.filter(card => !card.demo).map(card => `    <li>\n${card.html.split('\n').map(line => '      ' + line).join('\n')}\n    </li>`).join('\n');
+  const cards = marketingCardGroups(b).flatMap(entry => entry.cards).filter(card => !card.demo);
+  const grid = cards.map(card => `    <li>\n${card.html.split('\n').map(line => '      ' + line).join('\n')}\n    </li>`).join('\n');
   return { ...b, css: (b.baseCss || '') + b.snippets.map(card => card.css || '').join(''),
-    html: `<section class="aha-marketing-cards">\n  <ul class="aha-marketing-cards__grid">\n${grid}\n  </ul>\n</section>` };
+    html: `<section class="aha-marketing-cards">\n  <ul class="aha-marketing-cards__grid">\n${grid}\n  </ul>\n${marketingCardScriptHtml(cards.map(card => card.script))}</section>` };
 }
 const marketingSnippet = (b) => withBuildSite(`<style>\n${b.css || ''}\n</style>\n${b.html || ''}\n`);
 const marketingPreviewAssets = (b, snippet) => b.imagePath ? snippet.replaceAll(`${SITE}/marketing/`, '../').replaceAll(`${SITE}/logo/`, '../../logo/') : snippet;
@@ -1898,7 +1915,7 @@ const MARKETING_WIDTHS = [
   ['Phone', TOK.breakpoints.phone],
 ];
 const MARKETING_DEFAULT_WIDTH = TOK.breakpoints.desktop;
-const MARKETING_FRAME_MODULES = ['icons.js', 'aha-product-lockup.js', 'aha-button.js', 'aha-segmented.js', 'aha-tag.js', 'aha-switch.js', 'aha-tooltip.js', 'aha-avatar.js', 'aha-rate.js'];
+const MARKETING_FRAME_MODULES = ['icons.js', 'aha-product-lockup.js', 'aha-button.js', 'aha-segmented.js', 'aha-tag.js', 'aha-switch.js', 'aha-tooltip.js', 'aha-avatar.js', 'aha-rate.js', 'aha-slide-type-row.js'];
 const MARKETING_BREAKPOINT_CSS = `
 .mbp-bar{display:flex;align-items:center;gap:var(--aha-space-12);flex-wrap:wrap;margin:0 0 var(--aha-space-12)}
 .mbp-label{font-size:var(--aha-size-default);color:var(--aha-text-secondary);font-variant-numeric:tabular-nums}
@@ -2302,7 +2319,9 @@ const SECTION_GALLERY_CSS = `
 .sg-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--aha-space-16);flex-wrap:wrap;margin:var(--aha-space-24) 0}
 .sg-search{flex:0 1 20rem;min-width:0}
 .sg[data-view="list"] .sg-grid,.sg[data-view="list"] .sg-search,.sg[data-view="list"] .sg-empty,.sg[data-view="grid"] .sg-list{display:none}
-.sg-empty[hidden]{display:none}
+.sg-empty[hidden],.sg-group[hidden]{display:none}
+.sg[data-view="list"] .sg-group{display:none}
+.doc-main .sg-group-title{margin:0 0 var(--aha-space-16)}
 .sg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(17.5rem,100%),1fr));gap:var(--aha-space-32) var(--aha-space-24);margin:0 0 var(--aha-space-48);padding:0;list-style:none}
 .sg-card{display:flex;flex-direction:column;gap:var(--aha-space-12);color:inherit;text-decoration:none;border-radius:var(--aha-radius-default)}
 .sg-card:focus-visible{outline:2px solid var(--aha-color-primary);outline-offset:4px}
@@ -2317,12 +2336,17 @@ function sectionGalleryCard(item, pageName) {
   const state = item.defaultState ? ` data-state-class="${esc(item.defaultState.className)}" data-state-modifier="${esc(item.defaultState.modifier)}" data-state-modifiers="${esc(JSON.stringify(item.defaultState.modifiers))}"` : '';
   return `<li data-search="${esc(item.searchText.toLowerCase())}"><a class="sg-card" href="#${esc(item.slug)}"${state}><div class="sg-thumb"><iframe class="sg-frame" title="${esc(item.name)} thumbnail" data-frame-width="${frameWidth}" style="width:${frameWidth}px;height:${Math.round(frameWidth * SECTION_GALLERY_FRAME.height / SECTION_GALLERY_FRAME.width)}px" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div><span class="sg-caption"><b>${esc(item.name)}</b> · ${esc(pageName)}</span></a></li>`;
 }
-function sectionGallerySlots(b, items, noun) {
+function sectionGallerySlots(b, items, noun, groups) {
   const options = JSON.stringify([{ value: 'grid', label: 'Grid', icon: 'system-squares-four' }, { value: 'list', label: 'List', icon: 'system-rows' }]);
+  const gridOf = (list) => `<ul class="sg-grid">${list.map(item => sectionGalleryCard(item, b.name)).join('\n  ')}</ul>`;
+  const grids = groups ? groups.map(group => `<div class="sg-group">
+  <h2 class="sg-group-title">${esc(group.name)}</h2>
+  ${gridOf(items.filter(item => item.group === group.slug))}
+  </div>`).join('\n  ') : gridOf(items);
   return {
     open: `<div class="sg" data-view="grid">
   <div class="sg-bar"><aha-segmented class="sg-seg" aria-label="${esc(b.name)} view" options="${esc(options)}" value="grid"></aha-segmented><aha-input class="sg-search" type="search" size="default" placeholder="Search ${noun}" aria-label="Search ${noun}"></aha-input></div>
-  <ul class="sg-grid">${items.map(item => sectionGalleryCard(item, b.name)).join('\n  ')}</ul>
+  ${grids}
   <aha-empty class="sg-empty" image="simple" description="No ${noun} match your search." hidden></aha-empty>
   <div class="sg-list">
 `,
@@ -2341,8 +2365,9 @@ const SECTION_GALLERY_SCRIPT = `<script type="module">
     var root=document.querySelector('.sg');
     if(!root)return;
     var KEY='${SECTION_GALLERY_VIEW_KEY}';
-    var seg=root.querySelector('.sg-seg'),search=root.querySelector('.sg-search'),empty=root.querySelector('.sg-empty'),grid=root.querySelector('.sg-grid');
-    var items=[].slice.call(grid.children);
+    var seg=root.querySelector('.sg-seg'),search=root.querySelector('.sg-search'),empty=root.querySelector('.sg-empty');
+    var grids=[].slice.call(root.querySelectorAll('.sg-grid')),groups=[].slice.call(root.querySelectorAll('.sg-group'));
+    var items=[].slice.call(root.querySelectorAll('.sg-grid>li'));
     var base=new URL('../../',location.href).href;
     var fonts='@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400;font-display:swap;src:local("Plus Jakarta Sans"),url("'+base+'fonts/PlusJakartaSans-Regular.woff2") format("woff2")}'+
       '@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:600;font-display:swap;src:local("Plus Jakarta Sans"),url("'+base+'fonts/PlusJakartaSans-SemiBold.woff2") format("woff2")}';
@@ -2350,8 +2375,8 @@ const SECTION_GALLERY_SCRIPT = `<script type="module">
     function docFor(slug){
       var el=document.getElementById(slug);
       el=el&&el.nextElementSibling;
-      while(el&&el.tagName!=='H2'&&!el.querySelector('.mbp-doc'))el=el.nextElementSibling;
-      var template=el&&el.tagName!=='H2'&&el.querySelector('.mbp-doc');
+      while(el&&!/^H[23]$/.test(el.tagName)&&!el.querySelector('.mbp-doc'))el=el.nextElementSibling;
+      var template=el&&!/^H[23]$/.test(el.tagName)&&el.querySelector('.mbp-doc');
       return template?template.innerHTML:'';
     }
     ${MARKETING_STATE_CARRIERS_JS}
@@ -2413,14 +2438,14 @@ const SECTION_GALLERY_SCRIPT = `<script type="module">
       setView(e.detail.value,true);
       if(e.detail.value==='grid'&&location.hash)history.replaceState(null,'',location.pathname+location.search);
     });
-    grid.addEventListener('click',function(e){
+    grids.forEach(function(grid){grid.addEventListener('click',function(e){
       var card=e.target.closest('.sg-card');
       if(!card||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
       e.preventDefault();
       var id=card.getAttribute('href').slice(1);
       history.replaceState(null,'','#'+id);
       showLayout(id);
-    });
+    });});
     addEventListener('hashchange',function(){
       var id='';
       try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}
@@ -2436,6 +2461,7 @@ const SECTION_GALLERY_SCRIPT = `<script type="module">
         if(match)shown++;
       });
       empty.hidden=shown>0;
+      groups.forEach(function(group){group.hidden=!group.querySelector('.sg-grid>li:not([hidden])');});
     });
     if(root.dataset.view==='list'&&location.hash){var hashId='';try{hashId=decodeURIComponent(location.hash.slice(1))}catch(e){}if(hashId)holdAnchor(hashId);}
   })();
@@ -2476,17 +2502,23 @@ ${b.composedOf ? `
 }
 function renderMarketingHtml(b) {
   if (b.layouts) return renderMarketingLayoutsHtml(b);
-  const cardsGallery = b.snippets?.length > 1 ? sectionGallerySlots(b, b.snippets.map(card => ({ slug: card.slug, name: card.name, searchText: `${card.name} ${card.summary}`, frameWidth: card.demo ? SECTION_GALLERY_FRAME.width : SECTION_GALLERY_CARD_FRAME_WIDTH })), 'cards') : { open: '', close: '' };
+  const cardGroups = b.snippets ? marketingCardGroups(b) : [];
+  const cardsGallery = b.snippets?.length > 1 ? sectionGallerySlots(b, b.snippets.map(card => ({ slug: card.slug, name: card.name, group: card.group, searchText: `${card.name} ${card.summary}`, frameWidth: card.demo ? SECTION_GALLERY_FRAME.width : SECTION_GALLERY_CARD_FRAME_WIDTH })), 'cards', b.groups) : { open: '', close: '' };
+  const cardHeading = b.groups ? 'h3' : 'h2';
+  const cardSectionHtml = (card) => `<${cardHeading}${cardsGallery.open ? ` id="${esc(card.slug)}"` : ''}>${esc(card.name)}</${cardHeading}>
+  ${isLongProse(card.summary) ? docFold('About this card', `<p class="body">${esc(card.summary)}</p>`, '', true) : `<p class="body">${esc(card.summary)}</p>`}
+  ${marketingCardBreakpointPreview(b, card)}
+  ${marketingCodeToggle(`${card.slug}.html`, marketingCardSnippet(b, card))}`;
+  const cardGroupHtml = ({ group, cards }) => (group ? `<h2 class="cards-group" id="group-${esc(group.slug)}">${esc(group.name)}</h2>
+  <p class="body">${esc(group.summary)}</p>
+  ` : '') + cards.map(cardSectionHtml).join('\n  ');
   const [intro, ...details] = b.highlights?.length ? b.highlights : [b.summary];
   const main = `
   <h1>${esc(b.name)}</h1>
   <p class="subtitle">${esc(intro)}</p>
   <p class="gen">◆ generated from marketing/${b.slug}.json — do not edit by hand</p>
 
-${b.snippets ? cardsGallery.open + b.snippets.map(card => `<h2${cardsGallery.open ? ` id="${esc(card.slug)}"` : ''}>${esc(card.name)}</h2>
-  ${isLongProse(card.summary) ? docFold('About this card', `<p class="body">${esc(card.summary)}</p>`, '', true) : `<p class="body">${esc(card.summary)}</p>`}
-  ${marketingCardBreakpointPreview(b, card)}
-  ${marketingCodeToggle(`${card.slug}.html`, marketingCardSnippet(b, card))}`).join('\n  ') + cardsGallery.close + '\n  ' + MARKETING_CARD_BREAKPOINT_SCRIPT : `<h2>Preview</h2>
+${b.snippets ? cardsGallery.open + cardGroups.map(cardGroupHtml).join('\n  ') + cardsGallery.close + '\n  ' + MARKETING_CARD_BREAKPOINT_SCRIPT : `<h2>Preview</h2>
   <div class="marketing-stage">${marketingBreakpointPreview(b)}</div>
 
   <h2>Paste-and-run HTML</h2>
@@ -2497,7 +2529,7 @@ ${b.snippets ? cardsGallery.open + b.snippets.map(card => `<h2${cardsGallery.ope
   ${docFold('Details', `<ul class="highlights">${details.map(d => `<li>${esc(d)}</li>`).join('')}</ul>`)}` : ''}`;
   return docShell({ base: '../../', active: 'marketing:' + b.slug, title: b.name, section: 'marketing', main, extraCss: `
   .marketing-stage{margin:0 0 12px}.code-panel pre{max-height:70vh}
-  .demo-toolbar:has(.code-lead){justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--aha-space-20)}.code-lead{margin:0;flex:1 1 20rem;max-width:none}${MARKETING_BREAKPOINT_CSS}${cardsGallery.open ? SECTION_GALLERY_CSS : ''}` });
+  .demo-toolbar:has(.code-lead){justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--aha-space-20)}.code-lead{margin:0;flex:1 1 20rem;max-width:none}${MARKETING_BREAKPOINT_CSS}${cardsGallery.open ? SECTION_GALLERY_CSS : ''}${b.groups ? '\n.doc-main h3{font-size:18px;line-height:26px;font-weight:600;margin:36px 0 12px;scroll-margin-top:80px}\n.doc-main .cards-group{font-size:24px;line-height:32px;margin-top:56px}' : ''}` });
 }
 function marketingVideoMd(b) {
   if (!b.video) return '';
@@ -2507,14 +2539,15 @@ function marketingVideoMd(b) {
 function marketingReviewsMd(b) {
   if (!b.reviews) return '';
   const withRow = b.layouts.filter(layout => layout.reviews);
-  return `\n## ${b.reviews.label} row (on by default, removable)\nA ${b.reviews.source} rating row: the G2 logo in a white card, five stars filled to ${b.reviews.rating}, and "${b.reviews.rating} ${b.reviews.text}", with a visually hidden label ("${b.reviews.accessibleLabel}"). The paste-and-run code above already includes it as ${b.reviews.insertInto.replaceAll('{{c}}', '<layout class>')}. To remove it, delete the \`<layout class>__reviews\` element and its \`__reviews\` CSS. To add it to a copy that lacks it, append the row below there and add the CSS once, replacing \`{{c}}\` with the layout's class (the class shown under Layouts). Layouts with the row: ${withRow.map(layout => `${layout.name} (\`${layout.class}\`)`).join(', ')}. The other layouts have no button in their copy block, so the row does not apply.\n\n\`\`\`html\n${marketingReviewsFor(b, { ...withRow[0], class: '{{c}}', reviews: {} }).html}\n\`\`\`\n\n\`\`\`css\n${marketingReviewsFor(b, { ...withRow[0], class: '{{c}}', reviews: {} }).css}\n\`\`\`\n`;
+  return `\n## ${b.reviews.label} row (on by default, removable)\nA ${b.reviews.source} rating row: five stars filled to ${b.reviews.rating}, then the line "${b.reviews.rating} ${b.reviews.text}", with a visually hidden label ("${b.reviews.accessibleLabel}"). The paste-and-run code above already includes it as ${b.reviews.insertInto.replaceAll('{{c}}', '<layout class>')}. To remove it, delete the \`<layout class>__reviews\` element and its \`__reviews\` CSS. To add it to a copy that lacks it, append the row below there and add the CSS once, replacing \`{{c}}\` with the layout's class (the class shown under Layouts). Layouts with the row: ${withRow.map(layout => `${layout.name} (\`${layout.class}\`)`).join(', ')}. The other layouts have no button in their copy block, so the row does not apply.\n\n\`\`\`html\n${marketingReviewsFor(b, { ...withRow[0], class: '{{c}}', reviews: {} }).html}\n\`\`\`\n\n\`\`\`css\n${marketingReviewsFor(b, { ...withRow[0], class: '{{c}}', reviews: {} }).css}\n\`\`\`\n`;
 }
+const marketingCardGroupsMd = (b) => b.groups && b.snippets ? `\n## Groups\n${marketingCardGroups(b).map(({ group, cards }) => `- **${group.name}**: ${group.summary} Cards: ${cards.map(card => card.name).join(', ')}.`).join('\n')}\n` : '';
 function renderMarketingMd(b) {
   return `# ${b.name} — marketing section
 > Generated from marketing/${b.slug}.json — do not edit by hand. Framework-free marketing section, not a product component.
 
 ${b.summary}
-${marketingGuidanceMd(b)}${marketingReviewsMd(b)}${marketingVideoMd(b)}${b.layouts?.some(layout => layout.useFor) ? `\n## Layouts\n${b.layouts.map(layout => `- ${layout.name}${layout.useFor ? `: ${layout.useFor}` : ''}${marketingOptionsMd(layout)}`).join('\n')}\n` : ''}
+${marketingGuidanceMd(b)}${marketingCardGroupsMd(b)}${marketingReviewsMd(b)}${marketingVideoMd(b)}${b.layouts?.some(layout => layout.useFor) ? `\n## Layouts\n${b.layouts.map(layout => `- ${layout.name}${layout.useFor ? `: ${layout.useFor}` : ''}${marketingOptionsMd(layout)}`).join('\n')}\n` : ''}
 No build step: link the design system once in the page head, then paste only the block's HTML (the snippet below without its \`<style>\` block):
 
 \`\`\`html
@@ -2537,6 +2570,7 @@ function renderMarketingAgent(b) {
         then: 'Paste only the html. The css field is already in the stylesheet, so do not paste it as well.' },
       note: 'A hand-built page (static HTML/CSS/JS) links noBuild.head once and pastes the html. Webflow, or a page that cannot link a stylesheet: load the token layer once, then paste the html with its css in a <style> block. Every colour/size/space/radius binds to an --aha-* token, so it inherits the AhaSlides brand.' },
     ...(b.guidance ? { guidance: b.guidance } : {}),
+    ...(b.groups && b.snippets ? { groups: marketingCardGroups(b).map(({ group, cards }) => ({ slug: group.slug, name: group.name, summary: group.summary, cards: cards.map(card => card.slug) })) } : {}),
     ...(b.layouts?.some(layout => layout.useFor) ? { layouts: b.layouts.map(layout => ({ slug: layout.slug, name: layout.name, useFor: layout.useFor || null, ...marketingOptionsAgent(b, layout) })) } : {}),
     ...(b.reviews ? { reviews: {
       label: b.reviews.label, source: b.reviews.source, defaultState: 'on', rating: b.reviews.rating, text: b.reviews.text, accessibleLabel: b.reviews.accessibleLabel,
@@ -2582,16 +2616,33 @@ const redirectStub = (target) => `<!doctype html><html lang="en"><head><meta cha
 </head><body><p>This page moved to <a href="${target}">${target}</a>.</p></body></html>
 `;
 
-const guidelineExampleCode = (ex) => `<style>\n${ex.css}\n</style>\n${ex.html}`;
+const GUIDELINE_STYLESHEETS = { 'lib/article.css': ARTICLE_PROSE_CSS };
+const guidelineStylesheetCss = (p) => {
+  if (!(p.stylesheet in GUIDELINE_STYLESHEETS)) throw new Error(`guidelines/${p.slug}.json: stylesheet "${p.stylesheet}" is not one of ${Object.keys(GUIDELINE_STYLESHEETS).join(', ')}`);
+  return GUIDELINE_STYLESHEETS[p.stylesheet];
+};
+const guidelineStylesheetUrl = (p) => `${MARKETING_CDN}/${p.stylesheet.replace(/^lib\//, '')}`;
+const guidelineStylesheetHead = (p) => p.stylesheet ? `<link rel="stylesheet" href="${MARKETING_CDN}/tokens.css">\n<link rel="stylesheet" href="${guidelineStylesheetUrl(p)}">\n` : '';
+const guidelineExampleScripts = (ex) => (ex.scripts || []).map(file => {
+  if (!existsSync(join(root, 'lib', `${file}.js`))) throw new Error(`guideline example ${ex.id}: script "${file}" is not a lib/ file`);
+  return file;
+});
+const guidelineExampleSheets = (ex) => (ex.stylesheets || []).map(sheet => {
+  if (!/^lib\/marketing\/[a-z0-9-]+\.css$/.test(sheet) || !existsSync(join(root, sheet))) throw new Error(`guideline example ${ex.id}: stylesheet "${sheet}" is not a lib/marketing/<section>.css file`);
+  return sheet;
+});
+const guidelineExampleCode = (ex, p = {}) => `${guidelineStylesheetHead(p)}${guidelineExampleSheets(ex).map(sheet => `<link rel="stylesheet" href="${MARKETING_CDN}/${sheet.replace(/^lib\//, '')}">\n`).join('')}${guidelineExampleScripts(ex).map(file => `<script type="module" src="${MARKETING_CDN}/${file}.js"></script>\n`).join('')}${ex.css ? `<style>\n${ex.css}\n</style>\n` : ''}${ex.html}`;
 function renderGuidelineExamples(p) {
   const registered = [...new Set([...p.examples.map(ex => ex.html).join('').matchAll(/<aha-([a-z-]+)/g)].map(m => m[1]))]
     .filter(tag => !['icon', 'button'].includes(tag))
     .map(tag => tag === 'illustration' ? 'illustrations' : `aha-${tag}`)
-    .filter(file => existsSync(join(root, 'lib', `${file}.js`)));
+    .filter(file => existsSync(join(root, 'lib', `${file}.js`)))
+    .concat(p.examples.flatMap(guidelineExampleScripts))
+    .filter((file, index, files) => files.indexOf(file) === index);
   const cards = p.examples.map(ex => `<section class="gex${ex.verdict ? ' gex--' + ex.verdict : ''}" id="example-${esc(ex.id)}">
     <h3 class="gex-title">${esc(ex.title)}</h3>
     <p class="body">${esc(ex.summary)}${(ex.refs || []).length ? ` ${(ex.refs).map(r => `<span class="ref">${esc(r)}</span>`).join(' ')}` : ''}</p>
-    <div class="demo"><div class="demo-stage gex-stage"${ex.width ? ` style="max-width:${Number(ex.width)}px"` : ''}>${ex.html}</div>${marketingCodeToggle('html', guidelineExampleCode(ex))}</div>
+    <div class="demo"><div class="demo-stage gex-stage"${ex.width ? ` style="max-width:${Number(ex.width)}px"` : ''}>${ex.html}</div>${marketingCodeToggle('html', guidelineExampleCode(ex, p))}</div>
   </section>`).join('\n');
   return `<h2>Examples</h2>
   <p class="body">Live renders of the rules above, built only from design-system components and tokens. Each one has a Show code toggle with the markup and the CSS to copy.</p>
@@ -2603,7 +2654,9 @@ const guidelineExamplesCss = (p) => `
   .gex-title{font-size:var(--aha-size-l);margin:20px 0 6px}
   .gex-stage{border:1px solid var(--aha-split);border-radius:var(--aha-radius-lg);overflow:hidden;background:var(--aha-white)}
   .gex--dont .gex-stage{border-style:dashed}
-${[...new Set(p.examples.map(ex => ex.css))].join('\n')}`;
+${p.stylesheet ? `${guidelineStylesheetCss(p)}\n  .gex-stage>*{margin:var(--aha-space-24)}` : ''}
+${[...new Set(p.examples.flatMap(guidelineExampleSheets))].map(sheet => read(join(root, sheet))).join('\n')}
+${[...new Set(p.examples.map(ex => ex.css).filter(Boolean))].join('\n')}`;
 
 function renderGuidelineHtml(p) {
   const missing = (p.composedOf || []).filter(x => x.status === 'missing');
@@ -2663,7 +2716,7 @@ function renderGuidelineMd(p) {
   const co = (p.composedOf || []).map(x => `- ${x.ref} (${x.as}) — ${x.use} [${x.status}]`).join('\n');
   const rules = (p.rules || []).map(r => `- ${r.rule} (${(r.ref||[]).join(', ')})`).join('\n');
   const surf = (p.surfaceChoice || []).map(s => `- **${s.surface}** — ${s.useFor} (e.g. ${s.example})`).join('\n');
-  const examplesMd = p.examples ? `## Examples\n${p.examples.map(ex => `\n### ${ex.title}\n${ex.summary}\n\n\`\`\`html\n${guidelineExampleCode(ex)}\n\`\`\`\n`).join('')}\n` : '';
+  const examplesMd = p.examples ? `## Examples\n${p.examples.map(ex => `\n### ${ex.title}\n${ex.summary}\n\n\`\`\`html\n${guidelineExampleCode(ex, p)}\n\`\`\`\n`).join('')}\n` : '';
   return `# ${p.name} — pattern
 > Generated from guidelines/${p.slug}.json — do not edit by hand. Composition guide, not a component.
 
@@ -2692,7 +2745,8 @@ function renderGuidelineAgent(p) {
     generatedFrom: `guidelines/${p.slug}.json`, kind: 'guideline', pattern: p.name, slug: p.slug,
     summary: p.summary, skillRef: p.skillRef || null, surfaces: p.surfaces || null,
     surfaceChoice: p.surfaceChoice || null,
-    ...(p.examples ? { examples: p.examples.map(ex => ({ id: ex.id, title: ex.title, verdict: ex.verdict || null, rules: ex.refs || [], summary: ex.summary, html: ex.html, css: ex.css })) } : {}),
+    ...(p.examples ? { examples: p.examples.map(ex => ({ id: ex.id, title: ex.title, verdict: ex.verdict || null, rules: ex.refs || [], summary: ex.summary, html: ex.html, css: ex.css || '', ...(ex.stylesheets ? { stylesheets: guidelineExampleSheets(ex).map(sheet => `${MARKETING_CDN}/${sheet.replace(/^lib\//, '')}`) } : {}), ...(ex.scripts ? { scripts: ex.scripts.map(file => `${MARKETING_CDN}/${file}.js`) } : {}) })) } : {}),
+    ...(p.stylesheet ? { stylesheet: guidelineStylesheetUrl(p) } : {}),
     composedOf: p.composedOf || [],
     componentBacklog: p.componentBacklog || null, rules: p.rules || [],
     shipsCode: !!p.reuse, reuse: p.reuse || null,
@@ -2953,9 +3007,10 @@ function renderDesignMd(t, cs) {
 ## Brand
 Vivid Pink \`${c.primary}\` is the one primary colour (buttons, focus, the main chart series; text links take Darker Pink so they pass AA); Darker Pink \`${c.primaryHover}\` is hover and press; ink is warm gray \`${c.textDefault}\`.
 The page background is **white**; light grey is for surfaces inside or beside the white page (cards, sidebars, input fields, table headers, the editor workspace), never a whole page or a full-width section; Vivid Pink at 5% \`${c.bgAccent}\` is for hover and selected states plus at most one highlighted panel per screen; black backgrounds are for full-screen presenting and video or image viewers only, and there is no dark mode; no gradients on fills (AI-affordance border-only exception). Every colour and background rule, tagged by environment: ${SITE}/colour-rules.md.
-Pink text, links included, sits on white only (Darker Pink links 5.04:1); the secondary and tertiary Button label on its pale pink hover and active fill is Darker Pink (4.66:1): a component cannot see the surface it sits on, so on Vivid Pink at 5% or on grey the screen sets \`--aha-text-link\` and \`--aha-text-link-hover\` to the default ink \`${c.textDefault}\` on that container (both tokens cascade into Button \`link\`) and the link stays underlined (a Button \`text-link\` has no underline at rest, so that screen also sets \`--aha-text-link-decoration: underline\`); on a dark surface it sets them to white; on Vivid Pink, text is solid white. The one exception is an inline link in an Alert or info box message: the DS text-link in Darker Pink on the alert grey (4.55:1 on the alert grey, 4.65:1 on the branding fill, colour rule 6.7). Links are Darker Pink \`${c.textLink}\`, underlined at rest (Button \`text-link\` has no underline at rest and is underlined on hover, press and keyboard focus), Darker Pink \`${c.textLinkHover}\` on hover.
+Pink text, links included, sits on white only (Darker Pink links 5.04:1); the secondary and tertiary Button label on its pale pink hover and active fill is Darker Pink (4.66:1): on Vivid Pink at 5% or on grey, and wherever a page or region has many links, a Button \`text-link\` takes \`tone="ink"\` (the default ink, underlined at rest, Darker Pink on hover and press); for any other link a component cannot see the surface it sits on, so on Vivid Pink at 5% or on grey the screen sets \`--aha-text-link\` and \`--aha-text-link-hover\` to the default ink \`${c.textDefault}\` on that container (both tokens cascade into Button \`link\`) and the link stays underlined (a Button \`text-link\` has no underline at rest, so that screen also sets \`--aha-text-link-decoration: underline\`); on a dark surface it sets them to white; on Vivid Pink, text is solid white. The one exception is an inline link in an Alert or info box message: the DS text-link in Darker Pink on the alert grey (4.55:1 on the alert grey, 4.65:1 on the branding fill, colour rule 6.7). Links are Darker Pink \`${c.textLink}\`, underlined at rest (Button \`text-link\` has no underline at rest and is underlined on hover, press and keyboard focus), Darker Pink \`${c.textLinkHover}\` on hover.
 Status carries no colour: success \`${c.success}\` · warning \`${c.warning}\` · error \`${c.error}\` · info \`${c.info}\` are the default ink (the same \`${c.textDefault}\` as body text), shown with an icon, clear wording and an outline, a dark fill or the neutral grey of the Alert. Never red, amber, green or blue. The one green and one red in the token set (\`--aha-answer-*\`, below) mark a correct or wrong answer and nothing else: never a status, an alert, validation, a rise or a fall.
 Purple \`${P.logoPurple}\` (\`--aha-logo-purple\`) is the logo only: never text, buttons, links, states, charts or backgrounds in the product.
+G2 orange \`${P.g2Orange}\` (\`--aha-g2-orange\`) is G2's own brand colour, for the stars of a G2 rating badge on hover and keyboard focus alone (\`<aha-rate brand="g2">\`, colour rule 2.6c): never text, buttons, links, states, charts or backgrounds.
 The correct and wrong answer pair (\`--aha-answer-*\`) is the only other colour, for marking an answer correct or wrong and nothing else; text stays the default ink (${SITE}/colour-rules.md, section 11). No other colour exists in the token set. Photos and customer or presenter content (deck themes, deck-palette charts) are exempt. Black is \`${P.black}\`, the same value as grey 100 and the default ink (\`--aha-black\` aliases \`--aha-gray-100\`); a pure, zero-value black is never painted solid, only as a transparency for a shadow, a scrim or an ink alpha. The dark surface \`--aha-bg-dark\` is black and \`--aha-bg-dark-raised\` is grey 95 \`${c.bgDarkRaised}\`, one step above it.
 The DS's own art is drawn in the allowed colours (\`node recolour-art.mjs\`): third-party logos in greyscale, as \`brand-<id>\` icons for interfaces and an original-colour file in \`logo/original/\` for listing pages and sign-in hover (colour rule 2.6), file-type icons in one colour, and illustrations in the illustration tints, one Vivid Pink ramp (${ILLUSTRATION_TINTS.map(tint => '\`' + tint + '\`').join(', ')}) with white and the default ink. The 10, 20, 45, 60 and 80% tints are for illustrations only: they are not tokens and never colour UI. The 5% and 30% tints and Darker Pink keep their interface roles. The AhaSlides logo and The Splash are the logo purple with Vivid Pink hooks.
 
@@ -3070,7 +3125,7 @@ function renderTokenPage(pageSlug) {
       body: `
   <p class="body">These tokens follow the brand colour rules, which are on <a href="brand-colour-rules.html">Brand colour rules</a>.</p>
   <h2>Palette</h2>
-  <p class="body">Vivid Pink <code>5</code> and <code>30</code> are Vivid Pink at 5% and at 30% transparency (<code>#E70E680D</code>, <code>#E70E684D</code>), so they take the colour of the surface under them; <code>30</code> is for charts only. <code>logoPurple</code> is for the logo alone. The one other pair, for correct and wrong answers only, is under <a href="#answer-colours">Correct and wrong answers</a>. No other colour is a token: photos and customer or presenter content are exempt from the palette.</p>
+  <p class="body">Vivid Pink <code>5</code> and <code>30</code> are Vivid Pink at 5% and at 30% transparency (<code>#E70E680D</code>, <code>#E70E684D</code>), so they take the colour of the surface under them; <code>30</code> is for charts only. <code>logoPurple</code> is for the logo alone, and <code>g2Orange</code> is for the stars of a G2 rating badge on hover and focus alone. The one other pair, for correct and wrong answers only, is under <a href="#answer-colours">Correct and wrong answers</a>. No other colour is a token: photos and customer or presenter content are exempt from the palette.</p>
   <p class="body">Black is <code>${P.black}</code>, the same value as grey 100 and the default ink: <code>--aha-black</code> is an alias of <code>--aha-gray-100</code>. A pure, zero-value black is never painted solid; it appears only as a transparency, for a shadow, a scrim or an ink alpha.</p>
   ${swGroup('Base', flatPrimitives.map(name => [name, P[name]]))}
   <div class="ramps">${primitives}</div>
@@ -3432,19 +3487,20 @@ const LOGO_AHA = LOGO_MANIFEST.filter(l => l.category === 'AhaSlides');
 const LOGO_DARK_TILE = new Set(['ahaslides-logo-white', 'thesplash-white', 'claude-white']);
 const LOGO_DONTS = ['Change the colours', 'Stretch the logo', 'Rotate or tilt the logo', 'Apply a gradient to The Splash', 'Apply a gradient to the wordmark', 'Separate and move the elements'];
 const LOCKUP_SPEC = [
-  ['Full', 'The Splash, AhaSlides (Plus Jakarta Sans 600), one normal space, the product name (400)'],
-  ['Compact', 'The Splash and the product name (600), no word AhaSlides'],
+  ['Full', 'The Splash, the AhaSlides wordmark (the official logo artwork), one normal space, the product name (Plus Jakarta Sans 400)'],
+  ['Compact', 'The Splash and the product name (600), no wordmark'],
   ['Type size', '20 px reference; 18 px minimum'],
   ['Line height', '1.3 (26 px)'],
   ['Letter spacing', '-0.03em (-0.6 px)'],
   ['The Splash', '1.325em high (26.5 px; about 24 px at the 18 px minimum), centred on the capitals'],
-  ['Gap, The Splash to the text', '0.36em (7.2 px)'],
-  ['Ink', 'text-default #1A1A1A with the full-colour Splash on light; all white on a dark or brand-colour header'],
+  ['Gap, The Splash to the words', '0.188em (3.76 px), the official logo\'s gap'],
+  ['Wordmark', 'logo/ahaslides-wordmark.svg (white: ahaslides-wordmark-white.svg), the official logo\'s paths unchanged; capitals 0.75em, level with the product name'],
+  ['Ink', 'the full-colour Splash, the wordmark in the logo ink and the name in text-default #1A1A1A on light; all white on a dark or brand-colour header'],
   ['Full to compact', 'below a header 480 px wide'],
   ['Splash only', 'a slot narrower than the compact lockup, such as a 72 px icon rail'],
   ['No approved product name', 'The Splash and AhaSlides only; never invent a name'],
 ];
-const LOCKUP_DONTS = ['Hand-set the lockup from the logo file and a text span: use <aha-product-lockup>', 'Put a divider or a bar between The Splash and the words', 'Scale The Splash and the text separately: one size drives both', 'Use a product name nobody approved'];
+const LOCKUP_DONTS = ['Type the word AhaSlides in a font beside The Splash: the wordmark is always the logo artwork', 'Hand-set the lockup from the logo file and a text span: use <aha-product-lockup>', 'Put a divider or a bar between The Splash and the words', 'Scale The Splash and the text separately: one size drives both', 'Use a product name nobody approved'];
 const COBRAND_SPEC = [
   ['Order', 'AhaSlides first, the multiplication sign, then the partner'],
   ['The ×', 'The multiplication sign ×, not the letter x, in text-secondary #4A4A4A (white on Vivid Pink), centred on the capitals'],
@@ -3513,7 +3569,7 @@ function renderLogoPage() {
   <h3 class="tok-h3">AhaSlides logo rules</h3>
   <p class="body">The logo is The Splash plus the wordmark. Two versions are allowed: the full-colour file on white and the white file on Vivid Pink. An all-pink logo on white is not allowed. Minimum size <b>154 &times; 35 px</b> on screen, <b>175 &times; 40 mm</b> in print.</p>
   <h3 class="tok-h3" id="product-lockup">Product lockup</h3>
-  <p class="body">The top-left brand of every AhaSlides site, microsite and app header (Docs, Games, Careers, Agent Fleet, a pre-launch site) is the product lockup, rendered by <a href="../product-lockup/index.html"><code>&lt;aha-product-lockup&gt;</code></a>. Full is The Splash, AhaSlides and the product name; compact drops AhaSlides. The element sets the text live in Plus Jakarta Sans and sizes everything from one type size, so the proportions below hold at every size.</p>
+  <p class="body">The top-left brand of every AhaSlides site, microsite and app header (Docs, Games, Careers, Agent Fleet, a pre-launch site) is the product lockup, rendered by <a href="../product-lockup/index.html"><code>&lt;aha-product-lockup&gt;</code></a>. Full is The Splash, AhaSlides and the product name; compact drops AhaSlides. The element draws The Splash and the AhaSlides wordmark from the logo artwork (never typed text), sets only the product name live in Plus Jakarta Sans, and sizes everything from one type size, so the proportions below hold at every size.</p>
   <div class="lockup-demo"><aha-product-lockup product="Docs" variant="full"></aha-product-lockup><aha-product-lockup product="Docs" variant="compact"></aha-product-lockup><aha-product-lockup></aha-product-lockup></div>
   <div class="lockup-demo lockup-demo--dark"><aha-product-lockup product="Games" tone="inverse" variant="full"></aha-product-lockup><aha-product-lockup product="Games" tone="inverse" variant="compact"></aha-product-lockup></div>
   ${docTable('<th>Measure</th><th>Value</th>', LOCKUP_SPEC.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join(''))}
@@ -3704,6 +3760,8 @@ writeFileSync(join(root, 'lib', 'tokens.js'),
    (every lib/*.js that calls customElements.define) so the set can never drift from what ships. */
 const ELEMENT_MODULES = readdirSync(join(root, 'lib'))
   .filter(f => f.endsWith('.js') && f !== 'all.js')
+  // it sorts before aha-loader.js and would define <aha-loader> without the tiles
+  .filter(f => !ALTERNATIVE_ENTRIES.has(f))
   .filter(f => /customElements\.define\(/.test(read(join(root, 'lib', f))))
   .sort();
 writeFileSync(join(root, 'lib', 'all.js'),
@@ -3754,6 +3812,28 @@ if (MARKETING.length) {
   for (const b of MARKETING) writeFileSync(join(sectionDir, `${b.slug}.css`), marketingStylesheet([b], `${PKGNAME}/marketing/${b.slug}.css`));
   console.log(`  ✓ lib/marketing.css + lib/marketing/<slug>.css — ${MARKETING.length} Marketing sections`);
 }
+
+/* Achievement badge class layer: the element's own shadow-root CSS plus the Discourse mapping, so a
+   Discourse theme and <aha-achievement-badge> cannot drift. */
+writeFileSync(join(root, 'lib', 'achievement-badge.css'),
+  `/* ${PKGNAME}/achievement-badge.css, generated by generate.mjs from lib/achievement-badge-css.js. Do not edit by hand.\n   Load lib/tokens.css first. Classes and the Discourse mapping: https://design.ahaslides.io/achievement-badge/index.html */\n${ACHIEVEMENT_BADGE_CSS.trim()}\n\n/* Discourse: its own badge markup on the same values */\n${ACHIEVEMENT_BADGE_DISCOURSE_CSS.trim()}\n`);
+console.log('  ✓ lib/achievement-badge.css — Achievement badge class layer');
+
+/* Topic row class layer for a host that renders its own row markup (a forum theme): the same CSS
+   <aha-topic-row> puts in its shadow root, so the linked file and the element cannot drift. */
+writeFileSync(join(root, 'lib', 'topic-row.css'),
+  `/* ${PKGNAME}/topic-row.css, generated by generate.mjs from lib/topic-row-css.js. Do not edit by hand.\n   Load lib/tokens.css first. Classes and the Discourse mapping: https://design.ahaslides.io/topic-row/index.html */\n${TOPIC_ROW_CSS.trim()}\n`);
+console.log('  ✓ lib/topic-row.css — Topic row class layer');
+/* Post card class layers: the declarations <aha-post> uses in its shadow root, as aha-post classes for a
+   host's own markup and on Discourse's post-stream classes, so neither file can drift from the element. */
+writeFileSync(join(root, 'lib', 'post.css'),
+  `/* ${PKGNAME}/post.css, generated by generate.mjs from lib/post-css.js. Do not edit by hand.\n   Load lib/tokens.css first. Classes: https://design.ahaslides.io/post/index.html */\n${POST_CSS.trim()}\n`);
+writeFileSync(join(root, 'lib', 'discourse-post.css'),
+  `/* ${PKGNAME}/discourse-post.css, generated by generate.mjs from lib/post-css.js. Do not edit by hand.\n   Load lib/tokens.css first. Discourse post stream mapped to the Post card: https://design.ahaslides.io/post/index.html */\n${DISCOURSE_POST_CSS.trim()}\n`);
+console.log('  ✓ lib/post.css + lib/discourse-post.css — Post card class layers');
+writeFileSync(join(root, 'lib', 'article.css'),
+  `/* ${PKGNAME}/article.css, generated by generate.mjs from lib/article-css.js. Do not edit by hand.\n   Load lib/tokens.css first. Classes: ${LIVE_SITE}/guidelines/article-prose/index.html */\n${ARTICLE_PROSE_CSS.trim()}\n`);
+console.log('  ✓ lib/article.css — Article body class layer');
 
 /* Per-surface entries — lib/audience.js, lib/settings.js, lib/canvas.js. ONE <script> registers the
    elements a surface uses. The set is read from the surface's guideline (guidelines/<surface>.json):
@@ -3806,6 +3886,10 @@ writeFileSync(join(root, 'lib', 'settings-elements.js'),
   `// screen-lint --surface=settings rejects any other <aha-*> tag.\n` +
   `export const SETTINGS_ELEMENTS = ${JSON.stringify(settingsElementTags, null, 2)};\n`);
 console.log(`  ✓ lib/settings-elements.js — ${settingsElementTags.length} registered settings tags`);
+
+writeFileSync(join(root, 'lib', 'search-result.css'),
+  `/* ${PKGNAME}/search-result.css, generated by generate.mjs from lib/search-result-css.js. Do not edit by hand.\n   Load lib/tokens.css first. Classes and the Discourse mapping: https://design.ahaslides.io/search-result/index.html */\n${SEARCH_RESULT_HOST_CSS.trim()}\n`);
+console.log('  ✓ lib/search-result.css — Search result class layer');
 
 const marketingMinWidths = new Set();
 const collectMinWidths = (node) => {
@@ -3902,20 +3986,21 @@ const indexLines = [
   `>   <script type="module" src="https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@${CDN_REF}/lib/all.js"></script>`,
   `>   (loads the whole set; for bundled apps prefer per-element imports so unused elements tree-shake out)`,
   `> Website or landing page with no build step: tokens.css + lib/marketing.css (every Marketing section's CSS; lib/marketing/<slug>.css for one) + all.js + lib/marketing-motion.js, then paste only each section's HTML: ${SITE}/marketing.llms.txt`,
+  `> Article body text (a library article page, an article editor canvas): tokens.css + lib/article.css, then put the body inside one .aha-article-prose root (videos also load lib/article-video.js, game posters lib/article-game.js, charts and poll results lib/aha-chart.js, content cards lib/marketing/cards.css): ${SITE}/guidelines/article-prose/article-prose.md`,
   `> One tag per surface (only the elements that surface uses): lib/audience.js (also exports applyDeck and the shared applyDeckTokens), lib/settings.js, lib/canvas.js (the whole Canvas Library: <aha-chart> plus the canvas controls, applyCanvasDeck and applyDeckTokens), same CDN path and tag:`,
   ...Object.keys(SURFACE_ENTRIES).map(surface => `>   <script type="module" src="${surfaceCdnUrl(surface)}"></script>`),
   '>',
   `> Icons: search the icon library by meaning before drawing one ("help" → system-question, "delete" → system-trash): ${SITE}/icons.llms.txt "Find by meaning", npm run icon-search <words> (in an app: node node_modules/@ahaslides-product/design/icon-search.mjs <words>) or ${SITE}/icons/index.html?q=<words>. Never inline an <svg>; a new glyph that looks nearly identical to an existing one fails the build.`,
-  `> Reports, as static images (charts, tables, number plates and KPI tiles rendered to PNG for Slack, email or an export) or as read-only report pages a report routine publishes: follow ${SITE}/guidelines/report-images/report-images.md (light grey zebra tables, <aha-stat-tile look="accent"> plates, colour rule 3.11); in an image, take status and how-to glyphs as single-colour SVG from https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@${CDN_REF}/lib/static-icons/<ink>/<size>/<name>.svg (registry names; ink or white; 12, 16, 24, 32).`,
+  `> Reports, as static images (charts, tables, number plates and KPI tiles rendered to PNG for Slack, email or an export) or as read-only report pages a report routine publishes: follow ${SITE}/guidelines/report-images/report-images.md (light grey zebra tables, <aha-stat-tile look="accent"> plates, colour rule 3.11); a report page head loads lib/tokens.css, lib/fonts.css (the Plus Jakarta Sans @font-face) and lib/all.js from https://assets-cdn-public.ahaslides.com/ahaslides-design/latest/lib/; in an image, take status and how-to glyphs as single-colour SVG from https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@${CDN_REF}/lib/static-icons/<ink>/<size>/<name>.svg (registry names; ink or white; 12, 16, 24, 32).`,
   `> Logos: every logo, AhaSlides or third-party brand, comes from the DS: the AhaSlides logo from the Logo library (${SITE}/foundations/logo.html), a third-party brand from the brand family of the Icon library (${SITE}/${BRANDS_HOME}) — never redrawn, inlined as a hand-made SVG, recoloured or swapped for a letter tile. A third-party brand logo in any interface, website headers and page rows included, is <aha-icon name="brand-<id>"> and follows the icon rules (sizes, stroke by size, currentColor ink), no tile or border around it, the name beside it; the brand's own file (${SITE}/logo/original/<id>.svg) only on a page listing other products (Marketplace: greyscale at rest, colour on hover and keyboard focus) and on a Sign in with Google, Microsoft or Apple button; colour rule 2.6.`,
   `> Page title and favicon: every page, route, site and app sets its own document <title> as "<specific part> | AhaSlides" (brand last, one " | " separator; a named site ends "| AhaSlides <Site name>"; only the marketing home page is brand-first) and links the one favicon set, The Splash in ${SITE}/logo/favicon/, with /favicon.ico answering at the site root. Rules: ${SITE}/guidelines/page-title-favicon/page-title-favicon.md`,
-  `> Product lockup: the top-left brand of EVERY AhaSlides site, microsite, docs site, careers, landing or pricing page and app header is <aha-product-lockup product="<name>"> (${SITE}/product-lockup/index.html; spec on ${SITE}/foundations/logo.html#product-lockup) — The Splash + AhaSlides + the product name as one mark, full above a 480px header and compact below; no product attribute when no name is approved. Never hand-set it from the logo file and a text span.`,
+  `> Product lockup: the top-left brand of EVERY AhaSlides site, microsite, docs site, careers, landing or pricing page and app header is <aha-product-lockup product="<name>"> (${SITE}/product-lockup/index.html; spec on ${SITE}/foundations/logo.html#product-lockup) — The Splash + AhaSlides + the product name as one mark, full above a 480px header and compact below; no product attribute when no name is approved. Never hand-set it from the logo file and a text span, and never type the word AhaSlides in a font: it is always the wordmark artwork.`,
   '>',
   '> ⚑ Before you build: this is the OFFICIAL AhaSlides anti-slop tool. Read anti-slop.md and',
   `>   run the binary judge for your surface — build → self-judge (PASS/FAIL each) → fix → repeat.`,
   `>   ${SITE}/anti-slop.md         the anti-slop loop + per-surface rules (read FIRST)`,
   `>   ${SITE}/anti-slop.agent.json machine feed: loop + per-surface { rules, criteria, selfCheck }`,
-  `>   Usability: every UI change is also judged on surface "usability" (U1-U10, the Nielsen Norman Group heuristics) — see "Usability review" in the aha-design skill.`,
+  `>   Usability: every UI change is also judged on surface "usability" (U1-U10, the Nielsen Norman Group heuristics, plus U11, the AhaSlides no-uninvited-popups rule) — see "Usability review" in the aha-design skill.`,
   '>',
   '> Feeds (absolute URLs, fetch directly):',
   `>   ${SITE}/llms.txt          this index`,

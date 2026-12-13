@@ -7,6 +7,19 @@
   <div class="row" style="display:flex;flex-direction:column;gap:16px;width:100%;max-width:420px;box-sizing:border-box">
     <aha-answer-list roving option-labels="alphabet" other-placeholder="Type your answer" group-label="Which drink?" options='[{"id":"a","label":"Coffee"},{"id":"b","label":"Tea"},{"id":"other","label":"Other (please specify)","other":true}]'></aha-answer-list>
   </div>
+  <div class="lbl">Opt-in: option-colours="palette" and result-position="end" (revealed)</div>
+  <div class="row aud-palette" style="display:flex;flex-direction:column;gap:16px;width:100%;max-width:420px;box-sizing:border-box">
+    <aha-answer-list option-colours="palette" result-position="end" revealed value="a" options='[{"id":"a","label":"Coffee"},{"id":"b","label":"Tea","correct":true},{"id":"c","label":"Juice"}]'></aha-answer-list>
+  </div>
+  <div class="lbl">Opt-in: strip-at-reveal="keep" (revealed, the palette strip stays)</div>
+  <div class="row aud-palette" style="display:flex;flex-direction:column;gap:16px;width:100%;max-width:420px;box-sizing:border-box">
+    <aha-answer-list option-colours="palette" result-position="end" strip-at-reveal="keep" revealed value="a" options='[{"id":"a","label":"Coffee"},{"id":"b","label":"Tea","correct":true},{"id":"c","label":"Juice"}]'></aha-answer-list>
+  </div>
+  <div class="lbl">Opt-in: control-at-reveal="keep" (revealed, multi-select, the disabled checkboxes stay; mark at the start, then at the end)</div>
+  <div class="row aud-palette" style="display:flex;flex-direction:column;gap:16px;width:100%;max-width:420px;box-sizing:border-box">
+    <aha-answer-list selection-mode="multiple" control-at-reveal="keep" revealed value='["a","b"]' options='[{"id":"a","label":"Coffee"},{"id":"b","label":"Tea","correct":true},{"id":"c","label":"Juice"}]'></aha-answer-list>
+    <aha-answer-list selection-mode="multiple" result-position="end" control-at-reveal="keep" revealed value='["a","b"]' options='[{"id":"a","label":"Coffee"},{"id":"b","label":"Tea","correct":true},{"id":"c","label":"Juice"}]'></aha-answer-list>
+  </div>
   <div class="lbl">Dark deck — applyDeck() with a white ink and a Vivid Pink accent</div>
   <div class="row aud-dark" style="display:flex;flex-direction:column;gap:16px;width:100%;max-width:420px;box-sizing:border-box;padding:var(--aha-space-16);background:var(--aha-bg-dark);border-radius:var(--aha-radius-lg)">
     <aha-answer-list selection-mode="multiple" revealed count-mode="percent" total="40" value='["a","b"]' counts='{"a":22,"b":13,"c":5}' options='[{"id":"a","label":"Coffee"},{"id":"b","label":"Tea","correct":true},{"id":"c","label":"Juice"}]'></aha-answer-list>
@@ -17,5 +30,6 @@
 <script type="module">
   import '../lib/aha-answer-list.js';   // registers <aha-answer-list>
   import { applyDeck } from '../lib/audience-deck.js';
+  for (const deck of document.querySelectorAll('.aud-palette')) applyDeck(deck, { textColour: '#1A1A1A', presentationColorPalette: ['#E70E68', '#303030', '#A8A8A8', '#F8B7D2'] });
   for (const deck of document.querySelectorAll('.aud-dark')) applyDeck(deck, { textColour: '#FFFFFF', presentationColorPalette: ['#E70E68'] });
 </script>

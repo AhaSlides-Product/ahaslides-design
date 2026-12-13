@@ -27,10 +27,9 @@ import { readdirSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { ART_SOURCES, ILLUSTRATION_TINTS, coloursInSvg, recolourSvg } from './recolour-art.mjs';
+import { ART_SOURCES, ILLUSTRATION_TINTS, coloursInSvg, notFlatIn, recolourSvg } from './recolour-art.mjs';
 import { FROZEN_SNAPSHOT, validateEvalSets, selfTest as evalHarnessSelfTest } from './anti-slop/evals-harness.mjs';
 import { DUPLICATE_BASELINE_FILE, DUPLICATE_BASELINE_ABOUT, DUPLICATE_THRESHOLD, readGlyphSources, rasteriseAll, nearDuplicatePairs, readDuplicateBaseline, readIntentionalPairs, evaluateDuplicateGate } from './icon-similarity.mjs';
-import { unreleasedGate } from './auto-version.mjs';
 import { ENVIRONMENT_TABLE_FILE, ENVIRONMENT_BASELINE_FILE, ENVIRONMENT_BASELINE_ABOUT, loadEnvironmentTable, fileSystemReader, gitReader, collectItems, evaluateEnvironmentGate } from './environments.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -718,25 +717,18 @@ if (ANTISLOP) {
      ## X.Y.Z — YYYY-MM-DD      (em-dash or hyphen; the TOP entry must equal package.json "version")
      ### Added | Changed | Fixed | Removed
      - one bullet per change, linking the real PR: (#58)   ← never a leftover "(#PR)" placeholder
-   With AUTO_VERSION=on a top "## Unreleased" entry is allowed instead: the merge's release commit
-   (auto-version.mjs) sets the version, so the checks below then hold for the newest RELEASED entry.
    ================================================================================================= */
 const repoChecks = [];
 {
   const rchk = (name, cond, note = '') => repoChecks.push([name, !!cond, cond ? '' : note]);
   const changelog = read(join(root, 'CHANGELOG.md'));
   rchk('CHANGELOG.md exists', !!changelog, 'add a CHANGELOG.md at the repo root (newest entry on top)');
-  const pendingRelease = unreleasedGate({ changelog, packageVersion: PKG.version, readBaseVersion: (baseRef) => {
-    try {
-      execFileSync('git', ['fetch', '--quiet', '--depth=1', 'origin', baseRef], { cwd: root, stdio: 'ignore' });
-      return JSON.parse(execFileSync('git', ['show', 'FETCH_HEAD:package.json'], { cwd: root, encoding: 'utf8' })).version;
-    } catch { return null; }
-  } });
-  for (const [name, ok, note] of pendingRelease.checks) rchk(name, ok, note);
   if (changelog) {
-    const m = changelog.match(/^##\s+(\d+\.\d+\.\d+)\s+[—-]\s+(\d{4}-\d{2}-\d{2})\s*$/m);
+    // Fenced blocks are stripped so the header's format example is not taken for the newest entry.
+    const firstHeading = changelog.replace(/```[\s\S]*?```/g, '').match(/^##[ \t]+[^\r\n]*/m)?.[0] ?? '';
+    const m = firstHeading.match(/^##\s+(\d+\.\d+\.\d+)\s+[—-]\s+(\d{4}-\d{2}-\d{2})\s*$/);
     rchk('top entry heads the file as "## X.Y.Z — YYYY-MM-DD"', !!m,
-      'the newest change must head the file as "## <semver> — <YYYY-MM-DD>"');
+      'head the newest entry "## X.Y.Z — YYYY-MM-DD" and bump package.json and agent/.claude-plugin/plugin.json to X.Y.Z');
     if (m) {
       rchk(`top version ${m[1]} matches package.json ${PKG.version}`, m[1] === PKG.version,
         `they must match — bump package.json "version" to ${m[1]} (or fix the heading)`);
@@ -757,7 +749,7 @@ const repoChecks = [];
         }
       } catch { /* no git / no tags (fresh or shallow CI) — skip rather than false-fail */ }
       const baseRef = process.env.GITHUB_BASE_REF || process.env.VERSION_BASE_REF;
-      if (baseRef && !pendingRelease.active) {
+      if (baseRef) {
         let baseVersion = null;
         try {
           execFileSync('git', ['fetch', '--quiet', '--depth=1', 'origin', baseRef], { cwd: root, stdio: 'ignore' });
@@ -810,7 +802,7 @@ const repoChecks = [];
    The AhaSlides logo itself is the one drawing that keeps its own colours. */
 {
   const rchk = (name, cond, note = '') => repoChecks.push([name, !!cond, cond ? '' : note]);
-  const VIVID_PINK = '#E70E68', LOGO_PURPLE = '#6A1EBB';
+  const VIVID_PINK = '#E70E68', LOGO_PURPLE = '#6A1EBB', G2_ORANGE = '#FF492C';
   const ALLOWED_COLOURS = new Set([VIVID_PINK, '#DB005B', '#FEF3F7', '#F8B7D2']);
   /* Colour rules section 11: the correct and wrong answer pair and its tints, allowed at color.answer.* and on the Colour page only. */
   const ANSWER_COLOURS = ['#008A05', '#F2F9F2', '#B2DCB4', '#C7401E', '#FCF5F4', '#EEC6BC'];
@@ -819,20 +811,20 @@ const repoChecks = [];
     ...[...String(text).matchAll(/(?<![&\w])#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![\w-])/g)].map(m => normHex(m[0]).slice(0, 7)),
     ...[...String(text).matchAll(/rgba?\(\s*\d+[\s,]+\d+[\s,]+\d+/g)].map(m => rgbToHex(m[0].replace(/\s+/g, ',').replace(/,+/g, ', '))),
   ];
-  const offList = (text, purpleAllowed, alsoAllowed = []) => [...new Set(coloursIn(text).filter(hex => !(isNeutral(hex) || ALLOWED_COLOURS.has(hex) || alsoAllowed.includes(hex) || (purpleAllowed && hex === LOGO_PURPLE))))];
+  const offList = (text, purpleAllowed, alsoAllowed = [], g2Allowed = false) => [...new Set(coloursIn(text).filter(hex => !(isNeutral(hex) || ALLOWED_COLOURS.has(hex) || alsoAllowed.includes(hex) || (purpleAllowed && hex === LOGO_PURPLE) || (g2Allowed && hex === G2_ORANGE))))];
   /* Black is the default ink #1A1A1A. Pure black survives only as a transparency: a shadow, a scrim, an ink alpha. */
   const solidPureBlack = (text) => /(?<![&\w])#(?:000|000000)(?![\w-])|rgb\(\s*0\s*,\s*0\s*,\s*0\s*\)/i.test(String(text));
   const tokenLeaves = (node, path = '') => (node && typeof node === 'object')
     ? Object.entries(node).filter(([key]) => !key.startsWith('$')).flatMap(([key, value]) => tokenLeaves(value, path ? `${path}.${key}` : key))
     : [[path, node]];
-  const offListTokens = tokenLeaves(TOKENS).flatMap(([path, value]) => offList(value, path === 'color.primitives.logoPurple', path.startsWith('color.answer.') ? ANSWER_COLOURS : []).map(hex => `${path} ${hex}`));
+  const offListTokens = tokenLeaves(TOKENS).flatMap(([path, value]) => offList(value, path === 'color.primitives.logoPurple', path.startsWith('color.answer.') ? ANSWER_COLOURS : [], path === 'color.primitives.g2Orange').map(hex => `${path} ${hex}`));
   rchk('every colour token is on the allowed colour list', offListTokens.length === 0,
-    `allowed: Vivid Pink ${VIVID_PINK}, Darker Pink #DB005B, #FEF3F7, #F8B7D2, white, black #1A1A1A, neutral greys, ${LOGO_PURPLE} at color.primitives.logoPurple only, and the answer pair at color.answer.* only — off the list: ${offListTokens.slice(0, 8).join(', ')}${offListTokens.length > 8 ? ` (+${offListTokens.length - 8} more)` : ''}`);
+    `allowed: Vivid Pink ${VIVID_PINK}, Darker Pink #DB005B, #FEF3F7, #F8B7D2, white, black #1A1A1A, neutral greys, ${LOGO_PURPLE} at color.primitives.logoPurple only, ${G2_ORANGE} at color.primitives.g2Orange only, and the answer pair at color.answer.* only — off the list: ${offListTokens.slice(0, 8).join(', ')}${offListTokens.length > 8 ? ` (+${offListTokens.length - 8} more)` : ''}`);
   const pureBlackTokens = tokenLeaves(TOKENS).filter(([, value]) => solidPureBlack(value)).map(([path]) => path);
   rchk('no colour token is solid pure black (black is the default ink #1A1A1A)', pureBlackTokens.length === 0,
     `alias {color.primitives.black} or {color.textDefault}; pure black is allowed only with an alpha, as rgba(0,0,0,a): ${pureBlackTokens.join(', ')}`);
   const colourPagePath = join(DIST, 'foundations', 'colour.html');
-  const offListOnPage = existsSync(colourPagePath) ? offList(read(colourPagePath).replace(/<svg class="logo"[\s\S]*?<\/svg>/g, '').replace(/<section class="illustration-tints"[\s\S]*?<\/section>/g, '').replace(/href="#[^"]*"/g, ''), true, ANSWER_COLOURS) : null;
+  const offListOnPage = existsSync(colourPagePath) ? offList(read(colourPagePath).replace(/<svg class="logo"[\s\S]*?<\/svg>/g, '').replace(/<section class="illustration-tints"[\s\S]*?<\/section>/g, '').replace(/href="#[^"]*"/g, ''), true, ANSWER_COLOURS, true) : null;
   rchk('the built Colour page shows only allowed colours', offListOnPage && offListOnPage.length === 0,
     offListOnPage ? `off the list on dist/foundations/colour.html: ${offListOnPage.slice(0, 12).join(', ')}` : 'dist/foundations/colour.html is missing — run node generate.mjs first');
 
@@ -846,10 +838,16 @@ const repoChecks = [];
   rchk('the icon and illustration registries carry only allowed colours', offListInRegistry.length === 0,
     `a registry is stale or an import brought colour in — recolour the source SVG and rebuild: ${offListInRegistry.slice(0, 8).join(', ')}${offListInRegistry.length > 8 ? ` (+${offListInRegistry.length - 8} more)` : ''}`);
 
+  const emptyArtDir = join(root, 'illustrations', 'svg', 'empty');
+  const emptyArt = readdirSync(emptyArtDir).filter(file => file.endsWith('.svg')).map(file => [file.replace(/\.svg$/, ''), notFlatIn(read(join(emptyArtDir, file)))]);
+  const notFlat = emptyArt.filter(([, found]) => found.length).map(([name, found]) => `${name} (${found.join(', ')})`);
+  rchk('every empty-* illustration is flat, in the illustration tints and white', notFlat.length === 0,
+    `redraw flat, solid lines, no dashed stroke, gradient, filter, mask, pattern or opacity: ${notFlat.join('; ')}`);
+
   /* The AhaSlides logo is drawn in the logo purple, Vivid Pink and its wordmark ink; a mono variant is one neutral. */
   const OWN_LOGO_COLOURS = [LOGO_PURPLE, VIVID_PINK, '#1A1A2E'];
   const logoFiles = readdirSync(join(root, 'logo')).filter(f => f.endsWith('.svg'));
-  const offListOwnLogos = logoFiles.filter(f => /^(ahaslides-logo|thesplash)/.test(f))
+  const offListOwnLogos = logoFiles.filter(f => /^(ahaslides-logo|ahaslides-wordmark|thesplash)/.test(f))
     .filter(f => coloursInSvg(read(join(root, 'logo', f))).some(hex => { const colour = normHex(hex).slice(0, 7); return !(isNeutral(colour) || OWN_LOGO_COLOURS.includes(colour)); }));
   rchk('the AhaSlides logo and The Splash use the logo purple and Vivid Pink only', offListOwnLogos.length === 0,
     `the pink hooks are Vivid Pink ${VIVID_PINK}, never Radical Pink #FF4081: ${offListOwnLogos.map(f => `logo/${f}`).join(', ')}`);
@@ -910,7 +908,10 @@ const repoChecks = [];
   /* The illustration tints are named where the illustration is documented, and nowhere else. */
   const NAMES_ILLUSTRATION_TINTS = new Set(['contracts/illustration.json', 'parts/illustration.preview.html']);
   const sourceText = (f) => read(join(root, f)).replace(/%23(?=[0-9a-fA-F]{6}\b)/g, '#');
-  const offListSources = sourceFiles.flatMap(f => offList(sourceText(f), false, NAMES_ILLUSTRATION_TINTS.has(f) ? ILLUSTRATION_TINTS : []).map(hex => `${f} ${hex}`));
+  /* The loader draws the AhaSlides splash itself, so it keeps the logo purple beside Vivid Pink, and nothing else off the list. */
+  const DRAWS_G2_STARS = new Set(['lib/aha-rate.js', 'contracts/rate.json']);
+  const DRAWS_THE_LOGO = new Set(['lib/aha-loader-core.js', 'contracts/aha-loader.json']);
+  const offListSources = sourceFiles.flatMap(f => offList(sourceText(f), DRAWS_THE_LOGO.has(f), NAMES_ILLUSTRATION_TINTS.has(f) ? ILLUSTRATION_TINTS : [], DRAWS_G2_STARS.has(f)).map(hex => `${f} ${hex}`));
   rchk('demos, contracts, guidelines and element sources use only allowed colours', offListSources.length === 0,
     `use Vivid Pink, its tints, black, white or a grey (a demo placeholder too) — off the list: ${offListSources.slice(0, 10).join(', ')}${offListSources.length > 10 ? ` (+${offListSources.length - 10} more)` : ''}`);
 

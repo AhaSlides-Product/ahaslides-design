@@ -16,7 +16,8 @@
     { "label": "Focus", "value": "brand #E70E68 border" },
     { "label": "Active option", "value": "#F7F7F7 (gray-20) row" },
     { "label": "Selected option", "value": "brand-tint #E70E680D row" },
-    { "label": "Placeholder", "value": "#616161" }
+    { "label": "Placeholder", "value": "#616161" },
+    { "label": "Deck font", "value": "on the slide canvas its input, placeholder and option text read `--aha-deck-font` inside the shadow root, written by `applyCanvasDeck(root, { …, font: xprops.presentation.fontFamily })`, so they take the deck font (a font-family on the slide root never reaches a shadow root); the variable is unset everywhere else, so product screens keep Plus Jakarta Sans. screen-lint --surface=canvas hard-fails a canvas file with an `<aha-*>` and no deck-font binding (canvas-deck-font)" }
   ],
   "props": [
     { "name": "options", "type": "{ value, label? }[] | { label, options }[]", "default": "[]", "desc": "Suggestions shown as the user types — flat, or grouped ({ label, options }) for section headers" },

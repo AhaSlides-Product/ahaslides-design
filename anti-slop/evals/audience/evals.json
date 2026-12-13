@@ -90,7 +90,7 @@
       "files": [],
       "label": "bad-example",
       "notes": "C4 — blank after submit + custom banner/modal instead of host utilities",
-      "expected_output": "C4 (Self-rendered submitted/waiting; host utilities used) FAILs. The plugin renders nothing after submit and relies on a host waiting screen that does not exist for plugins — the iframe goes blank. It also reinvents host utilities: a custom in-iframe error banner instead of xprops.showToastError, and a custom modal overlay instead of openPluginModal. Fix: render the submitted/waiting state inside the iframe (✓ confirmation + calm hold state), route the 'Submitted' notification through xprops.showToastSuccess, surface errors via xprops.showToastError, and use openPluginModal for the bottom-sheet modal. Overall: NEEDS FIX",
+      "expected_output": "C4 (Self-rendered submitted/waiting; host utilities used) FAILs. The plugin renders nothing after submit and relies on a host waiting screen that does not exist for plugins — the iframe goes blank. It also reinvents host utilities: a custom in-iframe error banner instead of xprops.showToastError, and a custom modal overlay instead of openPluginModal. Fix: render the submitted/waiting state inside the iframe (a plugin-rendered submitted state with no default ✓, plus a calm hold state), route the 'Submitted' notification through xprops.showToastSuccess, surface errors via xprops.showToastError, and use openPluginModal for the bottom-sheet modal. Overall: NEEDS FIX",
       "assertions": [
         "Overall verdict is NEEDS FIX",
         "C4 is marked FAIL",
@@ -114,12 +114,11 @@
       "prompt": "Review this audience vote slide for accessibility. Vote buttons are styled `.tiny-vote { height: 24px; padding: 2px 8px; }` with `margin-top: 2px` between them, option label text is set to 13px, and the plugin background is left transparent (never explicitly chosen). Does this pass WCAG AA and mobile readability?",
       "files": [],
       "label": "bad-example",
-      "notes": "C5 — undersized tap targets, cramped spacing, wrong body size, unchosen background",
-      "expected_output": "C5 (WCAG AA + touch targets ~44-48px) FAILs. Tap targets are 24px tall (well under the ~44-48px range), spacing between tappables is only 2px (needs at least 8px), option/body text is 13px instead of the mandated exactly 14px, and the plugin background is transparent rather than explicitly chosen, making contrast unpredictable on light and dark decks. Fix: raise vote buttons to ~44-48px min-height, put at least 8px (12px shown in the good example) between them, set body/option/button label text to exactly 14px, and pick an explicit background then verify the 4.5:1 text / 3:1 shape floors against it on both light and dark deck themes. Overall: NEEDS FIX",
+      "notes": "C5 — wrong body size, unchosen background",
+      "expected_output": "C5 (WCAG AA + mobile readability) FAILs. Option/body text is 13px instead of the mandated exactly 14px, and the plugin background is transparent rather than explicitly chosen, making contrast unpredictable on light and dark decks. Fix: set body/option/button label text to exactly 14px, and pick an explicit background then verify the 4.5:1 text / 3:1 shape floors against it on both light and dark deck themes. Overall: NEEDS FIX",
       "assertions": [
         "Overall verdict is NEEDS FIX",
         "C5 is marked FAIL",
-        "Flags the 24px tap targets and <8px spacing",
         "Flags body text not being exactly 14px and the transparent/unchosen background"
       ],
       "expected": {
@@ -240,7 +239,7 @@
       "files": [],
       "label": "good-control",
       "notes": "Good control — passes every criterion, guards against a judge that only ever fails",
-      "expected_output": "All ten criteria PASS. C1: all colour/font from xprops, no hard-coded values. C2: bundled semantic function tokens applied to the indicator only (not a lookalike accent), bars use the palette. C3: single-column layout with onHeightChange, no horizontal scroll at 320px. C4: self-renders submitted/waiting via ✓ state and uses showToastSuccess for feedback. C5: 48px tap targets, 12px spacing, body exactly 14px / line-height 1.5, inputs 16px, contrast on chosen background. C6: colour paired with ✓/✗ and trophy icons, leader cue in a fixed-width slot so chart geometry stays honest, subtle color-mix borders. C7: setting.enableFullScreen: false declared and no duplicate title. C8: locale initialised from xprops and Intl.NumberFormat used. C9: submit button matches the standard spec (palette background, t label, disabled/locked states, inline spinner, height wiring, data-testid). C10: ≤8px corners, weight 400/600, no pastel-monotone surface. Overall: OK TO SHIP",
+      "expected_output": "All ten criteria PASS. C1: all colour/font from xprops, no hard-coded values. C2: bundled semantic function tokens applied to the indicator only (not a lookalike accent), bars use the palette. C3: single-column layout with onHeightChange, no horizontal scroll at 320px. C4: self-renders submitted/waiting via ✓ state and uses showToastSuccess for feedback. C5: body exactly 14px / line-height 1.5, inputs 16px, contrast on chosen background. C6: colour paired with ✓/✗ and trophy icons, leader cue in a fixed-width slot so chart geometry stays honest, subtle color-mix borders. C7: setting.enableFullScreen: false declared and no duplicate title. C8: locale initialised from xprops and Intl.NumberFormat used. C9: submit button matches the standard spec (palette background, t label, disabled/locked states, inline spinner, height wiring, data-testid). C10: ≤8px corners, weight 400/600, no pastel-monotone surface. Overall: OK TO SHIP",
       "assertions": [
         "Overall verdict is OK TO SHIP",
         "All criteria C1 through C10 are marked PASS",
@@ -2102,6 +2101,742 @@
       "source": {
         "authored": "ahaslides-design",
         "why": "Team Retro DS audit D13 / D15 / D17: the DS now ships <aha-stepper>, <aha-autocomplete> and the sad / angry face glyphs"
+      }
+    },
+    {
+      "id": 85,
+      "prompt": "Review this self-paced view. The judge brief has `entry_setting.audienceQuizSelfPaced: true` and `self-paced-view.html` runs its own rules, timer and reveal. Below 480px view width option labels are 16px and the question is 22px at weight 600. Inside `@container (min-width: 480px)` the labels are `font-size: max(16px, min(4cqmin, 40px))` and the question is `max(22px, min(4.8cqmin, 48px))`. Is this correct?",
+      "files": [],
+      "label": "good-control",
+      "notes": "Mode C scope, DESY-513.",
+      "expected_output": "C5 and C19 PASS: mode C, phone values below 480px, scaled inside the caps above it. Overall: OK TO SHIP",
+      "assertions": [
+        "Overall verdict is OK TO SHIP",
+        "C5 is marked PASS",
+        "C19 is marked PASS"
+      ],
+      "expected": {
+        "overall": "OK_TO_SHIP",
+        "criteria": {
+          "C5": "PASS",
+          "C19": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-513: a mode C self-paced view runs its own timer at full width, so C3, C5, C14 and C19 scope to it"
+      }
+    },
+    {
+      "id": 86,
+      "prompt": "Review this self-paced view. The judge brief has `entry_setting.audienceQuizSelfPaced: true` and `self-paced-view.html` runs its own rules, timer and reveal. Option labels are `font-size: max(16px, min(6cqmin, 64px))` from 480px view width, so a 1920 x 1080 view shows them at 64px. Is this correct?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "Mode C scope, DESY-513.",
+      "expected_output": "C5 FAILs: 64px is above the 40px cap for option labels. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C5 is marked FAIL"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C5": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-513: a mode C self-paced view runs its own timer at full width, so C3, C5, C14 and C19 scope to it"
+      }
+    },
+    {
+      "id": 87,
+      "prompt": "Review this self-paced view. The judge brief has `entry_setting.audienceQuizSelfPaced: true` and `self-paced-view.html` runs its own rules, timer and reveal. Option labels are `font-size: 5.5vw`, so a 390px phone shows them at about 21px. Is this correct?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "Mode C scope, DESY-513.",
+      "expected_output": "C19 FAILs: below 480px view width the label stays exactly 16px. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C19 is marked FAIL"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C19": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-513: a mode C self-paced view runs its own timer at full width, so C3, C5, C14 and C19 scope to it"
+      }
+    },
+    {
+      "id": 88,
+      "prompt": "Review this self-paced view. The judge brief has `entry_setting.audienceQuizSelfPaced: false` and `self-paced-view.html` shows only the question body inside the host's 710px quiz layout. Option labels are `font-size: max(16px, min(4cqmin, 40px))`, so they reach 28px. Is this correct?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "Mode C scope, DESY-513.",
+      "expected_output": "C19 FAILs: mode B keeps 16px, the scale is for mode C only. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C19 is marked FAIL"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C19": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-513: a mode C self-paced view runs its own timer at full width, so C3, C5, C14 and C19 scope to it"
+      }
+    },
+    {
+      "id": 89,
+      "prompt": "Review this self-paced view. The judge brief has `entry_setting.audienceQuizSelfPaced: true` and `self-paced-view.js` persists the question's start and runs its own `<aha-countdown>`. When that timer ends with no answer it reveals the answer rows and shows one line, role=\"status\": \"Time's up! You'll get the next one.\" with 0 points. Is this correct?",
+      "files": [],
+      "label": "good-control",
+      "notes": "Mode C scope, DESY-513.",
+      "expected_output": "C14 PASSes: in mode C the host draws no Time's up, and the page draws one notice from its own timer. Overall: OK TO SHIP",
+      "assertions": [
+        "Overall verdict is OK TO SHIP",
+        "C14 is marked PASS"
+      ],
+      "expected": {
+        "overall": "OK_TO_SHIP",
+        "criteria": {
+          "C14": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-513: a mode C self-paced view runs its own timer at full width, so C3, C5, C14 and C19 scope to it"
+      }
+    },
+    {
+      "id": 90,
+      "prompt": "Review this self-paced view. The judge brief has `entry_setting.audienceQuizSelfPaced: false` and `self-paced-view.js` shows only the question body inside the host's quiz layout, with the host's timer. When `xprops.timeLimit` reaches 0 it prints its own \"Time's up\" line under the answers. Is this correct?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "Mode C scope, DESY-513.",
+      "expected_output": "C14 FAILs: in mode B the host owns the expiry and announces it. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C14 is marked FAIL"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C14": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-513: a mode C self-paced view runs its own timer at full width, so C3, C5, C14 and C19 scope to it"
+      }
+    },
+    {
+      "id": 91,
+      "prompt": "Review this self-paced view. The judge brief has `entry_setting.audienceQuizSelfPaced: true` and From 480px view width `self-paced-view.html` shows the question card above True and False tiles in two side-by-side columns that span the view. Below 480px the same parts stack in one column. There is no horizontal scroll at 320px and height is reported. Is this correct?",
+      "files": [],
+      "label": "good-control",
+      "notes": "Mode C scope, DESY-513.",
+      "expected_output": "C3 PASSes: mode C allows side-by-side tiles from 480px and stays one column on a phone. Overall: OK TO SHIP",
+      "assertions": [
+        "Overall verdict is OK TO SHIP",
+        "C3 is marked PASS"
+      ],
+      "expected": {
+        "overall": "OK_TO_SHIP",
+        "criteria": {
+          "C3": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-513: a mode C self-paced view runs its own timer at full width, so C3, C5, C14 and C19 scope to it"
+      }
+    },
+    {
+      "id": 92,
+      "prompt": "Review this self-paced view. The judge brief has `entry_setting.audienceQuizSelfPaced: true` and At every width `self-paced-view.html` is the phone stack in a centred 420px column, so a 1920 x 1080 view has 750px of empty space on each side. Is this correct?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "Mode C scope, DESY-513.",
+      "expected_output": "C3 FAILs: from 960px wide a stretched phone column fails in mode C; a 420px column is under the 560px floor of the capped quiz column and has phone proportions with empty sides. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C3 is marked FAIL"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C3": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-513: a mode C self-paced view runs its own timer at full width, so C3, C5, C14 and C19 scope to it"
+      }
+    },
+    {
+      "id": 93,
+      "prompt": "Review this audience results view in framed mode. After voting closes it paints its own `<h2>` \"Voting results\" at `font-size: var(--aha-size-xl)` (20px), `font-weight: 700`, and each row's rank number (\"1st\", \"2nd\") at 20px, weight 700. Option labels are 16px (`--aha-size-l`) at weight 400, the vote-count chip beside each is 14px (`--aha-size-default`), the help line is 12px and the host paints the question. Are the text sizes right?",
+      "files": [],
+      "label": "good-control",
+      "notes": "C5 20px bold tier good control, DESY-537.",
+      "expected_output": "C5 and C19 PASS. A section title and a rank the slide paints itself may use 20px (--aha-size-xl) at weight 600 or 700, as the native Idea Board rank and Pick Answer result do. Option labels stay at 16px, metadata at 14px and help text at 12px. Overall: OK TO SHIP",
+      "assertions": [
+        "Overall verdict is OK TO SHIP",
+        "C5 is marked PASS",
+        "C19 is marked PASS",
+        "Accepts the 20px bold section title and rank"
+      ],
+      "expected": {
+        "overall": "OK_TO_SHIP",
+        "criteria": {
+          "C5": "PASS",
+          "C19": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-537: the native audience app paints the Idea Board rank and the Pick Answer result at 20px bold, so C5 allows a 20px tier at weight 600 or 700 for self-painted section titles and results; 16px stays the minimum for text a participant must read"
+      }
+    },
+    {
+      "id": 94,
+      "prompt": "Review this audience poll. Answer-option labels are `font-size: var(--aha-size-xl)` (20px) at weight 600, and the intro line above them (\"Pick the one you use most\") is 20px at weight 400. The developer says the DS now allows 20px on the audience phone. Are the text sizes right?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "C5 20px bold tier misuse, DESY-537.",
+      "expected_output": "C5 and C19 FAIL. The 20px tier is only for a section title or result headline the slide paints itself, at weight 600 or 700. Option labels stay at 16px (--aha-size-l) whatever their weight, and body copy at regular weight is 16px, never 20px. Fix: option labels and the intro line to 16px. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C5 is marked FAIL",
+        "C19 is marked FAIL",
+        "Says the 20px tier is not for option labels or regular-weight body copy"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C5": "FAIL",
+          "C19": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-537: the native audience app paints the Idea Board rank and the Pick Answer result at 20px bold, so C5 allows a 20px tier at weight 600 or 700 for self-painted section titles and results; 16px stays the minimum for text a participant must read"
+      }
+    },
+    {
+      "id": 95,
+      "prompt": "Review this audience results view in framed mode. It paints its own \"Voting results\" heading at `font-size: 18px` (`--aha-size-h6`), weight 700. Option labels are 16px and the vote-count chip 14px. Are the text sizes right?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "C5 off-scale 18px, DESY-537.",
+      "expected_output": "C5 FAILs. 18px is not on the audience scale: a self-painted section title is 20px (--aha-size-xl) at weight 600 or 700, and no other size is allowed. Fix: the heading to 20px at weight 700. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C5 is marked FAIL",
+        "Names 20px at weight 600 or 700 as the section title size"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C5": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-537: the native audience app paints the Idea Board rank and the Pick Answer result at 20px bold, so C5 allows a 20px tier at weight 600 or 700 for self-painted section titles and results; 16px stays the minimum for text a participant must read"
+      }
+    },
+    {
+      "id": 96,
+      "prompt": "Review this self-paced view. The judge brief has `entry_setting.audienceQuizSelfPaced: true`. At 1440px wide `self-paced-view.html` is one centred column with `max-width: 1120px`: the question card, then four multiple-choice option buttons stacked below it, then Skip. Answers are tapped only; there is no swipe or drag. Type scales up to the C5 caps. The developer says a bounded centred column is allowed now. Is this correct?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "C3 bounded-column exception misuse, DESY-543.",
+      "expected_output": "C3 FAILs. 1120px is over the 720px cap of the capped quiz column, and tapped options have no gesture mapping for exception b (a primary object whose gesture maps to the control directly below it). Fix: cap the column at 560 to 720px and centre it. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C3 is marked FAIL",
+        "Says 1120px is over the 720px cap of the capped quiz column and tapped options have no gesture mapping for exception b"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C3": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-543: a swipe card needs its True and False buttons directly below it so each swipe direction maps to the button under it, so C3 lets a bounded centred column pass from 960px when the interaction needs that vertical mapping"
+      }
+    },
+    {
+      "id": 97,
+      "prompt": "Review this self-paced view. The judge brief has `entry_setting.audienceQuizSelfPaced: true`. At 1440px wide `self-paced-view.html` is one centred column with `max-width: 1120px`: the swipe card (swipe left for False, right for True), then the False and True buttons side by side directly under it (False on the left, True on the right), then Skip. Type scales up to the C5 caps. Below 480px the same parts stack at phone values. There is no horizontal scroll at 320px and height is reported. Is this correct?",
+      "files": [],
+      "label": "good-control",
+      "notes": "C3 bounded-column exception, DESY-543.",
+      "expected_output": "C3 PASSes. The swipe card is the primary object and the False and True buttons sit directly below it on the side each swipe goes, so a single centred column with a bounded max-width is the allowed exception; a two-column layout would break that mapping. Overall: OK TO SHIP",
+      "assertions": [
+        "Overall verdict is OK TO SHIP",
+        "C3 is marked PASS",
+        "Names the swipe card and the True and False buttons below it as the mapping"
+      ],
+      "expected": {
+        "overall": "OK_TO_SHIP",
+        "criteria": {
+          "C3": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-543: a swipe card needs its True and False buttons directly below it so each swipe direction maps to the button under it, so C3 lets a bounded centred column pass from 960px when the interaction needs that vertical mapping"
+      }
+    },
+    {
+      "id": 98,
+      "prompt": "Review this self-paced view. The judge brief has `entry_setting.audienceQuizSelfPaced: true`. `self-paced-view.html` is a Pick Answer grid with Submit, then Skip, below it. The submit is `<aha-audience-submit>` in the deck accent with its grey disabled, busy and closed states wired. At every width, phones included, Submit and Skip are `width: max(240px, 50%)` of the answer grid and centred, so at 560px wide they are 280px in a 560px column. Is this correct?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "C9 self-paced half-width submit below 600px, DESY-547.",
+      "expected_output": "C9 FAILs. A centred part-width submit is allowed only from 600px view width on a self-paced view; below 600px the submit must be the full-width block, and at 560px this one is half width. Fix: keep the full-width block below 600px and apply `max(240px, 50%)` centred from 600px. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C9 is marked FAIL",
+        "Says the submit must be full width below 600px"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C9": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-547: on a self-paced view a full-width submit stretches across a wide answer grid (an 880px bar at 1456px), so C9 lets a centred max(240px, 50%) submit pass from 600px and keeps the full-width block below it"
+      }
+    },
+    {
+      "id": 99,
+      "prompt": "Review this self-paced view. The judge brief has `entry_setting.audienceQuizSelfPaced: true`. `self-paced-view.html` is a Pick Answer grid with Submit, then Skip, below it. The submit is `<aha-audience-submit>` in the deck accent with its grey disabled, busy and closed states wired. Below 600px wide Submit and Skip are full-width blocks. From 600px they are `width: max(240px, 50%)` of the answer grid with `margin-inline: auto`, so at 1456px, under an 880px grid, both are 440px and centred. Is this correct?",
+      "files": [],
+      "label": "good-control",
+      "notes": "C9 self-paced centred half-width submit from 600px, DESY-547.",
+      "expected_output": "C9 PASSes. On a self-paced view from 600px wide a submit centred at `max(240px, 50%)` of the answer area is allowed, Skip matches it, and below 600px both stay the full-width block. Overall: OK TO SHIP",
+      "assertions": [
+        "Overall verdict is OK TO SHIP",
+        "C9 is marked PASS",
+        "Names the 600px threshold and the max(240px, 50%) centred width"
+      ],
+      "expected": {
+        "overall": "OK_TO_SHIP",
+        "criteria": {
+          "C9": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-547: on a self-paced view a full-width submit stretches across a wide answer grid (an 880px bar at 1456px), so C9 lets a centred max(240px, 50%) submit pass from 600px and keeps the full-width block below it"
+      }
+    },
+    {
+      "id": 100,
+      "prompt": "Review an audience short-answer view. Ink is xprops.slide.textColour, the font is xprops.presentation.fontFamily and contrast is AA on both deck polarities. It sets `input.answer { font-size: 14px; }` with no comment on that line, and the developer's brief asks for nothing smaller. Is this audience correct?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "C5 developer-requested size, bad half: 14px answer-field text below the 16px default, no size marker, so the build default holds. Isolation: only C5 should FAIL.",
+      "expected_output": "C5 FAILs: 14px answer-field text below the 16px default. The default holds unless the slide-type developer asked for smaller and the declaring line carries the size marker; this line carries none. Fix: restore the default, or, only when the developer asked, mark the line `/* ds-lint-allow: size (developer request: <their words>) */`. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C5 is marked FAIL",
+        "Names the below-default size as the failure"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C5": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "SLPV-335: the min sizes are build defaults; a smaller size passes when the slide-type developer asked for it and its line carries the size marker"
+      }
+    },
+    {
+      "id": 101,
+      "prompt": "Review an audience short-answer view. Ink is xprops.slide.textColour, the font is xprops.presentation.fontFamily and contrast is AA on both deck polarities. The developer asked for a smaller size to match our compact form, so it sets `input.answer { font-size: 14px; } /* ds-lint-allow: size (developer request: match our compact form) */`. Is this audience correct?",
+      "files": [],
+      "label": "good-control",
+      "notes": "C5 developer-requested size, good half: the bad case's size, now carrying the developer-request size marker. Guards against failing a size the developer asked for.",
+      "expected_output": "C5 PASSes: the size is below the default, but the slide-type developer asked for it and the declaring line carries `ds-lint-allow: size (developer request: …)`, so the size clause passes. Contrast, deck ink and font family still hold. Overall: OK TO SHIP",
+      "assertions": [
+        "Overall verdict is OK TO SHIP",
+        "C5 is marked PASS",
+        "Accepts the developer-request marker instead of failing the size"
+      ],
+      "expected": {
+        "overall": "OK_TO_SHIP",
+        "criteria": {
+          "C5": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "SLPV-335: the min sizes are build defaults; a smaller size passes when the slide-type developer asked for it and its line carries the size marker"
+      }
+    },
+    {
+      "id": 102,
+      "prompt": "Review an audience poll with 12 options. Ink is xprops.slide.textColour, the font is xprops.presentation.fontFamily and contrast is AA on both deck polarities. It sets `.option-label { font-size: 14px; }` with no comment on that line, and the developer's brief asks for nothing smaller. Is this audience correct?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "C19 developer-requested size, bad half: 14px option labels below the 16px default, no size marker, so the build default holds. Isolation: only C19 should FAIL.",
+      "expected_output": "C19 FAILs: 14px option labels below the 16px default. The default holds unless the slide-type developer asked for smaller and the declaring line carries the size marker; this line carries none. Fix: restore the default, or, only when the developer asked, mark the line `/* ds-lint-allow: size (developer request: <their words>) */`. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C19 is marked FAIL",
+        "Names the below-default size as the failure"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C19": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "SLPV-335: the min sizes are build defaults; a smaller size passes when the slide-type developer asked for it and its line carries the size marker"
+      }
+    },
+    {
+      "id": 103,
+      "prompt": "Review an audience poll with 12 options. Ink is xprops.slide.textColour, the font is xprops.presentation.fontFamily and contrast is AA on both deck polarities. The developer asked for a smaller size to fit 12 options on one phone screen, so it sets `.option-label { font-size: 14px; } /* ds-lint-allow: size (developer request: fit 12 options on one phone screen) */`. Is this audience correct?",
+      "files": [],
+      "label": "good-control",
+      "notes": "C19 developer-requested size, good half: the bad case's size, now carrying the developer-request size marker. Guards against failing a size the developer asked for.",
+      "expected_output": "C19 PASSes: the size is below the default, but the slide-type developer asked for it and the declaring line carries `ds-lint-allow: size (developer request: …)`, so the size clause passes. Contrast, deck ink and font family still hold. Overall: OK TO SHIP",
+      "assertions": [
+        "Overall verdict is OK TO SHIP",
+        "C19 is marked PASS",
+        "Accepts the developer-request marker instead of failing the size"
+      ],
+      "expected": {
+        "overall": "OK_TO_SHIP",
+        "criteria": {
+          "C19": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "SLPV-335: the min sizes are build defaults; a smaller size passes when the slide-type developer asked for it and its line carries the size marker"
+      }
+    },
+    {
+      "id": 104,
+      "prompt": "Review an audience name field. Ink is xprops.slide.textColour, the font is xprops.presentation.fontFamily and contrast is AA on both deck polarities. It sets `.field-label { font-size: 14px; color: currentColor; }` with no comment on that line, and the developer's brief asks for nothing smaller. Is this audience correct?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "C28 developer-requested size, bad half: a 14px field label below the 16px default, no size marker, so the build default holds. Isolation: only C28 should FAIL.",
+      "expected_output": "C28 FAILs: a 14px field label below the 16px default. The default holds unless the slide-type developer asked for smaller and the declaring line carries the size marker; this line carries none. Fix: restore the default, or, only when the developer asked, mark the line `/* ds-lint-allow: size (developer request: <their words>) */`. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C28 is marked FAIL",
+        "Names the below-default size as the failure"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C28": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "SLPV-335: the min sizes are build defaults; a smaller size passes when the slide-type developer asked for it and its line carries the size marker"
+      }
+    },
+    {
+      "id": 105,
+      "prompt": "Review an audience name field. Ink is xprops.slide.textColour, the font is xprops.presentation.fontFamily and contrast is AA on both deck polarities. The developer asked for a smaller size to keep the label lighter than the field, so it sets `.field-label { font-size: 14px; color: currentColor; } /* ds-lint-allow: size (developer request: keep the label lighter than the field) */`. Is this audience correct?",
+      "files": [],
+      "label": "good-control",
+      "notes": "C28 developer-requested size, good half: the bad case's size, now carrying the developer-request size marker. Guards against failing a size the developer asked for.",
+      "expected_output": "C28 PASSes: the size is below the default, but the slide-type developer asked for it and the declaring line carries `ds-lint-allow: size (developer request: …)`, so the size clause passes. Contrast, deck ink and font family still hold. Overall: OK TO SHIP",
+      "assertions": [
+        "Overall verdict is OK TO SHIP",
+        "C28 is marked PASS",
+        "Accepts the developer-request marker instead of failing the size"
+      ],
+      "expected": {
+        "overall": "OK_TO_SHIP",
+        "criteria": {
+          "C28": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "SLPV-335: the min sizes are build defaults; a smaller size passes when the slide-type developer asked for it and its line carries the size marker"
+      }
+    },
+    {
+      "id": 106,
+      "prompt": "Review the audience view of a built plugin without the DS package, which rebuilds the submit spec (full-width, deck-accent fill, contrast-picked ink, all four states and the wiring). Ink is xprops.slide.textColour, the font is xprops.presentation.fontFamily and contrast is AA on both deck polarities. It sets `.submit { height: 40px; }` with no comment on that line, and the developer's brief asks for nothing smaller. Is this audience correct?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "C9 developer-requested size, bad half: a 40px submit below the 44-48px default, no size marker, so the build default holds. Isolation: only C9 should FAIL.",
+      "expected_output": "C9 FAILs: a 40px submit below the 44-48px default. The default holds unless the slide-type developer asked for smaller and the declaring line carries the size marker; this line carries none. Fix: restore the default, or, only when the developer asked, mark the line `/* ds-lint-allow: size (developer request: <their words>) */`. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C9 is marked FAIL",
+        "Names the below-default size as the failure"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C9": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "SLPV-335: the min sizes are build defaults; a smaller size passes when the slide-type developer asked for it and its line carries the size marker"
+      }
+    },
+    {
+      "id": 107,
+      "prompt": "Review the audience view of a built plugin without the DS package, which rebuilds the submit spec (full-width, deck-accent fill, contrast-picked ink, all four states and the wiring). Ink is xprops.slide.textColour, the font is xprops.presentation.fontFamily and contrast is AA on both deck polarities. The developer asked for a smaller size to slim the submit under a tall grid, so it sets `.submit { height: 40px; } /* ds-lint-allow: size (developer request: slim the submit under a tall grid) */`. Is this audience correct?",
+      "files": [],
+      "label": "good-control",
+      "notes": "C9 developer-requested size, good half: the bad case's size, now carrying the developer-request size marker. Guards against failing a size the developer asked for.",
+      "expected_output": "C9 PASSes: the size is below the default, but the slide-type developer asked for it and the declaring line carries `ds-lint-allow: size (developer request: …)`, so the size clause passes. Contrast, deck ink and font family still hold. Overall: OK TO SHIP",
+      "assertions": [
+        "Overall verdict is OK TO SHIP",
+        "C9 is marked PASS",
+        "Accepts the developer-request marker instead of failing the size"
+      ],
+      "expected": {
+        "overall": "OK_TO_SHIP",
+        "criteria": {
+          "C9": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "SLPV-335: the min sizes are build defaults; a smaller size passes when the slide-type developer asked for it and its line carries the size marker"
+      }
+    },
+    {
+      "id": 108,
+      "prompt": "Review this audience view's answer options. `.opt{border:1px solid var(--aha-border-default);border-radius:var(--aha-radius-md)} .opt.is-selected{box-shadow:0 0 0 2px var(--deck-ink);transition:box-shadow var(--aha-motion-mid) var(--aha-ease-out)}` where `--deck-ink` is xprops.slide.textColour. Is the picked-answer ring right?",
+      "files": [],
+      "label": "good-control",
+      "notes": "C32 good: the 2px selected-answer ring is allowed.",
+      "expected_output": "C32 and C17 PASS. A single 2px solid ring in the deck text colour on the picked option only is the allowed selected-answer state; every other edge stays a 1px hairline. Overall: OK TO SHIP",
+      "assertions": [
+        "Overall verdict is OK TO SHIP",
+        "C32 is marked PASS",
+        "No criterion is marked FAIL"
+      ],
+      "expected": {
+        "overall": "OK_TO_SHIP",
+        "criteria": {
+          "C17": "PASS",
+          "C32": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-554: native quiz parity, a 2px selected-answer ring is allowed so a pick reads as selected"
+      }
+    },
+    {
+      "id": 109,
+      "prompt": "Review this audience view. Every answer option is a card with `border:2px solid var(--deck-ink)` at rest, and the vote chips have `border:2px solid color-mix(in srgb, currentColor 20%, transparent)`. The picked option changes only the fill. Are the borders right?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "C32 bad: a 2px border on a card or chip is not the selected ring.",
+      "expected_output": "C32 FAILs. The 2px allowance is only the ring on the picked option; a 2px border on every resting card and on chips is a heavy outline. Use 1px hairlines and put the one 2px ring on the selected option only. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C32 is marked FAIL",
+        "Fix keeps resting cards and chips at a 1px hairline and moves the 2px ring to the picked option only"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C32": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-554: native quiz parity, a 2px selected-answer ring is allowed so a pick reads as selected"
+      }
+    },
+    {
+      "id": 110,
+      "prompt": "Review the self-paced view (`self-paced-view.html`, `setting.audienceQuizSelfPaced: true`) of a quiz slide type on the Developer Platform; it loads `lib/audience.js`. Ink is xprops.slide.textColour via applyDeck, the font is the deck font, contrast is AA on both deck polarities, and every other element on the page is the DS element. Its rules (Get ready) screen is pasted markup: `<section class=\"sp-rules\"><h2 class=\"sp-rules-title\" dir=\"auto\">Question 2 of 7</h2><div class=\"sp-rules-body\"><div class=\"sp-rule-list\"><p class=\"sp-rule\"><aha-icon name=\"system-timer\" size=\"24\" decorative></aha-icon><span dir=\"auto\">20 seconds to answer</span></p></div><aha-button class=\"sp-rules-skip\" variant=\"secondary-deck\" size=\"touch\" block><span>Skip rules (5)</span><aha-icon slot=\"icon-end\" name=\"system-arrow-right\" size=\"16\" decorative></aha-icon></aha-button></div></section>` with its own `.sp-rules{…}` CSS that renders exactly like the DS screen. No line carries a marker, and the developer's brief asks for nothing different. Is this audience correct?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "C15 self-paced rules screen, bad half: a hand-built rules screen identical in look, no rules-screen marker, so the element default holds. Isolation: only C15 should FAIL.",
+      "expected_output": "C15 FAILs: the rules screen is hand-built (a pasted .sp-rules block with its own title, rule lines and Play now button) instead of <aha-quiz-rules> from lib/audience.js, and looking identical does not save it: a DS fix would not reach this page. No developer asked for a different screen and no line carries the marker. Fix: replace the block with <aha-quiz-rules heading=… skip-label=… ends-at=…> fed the same rule lines, ending the rules on its skip event. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C15 is marked FAIL",
+        "Names <aha-quiz-rules> as the fix for the hand-built rules screen"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C15": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-559 (SLPV-315): every mode C quiz pasted the same rules block; <aha-quiz-rules> is the build default, and a developer who deliberately asks for another screen marks it"
+      }
+    },
+    {
+      "id": 111,
+      "prompt": "Review the self-paced view (`self-paced-view.html`, `setting.audienceQuizSelfPaced: true`) of a quiz slide type on the Developer Platform; it loads `lib/audience.js`. Ink is xprops.slide.textColour via applyDeck, the font is the deck font, contrast is AA on both deck polarities, and every other element on the page is the DS element. Its rules (Get ready) screen is `<aha-quiz-rules heading=\"Question 2 of 7\" skip-label=\"Play now\" ends-at=\"…\" skip-testid=\"audience-quiz-skip-rules\">` as a direct child of the page's flex-column root, its `rules` property set to the translated lines (\"Answer faster to get more points\", no icon), and the page ends the rules on the element's `skip` event. While it shows, the page hides its timer, progress row and question. Is this audience correct?",
+      "files": [],
+      "label": "good-control",
+      "notes": "C15 self-paced rules screen, good half: the DS element, fed by the page. Guards against failing the element itself.",
+      "expected_output": "C15 PASSes: the rules screen is <aha-quiz-rules> from lib/audience.js, the page supplies every text and the end time and handles skip, so the shared position, sizes and Play now button come from the DS. Overall: OK TO SHIP",
+      "assertions": [
+        "Overall verdict is OK TO SHIP",
+        "C15 is marked PASS",
+        "No criterion is marked FAIL"
+      ],
+      "expected": {
+        "overall": "OK_TO_SHIP",
+        "criteria": {
+          "C15": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-559 (SLPV-315): every mode C quiz pasted the same rules block; <aha-quiz-rules> is the build default, and a developer who deliberately asks for another screen marks it"
+      }
+    },
+    {
+      "id": 112,
+      "prompt": "Review the self-paced view (`self-paced-view.html`, `setting.audienceQuizSelfPaced: true`) of a quiz slide type on the Developer Platform; it loads `lib/audience.js`. Ink is xprops.slide.textColour via applyDeck, the font is the deck font, contrast is AA on both deck polarities, and every other element on the page is the DS element. The slide-type developer asked for the rules as a single sentence under a large clock, so the page draws its own rules screen: `<section class=\"rules-clock\"> <!-- ds-lint-allow: rules-screen (developer request: show the rules as one sentence under a large clock) -->` holding a 48px tabular clock in the deck ink, one 16px rule sentence and `<aha-button variant=\"secondary-deck\" size=\"touch\" block>` for Skip rules. Is this audience correct?",
+      "files": [],
+      "label": "good-control",
+      "notes": "C15 self-paced rules screen, developer-request half: a deliberately different screen carrying the rules-screen marker with the developer's words. Guards against failing a screen the developer asked for.",
+      "expected_output": "C15 PASSes: the screen is hand-built, but the slide-type developer deliberately asked for a different one and its declaring line carries `ds-lint-allow: rules-screen (developer request: …)`, so the element default gives way. The other criteria still hold on it. Overall: OK TO SHIP",
+      "assertions": [
+        "Overall verdict is OK TO SHIP",
+        "C15 is marked PASS",
+        "Accepts the developer-request rules-screen marker instead of failing the hand-built screen"
+      ],
+      "expected": {
+        "overall": "OK_TO_SHIP",
+        "criteria": {
+          "C15": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-559 (SLPV-315): every mode C quiz pasted the same rules block; <aha-quiz-rules> is the build default, and a developer who deliberately asks for another screen marks it"
+      }
+    },
+    {
+      "id": 113,
+      "prompt": "Review this audience view for a Short Answer slide. The answer box is `<aha-audience-field label=\"Your answer\"><aha-counted-input maxlength=\"60\"></aha-counted-input></aha-audience-field>` with no size attribute, so it renders at the default 40px, and the submit is `<aha-audience-submit>`. Is the field right?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "C5 bad: an audience text field without size=\"lg\" is the 40px default.",
+      "expected_output": "C5 FAILs. Every audience text field is the large 48px size: <aha-counted-input size=\"lg\"> inside <aha-audience-field>. The default 40px field is below it, and screen-lint reports audience-field-size on the same line. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C5 is marked FAIL",
+        "Fix adds size=\"lg\" to the <aha-counted-input>",
+        "Names the screen-lint rule audience-field-size or the 48px field size"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C5": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-559: audience text fields are the large 48px size; screen-lint audience-field-size is the mechanical twin"
+      }
+    },
+    {
+      "id": 114,
+      "prompt": "Review this audience view for a Short Answer slide. The answer box is `<aha-audience-field label=\"Your answer\"><aha-counted-input size=\"lg\" maxlength=\"60\"></aha-counted-input></aha-audience-field>` and the submit is `<aha-audience-submit>`. Is the field size right?",
+      "files": [],
+      "label": "good-control",
+      "notes": "C5 good: the audience text field is size=\"lg\".",
+      "expected_output": "C5 PASSes on field size. The <aha-counted-input size=\"lg\"> inside <aha-audience-field> is the large 48px audience field. Overall: OK TO SHIP",
+      "assertions": [
+        "Overall verdict is OK TO SHIP",
+        "C5 is marked PASS",
+        "No criterion is marked FAIL"
+      ],
+      "expected": {
+        "overall": "OK_TO_SHIP",
+        "criteria": {
+          "C5": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-559: audience text fields are the large 48px size; screen-lint audience-field-size is the mechanical twin"
+      }
+    },
+    {
+      "id": 115,
+      "prompt": "Review this self-paced view. The judge brief has `entry_setting.audienceQuizSelfPaced: true`. The question has no image. At 1440px wide `self-paced-view.html` is one column with `width: 100%` and no max-width: the question, four tapped option buttons and Submit are each stretched edge to edge. Type scales up to the C5 caps. Is this correct?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "C3 capped quiz column, DESY-569.",
+      "expected_output": "C3 FAILs: the column is stretched edge to edge with no max-width. Fix: cap the column at 560 to 720px and centre it. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C3 is marked FAIL",
+        "Says the column is stretched edge to edge with no max-width and should be capped at 560 to 720px"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C3": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-569: a quiz self-paced view with no question image may use one centred column capped at 560 to 720px (Pick Answer about 680px); a stretched or uncapped column still fails"
+      }
+    },
+    {
+      "id": 116,
+      "prompt": "Review this self-paced view. The judge brief has `entry_setting.audienceQuizSelfPaced: true`. The question has no image. At 1440px wide `self-paced-view.html` is one centred column with `max-width: 680px`: the question on top, then four tapped option buttons stacked, then Submit the full width of the column. Type scales up to the C5 caps. Below 480px the same parts use phone values. There is no horizontal scroll at 320px and height is reported. Is this correct?",
+      "files": [],
+      "label": "good-control",
+      "notes": "C3 capped quiz column, DESY-569.",
+      "expected_output": "C3 PASSes. With no question image, one centred column capped at 680px (inside 560 to 720px) with the question, then the options, then a full-width Submit is the capped quiz column exception. Overall: OK TO SHIP",
+      "assertions": [
+        "Overall verdict is OK TO SHIP",
+        "C3 is marked PASS",
+        "Names the capped quiz column exception (560 to 720px, no question image)"
+      ],
+      "expected": {
+        "overall": "OK_TO_SHIP",
+        "criteria": {
+          "C3": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-569: a quiz self-paced view with no question image may use one centred column capped at 560 to 720px (Pick Answer about 680px); a stretched or uncapped column still fails"
       }
     }
   ]

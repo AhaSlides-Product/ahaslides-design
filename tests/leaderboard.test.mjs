@@ -415,3 +415,54 @@ window.ready = true;
   assert.deepEqual(result.filter((entry) => entry.ghost && entry.ratio > 1.3).map((entry) => `${entry.deck} ${entry.ratio.toFixed(2)}`), []);
   assert.deepEqual(result.filter((entry) => !entry.ghost && entry.ratio < 4.5).map((entry) => `${entry.deck} ${entry.kind} ${entry.ratio.toFixed(2)}`), []);
 });
+
+test('leaderboard: highlight rings one row in the deck ink at both sizes, keeps its palette bar and scrolls it into view as it moves', { skip }, async () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'leaderboard-')), 'page.html');
+  const entries = Array.from({ length: 50 }, (_, i) => ({ id: 'u' + i, name: 'P' + i, score: 1000 - i * 10 }));
+  const board = (id, size) => `<aha-leaderboard id="${id}" size="${size}" highlight="u40" style="display:block;height:300px;width:${size === 'phone' ? 390 : 1000}px" entries='${JSON.stringify(entries)}'></aha-leaderboard>`;
+  writeFileSync(file, `<!doctype html><body style="--aha-deck-ink:#FFFFFF;--aha-deck-palette-1:#E70E68;--aha-deck-palette-1-ink:#FFFFFF">
+${board('stage', 'stage')}${board('phone', 'phone')}
+<aha-leaderboard id="plain" size="stage" style="display:block;height:300px" entries='${JSON.stringify(entries)}'></aha-leaderboard>
+<script type="module">import '${lib}'; await customElements.whenDefined('aha-leaderboard'); await new Promise((r) => setTimeout(r, 600)); window.ready = true;</script>`);
+  const result = await evaluateInPage(pathToFileURL(file).href, `(async () => {
+    const inView = (host, id) => { const root = host.shadowRoot; const box = root.querySelector('.viewport').getBoundingClientRect();
+      const row = root.querySelector('li.row[data-id="' + id + '"]').getBoundingClientRect(); return row.top - 4 >= box.top - 1 && row.bottom + 4 <= box.bottom + 1; };
+    const read = (id) => {
+      const host = document.getElementById(id);
+      const root = host.shadowRoot;
+      const marked = [...root.querySelectorAll('li.row[data-highlight]')];
+      const track = getComputedStyle(marked[0].querySelector('.track'));
+      const other = getComputedStyle(root.querySelector('li.row:not([data-highlight]) .track'));
+      return { marked: marked.length, current: marked[0].getAttribute('aria-current'), id: marked[0].dataset.id,
+        ring: [track.outlineStyle, track.outlineWidth, track.outlineColor, track.outlineOffset].join(' '),
+        otherRing: other.outlineColor, ringFade: track.transitionDuration, fill: getComputedStyle(marked[0].querySelector('.fill')).backgroundColor,
+        you: [...root.querySelectorAll('.you')].filter((tag) => !tag.hidden).length, inView: inView(host, 'u40') };
+    };
+    const before = { stage: read('stage'), phone: read('phone') };
+    const stage = document.getElementById('stage');
+    stage.entries = stage.entries.map((entry) => entry.id === 'u2' ? { ...entry, score: -1 } : entry);
+    stage.highlight = 'u2';
+    await new Promise((r) => requestAnimationFrame(() => r()));
+    const moved = { id: stage.shadowRoot.querySelector('li.row[data-highlight]').dataset.id, inView: inView(stage, 'u2'),
+      count: stage.shadowRoot.querySelectorAll('li.row[data-highlight]').length };
+    stage.highlight = null;
+    const cleared = { attr: stage.hasAttribute('highlight'), marked: stage.shadowRoot.querySelectorAll('li.row[data-highlight], li.row[aria-current]').length };
+    const plain = document.getElementById('plain').shadowRoot;
+    const untouched = { padding: getComputedStyle(plain.querySelector('.list')).paddingTop, outline: getComputedStyle(plain.querySelector('.track')).outlineStyle };
+    return { before, moved, cleared, untouched };
+  })()`, { readyExpr: '!!window.ready', timeout: 45000 });
+  for (const size of ['stage', 'phone']) {
+    const row = result.before[size];
+    assert.equal(row.marked, 1, JSON.stringify(result));
+    assert.equal(row.current, 'true');
+    assert.equal(row.ring, 'solid 2px rgb(255, 255, 255) 2px', JSON.stringify(row));
+    assert.equal(row.otherRing, 'rgba(0, 0, 0, 0)');
+    assert.equal(row.ringFade, '0s', 'the ring does not fade under reduced motion');
+    assert.notEqual(row.fill, 'rgba(0, 0, 0, 0)');
+    assert.equal(row.you, 0);
+    assert.equal(row.inView, true, `${size}: ${JSON.stringify(row)}`);
+  }
+  assert.deepEqual(result.moved, { id: 'u2', inView: true, count: 1 });
+  assert.deepEqual(result.cleared, { attr: false, marked: 0 });
+  assert.deepEqual(result.untouched, { padding: '0px', outline: 'none' });
+});

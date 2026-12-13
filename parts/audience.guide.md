@@ -90,15 +90,116 @@ hands you** so they look native to AhaSlides.
 | Body / option / chip / button label | `16px` — `--aha-size-l` |
 | Secondary metadata (vote count, percentage, counter) | `14px` — `--aha-size-default` |
 | Help text / captions | `12px` — `--aha-size-sm` |
+| Section title / result headline the slide paints itself ("Voting results", a rank, "Correct!") | `20px` — `--aha-size-xl`, weight 600 or 700; never an option label or body copy |
 | Question / header | `22px` bold (host-painted in framed mode) |
 | Form input (`<input>` / `<textarea>`) | `16px` — the one exception, dodges iOS auto-zoom-on-focus |
 | Body line-height | `1.5` |
 
 Spacing follows a multiple-of-8 rhythm (8 / 16 / 24).
 
+**These sizes, and the 48px touch actions, are the build default.** When the slide-type developer
+explicitly asks for a smaller size or tap target, set it and mark the declaring line
+`/* ds-lint-allow: size (developer request: <their words>) */` (`<!-- … -->` in HTML): screen-lint and the judge (C5, C9,
+C19, C28) then pass that size. A bare marker or a reason that does not name the developer request
+does not count; a larger size is not covered, and contrast and deck ink still apply.
+
 **Token trap:** `--aha-size-sm` is **12px**, not the 14px that Tailwind calls `text-sm`. Map by
 pixel value, not by name: primary copy is `--aha-size-l` (16px), and a "text-sm 14px" note means
 `--aha-size-default`. Primary copy bound to `--aha-size-sm` is the classic miss (C19).
+
+## Mode C self-paced view — the wider rules
+
+This is `self-paced-view.*` on a slide type with `setting.audienceQuizSelfPaced: true`. The host gives
+the page its full width and hides its own timer, so the page runs the rules, timer and reveal. Nothing
+here applies to `audience.*` or to modes A and B.
+
+- **Below 480px wide:** every phone rule holds exactly (one column, 16px body, fixed sizes). The page paints its own question, so it is 22px at weight 600.
+- **From 480px wide:** type may scale with the view's smaller side, never below its phone value.
+
+  | Text | Cap |
+  | --- | --- |
+  | Question | 48px (`--aha-size-h1`) |
+  | Option labels, result stamps | 40px (`--aha-size-h2`) |
+  | Scene titles (rules, get ready) | 56px (`--aha-size-display2`) |
+  | Body lines, notices, messages | 32px (`--aha-size-h3`) |
+  | Control labels, metadata, captions | 20px (`--aha-size-xl`) |
+  | Countdown numeral | none, as long as it fits |
+
+- **Layout:** grids, rows and side rails are allowed from 480px. From 960px a stretched phone column
+  fails: the phone's stack at phone proportions, or a column with no max-width or stretched edge to edge. Two exceptions pass,
+  both single centred columns with a bounded max-width and type that still scales. A capped quiz column, when the
+  question has no image: max-width 560px to 720px (Pick Answer uses about 680px), the question on top, then the
+  options, then a Submit the full width of that column. A gesture column, when the interaction maps a primary
+  object to the controls directly below it: a swipe card above the True and False buttons its swipe directions
+  match, or a gesture surface above its legend. The capped column fails over 720px, under 560px or with a question image. Horizontal scroll and the height report rules hold at every width.
+- **Rules (Get ready) screen:** `<aha-quiz-rules>` from `lib/audience.js`, a direct child of the
+  page's flex-column root. The page passes the title, one scoring line (text, no icon) and the Play now
+  label, translated, plus `ends-at` or `seconds`, and ends the rules on its `skip` event; while it
+  shows, the page hides its timer, progress row, question and its own Skip and Next. Never paste a
+  rules block or hand-build one: that is the default an agent builds with. Only when the slide-type
+  developer deliberately asks for a different screen, build it and mark its declaring line
+  `ds-lint-allow: rules-screen (developer request: <their words>)` (C15).
+- **Submit:** full width of its own region, not of the whole view.
+- **Time's up and verdict:** the page draws one of each, from its own timer. The host draws neither here.
+
+## Self-paced auto-advance — the bar, the hint and the banner
+
+A self-paced result that moves on to the next question by itself (any slide type, the audience phone
+and the mode C self-paced desktop view) uses one DS element and one event, plus an optional hint:
+
+- **`<aha-auto-advance-bar>`** is the 4px full-width bar that drains over the auto-advance time
+  (Pick Answer uses 3000ms), in the deck ink (`--aha-deck-ink`, the same for every result: the host
+  banner says the result), with no track and no edge line. The iframe is never sent the deck
+  background, and the ink is the one deck colour chosen to read on it, so the fill keeps 3:1 on every
+  deck, even one whose background is its own accent (3.39:1 to 21:1 on every deck tested).
+  `fill="accent"` switches the same bar to the deck accent with one attribute (the `accent` attribute
+  still overrides it per element); it falls under 3:1 on mid-tone coloured decks (1.01:1 on a mid
+  blue, 1.61:1 on orange, 1.00:1 where the background is the accent). Never hand-build the bar, and
+  never restyle the answer countdown or a progress bar into it.
+- **The bar is the timing cue for screen readers.** A visually hidden polite status line inside it
+  says "Next question in 3 seconds" once at `start()` and `resume()`, and "Paused" at `pause()`, in the same 40
+  languages as the hint (`locale`, else the nearest `lang`; `advance-label` and `paused-label`
+  override the words). Add no other live timing line.
+- **`<aha-pause-hint>`** (optional) is the "Click and hold to pause" line and the hold gesture.
+- **Move on at the bar's `aha-advance`**, fired once from a clock keyed on its end instant, so it
+  also fires in a background tab. With the hint, ignore the hint's `aha-timeout`.
+
+**Placing it on the banner.** The Correct / Incorrect / Time's up banner belongs to the host: it is
+about 95px tall, fixed to the bottom of the host window, outside the slide iframe, and the host adds
+about 90px of bottom padding while it shows. The slide cannot draw inside it, so the bar sits in the
+iframe with `placement="bottom"`, fixed to the iframe's bottom edge (the iframe is sized to its
+content, so its viewport is the whole iframe), and `offset` lifts it so its bottom edge meets the
+banner's top edge:
+
+- The page stretches its own height down to the banner's top at the reveal (it knows the host window
+  height and the banner height): `offset="0"`.
+- The iframe runs under the banner: `offset` = the banner height (95).
+- A long question that scrolls can push the bar under the banner or off screen: drop `placement` and
+  put the bar in the flow, 16px (`--aha-space-16`) below the last option.
+
+With the optional hint:
+
+```html
+<aha-pause-hint seconds="3" hold-anywhere></aha-pause-hint>
+<!-- question image, options … -->
+<aha-auto-advance-bar placement="bottom" offset="0"></aha-auto-advance-bar>
+<script type="module">
+  const bar = document.querySelector('aha-auto-advance-bar');
+  const hint = document.querySelector('aha-pause-hint');
+  function reveal() {                             // the answer is revealed
+    bar.start({ duration: 3000 });
+    hint.start({ endsAt: bar.endsAt });           // one end instant for both
+  }
+  hint.addEventListener('aha-pause', () => bar.pause());
+  hint.addEventListener('aha-resume', (e) => bar.resume({ endsAt: e.detail.endsAt }));
+  bar.addEventListener('aha-advance', () => { hint.reset(); goToNextQuestion(); });
+</script>
+```
+
+Without the hint, call `bar.start()` at the reveal and move on at `aha-advance`; a page that adds its own
+pause calls `bar.pause()` and `bar.resume()` itself. The bar keeps draining under reduced motion (it
+carries timing). Its fill is hidden from screen readers; its status line says the wait, and the host
+banner says the result.
 
 ## Transforms and bounded scrolling stay inside the reported box
 
@@ -135,7 +236,7 @@ The same two-jobs split as the canvas, with less theme forwarded.
 - **Job 1 — chart / visualization layer.** Bar fills, ring segments, plot dots, selection
   highlights carry magnitude/proportion — pull from `xprops.presentationColorPalette` (or
   `presentationLighterColorPalette`); pick the shade that contrasts your chosen background.
-- **Job 2 — state indicator layer.** Submitted ✓, error ✗, correct / incorrect, warning,
+- **Job 2 — state indicator layer.** Error ✗, correct / incorrect, warning,
   info must **not depend on the deck palette** and must **not** come from `--aha-*` vars.
   Bundle the function tokens into the plugin build from the design-system package, so the
   audience sees the same state colours as the presenter canvas. A correct or wrong answer
@@ -144,7 +245,7 @@ The same two-jobs split as the canvas, with less theme forwarded.
 
 | Token | Where it goes |
 | --- | --- |
-| `colorSuccess` | ✓ icon, "submitted" badge |
+| `colorSuccess` | ✓ icon on a real success state |
 | `colorError` | ✗ icon, validation error, destructive |
 | `--aha-answer-correct` / `--aha-answer-wrong` | the correct-answer and wrong-answer disc (drawn only by `<aha-answer-mark>`), row edge and tints, answers only (colour rules section 11) |
 | `colorWarning` | caution, "are you sure?" prompt body |
@@ -171,7 +272,7 @@ The same two-jobs split as the canvas, with less theme forwarded.
 
 - **One accent per deck.** `presentationColorPalette[0]` is published as `--aha-color-primary`
   on the iframe's `:root` (with `--aha-button-primary-bg-hover` / `-bg-press` / `-text`) — the
-  same value and the same code as the presenter canvas (see the `canvas` guide). `applyDeck` also writes `--aha-deck-palette-<n>` and `--aha-deck-palette-<n>-ink` for every palette colour, so a team bar or chip filled with a palette colour takes its text from the `-ink` token, never a hand-rolled flip. A checked
+  same value and the same code as the presenter canvas (see the `canvas` guide). `applyDeck` also writes `--aha-deck-palette-<n>` and `--aha-deck-palette-<n>-ink` for every palette colour, so a team bar or chip filled with a palette colour takes its text from the `-ink` token, never a hand-rolled flip. A thin non-text mark in a palette colour on the row surface (the answer list's `option-colours` strip) takes `--aha-deck-palette-<n>-graphic`, the same colour held at 3:1 against the surface. A checked
   **Radio / Checkbox**, a selected chip and the submit fill all read it, never Ant's fixed
   `colorPrimary` purple and never a 'toward-ink' selection variant. A local alias such as
   `--aha-control-accent` must be set from that same value. Only the label ink is picked by
@@ -189,7 +290,7 @@ The same two-jobs split as the canvas, with less theme forwarded.
 
 - A slider / progress track is filled with `--aha-deck-stroke`, the deck ink at 12% (the same value as every track and
   panel hairline), and a filled part carries that same 1px hairline, so a coloured fill doesn't sink
-  into a same-hue deck. Tracks and panel hairlines are the only 12% edges: a tappable chip, the dashed image drop area and an answer row's letter chip take `--aha-deck-stroke-chip`, the ink at 20%; the radio / checkbox control of an answer row takes `--aha-deck-stroke-hover`, the ink at 60% (3:1 against its surface), and the ink at 76% on hover.
+  into a same-hue deck. Tracks and panel hairlines are the only 12% edges: a tappable chip, the dashed image drop area and an answer row's letter chip take `--aha-deck-stroke-chip`, the ink at 20%; the radio / checkbox control of an answer row takes `--aha-deck-stroke-hover`, the ink at 60% (3:1 against its surface), and the full ink on hover (the row hairline also rises to the ink at 40%).
 - A horizontal slider's rail **lines up** with its min/max end labels — zero out Ant's
   default slider margin (~`margin: 10px 6px`), then either run the rail flush under the captions or
   inset it by the same intended amount on both sides (`<aha-scale-slider>` insets 16px); never an
@@ -210,10 +311,12 @@ outer column with `gap-6`. The 8px gap is for rows INSIDE one group; don't stand
   the OUTER wrapper, not just the tiles inside. 16 / 24px read toy-like. Intentionally circular elements (pills, chips, badges, avatars, dots,
   progress tracks) stay fully rounded.
 - **No extra-bold weight.** Text uses weight **400 or 600 only** (the standard submit button is
-  600). No 700 / 800 / 900.
+  600). The one exception: a 20px section title or result headline the slide paints itself may be 700.
+  No 700 anywhere else, and no 800 / 900.
 
 **Borders are hairlines** (C32): a bounded white card **1px `--aha-border-default`** (#E3E3E3); a deck-owned
-surface (field, track, panel) a **1px** `--aha-deck-stroke` (the ink at 12%) on every deck, light or dark. The 20% controls: a tappable chip, the dashed image drop area and an answer row's letter chip take `--aha-deck-stroke-chip` (the ink at 20%); an answer row's radio / checkbox control takes `--aha-deck-stroke-hover` (the ink at 60%), so its outline holds 3:1 (the dashed image drop area is the one 2px edge, dashed).
+surface (field, track, panel) a **1px** `--aha-deck-stroke` (the ink at 12%) on every deck, light or dark. The 20% controls: a tappable chip, the dashed image drop area and an answer row's letter chip take `--aha-deck-stroke-chip` (the ink at 20%); an answer row's radio / checkbox control takes `--aha-deck-stroke-hover` (the ink at 60%), so its outline holds 3:1 (the dashed image drop area is one 2px edge, dashed).
+The other 2px edge is the **selected-answer ring**: one solid ring of at most 2px, in the deck text colour (C17), with an optional small gap, on the picked answer option only (the native quiz option draws the same 2px ring).
 No other 2px outline: never at heavy ink (55% `textColour` on a chip is the miss).
 
 **One dark ink** (C33): `--aha-text-default` **#1A1A1A** on every surface — never the retired
@@ -230,6 +333,13 @@ indigo `#1A1A2E`, never `#000` for the dark label on the accent.
   never a full-width pill, tinted card, shadowed chip or button-shaped box, and never semibold
   or muted-grey. Use **ONE shared instruction component** across every slide so the line never
   drifts in size / weight / colour between slides.
+- **A self-paced result that moves on by itself** shows `<aha-pause-hint>` between the question
+  image and the answer options, never a hand-built "Click and hold to pause" line: mount it from the
+  question phase on (its row and its equal gaps above and below are reserved, so the options never
+  move), call `start()` at the reveal and move on at its `aha-timeout`; `hold-anywhere` lets it own
+  the press-and-hold and Space-hold gesture (hold pauses; letting go, leaving the window or a touch
+  that turns into a scroll resumes). Same plain body treatment as the instruction line, centred; its texts are built in for
+  40 languages, picked by `lang` or `locale`.
 - **Primary copy stays at 16px (`--aha-size-l`), never `text-sm`.** 14px (`--aha-size-default`)
   is legitimate ONLY on secondary metadata beside a label — a vote-count chip, a percentage, a
   counter — never on the answer-option label, a chip label or the question restatement. And
@@ -270,7 +380,7 @@ it rebuilds the same spec:
 **Visual spec**
 
 - **Full-width** block, fills the answer area.
-- **Height** ~44–48px (the touch-target range).
+- **Height** ~44–48px.
 - **Soft rounded corners** 8px (`--aha-radius-default`) — no sharp 0px, no pill unless that's the deck style.
 - **Background** = the deck's first palette colour `xprops.presentationColorPalette[0]` (or a
   `presentationLighterColorPalette` shade). **Never hard-code a brand colour, never leave a bare
@@ -347,10 +457,8 @@ Owned by the host; don't render them and don't assume they're broken if you can'
   it yourself (`dir="rtl"` on the root, logical CSS).
 - **Background** — `baseColour` and `backgroundImage` don't reach the iframe.
 
-## Touch targets + accessibility
+## Accessibility
 
-- **Touch targets** roughly finger-sized (~44–48px, iOS 44pt / Android 48dp) — a recommended
-  range. **≥8px between tappables** to avoid mis-taps.
 - **WCAG AA** against your chosen background — 4.5:1 text, 3:1 large text and meaningful shapes —
   verified on **both** light and dark decks.
 - **Focus visible** — keyboard users on tablets / laptops still join; don't remove the ring

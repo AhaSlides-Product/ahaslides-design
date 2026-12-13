@@ -1,0 +1,32 @@
+<div class="pad">
+  <div class="lbl">Slide types list: hover or focus a row for Try and the preview card beside it</div>
+  <div role="list" aria-label="Slide types" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--aha-space-8,8px)">
+    <aha-slide-type-row data-probe role="listitem" type-title="Correct Order" description="Arrange items in the correct order"
+      href="#" icon="slidetype-correct-order" thumbnail="../marketing-assets/image-placeholder-wide.svg"
+      developer="AhaSlides Official" verified rating="4.2" rating-count="30"></aha-slide-type-row>
+    <aha-slide-type-row role="listitem" type-title="Document" description="Import a PowerPoint or PDF document into this presentation."
+      href="#" icon="slidetype-document" developer="AhaSlides Official" verified rating="4.6" rating-count="112"></aha-slide-type-row>
+    <aha-slide-type-row role="listitem" type-title="Short Answer" description="Type the correct answer"
+      href="#" icon="slidetype-short-answer" developer="AhaSlides Official" verified rating="4.4" rating-count="58"></aha-slide-type-row>
+    <aha-slide-type-row role="listitem" type-title="Spinner Wheel" description="Spin the wheel for a random selection"
+      href="#" icon="slidetype-spinner-wheel" developer="AhaSlides Official" verified rating="4.8" rating-count="241"></aha-slide-type-row>
+    <aha-slide-type-row role="listitem" type-title="Match Pairs" description="Pair things that go together"
+      href="#" icon="slidetype-match-pair" developer="AhaSlides Official" verified></aha-slide-type-row>
+    <aha-slide-type-row role="listitem" type-title="Poll" description="Ask a multiple-choice question for opinions or preferences"
+      href="#" icon="slidetype-poll"></aha-slide-type-row>
+  </div>
+</div>
+<div class="pad">
+  <div class="lbl">Compact (one column): Try always visible, no preview card</div>
+  <div role="list" aria-label="Slide types, one column" style="max-width:420px">
+    <aha-slide-type-row compact role="listitem" type-title="Rating Scale" description="Get ratings on sliding scales"
+      href="#" icon="slidetype-rating-scale" developer="AhaSlides Official" verified rating="4.1" rating-count="19"></aha-slide-type-row>
+    <aha-slide-type-row compact role="listitem" type-title="Heading" description="Write a heading and add optional subheading"
+      href="#" icon="slidetype-heading"></aha-slide-type-row>
+  </div>
+</div>
+
+<!-- Imports the REAL shipped element (../lib/aha-slide-type-row.js), so the preview can never drift from lib/. -->
+<script type="module">
+  import '../lib/aha-slide-type-row.js';
+</script>

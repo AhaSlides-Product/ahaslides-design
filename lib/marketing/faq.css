@@ -11,7 +11,6 @@
 :where(.aha-faq) h2,:where(.aha-faq) h3,:where(.aha-faq) p{margin:0;padding:0}
 .aha-faq__inner{
   display:flex;flex-direction:column;
-  --aha-web-gutter:var(--aha-space-64);
   width:100%;max-width:calc(720px + 2 * var(--aha-web-gutter));
   margin:0 auto;
   padding:var(--aha-section-space-block) var(--aha-web-gutter);
@@ -83,12 +82,10 @@
   .aha-faq__title{font-size:var(--aha-size-h3)}
 }
 @container aha-faq (max-width:767px){
-  .aha-faq__inner{--aha-web-gutter:var(--aha-space-24);}
   .aha-faq__answer-text{padding-bottom:var(--aha-space-24)}
 }
 @container aha-faq (max-width:479px){
   .aha-faq__title{font-size:var(--aha-size-h4)}
-  .aha-faq__inner{--aha-web-gutter:var(--aha-space-16);}
 }
 .aha-faq__visually-hidden{
   position:absolute;width:1px;height:1px;margin:-1px;padding:0;

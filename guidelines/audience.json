@@ -62,7 +62,7 @@
     {
       "ref": "icon",
       "as": "component",
-      "use": "the non-colour state cue paired with every colour signal — ✓ on submit, ✗ incorrect, lock icon on closed, leader trophy (glyph choice / size / stroke per the `icons` guide)",
+      "use": "the non-colour state cue paired with every colour signal — ✗ incorrect, lock icon on closed, leader trophy (glyph choice / size / stroke per the `icons` guide)",
       "status": "available"
     },
     {
@@ -93,6 +93,12 @@
       "ref": "--aha-size-l",
       "as": "token",
       "use": "16px — primary copy and option labels. --aha-size-sm is 12px (help / caption only) and --aha-size-default is 14px (secondary metadata), so 'text-sm 14px' maps to --aha-size-default, never --aha-size-sm",
+      "status": "available"
+    },
+    {
+      "ref": "--aha-size-xl",
+      "as": "token",
+      "use": "20px at weight 600 or 700 — only a section title or result headline the slide paints itself (\"Voting results\", a rank, \"Correct!\"); never an option label or body copy",
       "status": "available"
     },
     {
@@ -204,6 +210,18 @@
       "status": "available"
     },
     {
+      "ref": "pause-hint",
+      "as": "component",
+      "use": "the self-paced \"Click / Tap and hold to pause ({n}s)\" line between the question image and the answer options while a result moves on by itself — <aha-pause-hint>: owns the countdown, the paused state, the click or tap wording, the reserved row with equal gaps above and below and, with hold-anywhere, the press-and-hold and Space-hold gesture; the texts are built in for 40 languages (lang or locale picks one); the page moves on at aha-timeout",
+      "status": "available"
+    },
+    {
+      "ref": "auto-advance-bar",
+      "as": "component",
+      "use": "the 4px full-width bar on the bottom edge of a self-paced view while a result moves on by itself, in every slide type — <aha-auto-advance-bar>: in the deck ink for every result by default (fill=\"accent\" switches it to the deck accent), with no track or edge line, drains linearly over the auto-advance time and fires aha-advance once; its own polite status line says the wait (\"Next question in 3 seconds\", \"Paused\") in 40 languages, so it needs no other timing cue; placement=\"bottom\" with offset puts it on the top edge of the host's result banner; pause() / resume() follow the optional pause hint's aha-pause / aha-resume",
+      "status": "available"
+    },
+    {
       "ref": "audience-submit",
       "as": "component",
       "use": "the submit action with the busy, locked and closed states and the submission lock that survives an iframe remount",
@@ -224,7 +242,13 @@
     {
       "ref": "countdown",
       "as": "component",
-      "use": "a full-canvas slide's own timer — <aha-countdown> off the host's absolute end instant (variant=\"points\" for the points still available in a self-paced quiz, min and max at the ends, no clock); a framed slide uses the host's timer instead",
+      "use": "a full-canvas slide's own timer — <aha-countdown> off the host's absolute end instant (variant=\"points\" for the points still available in a self-paced quiz, min and max at the ends, no clock, the fill keeps the deck accent to min); a framed slide uses the host's timer instead",
+      "status": "available"
+    },
+    {
+      "ref": "quiz-rules",
+      "as": "component",
+      "use": "the rules (Get ready) screen of a mode C self-paced quiz page — <aha-quiz-rules> from lib/audience.js: the title, one scoring line and Play now counting down, one block centred in the page's height; the page passes every text, translated, and ends the rules on its skip event",
       "status": "available"
     },
     {
@@ -277,7 +301,7 @@
     },
     {
       "id": "single-column-mobile",
-      "rule": "Lay out one vertical mobile-first column — question on top, answer area beneath, feedback after. No side-by-side panels. No horizontal scroll at any width; fit the narrowest phone (~320px).",
+      "rule": "Lay out one vertical mobile-first column — question on top, answer area beneath, feedback after. No side-by-side panels. No horizontal scroll at any width; fit the narrowest phone (~320px). A mode C self-paced view follows self-paced-mode-c from 480px wide.",
       "ref": [
         "C4",
         "§1"
@@ -307,8 +331,28 @@
       ]
     },
     {
+      "id": "self-paced-mode-c",
+      "rule": "A mode C self-paced view (self-paced-view.* with setting.audienceQuizSelfPaced: true) keeps every phone value below 480px wide, with its self-painted question at 22px, weight 600. From 480px up its type may scale with the view's smaller side, never below the phone value (unless the slide-type developer asked for it, marked `ds-lint-allow: size (developer request: …)`; see native-type-scale), with these caps: question 48px, option labels and result stamps 40px, scene titles 56px, body lines and notices 32px, control labels, metadata and captions 20px; a countdown numeral has no cap. It may use grids and side rails, and from 960px must not be a stretched phone column (the phone stack at phone proportions, or a column with no max-width or stretched edge to edge); two single centred columns with a bounded max-width are allowed: a capped quiz column, when the question has no image, with a max-width from 560px to 720px (Pick Answer uses about 680px), the question on top, then the options, then a Submit the full width of that column; and a gesture column, when the interaction maps a primary object to the controls directly below it (a swipe card above the True and False buttons its swipe directions match, a gesture surface above its legend); the type of both still scales. It draws its own single Time's up notice and verdict, from its own timer, because the host draws neither there. audience.* and modes A and B do not change.",
+      "ref": [
+        "C3",
+        "C5",
+        "C9",
+        "C14",
+        "C19",
+        "§1"
+      ]
+    },
+    {
+      "id": "self-paced-rules-screen",
+      "rule": "A mode C self-paced view draws its rules (Get ready) screen with <aha-quiz-rules> from lib/audience.js, a direct child of the page's flex-column root, passing the title, one scoring line (text, no icon) and the Play now label translated, plus ends-at or seconds, and ending the rules on its skip event. Never a pasted .sp-rules block or another hand-built rules screen: one element keeps every quiz slide type on the same position, sizes and Play now button, and a DS fix reaches them all. The element is the default an agent builds with; when the slide-type developer deliberately asks for a different rules screen, build it and mark its declaring line `ds-lint-allow: rules-screen (developer request: <their words>)`. While the rules show, the page hides its timer, progress row, question and its own Skip and Next.",
+      "ref": [
+        "C15",
+        "§1"
+      ]
+    },
+    {
       "id": "native-type-scale",
-      "rule": "Match the built-in type scale exactly: primary body copy, option labels and the submit-button label 16px (--aha-size-l); secondary metadata (vote-count chip, percentage, counter) 14px (--aha-size-default); help/caption 12px (--aha-size-sm — the token named 'sm' is 12px, not the 14px 'text-sm', so never use it for copy a participant must read); question/header 22px (host-painted in framed mode); form input 16px (dodges iOS auto-zoom); body line-height 1.5. Spacing on a multiple-of-8 rhythm (8/16/24).",
+      "rule": "Match the built-in type scale exactly: primary body copy, option labels and the submit-button label 16px (--aha-size-l); secondary metadata (vote-count chip, percentage, counter) 14px (--aha-size-default); help/caption 12px (--aha-size-sm — the token named 'sm' is 12px, not the 14px 'text-sm', so never use it for copy a participant must read); section titles and result headlines/stamps the slide paints itself (\"Voting results\", a rank, \"Correct!\") 20px (--aha-size-xl) at weight 600 or 700, never on an option label or body copy and never at regular weight; question/header 22px (host-painted in framed mode); form input 16px (dodges iOS auto-zoom); body line-height 1.5. Any other size fails. These sizes are the build default: a smaller one passes only when the slide-type developer explicitly asked for it and its declaring line carries ds-lint-allow: size (developer request: <their words>); a larger one is not covered. Spacing on a multiple-of-8 rhythm (8/16/24). A mode C self-paced view follows self-paced-mode-c from 480px wide.",
       "ref": [
         "C19",
         "§1"
@@ -354,7 +398,7 @@
     },
     {
       "id": "bundle-semantic-state",
-      "rule": "State colours (submitted ✓, error ✗, correct/incorrect, warning, info) must NOT depend on the deck palette and must NOT come from --aha-* vars (they don't exist in this iframe). Bundle colorSuccess/colorError/colorWarning/colorInfo into the plugin build from the design-system package, so the audience sees the same state colours as the presenter canvas. A correct or wrong answer uses the bundled answer pair (--aha-answer-correct, --aha-answer-wrong and their tints, colour rules section 11).",
+      "rule": "State colours (error ✗, correct/incorrect, warning, info) must NOT depend on the deck palette and must NOT come from --aha-* vars (they don't exist in this iframe). Bundle colorSuccess/colorError/colorWarning/colorInfo into the plugin build from the design-system package, so the audience sees the same state colours as the presenter canvas. A correct or wrong answer uses the bundled answer pair (--aha-answer-correct, --aha-answer-wrong and their tints, colour rules section 11).",
       "ref": [
         "C3",
         "§2"
@@ -453,7 +497,7 @@
     },
     {
       "id": "weight-400-600",
-      "rule": "Text weight is 400 or 600 only (the standard submit button is 600). No 700/800/900 (font-bold/extrabold/black) — heavy weight reads 'AI'.",
+      "rule": "Text weight is 400 or 600 only (the standard submit button is 600), except a self-painted 20px section title or result headline, which may be 700 (see native-type-scale). No 700 anywhere else and no 800/900 (font-extrabold/black) — heavy weight reads 'AI'.",
       "ref": [
         "C6",
         "§2a"
@@ -475,7 +519,7 @@
     },
     {
       "id": "primary-copy-16px",
-      "rule": "Primary body copy and option labels stay at the audience default 16px (--aha-size-l), never text-sm. 14px (--aha-size-default) is legitimate ONLY on secondary metadata beside a label (vote-count chip, percentage, character counter) — never on the option label, a chip label, a tag or the question restatement. The token --aha-size-sm is 12px, so a builder who maps 'text-sm' to --aha-size-sm lands two pixels smaller still: map by pixel value, not by name.",
+      "rule": "Primary body copy and option labels stay at the audience default 16px (--aha-size-l), never text-sm. 14px (--aha-size-default) is legitimate ONLY on secondary metadata beside a label (vote-count chip, percentage, character counter) — never on the option label, a chip label, a tag or the question restatement. Only a section title or result headline the slide paints itself goes above 16px: 20px (--aha-size-xl) at weight 600 or 700. The token --aha-size-sm is 12px, so a builder who maps 'text-sm' to --aha-size-sm lands two pixels smaller still: map by pixel value, not by name. A developer-requested smaller size follows native-type-scale. A mode C self-paced view follows self-paced-mode-c from 480px wide.",
       "ref": [
         "C19",
         "§2b"
@@ -491,7 +535,7 @@
     },
     {
       "id": "self-render-states",
-      "rule": "The plugin self-renders every post-submission state inside the iframe (host shows no generic 'Waiting…' screen for plugins): just-submitted, waiting-for-next-slide (calm, no noisy spinner), quiz correct/incorrect (semantic colour + non-colour ✓/✗ cue + answer text, bar fills stay palette), and a pre-submission empty state (show the input affordance with placeholder copy, never a giant '0' or empty chart).",
+      "rule": "The plugin self-renders every post-submission state inside the iframe (host shows no generic 'Waiting…' screen for plugins): just-submitted (no default ✓), waiting-for-next-slide (calm, no noisy spinner), quiz correct/incorrect (semantic colour + non-colour ✓/✗ cue + answer text, bar fills stay palette), and a pre-submission empty state (show the input affordance with placeholder copy, never a giant '0' or empty chart).",
       "ref": [
         "C13",
         "§4"
@@ -515,7 +559,7 @@
     },
     {
       "id": "submit-button-spec",
-      "rule": "Use the standard submit button: on the Developer Platform it is <aha-audience-submit> from lib/audience.js (it wraps <aha-button variant=\"primary\" size=\"touch\" block> and adds the busy, locked and closed states plus the submission lock; never a hand-ported copy of its CSS); a built plugin without the package rebuilds the same spec. Full-width block, ~44–48px tall, 8px corners, fill from the deck accent via --aha-color-primary (never a hard-coded brand colour, never a bare type=\"primary\" fixed purple), readable ink chosen by fill luminance (white or #1A1A1A), semi-bold, positioned at the end of the answer area with ~16px below.",
+      "rule": "Use the standard submit button: on the Developer Platform it is <aha-audience-submit> from lib/audience.js (it wraps <aha-button variant=\"primary\" size=\"touch\" block> and adds the busy, locked and closed states plus the submission lock; never a hand-ported copy of its CSS); a built plugin without the package rebuilds the same spec. Full-width block, ~44–48px tall (lower only when the slide-type developer asked for it, marked ds-lint-allow: size (developer request: <their words>)), 8px corners, fill from the deck accent via --aha-color-primary (never a hard-coded brand colour, never a bare type=\"primary\" fixed purple), readable ink chosen by fill luminance (white or #1A1A1A), semi-bold, positioned at the end of the answer area with ~16px below. On a mode C self-paced view from 600px wide it may instead be centred at max(240px, 50%) of the answer area's width, with Skip and Next question the same width; below 600px it stays the full-width block.",
       "ref": [
         "C15",
         "C9",
@@ -630,14 +674,7 @@
     },
     {
       "id": "close-button",
-      "rule": "A modal, sheet or overlay on the audience phone closes with the DS close ✕: <aha-button variant=\"tertiary-deck\" size=\"md\" icon-only aria-label=\"Close\"> with the 16px system-x (36 x 36 drawn, an invisible 44 x 44 hit area; add `sheet` on a white surface for the muted grey glyph). Never the 48px touch icon-only for a ✕, and never a hand-rolled one; actions (Skip, Back, Remove) stay size touch.",
-      "ref": [
-        "§8"
-      ]
-    },
-    {
-      "id": "touch-targets",
-      "rule": "Touch targets are roughly finger-sized (~44–48px, iOS 44pt / Android 48dp) as a recommended range; leave ≥8px between tappables to avoid mis-taps.",
+      "rule": "A modal, sheet or overlay on the audience phone closes with the DS close ✕: <aha-button variant=\"tertiary-deck\" size=\"md\" icon-only aria-label=\"Close\"> with the 16px system-x (36 x 36 drawn, an invisible 44 x 44 hit area; add `sheet` on a white surface for the muted grey glyph). Never the 48px touch icon-only for a ✕, and never a hand-rolled one; actions (Skip, Back, Remove) stay size touch unless the slide-type developer explicitly asked for a smaller one, marked ds-lint-allow: size (developer request: <their words>).",
       "ref": [
         "§8"
       ]
@@ -694,7 +731,7 @@
     },
     {
       "id": "consume-ds-elements",
-      "rule": "On the Developer Platform the audience iframe loads lib/audience.js, so every control the DS ships is consumed as the element: the audience set (<aha-answer-list>, <aha-rank-list>, <aha-scale-slider>, <aha-audience-chip>, <aha-audience-field> around <aha-counted-input> / <aha-counted-textarea size=\"lg\"> / <aha-select>, <aha-audience-image-upload>, <aha-audience-submit>, <aha-countdown>, <aha-instruction-line>, <aha-waiting-for-host>, <aha-submitted-card>, <aha-identity-strip>, <aha-swipe-card>; the Audience Library page maps each upstream component to its element) plus the shared ones (<aha-button>, <aha-stepper>, <aha-autocomplete>) — never 'ported 1:1' by copying its CSS, which freezes the copy at the version of the day it was built. Keep a control custom only where the DS has no element yet, and build it on DS tokens.",
+      "rule": "On the Developer Platform the audience iframe loads lib/audience.js, so every control the DS ships is consumed as the element: the audience set (<aha-answer-list>, <aha-rank-list>, <aha-scale-slider>, <aha-audience-chip>, <aha-audience-field> around <aha-counted-input> / <aha-counted-textarea size=\"lg\"> / <aha-select>, <aha-audience-image-upload>, <aha-audience-submit>, <aha-countdown>, <aha-quiz-rules>, <aha-instruction-line>, <aha-pause-hint>, <aha-auto-advance-bar>, <aha-waiting-for-host>, <aha-submitted-card>, <aha-identity-strip>, <aha-swipe-card>; the Audience Library page maps each upstream component to its element) plus the shared ones (<aha-button>, <aha-stepper>, <aha-autocomplete>) — never 'ported 1:1' by copying its CSS, which freezes the copy at the version of the day it was built. Keep a control custom only where the DS has no element yet, and build it on DS tokens.",
       "ref": [
         "C15",
         "§5"
@@ -710,7 +747,7 @@
     },
     {
       "id": "border-weight",
-      "rule": "Borders are hairlines: a bounded white card takes 1px --aha-border-default (#E3E3E3); a deck-owned surface (field, track, panel) takes 1px --aha-deck-stroke (the ink at 12%), except the 20% --aha-deck-stroke-chip controls: a tappable chip, the dashed image drop area and the radio / checkbox control of an answer row take the ink at 20%; the dashed image drop area is the one 2px edge, dashed. No other 2px outline, and never one at heavy ink (e.g. 55% textColour) on chips, cards or inputs.",
+      "rule": "Borders are hairlines: a bounded white card takes 1px --aha-border-default (#E3E3E3); a deck-owned surface (field, track, panel) takes 1px --aha-deck-stroke (the ink at 12%), except the 20% --aha-deck-stroke-chip controls: a tappable chip, the dashed image drop area and the radio / checkbox control of an answer row take the ink at 20%; the dashed image drop area is one 2px edge, dashed, and the picked answer option takes one solid ring of at most 2px in the deck text colour (C17), optional small gap. No other 2px outline, and never one at heavy ink (e.g. 55% textColour) on chips, cards or inputs.",
       "ref": [
         "C32",
         "§2a"
@@ -765,7 +802,7 @@
       "verdict": "N/A — per-surface"
     },
     {
-      "label": "primary copy 16px (--aha-size-l, not --aha-size-sm); one accent via --aha-color-primary; <aha-*> elements from all.js, no ported CSS; ink #1A1A1A; 1px borders, 12px cards; motion tokens on persistent nodes",
+      "label": "primary copy 16px (--aha-size-l, not --aha-size-sm); self-painted section titles and results 20px (--aha-size-xl) at 600/700 only; one accent via --aha-color-primary; <aha-*> elements from all.js, no ported CSS; ink #1A1A1A; 1px borders, 12px cards; motion tokens on persistent nodes",
       "verdict": "N/A — per-surface"
     }
   ],

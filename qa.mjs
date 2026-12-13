@@ -17,7 +17,7 @@ import { readdirSync, readFileSync, existsSync, statSync, rmSync } from 'node:fs
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { evaluateInPage, resolveChrome } from './cdp.mjs';
+import { evaluateInPage, resolveChrome, retryOnReadyTimeout } from './cdp.mjs';
 import { builtPages, checkPages, formatFinding } from './state-check.mjs';
 import { overlayClipProbe, formatOverlayClip } from './lib/overlay-clip.js';
 
@@ -80,13 +80,13 @@ async function runConformance(slug, conf, harness) {
   const detail = (v, keys) => keys.map(k => `${k}=${v[k]} want ${conf.expect && k in conf.expect ? conf.expect[k] : '≤' + conf.expectMax[k]}`).join(', ');
   if (conf.roots) {
     const expr = `(function(){var measure=(${conf.measure});var roots=${JSON.stringify(conf.roots)};var out={};roots.forEach(function(r){out[r]=measure(r);});return out;})()`;
-    const res = await evaluateInPage(file, expr, { readyExpr: conf.ready, timeout: 45000 });
+    const res = await retryOnReadyTimeout(() => evaluateInPage(file, expr, { readyExpr: conf.ready, timeout: 45000 }), `conformance ${slug}`);
     const perRoot = conf.roots.map(r => ({ root: r, bad: bad(res[r] || {}), v: res[r] || {} }));
     const keys = Object.keys(conf.expect);
     const parity = keys.every(k => new Set(conf.roots.map(r => String((res[r] || {})[k]))).size === 1);
     return { roots: true, perRoot, parity, detail };
   }
-  const res = await evaluateInPage(file, conf.measure, { readyExpr: conf.ready, timeout: 45000 });
+  const res = await retryOnReadyTimeout(() => evaluateInPage(file, conf.measure, { readyExpr: conf.ready, timeout: 45000 }), `conformance ${slug}`);
   return { roots: false, bad: bad(res), res, detail };
 }
 

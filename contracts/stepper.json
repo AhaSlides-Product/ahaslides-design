@@ -55,6 +55,10 @@
     {
       "label": "Canvas",
       "value": "on a slide canvas applyCanvasDeck inks it from the --aha-deck-* ladder: current in --aha-deck-ink with --aha-deck-fill (8%), finished border, connector and label in --aha-deck-ink-secondary (76%), upcoming ring --aha-deck-line (24%), connector --aha-deck-stroke-chip (20%), hover --aha-deck-fill-hover (12%); with no deck the values above apply"
+    },
+    {
+      "label": "Deck font",
+      "value": "on the slide canvas its stage labels read `--aha-deck-font` inside the shadow root, written by `applyCanvasDeck(root, { …, font: xprops.presentation.fontFamily })`, so they take the deck font (a font-family on the slide root never reaches a shadow root); the variable is unset everywhere else, so product screens keep Plus Jakarta Sans. screen-lint --surface=canvas hard-fails a canvas file with an `<aha-*>` and no deck-font binding (canvas-deck-font)"
     }
   ],
   "props": [

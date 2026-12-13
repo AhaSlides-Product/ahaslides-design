@@ -34,6 +34,15 @@ test('a clean screen has no findings', () => {
   assert.deepEqual(lintHtml(clean, { surface: 'product' }).findings, []);
 });
 
+test('a deck colour handed to applyCanvasDeck() or to ink / accent on palette="deck" is not a raw hex; chrome on that line still is', () => {
+  assert.deepEqual(rulesOf("applyCanvasDeck(stage, { ink: '#FFFFFF', background: '#1A1A1A' });"), []);
+  assert.deepEqual(rulesOf('<aha-progress palette="deck" ink="#FFFFFF" accent="#E70E68" style="padding:8px"></aha-progress>'), []);
+  assert.deepEqual(rulesOf('<aha-progress palette="deck" ink="#FFFFFF" style="background:#1A1A1A"></aha-progress>'), ['raw-hex']);
+  assert.deepEqual(rulesOf('<aha-progress ink="#FFFFFF" style="padding:8px"></aha-progress>'), ['raw-hex']);
+  const afterCall = lintHtml('<script>applyCanvasDeck(stage, { background: "#111" })</script><div style="color:#123456"></div>', { surface: 'product' }).findings;
+  assert.deepEqual(afterCall.map(f => [f.rule, f.message.match(/#\w+/)[0]]), [['raw-hex', '#123456']]);
+});
+
 test('findings carry rule, 1-based line, message and severity', () => {
   const [finding] = lintHtml('<p>ok</p>\n<div style="color: #abc"></div>', { surface: 'product' }).findings;
   assert.equal(finding.rule, 'raw-hex');
@@ -141,6 +150,20 @@ test('a logo file inside a nav is a hand-set lockup warning', () => {
 
 test('a logo file on a brand-classed element outside a header is a hand-set lockup warning', () => {
   assert.deepEqual(rulesOf('<img className="topbar-logo" src={"/brand/thesplash.svg"} />'), ['hand-set-lockup']);
+});
+
+test('the word AhaSlides typed beside The Splash is a typed wordmark warning', () => {
+  const source = '<footer>\n  <img src="/logo/thesplash.svg" alt="">\n  <span>AhaSlides</span>\n</footer>';
+  const findings = lintHtml(source, { surface: 'product' }).findings;
+  assert.deepEqual(findings.map(f => [f.rule, f.line, f.severity]), [['typed-wordmark', 3, 'warn']]);
+});
+
+test('the word AhaSlides typed in a header brand slot is a typed wordmark warning', () => {
+  assert.deepEqual(rulesOf('<header>\n  <a class="brand-name" href="/">AhaSlides Docs</a>\n</header>'), ['typed-wordmark']);
+});
+
+test('the word AhaSlides in a header nav link that is not a brand slot passes', () => {
+  assert.deepEqual(rulesOf('<header>\n  <a href="/pricing">Why AhaSlides</a>\n</header>'), []);
 });
 
 test('the product lockup in a header passes', () => {

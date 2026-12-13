@@ -4,6 +4,7 @@ import { lintHtml } from '../lib/screen-lint.js';
 import { SLIDE_RULE_FIXTURES } from './fixtures/slide-control-lint.mjs';
 
 const findingsOf = (source, surface) => lintHtml(source, { surface }).findings;
+const DECK_FONT = '\n<style>:root{ --aha-deck-font: "Lora", serif }</style>';
 const rulesOf = (source, surface) => findingsOf(source, surface).map(f => f.rule);
 
 for (const { rule, severity, surfaces, fail, pass } of SLIDE_RULE_FIXTURES)
@@ -25,12 +26,12 @@ test('the slide control rules never run on the product surface', () => {
 });
 
 test('a multi-line button reports each finding on the line that carries it', () => {
-  const source = '<aha-button variant="primary"\n  size="xl">\n  Next <kbd>N</kbd>\n</aha-button>';
+  const source = '<aha-button variant="primary"\n  size="xl">\n  Next <kbd>N</kbd>\n</aha-button>' + DECK_FONT;
   assert.deepEqual(findingsOf(source, 'canvas').map(f => [f.rule, f.line]), [['button-size-xl', 2], ['hand-made-key-chip', 3]]);
 });
 
 test('a key chip after the button has closed is a warning only', () => {
-  const source = '<aha-button size="lg" shortcut="N">Next</aha-button>\n<p>Press <kbd>N</kbd></p>';
+  const source = '<aha-button size="lg" shortcut="N">Next</aha-button>\n<p>Press <kbd>N</kbd></p>' + DECK_FONT;
   assert.deepEqual(findingsOf(source, 'canvas').map(f => [f.rule, f.severity]), [['standalone-key-chip', 'warn']]);
 });
 
@@ -42,6 +43,20 @@ test('a ::part block ends at its closing brace', () => {
 test('the short group name silences the button rules', () => {
   const source = '<button class="grip">Drag</button> <!-- ds-lint-allow: button (a drag grip, the DS ships none) -->';
   assert.deepEqual(rulesOf(source, 'canvas'), []);
+});
+
+test('the size group silences a below-default size only when its reason names the developer request', () => {
+  const requested = '(developer request: dense leaderboard names)';
+  assert.deepEqual(rulesOf(`<span style="font-size: 12px"></span> <!-- ds-lint-allow: size ${requested} -->`, 'canvas'), []);
+  assert.deepEqual(rulesOf(`.meta { font-size: 12px; } /* ds-lint-allow: size ${requested} */`, 'canvas'), []);
+  assert.deepEqual(rulesOf(`<aha-button size="sm">Skip</aha-button> <!-- ds-lint-allow: size ${requested} -->`, 'audience'), []);
+  for (const marker of ['size (looks tidier)', 'canvas-tiny-font (looks tidier)'])
+    assert.deepEqual(rulesOf(`<span style="font-size: 12px"></span> <!-- ds-lint-allow: ${marker} -->`, 'canvas').sort(), ['canvas-tiny-font', 'ds-lint-allow-size-reason']);
+  assert.deepEqual(rulesOf(`<span style="font-size: 2vw"></span> <!-- ds-lint-allow: size ${requested} -->`, 'canvas'), ['canvas-viewport-font']);
+  assert.deepEqual(rulesOf(`<div style="font-size: 12px; color: #fff"></div> <!-- ds-lint-allow: size ${requested} -->`, 'canvas'), ['canvas-hardcoded-colour']);
+  assert.deepEqual(rulesOf(`<div style="font-size: 12px; color: #fff"></div> <!-- ds-lint-allow: hex,size ${requested} -->`, 'canvas'), []);
+  const reasonWarning = findingsOf('<aha-button size="sm">Skip</aha-button> <!-- ds-lint-allow: size (compact) -->', 'audience').find(f => f.rule === 'ds-lint-allow-size-reason');
+  assert.match(reasonWarning.message, /canvas-tiny-font or audience-button-size/);
 });
 
 test('the audience surface keeps the deck colour rule and drops the canvas font floor', () => {

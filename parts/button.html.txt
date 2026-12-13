@@ -23,12 +23,14 @@
 <!-- Presenter controls drawn inside a slide canvas are lg (40px), themed once with applyCanvasDeck from lib/canvas.js
      (never ::part(button)). shortcut draws the key as a display-only chip after the label. -->
 <aha-button variant="primary" size="lg" shortcut="Enter">Reveal results</aha-button>
-<aha-tooltip size="lg" text="Mute music" shortcut="M">
+<aha-tooltip size="lg" text="Mute music" shortcut="M"> <!-- ds-lint-allow: tooltip-size (an in-canvas control: the canvas tooltip) -->
   <aha-button variant="secondary-deck" size="lg" icon-only aria-label="Mute music (M)"><aha-icon name="system-speaker-simple-high" size="16" decorative></aha-icon></aha-button>
 </aha-tooltip>
 
 <!-- touch (48px, 8px corners) is the audience phone's one primary action; the audience page wraps it as <aha-audience-submit>. -->
 <aha-button variant="primary" size="touch" block>Submit</aha-button>
+<!-- wrap: a label you cannot keep short (a translated action on a phone) goes onto two or more lines and the button grows from the size's own height; keep labels short first. A one-line label is the same height as without it. -->
+<aha-button variant="primary" size="touch" block wrap>Zertifikat herunterladen und mit Ihrem Team teilen</aha-button>
 
 <!-- secondary-deck: the audience phone's secondary action. White fill; 10% dark-ink edge and a solid dark-ink label on every deck, light or dark (the deck accent and deck ink are not used: the ink turns white on a dark deck). -->
 <aha-button variant="secondary-deck" size="touch" block>Upload</aha-button>
@@ -59,10 +61,15 @@
   </aha-button>
 </div>
 
-<!-- Low-emphasis label buttons: text / text-link are borderless; text-link has no underline at rest and is underlined on hover, press and keyboard focus (set --aha-text-link-decoration: underline where a screen swaps the link to the default ink). primary-alt is a second primary slot. -->
+<!-- Low-emphasis label buttons: text / text-link are borderless; text-link has no underline at rest and is underlined on hover, press and keyboard focus (for a default-ink link use tone="ink", below). primary-alt is a second primary slot. -->
 <aha-button variant="text">Skip</aha-button>
 <aha-button variant="text-link">Learn more</aha-button>
 
 <!-- A control inside a sentence: text-link with size="inline". href = it navigates, renders <a>. No href = it acts on the page, renders <button>. -->
 <p>Your plan renews soon. <aha-button variant="text-link" size="inline" href="/plans">See plans</aha-button></p>
 <p>Two responses are hidden. <aha-button variant="text-link" size="inline" aria-expanded="false" aria-controls="hidden-responses">Show them</aha-button></p>
+
+<!-- Many links in one region (a link list, a footer, a long article), or a link on grey or Vivid Pink at 5%: tone="ink".
+     Default ink, underlined at rest, Darker Pink on hover and press. One or two links on white stay pink. -->
+<p>Read the <aha-button variant="text-link" tone="ink" size="inline" href="/guide">getting started guide</aha-button> or ask in the <aha-button variant="text-link" tone="ink" size="inline" href="/community">community forum</aha-button>.</p>
+<aha-button variant="text-link" tone="ink" href="/help">Help centre</aha-button>

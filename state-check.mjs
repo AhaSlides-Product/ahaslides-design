@@ -248,7 +248,9 @@ async function nodeIdsOf(command, expression) {
 /** checkStates(fileUrl) → { elements, findings: [{ kind, state, who, label, detail }] } for one built page. */
 export async function checkStates(fileUrl, { timeout = 60000 } = {}) {
   return withPage(fileUrl, async (command) => {
-    await command('Runtime.evaluate', { awaitPromise: true, expression: `new Promise(function(done){var started=Date.now();(function wait(){var root=document.getElementById('react-root');var settled=document.readyState==='complete'&&(!root||root.childElementCount>0);if(settled||Date.now()-started>40000)setTimeout(done,settled?600:0);else setTimeout(wait,150);})();})` });
+    const ready = await command('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression: `new Promise(function(done){var started=Date.now();(function wait(){var root=document.getElementById('react-root');var settled=document.readyState==='complete'&&(!root||root.childElementCount>0);if(settled||Date.now()-started>40000)setTimeout(function(){done(!root||root.childElementCount>0);},settled?600:0);else setTimeout(wait,150);})();})` });
+    /* An empty react-root means a CDN script never arrived: judged anyway, its controls vanish and their baseline entries read as fixed. */
+    if (ready.result?.value !== true) throw new Error('#react-root never rendered (a CDN script failed to load), so its controls cannot be judged');
     await command('DOM.enable'); await command('CSS.enable');
     await command('DOM.getDocument', { depth: -1, pierce: true });
     const installed = await command('Runtime.evaluate', { expression: `(${installProbe.toString()})()`, returnByValue: true });

@@ -62,7 +62,8 @@ task) so the requester reviews all wording in one place. It is judged by setting
 Apply the guide's sections in order: "Explanation: name → tooltip → help text", "Grouping —
 spacing, never lines or boxes", "Sub-settings", "Plan-gated and dangerous settings", "Fields:
 default size, full width when stacked, counter inside", "No empty height", and, in a slide type,
-"NumberedItem chip is never restyled". Spacing values come from the guide's spacing hierarchy and
+"NumberedItem chip is never restyled" (which also says a list of questions is QuestionList, never
+NumberedItem). Spacing values come from the guide's spacing hierarchy and
 the `--aha-size*` tokens, never raw pixels.
 
 ## 5. Mechanical gate

@@ -3,7 +3,7 @@
  "spacingPx": {
   "lib/aha-add-item-button.js": 0,
   "lib/aha-loader.js": 0,
-  "lib/aha-alert.js": 6,
+  "lib/aha-alert.js": 5,
   "lib/aha-answer-list.js": 0,
   "lib/aha-answer-option.js": 0,
   "lib/aha-audience-chip.js": 0,
@@ -26,7 +26,7 @@
   "lib/aha-color-picker.js": 3,
   "lib/aha-countdown.js": 0,
   "lib/aha-counted-input.js": 4,
-  "lib/aha-counted-textarea.js": 5,
+  "lib/aha-counted-textarea.js": 3,
   "lib/aha-csat.js": 1,
   "lib/aha-descriptions.js": 8,
   "lib/aha-divider.js": 3,

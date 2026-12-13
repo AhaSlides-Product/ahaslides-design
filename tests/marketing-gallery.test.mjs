@@ -222,3 +222,18 @@ test('every Hero gallery thumbnail opens on its default state, Vivid Pink', () =
     assert.doesNotMatch(card, /accent/, card);
   }
 });
+
+test('the Cards page lists each card under its group, in the grid and in the list', () => {
+  const cards = readSection('cards');
+  const page = readFileSync(new URL('../dist/marketing/cards/index.html', import.meta.url), 'utf8');
+  const grid = page.slice(page.indexOf('<div class="sg"'), page.indexOf('<div class="sg-list">'));
+  const gridGroups = [...grid.matchAll(/<h2 class="sg-group-title">([^<]+)<\/h2>\s*<ul class="sg-grid">([\s\S]*?)<\/ul>/g)]
+    .map(([, name, list]) => ({ name, slugs: [...list.matchAll(/class="sg-card" href="#([^"]+)"/g)].map((match) => match[1]) }));
+  const listGroups = page.slice(page.indexOf('<div class="sg-list">')).split('<h2 class="cards-group"').slice(1)
+    .map((part) => ({ name: part.match(/>([^<]+)<\/h2>/)[1], slugs: [...part.matchAll(/<h3 id="([^"]+)">/g)].map((match) => match[1]) }));
+  const expected = cards.groups.map((group) => ({ name: group.name, slugs: cards.snippets.filter((card) => card.group === group.slug).map((card) => card.slug) }));
+  assert.deepEqual(expected.map((group) => group.name), ['Library', 'General']);
+  assert.ok(expected.every((group) => group.slugs.length), 'no empty group');
+  assert.deepEqual(gridGroups, expected);
+  assert.deepEqual(listGroups, expected);
+});

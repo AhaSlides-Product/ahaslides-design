@@ -46,7 +46,7 @@ test('a menu-only body drops the dialog role and, untitled, the panel frame; a d
       const root = document.getElementById(id).shadowRoot;
       const pop = root.querySelector('.pop');
       const style = getComputedStyle(pop);
-      return { role: pop.getAttribute('role'), name: pop.getAttribute('aria-label'), haspopup: root.querySelector('.trigger').getAttribute('aria-haspopup'), frame: style.paddingTop + ' ' + style.borderTopWidth };
+      return { role: pop.getAttribute('role'), name: pop.getAttribute('aria-label'), haspopup: document.getElementById(id).querySelector('[slot=trigger]').getAttribute('aria-haspopup'), wrapperClean: !root.querySelector('.trigger').hasAttribute('aria-haspopup'), frame: style.paddingTop + ' ' + style.borderTopWidth };
     };
     const before = window.warnings.length;
     const unnamed = document.getElementById('unnamed');
@@ -61,11 +61,11 @@ test('a menu-only body drops the dialog role and, untitled, the panel frame; a d
     return { named: read('named'), menu: read('menu'), roleMenu, mixed: read('mixed'), unnamed: read('unnamed'), swapped: read('role-menu').role, warnings };
   })()`, { readyExpr: '!!window.ready && !!customElements.get("aha-popover")' });
   assert.deepEqual(result, {
-    named: { role: 'dialog', name: 'Sharing help', haspopup: 'dialog', frame: '12px 1px' },
-    menu: { role: null, name: null, haspopup: 'menu', frame: '0px 0px' },
-    roleMenu: { role: null, name: null, haspopup: 'menu', frame: '0px 0px' },
-    mixed: { role: 'dialog', name: 'Options', haspopup: 'dialog', frame: '12px 1px' },
-    unnamed: { role: 'dialog', name: null, haspopup: 'dialog', frame: '12px 1px' },
+    named: { role: 'dialog', name: 'Sharing help', haspopup: 'dialog', frame: '12px 1px', wrapperClean: true },
+    menu: { role: null, name: null, haspopup: 'menu', frame: '0px 0px', wrapperClean: true },
+    roleMenu: { role: null, name: null, haspopup: 'menu', frame: '0px 0px', wrapperClean: true },
+    mixed: { role: 'dialog', name: 'Options', haspopup: 'dialog', frame: '12px 1px', wrapperClean: true },
+    unnamed: { role: 'dialog', name: null, haspopup: 'dialog', frame: '12px 1px', wrapperClean: true },
     swapped: 'dialog',
     warnings: 1,
   });

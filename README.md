@@ -209,10 +209,15 @@ suppresses nothing and is reported as a `ds-lint-allow-bare` warning.
 `role="button"` (`raw-button`), `<aha-button size="xl">` (`button-size-xl`), height, padding,
 font-size or radius set through `::part(button)` or an inline style on `<aha-button>`
 (`button-hand-sizing`), and a `<kbd>` inside `<aha-button>` instead of its `shortcut` attribute
-(`hand-made-key-chip`). A control the DS does not ship (a draggable tile, a seek-bar grip) keeps its
+(`hand-made-key-chip`). On `audience` (and on any `self-paced-view.*` page, whatever its surface) a text field
+(`aha-input`, `aha-counted-input`, `aha-counted-textarea`, `aha-select`, `aha-autocomplete`) without `size="lg"` hard-fails
+`audience-field-size`; `ds-lint-allow: size (developer request: …)` keeps another size. A control the DS does not ship (a draggable tile, a seek-bar grip) keeps its
 tag with `ds-lint-allow: raw-button (why)`. Lint a slide type's `presenter.*` as `canvas`, its
 `audience.*` as `audience` and its `settings.*` as `product`; the 16px and viewport-unit font rules
-are canvas only.
+are canvas only. The 16px floor (`canvas-tiny-font`) and the audience tap size (`audience-button-size`)
+are build defaults: when the slide-type developer explicitly asks for smaller, mark the line
+`ds-lint-allow: size (developer request: <their words>)`. A `size` marker whose reason does not name
+the developer request suppresses nothing and warns (`ds-lint-allow-size-reason`).
 
 **One button** — on every surface `hand-rolled-button` hard-fails a button the screen draws itself:
 a CSS rule on a `button`, `[role=button]`, `input[type=submit]` or a class named `button` / `btn` /
@@ -264,7 +269,7 @@ using the built-in `GITHUB_TOKEN`, no npm secret; run it via `workflow_dispatch`
 or backfill), so the registry can never drift behind master. `pages.yml` deploys `dist/` on every
 push to `master`. After each real release, its `bump-consumers` job opens or refreshes one
 `ds/auto-bump` PR per app listed in `.github/ds-consumers.json` (exact pin + regenerated lockfile,
-never auto-merged; needs the `DS_BUMP_TOKEN` secret). While the repo variable `AUTO_VERSION` is `on`, a PR writes `## Unreleased` instead and the same workflow sets the version and commits `chore(release): X.Y.Z` before publishing (`CHANGELOG.md` header). Bumping `version` (which the standards gate requires per PR) is therefore all a
+never auto-merged; needs the `DS_BUMP_TOKEN` secret). Bumping `version` (which the standards gate requires per PR) is therefore all a
 merge needs to ship — no manual `git tag`. Maintainer one-time setup: set Pages → Source =
 "GitHub Actions". Consumers add a scoped `.npmrc`
 (`@ahaslides-product:registry=https://npm.pkg.github.com`) + a `read:packages` GitHub token before `npm i`.

@@ -6,35 +6,38 @@
   "tier": "leaf-lit",
   "badge": "shared web component",
   "element": "aha-numbered-item",
-  "summary": "The numbered wrapper for a repeatable composite item — a grey card with a muted number chip, a \"<Label> N\" header, a hover delete, and a body slot (SETTINGS-43).",
-  "highlights": ["Numbered wrapper for a repeatable composite item", "Grey card, muted number chip, “Label N” header", "Hover delete and a body slot"],
-  "lead": "ONE custom element — <aha-numbered-item> — the wrapper for a repeatable COMPOSITE item (a Question, a Card, a Round): its own body of fields (in the slot) under a number chip + \"<Label> N\" header + hover delete (SETTINGS-43). It wraps the WHOLE item — chip, header, delete AND body — inside ONE secondary-fill grey card (never a header sitting above a separately-grey body); the number chip is a MUTED GREY circle (never a radical-purple badge). The delete is a TERTIARY text trash (borderless, non-danger) shown ONLY on hover with its space reserved, hidden entirely for a non-removable item (`deletable=false`) and disabled at the minimum count (`candelete=false`). Delete glyph by name via <aha-icon>. Shadow-DOM CSS, themed only by --aha-* tokens. Emits composed `delete`.",
+  "summary": "The numbered wrapper for a repeatable composite item — a grey card with a muted number chip, a \"<Label> N\" header, a corner delete matching the Question list, and a body slot (SETTINGS-43).",
+  "highlights": ["Numbered wrapper for a repeatable composite item", "Grey card, muted number chip, “Label N” header", "Question-list style caret and corner delete, and a body slot"],
+  "lead": "ONE custom element — <aha-numbered-item> — the wrapper for a repeatable COMPOSITE item (a Card, a Round, a Team): its own body of fields (in the slot) under a number chip + \"<Label> N\" header + corner delete (SETTINGS-43). It is never for a list of QUESTIONS (a prompt plus answer choices): that is always <aha-question-list>. It wraps the WHOLE item — chip, header, delete AND body — inside ONE secondary-fill grey card (never a header sitting above a separately-grey body); the number chip is a MUTED GREY circle (never a radical-purple badge). Collapse and delete match a Question list item: with `collapsible` the WHOLE header is the toggle (button semantics, Enter/Space, aria-expanded) with a caret at its start (system-caret-right turning 90° when open, as in <aha-collapse>); the delete is the secondary small icon-only trash <aha-button> inside an <aha-tooltip> (\"Delete <label>\", override with `deletelabel`) on the card's top-right corner (-14px), invisible at rest, revealed on card hover or focus, a Tab stop, hidden entirely for a non-removable item (`deletable=false`) and disabled at the minimum count (`candelete=false`). The corner button overhangs the card by 14px, so the list needs a 14px gap or padding, as the Question list does. Shadow-DOM CSS, themed only by --aha-* tokens. Emits composed `delete`.",
   "codeNote": "Same element, same shadow-DOM CSS → identical render. The item's fields go in the default slot. React (< 19) via a thin ref wrapper; Vue binds the custom element natively.",
-  "tokensUsed": ["bg-container-secondary", "gray-40", "bg-hover", "text-default", "text-secondary", "text-disabled", "icon-muted", "color-error", "radius-lg", "radius-sm", "radius-pill"],
+  "tokensUsed": ["bg-container-secondary", "gray-40", "text-default", "text-secondary", "icon-default", "border-focus", "radius-lg", "radius-sm", "radius-pill"],
   "spec": [
     { "label": "Card", "value": "whole item in ONE #F7F7F7 grey card, radius 12, no border, padding 12" },
     { "label": "Chip", "value": "22px muted-grey pill (#E3E3E3 / #4A4A4A), semibold 12, tabular-nums — never radical-purple" },
-    { "label": "Header", "value": "chip + \"<Label> N\" title (regular 14) + hover delete" },
-    { "label": "Delete", "value": "tertiary text trash (system-trash), hover-only, space reserved; #1A1A1A on hover" },
+    { "label": "Header", "value": "[caret] + chip + \"<Label> N\" title (regular 14); with `collapsible` the whole header toggles" },
+    { "label": "Caret", "value": "collapsible only, at the START: system-caret-right, 90° when open, aha-collapse icon colour and motion" },
+    { "label": "Delete", "value": "secondary small icon-only <aha-button> (system-trash) in an <aha-tooltip>, top-right corner at -14px, opacity 0 at rest, shown on card hover or focus, a Tab stop" },
     { "label": "deletable=false", "value": "the delete control is hidden entirely (non-removable item)" },
     { "label": "candelete=false", "value": "the delete is shown but disabled (minimum-count case)" }
   ],
   "props": [
     { "name": "n", "type": "number", "default": "—", "desc": "The item's number, shown in the chip and the header" },
     { "name": "label", "type": "string", "default": "—", "desc": "Header noun — rendered as \"<Label> N\"" },
-    { "name": "deletable", "type": "boolean", "default": "false", "desc": "Show the hover delete; omit / false hides it entirely" },
+    { "name": "deletable", "type": "boolean", "default": "false", "desc": "Show the corner delete; omit / false hides it entirely" },
     { "name": "candelete", "type": "boolean", "default": "true", "desc": "false disables the delete (at the minimum item count) without hiding it" },
-    { "name": "collapsible", "type": "boolean", "default": "false", "desc": "Show a header caret that collapses the body in place (the QuestionList case)" },
+    { "name": "collapsible", "type": "boolean", "default": "false", "desc": "The whole header toggles the body in place, with a caret at its start (Enter/Space, aria-expanded)" },
+    { "name": "deletelabel", "type": "string", "default": "Delete <label>", "desc": "Tooltip text of the delete; its aria-label is always \"Delete <label> <n>\", label lowercased (\"Delete card 1\")" },
     { "name": "delete", "type": "CustomEvent<{n}>", "default": "—", "desc": "Composed event when the delete is pressed; read e.detail.n" },
     { "name": "toggle", "type": "CustomEvent<{collapsed}>", "default": "—", "desc": "Composed event when the collapse caret is toggled; read e.detail.collapsed" }
   ],
   "opinion": {
     "whenToUse": [
-      { "what": "Numbered item", "when": "a repeatable COMPOSITE item — more than one field, or a nested option list (a Question, a Card, a Round)" },
+      { "what": "Numbered item", "when": "a repeatable COMPOSITE item — more than one field, or a nested option list (a Card, a Round, a Team)" },
+      { "what": "Question list", "when": "a list of QUESTIONS (prompt + answer choices): always <aha-question-list>, never Numbered item" },
       { "what": "Option row", "when": "a flat list of single values — not wrapped in a numbered card" }
     ],
     "note": "This is the ONE exception to \"never a container around settings\" (SETTINGS-15): it wraps a repeatable composite item, not plain settings. A composite item must keep the contained grey card — dropping the fill (a hand-rolled header over a fill-less body) is a build mistake (SETTINGS-43). The chip is muted grey, never a purple badge, and is never restyled or replaced (no custom badge standing in for it, no ::part(chip) override): the settings number never mirrors the canvas marker.",
-    "dsv3": "COVERED — the settings-lab NumberedItem control mapped into the DS. The grey card, muted chip and tertiary hover delete are the settings-specific composite-item wrapper (SETTINGS-43), reusing DS V3 secondary-fill + tertiary-button tokens."
+    "dsv3": "COVERED — the settings-lab NumberedItem control mapped into the DS. The grey card, muted chip and Question-list corner delete are the settings-specific composite-item wrapper (SETTINGS-43), reusing DS V3 secondary-fill + tertiary-button tokens."
   },
   "surfaces": ["editor", "settings"],
   "reuse": { "entry": "./aha-numbered-item", "registers": "aha-numbered-item", "exportsNamed": ["AhaNumberedItem", "defineAhaNumberedItem"] },
@@ -55,7 +58,7 @@
   "selfCheck": [
     { "label": "wraps the WHOLE item in ONE grey card (not a header over a separate body)", "verdict": "PASS" },
     { "label": "muted grey number chip — never a radical-purple badge", "verdict": "PASS" },
-    { "label": "tertiary text delete, hover-only, space reserved; deletable=false hides, candelete=false disables", "verdict": "PASS" }
+    { "label": "Question-list corner delete (secondary icon button in a tooltip), hover or focus reveal; deletable=false hides, candelete=false disables", "verdict": "PASS" }
   ],
   "conformance": {
     "$about": "Measured by qa.mjs against the RENDERED UI (getComputedStyle via headless CDP). Leaf = ONE shared element, single render.",

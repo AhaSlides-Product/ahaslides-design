@@ -1,0 +1,34 @@
+<div class="pad">
+  <div class="lbl">Running, mouse wording: counts down from 2, then starts again (the page would move on). Press and hold anywhere outside a control, or hold Space, to pause; let go to continue</div>
+  <div class="row" style="display:block;width:100%">
+    <aha-pause-hint data-probe data-demo="loop" mode="click" hold-anywhere></aha-pause-hint>
+  </div>
+  <div class="lbl">Paused while held: no time limit; letting go continues with the time that was left</div>
+  <div class="row" style="display:block;width:100%">
+    <aha-pause-hint data-demo="paused" mode="tap"></aha-pause-hint>
+  </div>
+  <div class="lbl">Idle, during the question: the row and its equal gaps above and below are already reserved (outlined here), so the options never move when the hint shows</div>
+  <div class="row" style="display:block;width:100%;outline:1px dashed var(--aha-border-default);outline-offset:2px">
+    <aha-pause-hint mode="tap"></aha-pause-hint>
+  </div>
+  <div class="lbl">Dark deck: applyDeck() with a white ink</div>
+  <div class="row aud-dark" style="display:block;width:100%;box-sizing:border-box;padding:var(--aha-space-16);background:var(--aha-bg-dark);border-radius:var(--aha-radius-lg)">
+    <aha-pause-hint data-demo="paused" mode="click"></aha-pause-hint>
+  </div>
+  <div class="lbl">Vietnamese, built in (locale="vi"), running with touch wording</div>
+  <div class="row" style="display:block;width:100%">
+    <aha-pause-hint data-demo="loop" mode="tap" locale="vi"></aha-pause-hint>
+  </div>
+</div>
+
+<!-- Imports the REAL shipped element, so the preview can never drift from lib/ and qa measures what consumers get. -->
+<script type="module">
+  import '../lib/aha-pause-hint.js';   // registers <aha-pause-hint>
+  import { applyDeck } from '../lib/audience-deck.js';
+  for (const deck of document.querySelectorAll('.aud-dark')) applyDeck(deck, { textColour: '#FFFFFF', presentationColorPalette: ['#E70E68'] });
+  for (const hint of document.querySelectorAll('aha-pause-hint[data-demo="loop"]')) {
+    hint.addEventListener('aha-timeout', () => hint.start());
+    hint.start();
+  }
+  for (const hint of document.querySelectorAll('aha-pause-hint[data-demo="paused"]')) { hint.start(); hint.pause(); }
+</script>

@@ -43,7 +43,7 @@ const scenarios = String.raw`(async () => {
   const clippedTrigger = document.querySelector('#clipped-trigger');
   clippedTrigger.click();
   await frame();
-  out.clipped = { ...report(clipped), expanded: clipped.shadowRoot.querySelector('.trigger').getAttribute('aria-expanded'),
+  out.clipped = { ...report(clipped), expanded: clippedTrigger.getAttribute('aria-expanded'),
     clipBottom: document.querySelector('#clip').getBoundingClientRect().bottom };
   panelOf(clipped).querySelector('.body').click();
   await frame();
@@ -51,7 +51,7 @@ const scenarios = String.raw`(async () => {
   clippedTrigger.focus();
   document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   await frame();
-  out.escape = { open: clipped.open, topLayer: report(clipped).topLayer, expanded: clipped.shadowRoot.querySelector('.trigger').getAttribute('aria-expanded'),
+  out.escape = { open: clipped.open, topLayer: report(clipped).topLayer, expanded: clippedTrigger.getAttribute('aria-expanded'),
     focusReturned: document.activeElement === clippedTrigger };
 
   clippedTrigger.click();

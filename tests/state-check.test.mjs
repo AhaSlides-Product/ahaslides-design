@@ -63,3 +63,10 @@ test('the browser focus ring counts as visible on a dark deck because its second
   const { findings } = await checkStates(pathToFileURL(file).href);
   assert.ok(!findings.some(f => f.who === 'button#ua' && f.kind === 'focus'), 'no focus finding for the default ring');
 });
+
+test('a React demo that never mounted is not judged, so its baselined controls cannot read as fixed', { skip }, async () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'state-check-')), 'page.html');
+  writeFileSync(file, `<!doctype html><body><button>Docs link</button><div id="react-root"></div>
+<script src="http://127.0.0.1:9/antd.min.js"></script>`);
+  await assert.rejects(checkStates(pathToFileURL(file).href), /react-root never rendered/);
+});

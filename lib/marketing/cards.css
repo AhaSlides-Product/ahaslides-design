@@ -14,8 +14,8 @@
 .aha-marketing-cards__grid{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:var(--aha-space-32);
-  max-width:72rem;margin:0 auto;
-  padding:var(--aha-space-64) var(--aha-space-24);
+  max-width:calc(var(--aha-web-content-max) + 2 * var(--aha-web-gutter));margin:0 auto;
+  padding:var(--aha-space-64) var(--aha-web-gutter);
   list-style:none;
 }
 .aha-marketing-card{
@@ -112,10 +112,10 @@
   .aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--templates){grid-template-columns:minmax(0,1fr)}
 }
 @container aha-marketing-cards (max-width:767px){
-  .aha-marketing-cards__grid{--aha-web-gutter:var(--aha-space-24);grid-template-columns:minmax(0,1fr);padding:var(--aha-space-48) var(--aha-web-gutter)}
+  .aha-marketing-cards__grid{grid-template-columns:minmax(0,1fr);padding-block:var(--aha-space-48)}
 }
 @container aha-marketing-cards (max-width:479px){
-  .aha-marketing-cards__grid{--aha-web-gutter:var(--aha-space-16);padding:var(--aha-space-32) var(--aha-web-gutter)}
+  .aha-marketing-cards__grid{padding-block:var(--aha-space-32)}
   .aha-marketing-card__body{padding:var(--aha-space-20)}
 }
 .aha-marketing-cards__grid--image-led{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -143,13 +143,13 @@
   .aha-marketing-cards__grid--row:has(>:nth-child(3n+2):last-child:nth-child(n+5))>:last-child{grid-column:4 / span 2}
 }
 @container aha-marketing-cards (min-width:992px){
-  .aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates):has(>:first-child:last-child){grid-template-columns:minmax(0,36rem);justify-content:center}
-  .aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates):has(>:nth-child(2):last-child),.aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates):has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
-  .aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates):has(>:nth-child(3n+1):last-child:nth-child(n+7))>:last-child{grid-column:2}
-  .aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates):has(>:nth-child(3n+2):last-child:nth-child(n+5)){grid-template-columns:repeat(6,minmax(0,1fr))}
-  .aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates):has(>:nth-child(3n+2):last-child:nth-child(n+5))>*{grid-column:span 2}
-  .aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates):has(>:nth-child(3n+2):last-child:nth-child(n+5))>:nth-last-child(2){grid-column:2 / span 2}
-  .aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates):has(>:nth-child(3n+2):last-child:nth-child(n+5))>:last-child{grid-column:4 / span 2}
+  .aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates):not(.aha-marketing-cards__grid--rows):has(>:first-child:last-child){grid-template-columns:minmax(0,36rem);justify-content:center}
+  .aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates):not(.aha-marketing-cards__grid--rows):has(>:nth-child(2):last-child),.aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates):not(.aha-marketing-cards__grid--rows):has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates):not(.aha-marketing-cards__grid--rows):has(>:nth-child(3n+1):last-child:nth-child(n+7))>:last-child{grid-column:2}
+  .aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates):not(.aha-marketing-cards__grid--rows):has(>:nth-child(3n+2):last-child:nth-child(n+5)){grid-template-columns:repeat(6,minmax(0,1fr))}
+  .aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates):not(.aha-marketing-cards__grid--rows):has(>:nth-child(3n+2):last-child:nth-child(n+5))>*{grid-column:span 2}
+  .aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates):not(.aha-marketing-cards__grid--rows):has(>:nth-child(3n+2):last-child:nth-child(n+5))>:nth-last-child(2){grid-column:2 / span 2}
+  .aha-marketing-cards__grid:not(.aha-marketing-cards__grid--image-led):not(.aha-marketing-cards__grid--row):not(.aha-marketing-cards__grid--templates):not(.aha-marketing-cards__grid--rows):has(>:nth-child(3n+2):last-child:nth-child(n+5))>:last-child{grid-column:4 / span 2}
 }
 .aha-marketing-card__visually-hidden{
   position:absolute;width:1px;height:1px;margin:-1px;padding:0;
@@ -162,7 +162,7 @@
   background:var(--aha-bg-accent);color:var(--aha-text-default);
   font-size:var(--aha-size-xl);font-weight:var(--aha-weight-semibold);
 }
-.aha-marketing-cards__header,.aha-marketing-cards__cta{max-width:72rem;margin:0 auto;padding-inline:var(--aha-space-24)}
+.aha-marketing-cards__header,.aha-marketing-cards__cta{max-width:calc(var(--aha-web-content-max) + 2 * var(--aha-web-gutter));margin:0 auto;padding-inline:var(--aha-web-gutter)}
 .aha-marketing-cards__header{padding-top:var(--aha-section-space-block);padding-bottom:var(--aha-section-space-header)}
 .aha-marketing-cards__header--center{text-align:center}
 .aha-marketing-cards__title{display:block;text-align:inherit;
@@ -187,7 +187,6 @@
   .aha-marketing-cards__title{font-size:var(--aha-size-h3)}
 }
 @container aha-marketing-cards (max-width:479px){
-  .aha-marketing-cards__header,.aha-marketing-cards__cta{padding-inline:var(--aha-space-16)}
   .aha-marketing-cards__title{font-size:var(--aha-size-h4)}
 }
 .aha-marketing-card__rating{display:flex;gap:var(--aha-space-2);color:var(--aha-text-default)}
