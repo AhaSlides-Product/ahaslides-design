@@ -31,6 +31,10 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 - `aha-uploader` `size="lg"`: a larger text-mode drop zone for zones that fill a modal body or large panel (image and audio upload modals). 48px icon, 18px prompt, 16px description, 16px gap and 48/24 padding, all from DS type and spacing tokens; the neutral icon colour and the 4px description gap are kept. The default zone is unchanged (DESY-570, #776). (#776)
 
+## 0.1198.3 — 2026-12-11
+### Fixed
+- `<aha-tooltip>` no longer measures its trigger or places its bubble when it connects closed: it does both on first show (hover, focus, tap, click or `open`). A list of 50 closed tooltips now connects with 1 layout instead of 101, in about half the time; position, `data-placement`, a11y and events are unchanged (#844)
+
 ## 0.1198.2 — 2026-12-11
 ### Changed
 - CDN `latest/` files add `stale-while-revalidate=86400`: CloudFront serves them with an `Age` past the 10-minute browser lifetime, so browsers re-fetched every module on each load; now they use the cached copy and refresh it in the background (#843)
