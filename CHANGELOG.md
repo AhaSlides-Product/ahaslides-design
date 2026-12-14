@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1201.0 — 2026-12-14
+### Removed
+- Breaking: remove the Loader variant showing the logo alone, its examples and playground control; the removed attribute now shows the default splash (PR link pending).
+
 ## 0.1198.3 — 2026-12-11
 ### Fixed
 - `<aha-tooltip>` no longer measures its trigger or places its bubble when it connects closed: it does both on first show (hover, focus, tap, click or `open`). A list of 50 closed tooltips now connects with 1 layout instead of 101, in about half the time; position, `data-placement`, a11y and events are unchanged (#844)

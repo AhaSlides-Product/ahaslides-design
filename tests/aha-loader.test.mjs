@@ -10,14 +10,14 @@ globalThis.HTMLElement = class {
   constructor() { this.attributes = new Map(); this.fired = []; }
   dispatchEvent(e) { this.fired.push(e); }
   attachShadow() {
-    const nodes = { blur: stub(), liquid: stub(), logo: stub(), petals: [0, 1, 2, 3].map(stub), dots: Array.from({ length: 8 }, stub) };
+    const nodes = { blur: stub(), liquid: stub(), petals: [0, 1, 2, 3].map(stub), dots: Array.from({ length: 8 }, stub) };
     let html = '';
     this.shadowRoot = {
       nodes,
       get firstChild() { return html ? {} : null; },
       get innerHTML() { return html; },
       set innerHTML(v) { html = v; },
-      querySelector: s => ({ '.goo-blur': nodes.blur, '.liquid': nodes.liquid, '.logo': nodes.logo })[s] ?? null,
+      querySelector: s => ({ '.goo-blur': nodes.blur, '.liquid': nodes.liquid })[s] ?? null,
       querySelectorAll: s => (s === '.petal' ? nodes.petals : nodes.dots.slice(0, (html.match(/<circle class="dot /g) || []).length)),
     };
     return this.shadowRoot;
@@ -98,23 +98,6 @@ test('engine="svg" under reduced motion draws the finished logo once and never l
   reduced = false;
 });
 
-test('logo-only paints the finished logo first, never draws the dot ring, and loops on the logo alone', () => {
-  reduced = false; frames.clear();
-  const el = mount({ 'logo-only': '' });
-  const html = el.shadowRoot.innerHTML;
-  assert.equal((html.match(/class="petal /g) || []).length, 4);
-  assert.doesNotMatch(html, /<circle|class="dot/);
-  assert.equal(el.shadowRoot.nodes.logo.attrs.get('transform'), 'rotate(0)');
-  assert.equal(frames.size, 1);
-  el.removeAttribute('logo-only');
-  el.isConnected = true;
-  el.attributeChangedCallback('logo-only');
-  assert.match(el.shadowRoot.innerHTML, /class="[^"]*\bdot\b/);
-  document.documentElement.dataset = { ahaLoader: 'tiles' };
-  assert.match(mount({ 'logo-only': '' }).shadowRoot.innerHTML, /loader-award/);
-  document.documentElement.dataset = {};
-});
-
 test('cycleDone resolves after one full splash cycle and aha-loader-cycle fires per cycle', async () => {
   reduced = false; frames.clear();
   assert.equal(AhaLoader.CYCLE_MS, 4000);
@@ -143,12 +126,11 @@ test('a cycle listener that removes the loader stops the loop', () => {
   assert.equal(frames.size, 0);
 });
 
-test('cycleDone is already resolved under reduced motion, for tiles and for logo-only', async () => {
+test('cycleDone is already resolved under reduced motion, for tiles', async () => {
   reduced = true;
   await mount().cycleDone;
   reduced = false;
   await mount({ variant: 'tiles' }).cycleDone;
-  await mount({ 'logo-only': '' }).cycleDone;
 });
 
 test('the splash defaults to layers: each petal and dot its own layer, moved only by transform and opacity keyframes', async () => {
@@ -171,7 +153,6 @@ test('the splash defaults to layers: each petal and dot its own layer, moved onl
   await Promise.resolve();
   assert.equal(done, true);
   assert.equal(mount({ engine: 'layers' }).shadowRoot.innerHTML, html);
-  assert.doesNotMatch(mount({ 'logo-only': '' }).shadowRoot.innerHTML, /class="layer/);
   el.setAttribute('engine', 'svg');
   el.isConnected = true;
   el.attributeChangedCallback('engine');
