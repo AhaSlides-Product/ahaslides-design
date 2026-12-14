@@ -105,7 +105,7 @@ const revealed = String.raw`(() => [...document.getElementById('revealed').shado
   const row = option.shadowRoot.querySelector('.row');
   const label = row.querySelector('.label').getBoundingClientRect();
   const count = row.querySelector('.count').getBoundingClientRect();
-  return { tile: row.getBoundingClientRect().width, label: label.width, labelBottom: label.bottom, countTop: count.top, countRight: count.right, labelRight: label.right, text: row.querySelector('.count-text').textContent };
+  return { tile: row.getBoundingClientRect().width, label: label.width, labelBottom: label.bottom, countTop: count.top, countRight: count.right, labelRight: label.right, text: row.querySelector('.count-text').textContent, chip: getComputedStyle(row.querySelector('.expand')).opacity, touch: matchMedia('(hover: none)').matches };
 }))()`;
 
 test('a revealed tile puts its count on its own line under the label, so the label keeps the tile width', { skip }, async () => {
@@ -115,6 +115,7 @@ test('a revealed tile puts its count on its own line under the label, so the lab
     assert.ok(tile.countTop >= tile.labelBottom, 'count under the label');
     assert.ok(tile.label > tile.tile - 60, 'label ' + tile.label + ' wide in a ' + tile.tile + ' tile');
     assert.ok(Math.abs(tile.countRight - tile.labelRight) < 0.5, 'count at the trailing edge');
+    assert.equal(tile.chip, tile.touch ? '1' : '0', 'a revealed tile keeps its chip openable on touch');
   }
 });
 
