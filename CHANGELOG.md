@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1200.0 — 2026-12-14
 ### Added
-- `<aha-answer-list columns="tiles">`: a picture grid for the audience phone. Tiles are at least 140px wide (two across from about 296px), each with its picture on top at 4:3 (whole picture shown), the control and the whole label under it with no line limit, and the expand button as an always-shown corner chip. Tiles side by side are always the same height, with the pictures level. An option with no picture keeps an empty grey picture panel so the row lines up. New `tile` attribute on `<aha-answer-option>`, which the list sets. `stack` and `grid` are unchanged; Other and expandable rows are not supported in tiles (#PR)
+- `<aha-answer-list columns="tiles">`: a picture grid for the audience phone. Tiles are at least 140px wide (two across from about 296px), each with its picture on top at 4:3 (whole picture shown), the control and the whole label under it with no line limit, and the expand button as an always-shown corner chip. Tiles side by side are always the same height, with the pictures level. An option with no picture keeps an empty grey picture panel so the row lines up. New `tile` attribute on `<aha-answer-option>`, which the list sets. `stack` and `grid` are unchanged; Other and expandable rows are not supported in tiles (#845)
 
 ## 0.1198.3 — 2026-12-11
 ### Fixed
