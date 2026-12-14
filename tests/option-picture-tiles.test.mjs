@@ -55,6 +55,11 @@ const corner = String.raw`(async () => {
     const picture = row.querySelector('.picture').getBoundingClientRect();
     const button = row.querySelector('.expand');
     const chip = button.getBoundingClientRect();
+    const idle = { opacity: getComputedStyle(button).opacity, pointerEvents: getComputedStyle(button).pointerEvents };
+    button.focus();
+    await wait(300);
+    const focusedOpacity = getComputedStyle(button).opacity;
+    button.blur();
     let changed = 0;
     list.addEventListener('change', () => { changed += 1; });
     button.click();
@@ -63,16 +68,17 @@ const corner = String.raw`(async () => {
     const opened = !!sheet && sheet.hasAttribute('open');
     sheet?.close();
     await wait(300);
-    results[id] = { opacity: getComputedStyle(button).opacity, width: chip.width, height: chip.height, top: chip.top - picture.top,
+    results[id] = { idle, focusedOpacity, width: chip.width, height: chip.height, top: chip.top - picture.top,
       fromStart: chip.left - picture.left, fromEnd: picture.right - chip.right, opened, changed, value: list.value };
   }
   return results;
 })()`;
 
-test('the expand button is an always-shown corner chip in the picture\'s top trailing corner that opens the sheet and never picks', { skip }, async () => {
+test('the expand button is a corner chip in the picture\'s top trailing corner, hidden until keyboard focus, that opens the sheet and never picks', { skip }, async () => {
   const result = await evaluateInPage(fixture, corner, ready);
   for (const [name, out] of Object.entries(result)) {
-    assert.equal(out.opacity, '1', name + ' shown without hover');
+    assert.deepEqual(out.idle, { opacity: '0', pointerEvents: 'none' }, name + ' hidden and not hit-testable at rest, so a tap picks the option');
+    assert.equal(out.focusedOpacity, '1', name + ' shown on keyboard focus');
     assert.equal(out.width, 32, name);
     assert.equal(out.height, 32, name);
     assert.equal(out.top, 4, name + ' 4px from the top');
@@ -110,4 +116,20 @@ test('a revealed tile puts its count on its own line under the label, so the lab
     assert.ok(tile.label > tile.tile - 60, 'label ' + tile.label + ' wide in a ' + tile.tile + ' tile');
     assert.ok(Math.abs(tile.countRight - tile.labelRight) < 0.5, 'count at the trailing edge');
   }
+});
+
+const pickedChip = String.raw`(async () => {
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const list = document.querySelector('#w343 aha-answer-list');
+  list.value = 'a';
+  await wait(300);
+  const [picked, other] = [...list.shadowRoot.querySelectorAll('aha-answer-option')].slice(0, 2)
+    .map((option) => option.shadowRoot.querySelector('.expand'));
+  return { touch: matchMedia('(hover: none)').matches, picked: getComputedStyle(picked).opacity, other: getComputedStyle(other).opacity };
+})()`;
+
+test('on a touch device the chip shows only on the picked tile', { skip }, async () => {
+  const result = await evaluateInPage(fixture, pickedChip, ready);
+  assert.equal(result.other, '0', 'unpicked tile keeps the chip hidden');
+  assert.equal(result.picked, result.touch ? '1' : '0', 'picked tile shows the chip on touch only');
 });
