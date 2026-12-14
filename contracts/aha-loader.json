@@ -48,7 +48,7 @@
     },
     {
       "label": "Full cycle",
-      "value": "AhaLoader.CYCLE_MS = 4000 (the default look's loop at 1.15x); element.cycleDone resolves once one full cycle has played since connect (at once under prefers-reduced-motion, variant=\"tiles\"); aha-loader-cycle fires at each completed cycle with detail.count, bubbling and composed"
+      "value": "AhaLoader.CYCLE_MS = 4000 (the default look's loop at 1.15x); element.cycleDone resolves once one full cycle has played since connect (at once under prefers-reduced-motion or for variant=\"tiles\"); aha-loader-cycle fires at each completed cycle with detail.count, bubbling and composed"
     },
     {
       "label": "Renderer",
@@ -288,7 +288,7 @@
     {
       "name": "aha-loader-cycle",
       "detail": "{ count }",
-      "desc": "Fired each time the splash completes a full cycle since it connected (count 1, 2, …); never fires under prefers-reduced-motion, for tiles"
+      "desc": "Fired each time the splash completes a full cycle since it connected (count 1, 2, …); never fires under prefers-reduced-motion or for tiles"
     }
   ]
 }

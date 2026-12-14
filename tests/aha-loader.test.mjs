@@ -126,7 +126,7 @@ test('a cycle listener that removes the loader stops the loop', () => {
   assert.equal(frames.size, 0);
 });
 
-test('cycleDone is already resolved under reduced motion, for tiles', async () => {
+test('cycleDone is already resolved under reduced motion or for tiles', async () => {
   reduced = true;
   await mount().cycleDone;
   reduced = false;

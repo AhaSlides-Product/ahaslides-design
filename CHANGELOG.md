@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1201.0 — 2026-12-14
 ### Removed
-- Breaking: remove the Loader variant showing the logo alone, its examples and playground control; the removed attribute now shows the default splash (#846).
+- Breaking: `<aha-loader logo-only>` is gone (the logo alone, with no dot ring), with its examples and playground control; an element that still carries `logo-only` shows the default splash. No app rendered it (#846).
 
 ## 0.1198.3 — 2026-12-11
 ### Fixed
