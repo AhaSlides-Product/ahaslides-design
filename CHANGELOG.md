@@ -25,9 +25,13 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1200.0 — 2026-12-14
+## 0.1202.0 — 2026-12-14
 ### Added
 - `<aha-answer-list columns="tiles">`: a picture grid for the audience phone. Tiles are at least 140px wide (two across from about 296px), each with its picture on top at 4:3 (whole picture shown), the control and the whole label under it with no line limit, and the expand button as a corner chip that is hidden until the tile is hovered, keyboard focused, or (on touch devices) picked, so a tap on the picture picks the option and reveals the chip; it stays in the tab order and the accessibility tree, fades in over 200ms and does not move under reduced motion. Tiles side by side are always the same height, with the pictures level. An option with no picture keeps an empty grey picture panel so the row lines up. New `tile` attribute on `<aha-answer-option>`, which the list sets. `stack` and `grid` are unchanged; Other and expandable rows are not supported in tiles (#845)
+
+## 0.1201.0 — 2026-12-14
+### Removed
+- Breaking: `<aha-loader logo-only>` is gone (the logo alone, with no dot ring), with its examples and playground control; an element that still carries `logo-only` shows the default splash. No app rendered it (#846).
 
 ## 0.1198.3 — 2026-12-11
 ### Fixed
