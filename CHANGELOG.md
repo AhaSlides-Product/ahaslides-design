@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1200.0 — 2026-12-14
+### Added
+- `<aha-answer-list columns="tiles">`: a picture grid for the audience phone. Tiles are at least 140px wide (two across from about 296px), each with its picture on top at 4:3 (whole picture shown), the control and the whole label under it with no line limit, and the expand button as an always-shown corner chip. Tiles side by side are always the same height, with the pictures level. An option with no picture keeps an empty grey picture panel so the row lines up. New `tile` attribute on `<aha-answer-option>`, which the list sets. `stack` and `grid` are unchanged; Other and expandable rows are not supported in tiles (#PR)
+
 ## 0.1198.3 — 2026-12-11
 ### Fixed
 - `<aha-tooltip>` no longer measures its trigger or places its bubble when it connects closed: it does both on first show (hover, focus, tap, click or `open`). A list of 50 closed tooltips now connects with 1 layout instead of 101, in about half the time; position, `data-placement`, a11y and events are unchanged (#844)

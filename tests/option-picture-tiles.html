@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option picture tiles</title>
+</head>
+<body style="margin:0">
+  <div id="w343" style="width:343px"></div>
+  <div id="w375" style="width:375px"></div>
+  <div style="width:375px">
+    <aha-answer-list id="grid" columns="grid"></aha-answer-list>
+    <aha-answer-list id="rtl" dir="rtl" columns="tiles" roving></aha-answer-list>
+  </div>
+  <script type="module">
+    await import('../lib/all.js');
+    const picture = (fill, w, h) => 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><rect width="' + w + '" height="' + h + '" fill="' + fill + '"/></svg>');
+    const options = [
+      { id: 'a', label: 'Tea', image: picture('#6A1EBB', 600, 900) },
+      { id: 'b', label: 'A long answer that keeps going well past what three lines can hold on a phone tile, so nothing may cut it off at all', image: picture('#E70E68', 900, 400) },
+      { id: 'c', label: '', image: picture('#303030', 400, 400) },
+      { id: 'd', label: 'No picture here' },
+    ];
+    for (const id of ['w343', 'w375']) {
+      const list = document.createElement('aha-answer-list');
+      list.setAttribute('columns', 'tiles');
+      list.options = options;
+      document.getElementById(id).append(list);
+    }
+    document.getElementById('grid').options = options;
+    document.getElementById('rtl').options = options;
+    await new Promise((done) => setTimeout(done, 300));
+    window.tilesReady = true;
+  </script>
+</body>
+</html>
