@@ -12,6 +12,9 @@
     <aha-answer-list id="grid" columns="grid"></aha-answer-list>
     <aha-answer-list id="rtl" dir="rtl" columns="tiles" roving></aha-answer-list>
   </div>
+  <div style="width:343px">
+    <aha-answer-list id="revealed" columns="tiles" revealed value="a" count-mode="percent" total="40" counts='{"a":12,"b":22,"c":4,"d":2}'></aha-answer-list>
+  </div>
   <script type="module">
     await import('../lib/all.js');
     const picture = (fill, w, h) => 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><rect width="' + w + '" height="' + h + '" fill="' + fill + '"/></svg>');
@@ -29,6 +32,7 @@
     }
     document.getElementById('grid').options = options;
     document.getElementById('rtl').options = options;
+    document.getElementById('revealed').options = options.map((option) => ({ ...option, correct: option.id === 'b' }));
     await new Promise((done) => setTimeout(done, 300));
     window.tilesReady = true;
   </script>

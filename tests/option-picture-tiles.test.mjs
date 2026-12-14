@@ -94,3 +94,20 @@ test('columns="grid" rows stay list rows with the 44px picture', { skip }, async
   const result = await evaluateInPage(fixture, gridUntouched, ready);
   assert.deepEqual(result, { tile: false, dataTile: false, picture: [44, 44] });
 });
+
+const revealed = String.raw`(() => [...document.getElementById('revealed').shadowRoot.querySelectorAll('aha-answer-option')].map((option) => {
+  const row = option.shadowRoot.querySelector('.row');
+  const label = row.querySelector('.label').getBoundingClientRect();
+  const count = row.querySelector('.count').getBoundingClientRect();
+  return { tile: row.getBoundingClientRect().width, label: label.width, labelBottom: label.bottom, countTop: count.top, countRight: count.right, labelRight: label.right, text: row.querySelector('.count-text').textContent };
+}))()`;
+
+test('a revealed tile puts its count on its own line under the label, so the label keeps the tile width', { skip }, async () => {
+  const [mine, correct] = await evaluateInPage(fixture, revealed, ready);
+  assert.equal(mine.text, '30%');
+  for (const tile of [mine, correct]) {
+    assert.ok(tile.countTop >= tile.labelBottom, 'count under the label');
+    assert.ok(tile.label > tile.tile - 60, 'label ' + tile.label + ' wide in a ' + tile.tile + ' tile');
+    assert.ok(Math.abs(tile.countRight - tile.labelRight) < 0.5, 'count at the trailing edge');
+  }
+});
