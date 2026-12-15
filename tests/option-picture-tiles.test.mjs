@@ -202,9 +202,18 @@ const brokenPicture = String.raw`(async () => {
   const loaded = settled('load');
   option.setAttribute('image', working);
   await loaded;
-  return { broken, replaced: state() };
+  const replaced = state();
+  img.dispatchEvent(new Event('error'));
+  const failedOnce = state();
+  const other = settled('load');
+  option.setAttribute('image', 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7');
+  await other;
+  const back = settled('load');
+  option.setAttribute('image', working);
+  await back;
+  return { broken, replaced, failedOnce, recovered: state() };
 })()`;
 
 test('a tile whose picture fails to load shows the placeholder with no expand button, until it gets a picture that loads', { skip }, async () => {
-  assert.deepEqual(await evaluateInPage(fixture, brokenPicture, ready), { broken: { placeholder: true, expand: false }, replaced: { placeholder: false, expand: true } });
+  assert.deepEqual(await evaluateInPage(fixture, brokenPicture, ready), { broken: { placeholder: true, expand: false }, replaced: { placeholder: false, expand: true }, failedOnce: { placeholder: true, expand: false }, recovered: { placeholder: false, expand: true } });
 });
