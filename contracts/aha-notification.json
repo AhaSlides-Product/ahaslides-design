@@ -152,7 +152,8 @@
       "keys": [
         {"keys": ["Escape"], "action": "closes the card (emits the cancelable `close` with source \"escape\") and returns focus to where it was before it entered the toaster", "when": "focus is inside the notification"},
         {"keys": ["Enter", "Space"], "action": "closes the card (source \"close-button\")", "when": "focus on the ✕ (a native button inside <aha-button>)"},
-        {"keys": ["Enter", "Space"], "action": "runs the action and closes the card (source \"action\") unless the click is cancelled", "when": "focus on a `slot=\"action\"` control that is a native button or link"}
+        {"keys": ["Enter", "Space"], "action": "runs the action and closes the card (source \"action\") unless the click is cancelled", "when": "focus on a `slot=\"action\"` control that is a native button (an <aha-button>)"},
+        {"keys": ["Enter"], "action": "runs the action and closes the card (source \"action\") unless the click is cancelled", "when": "focus on a `slot=\"action\"` native link (<a href>); Space does not, as a link turns only Enter into a click"}
       ],
       "focus": {
         "tab": "the ✕ is always a tab stop, followed by any slotted action control; focus is never moved to a new notification, it is announced through a live region instead",

@@ -236,7 +236,8 @@
     "keyboard": {
       "focusable": true,
       "keys": [
-        {"keys": ["Enter", "Space"], "action": "opens the prompt (the click handler on the trigger wrapper) and, on a second press, cancels it with source \"trigger\"", "when": "focus on the slotted trigger, if it is a native button or link that turns Enter or Space into a click"},
+        {"keys": ["Enter", "Space"], "action": "opens the prompt (the click handler on the trigger wrapper) and, on a second press, cancels it with source \"trigger\"", "when": "focus on the slotted trigger, if it is a native button"},
+        {"keys": ["Enter"], "action": "opens the prompt and, on a second press, cancels it with source \"trigger\"", "when": "focus on the slotted trigger, if it is a native link (<a href>); Space does not, as a link turns only Enter into a click"},
         {"keys": ["Escape"], "action": "cancels: emits the cancelable `cancel` with source \"escape\", then `close`, then closes", "when": "open, topmost prompt, not `confirm-loading`, not `inline`"},
         {"keys": ["Enter", "Space"], "action": "OK emits the cancelable `confirm` and closes; Cancel emits `cancel` and closes", "when": "focus on the OK or Cancel button (native buttons inside <aha-button>); OK does nothing while `ok-disabled` or `confirm-loading`"},
         {"keys": ["Tab", "Shift+Tab"], "action": "moves through the prompt's buttons and on to the rest of the page in DOM order; the prompt sits right after the trigger", "when": "open"}

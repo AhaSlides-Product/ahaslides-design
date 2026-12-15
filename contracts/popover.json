@@ -48,7 +48,8 @@
     "keyboard": {
       "focusable": true,
       "keys": [
-        {"keys": ["Enter", "Space"], "action": "opens the popover, or closes it if open, and fires open or close", "when": "focus is on a slotted native button or link trigger and trigger is click (default)"},
+        {"keys": ["Enter", "Space"], "action": "opens the popover, or closes it if open, and fires open or close", "when": "focus is on a slotted native button trigger and trigger is click (default)"},
+        {"keys": ["Enter"], "action": "opens the popover, or closes it if open, and fires open or close", "when": "focus is on a slotted native link trigger (<a href>) and trigger is click (default); Space does not, as a link turns only Enter into a click"},
         {"keys": ["Escape"], "action": "closes the popover and returns focus to the trigger", "when": "the popover is open and trigger is click (default)"}
       ],
       "focus": {
@@ -63,7 +64,7 @@
         {"keys": ["ArrowDown"], "note": "does not open the popover or move into a menu, even when aria-haspopup is menu"}
       ],
       "basis": "lib/aha-popover.js: _wire() adds click on .trigger, focusin and focusout for hover and focus modes, and a document keydown _onKey that closes on Escape only when trigger is click then calls _focusTrigger(); .pop is display:none unless [open]; no tabindex or other key handler",
-      "note": "The trigger must be natively activatable (a button or link) for Enter and Space to open a click popover; the component does not add keys to a slotted div."
+      "note": "The popover opens only on the trigger's click, so the trigger's native keys decide: a button takes Enter and Space, a link (<a href>) Enter only, and a slotted div none; the component adds no key handling."
     }
   },
   "surfaces": ["editor", "dashboard", "settings"],

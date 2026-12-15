@@ -61,7 +61,8 @@
     "keyboard": {
       "focusable": true,
       "keys": [
-        {"keys": ["Enter", "Space"], "action": "opens the popover, or closes it if open, and fires paywall-shown on open", "when": "focus is on the anchor (the crown mark button, or a slotted native button or link) and trigger is click (default)"},
+        {"keys": ["Enter", "Space"], "action": "opens the popover, or closes it if open, and fires paywall-shown on open", "when": "focus is on the anchor (the crown mark button, or a slotted native button) and trigger is click (default)"},
+        {"keys": ["Enter"], "action": "opens the popover, or closes it if open, and fires paywall-shown on open", "when": "focus is on a slotted native link anchor (<a href>) and trigger is click (default); Space does not, as a link turns only Enter into a click"},
         {"keys": ["Escape"], "action": "closes the popover first, before any host handler sees the key, and returns focus to the control that opened it (the anchor if that is gone)", "when": "the popover is open and trigger is click (default)"},
         {"keys": ["Enter", "Space"], "action": "fires paywall-upgrade (cancelable), closes the popover and opens the upgrade page in a new tab", "when": "focus is on the Upgrade button"},
         {"keys": ["Enter", "Space"], "action": "fires paywall-plans (cancelable), closes the popover and opens the plans page in a new tab", "when": "focus is on See all plans (show-plans)"}
@@ -77,7 +78,7 @@
         {"keys": ["Tab"], "note": "does not trap or loop focus in the popover, and leaving it does not close it"}
       ],
       "basis": "lib/aha-paywall.js: _build() makes a native <button class=mark> anchor or a slot; anchor click toggles when trigger is click; window keydown (capture) _onKey handles Escape with stopImmediatePropagation then close() -> _restoreFocus(); the CTAs are aha-button (native button in a delegatesFocus shadow root); .pop is visibility:hidden unless [open]; mouseenter and mouseleave handle trigger=hover with no key listener",
-      "note": "A slotted anchor must itself be a native button or link (or have tabindex) for Enter and Space to work; the component adds no key handling to it."
+      "note": "The popover opens only on the anchor's click, so a slotted anchor's native keys decide: a button takes Enter and Space, a link (<a href>) Enter only, and an element that is only given tabindex takes focus but no key; the component adds no key handling to it."
     }
   },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
