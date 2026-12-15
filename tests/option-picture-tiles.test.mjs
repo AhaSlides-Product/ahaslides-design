@@ -59,6 +59,7 @@ const corner = String.raw`(async () => {
     button.focus();
     await wait(300);
     const focusedOpacity = getComputedStyle(button).opacity;
+    const ring = [getComputedStyle(button).outlineColor, getComputedStyle(button).boxShadow];
     button.blur();
     let changed = 0;
     list.addEventListener('change', () => { changed += 1; });
@@ -68,7 +69,7 @@ const corner = String.raw`(async () => {
     const opened = !!sheet && sheet.hasAttribute('open');
     sheet?.close();
     await wait(300);
-    results[id] = { idle, focusedOpacity, width: chip.width, height: chip.height, top: chip.top - picture.top,
+    results[id] = { idle, focusedOpacity, ring, width: chip.width, height: chip.height, top: chip.top - picture.top,
       fromStart: chip.left - picture.left, fromEnd: picture.right - chip.right, opened, changed, value: list.value };
   }
   return results;
@@ -79,6 +80,8 @@ test('the expand button is a corner chip in the picture\'s top trailing corner, 
   for (const [name, out] of Object.entries(result)) {
     assert.deepEqual(out.idle, { opacity: '0', pointerEvents: 'none' }, name + ' hidden and not hit-testable at rest, so a tap picks the option');
     assert.equal(out.focusedOpacity, '1', name + ' shown on keyboard focus');
+    assert.equal(out.ring[0], 'rgb(255, 255, 255)', name + ' white outer focus ring');
+    assert.match(out.ring[1], /rgb\(26, 26, 26\).*inset/, name + ' dark inner focus ring, so one of the two shows on any picture');
     assert.equal(out.width, 32, name);
     assert.equal(out.height, 32, name);
     assert.equal(out.top, 4, name + ' 4px from the top');
