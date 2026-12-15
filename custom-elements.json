@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1.0",
-  "readme": "@ahaslides-product/design@0.1204.0: generated from contracts/*.json, do not edit by hand.",
+  "readme": "@ahaslides-product/design@0.1205.0: generated from contracts/*.json, do not edit by hand.",
   "modules": [
     {
       "kind": "javascript-module",
@@ -377,9 +377,9 @@
             {
               "name": "columns",
               "type": {
-                "text": "stack | grid"
+                "text": "stack | grid | tiles"
               },
-              "description": "grid lays image-heavy rows out in columns measured from the list's own width",
+              "description": "grid lays image-heavy rows out in columns measured from the list's own width (240 minimum, so one column on a phone); tiles is the picture grid for phones: 140 minimum tiles with the picture on top at 4:3 and the whole label under it, side-by-side tiles always the same height. Other and expandable rows are not supported in tiles",
               "default": "stack"
             },
             {
@@ -427,14 +427,22 @@
               "type": {
                 "text": "alphabet | number"
               },
-              "description": "Opt-in. A letter chip on every row in list order: A … Z, AA, AB … or 1, 2, 3 (answerOptionLabel(style, index), exported from the same module). Visual only"
+              "description": "Opt-in. A letter chip on every row in list order: A … Z, AA, AB … or 1, 2, 3 (answerOptionLabel(style, index), exported from the same module). The chip is hidden from assistive technology; each row announces its key instead (see letter-keys)"
+            },
+            {
+              "name": "letter-keys",
+              "type": {
+                "text": "on | off"
+              },
+              "description": "With option-labels, pressing a row's letter or number on a keyboard picks it like a tap, while the question is open (single characters only, so not AA or 10). Ignored with a modifier key, while typing in a field and under an open dialog; with several lettered lists on the page it needs focus in the list. off turns it off: offer people that choice, or use it where the host binds the same keys",
+              "default": "on"
             },
             {
               "name": "option-colours",
               "type": {
                 "text": "palette"
               },
-              "description": "palette gives each row a 6px leading strip in the next deck palette colour (row 1 colour 1, row 2 colour 2, …), cycling; held at 3:1 against the row surface and faded out at the reveal. Off by default"
+              "description": "palette gives each row a 6px leading strip in the next deck palette colour (row 1 colour 1, row 2 colour 2, …), cycling; held at 3:1 against the row surface and faded out at the reveal. Off by default. No effect with columns=\"tiles\""
             },
             {
               "name": "palette-size",
@@ -457,7 +465,7 @@
               "type": {
                 "text": "fade | keep"
               },
-              "description": "keep forwards to every row so the disabled radio or checkbox stays visible at the reveal, a picked row still checked (mark at the start: control, mark, text; with result-position end the control keeps its slot and shows); the default removes it (start) or hides it (end)",
+              "description": "keep forwards to every row so the disabled radio or checkbox stays visible at the reveal, a picked row still checked (mark at the start: control, mark, text; with result-position end the control keeps its slot and shows); the default removes it (start) or hides it (end). No effect with columns tiles",
               "default": "fade"
             },
             {
@@ -465,7 +473,7 @@
               "type": {
                 "text": "start | end"
               },
-              "description": "end puts the reveal tick or cross after the text on the trailing edge; the slot is reserved, so the row height and text position do not move when it appears",
+              "description": "end puts the reveal tick or cross after the text on the trailing edge; the slot is reserved, so the row height and text position do not move when it appears. No effect with columns tiles, where the mark sits in the middle of the picture",
               "default": "start"
             },
             {
@@ -770,7 +778,7 @@
               "type": {
                 "text": "number (1-based)"
               },
-              "description": "Draws a 6px leading strip in deck palette colour N (--aha-deck-palette-N-graphic, held at 3:1 against the row surface); falls back to the deck accent when the deck defines no colour N. Fades out at the reveal"
+              "description": "Draws a 6px leading strip in deck palette colour N (--aha-deck-palette-N-graphic, held at 3:1 against the row surface); falls back to the deck accent when the deck defines no colour N. Fades out at the reveal. No effect on a tile"
             },
             {
               "name": "strip-at-reveal",
@@ -785,7 +793,7 @@
               "type": {
                 "text": "fade | keep"
               },
-              "description": "keep keeps the radio or checkbox control at the reveal, disabled and non-interactive, a picked row still checked. With the mark at the start the order is control, mark, text and the mark slot is reserved from the open state; with result-position end the control shows in its reserved slot. The default drops the control at the reveal",
+              "description": "keep keeps the radio or checkbox control at the reveal, disabled and non-interactive, a picked row still checked. With the mark at the start the order is control, mark, text and the mark slot is reserved from the open state; with result-position end the control shows in its reserved slot. The default drops the control at the reveal. No effect on a tile, which always keeps it",
               "default": "fade"
             },
             {
@@ -793,7 +801,7 @@
               "type": {
                 "text": "start | end"
               },
-              "description": "end puts the reveal tick or cross after the text, on the trailing edge, with its slot reserved so nothing moves when it appears",
+              "description": "end puts the reveal tick or cross after the text, on the trailing edge, with its slot reserved so nothing moves when it appears. No effect on a tile, where the mark sits in the middle of the picture",
               "default": "start"
             },
             {
@@ -855,6 +863,14 @@
               },
               "description": "Translated name of the full-picture overlay button that opens a picture large in a bottom sheet (rows that are not expandable)",
               "default": "View larger picture"
+            },
+            {
+              "name": "tile",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opt-in. The picture tile: picture on top at 4:3, control and the whole label under it, the expand button as a corner chip shown on hover, keyboard focus, or (touch) when picked; the host stretches to its grid row. <aha-answer-list columns=\"tiles\"> sets it on every row. Ignored on other and expandable rows",
+              "default": "false"
             }
           ],
           "events": [

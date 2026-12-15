@@ -77,6 +77,10 @@
     {
       "label": "Result at the end (result-position=\"end\")",
       "value": "opt-in: the 20px tick or cross sits after the text and anything that follows it (picture, count), on the trailing edge, vertically centred. Its slot is held empty from the open state and the pick control keeps its slot at the reveal, so the row height and the text position never move when the mark appears"
+    },
+    {
+      "label": "Picture tile (tile)",
+      "value": "opt-in, set by <aha-answer-list columns=\"tiles\">: padding 8, the picture on top at the full row width, 4:3, contain, on the light grey panel (--aha-gray-25), radius 4, kept as an empty panel when there is no picture; the control (2 down to sit on the first label line), the whole label (no clamp) wrap under it with an 8 gap; the host is a flex box, so the row fills the grid cell height and the spare space falls under the label. The expand button becomes a 32px chip (radius 6, 50% black, 16 arrow) in the picture's top trailing corner, hidden by default (opacity 0 and no pointer events, still in the tab order and the accessibility tree; 200ms fade, none under reduced motion), shown on row hover (hover devices), on keyboard focus, and on touch devices while the option is picked or not pickable; focus ring white with a dark ring inside it, as on rows, so it shows on any picture. At the reveal a 60% black layer covers the picture and the 24px tick or cross sits in its middle, with the count (14 semibold, white) 4 under it; the control or letter chip stays, disabled, so the label never moves. Before the reveal a count sits in the middle of the picture in a 60% black pill (24 high, radius 4). result-position and control-at-reveal have no effect. Ignored on other and expandable rows"
     }
   ],
   "props": [
@@ -162,7 +166,7 @@
       "name": "colour-index",
       "type": "number (1-based)",
       "default": "—",
-      "desc": "Draws a 6px leading strip in deck palette colour N (--aha-deck-palette-N-graphic, held at 3:1 against the row surface); falls back to the deck accent when the deck defines no colour N. Fades out at the reveal"
+      "desc": "Draws a 6px leading strip in deck palette colour N (--aha-deck-palette-N-graphic, held at 3:1 against the row surface); falls back to the deck accent when the deck defines no colour N. Fades out at the reveal. No effect on a tile"
     },
     {
       "name": "strip-at-reveal",
@@ -174,13 +178,13 @@
       "name": "control-at-reveal",
       "type": "fade | keep",
       "default": "fade",
-      "desc": "keep keeps the radio or checkbox control at the reveal, disabled and non-interactive, a picked row still checked. With the mark at the start the order is control, mark, text and the mark slot is reserved from the open state; with result-position end the control shows in its reserved slot. The default drops the control at the reveal"
+      "desc": "keep keeps the radio or checkbox control at the reveal, disabled and non-interactive, a picked row still checked. With the mark at the start the order is control, mark, text and the mark slot is reserved from the open state; with result-position end the control shows in its reserved slot. The default drops the control at the reveal. No effect on a tile, which always keeps it"
     },
     {
       "name": "result-position",
       "type": "start | end",
       "default": "start",
-      "desc": "end puts the reveal tick or cross after the text, on the trailing edge, with its slot reserved so nothing moves when it appears"
+      "desc": "end puts the reveal tick or cross after the text, on the trailing edge, with its slot reserved so nothing moves when it appears. No effect on a tile, where the mark sits in the middle of the picture"
     },
     {
       "name": "other",
@@ -223,6 +227,12 @@
       "type": "string",
       "default": "View larger picture",
       "desc": "Translated name of the full-picture overlay button that opens a picture large in a bottom sheet (rows that are not expandable)"
+    },
+    {
+      "name": "tile",
+      "type": "boolean",
+      "default": "false",
+      "desc": "Opt-in. The picture tile: picture on top at 4:3, control and the whole label under it, the expand button as a corner chip shown on hover, keyboard focus, or (touch) when picked; the host stretches to its grid row. <aha-answer-list columns=\"tiles\"> sets it on every row. Ignored on other and expandable rows"
     },
     {
       "name": "expand",
