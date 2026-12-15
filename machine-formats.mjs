@@ -19,15 +19,17 @@ function cssPropertyNames(name) {
 }
 
 function slotName(name, type) {
-  const n = name.trim();
-  if (/^\(?(default slot|slot \(default\)|\(slot\)|slot|\(children\))\)?$/i.test(n) || n === '(slot)' || n === '(default slot)') return '';
-  const attr = n.match(/^slot=["']?([\w-]+)["']?$/);
+  const n = name.trim().replace(/^\[(.*)\]$/, '$1');
+  if (/^\(?(default slot|slot \(default\)|slot|children)\)?$/i.test(n)) return '';
+  const attr = n.match(/^slot[=\s]["']?([\w-]+)["']?$/);
   if (attr) return attr[1];
   const tagged = n.match(/^([\w-]+)\s*\(slot\)$/);
   if (tagged) return tagged[1];
   if (type === 'slot' && /^[a-z][\w-]*$/.test(n)) return n;
   return null;
 }
+
+const emptyParts = () => ({ attributes: [], events: [], slots: [], methods: [], fields: [], cssProperties: [], cssParts: [] });
 
 /* One contract API row → the CEM parts it describes. Rows are prose, so anything not clearly one kind is left out. */
 function classifyRow(row) {
@@ -36,7 +38,7 @@ function classifyRow(row) {
   const annotation = (raw.match(ANNOTATION) || [])[1]?.toLowerCase() || '';
   const name = raw.replace(ANNOTATION, '').trim();
   const description = textOrUndefined(row.desc);
-  const out = { attributes: [], events: [], slots: [], methods: [], fields: [], cssProperties: [], cssParts: [] };
+  const out = emptyParts();
   if (name.includes('::part(') || /^(css )?part$/i.test(type)) {
     for (const m of name.matchAll(/::part\(([\w-]+)\)/g)) out.cssParts.push({ name: m[1], description });
     return out;
@@ -45,7 +47,7 @@ function classifyRow(row) {
     for (const n of cssPropertyNames(name)) out.cssProperties.push({ name: n, description, default: textOrUndefined(row.default) });
     return out;
   }
-  if (annotation === 'exports' || type === 'key' || /\.\w/.test(name)) return out;
+  if (annotation === 'exports' || type === 'key' || /\bexport\b/i.test(type) || /\.\w/.test(name)) return out;
   if (/^CustomEvent/.test(type) || /^(composed )?events?\b/i.test(type) || annotation.startsWith('event')) {
     for (const n of pieces(name)) if (/^[a-z][\w-]*$/.test(n)) out.events.push({ name: n, type: { text: /^CustomEvent/.test(type) ? type : 'Event' }, description });
     return out;
@@ -96,7 +98,7 @@ export function customElementsManifest(contracts, pkg) {
     const path = exportPath(pkg.exports, c.reuse?.entry);
     if (!path) continue;
     const className = (c.reuse?.exportsNamed || []).find(n => !/^define/.test(n)) || pascal(c.element);
-    const parts = { attributes: [], events: [], slots: [], methods: [], fields: [], cssProperties: [], cssParts: [] };
+    const parts = emptyParts();
     for (const row of c.props || []) {
       const found = classifyRow(row);
       for (const key of Object.keys(parts)) parts[key].push(...found[key]);

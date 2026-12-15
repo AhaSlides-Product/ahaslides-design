@@ -3,10 +3,10 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const RULE_LEVELS = ['must', 'must-not', 'should', 'should-not'];
-export const RULE_CHECKED_BY = ['automated', 'manual'];
+const RULE_CHECKED_BY = ['automated', 'manual'];
 
 const LEVEL_LABEL = { must: 'MUST', 'must-not': 'MUST NOT', should: 'SHOULD', 'should-not': 'SHOULD NOT' };
+const RULE_LEVELS = Object.keys(LEVEL_LABEL);
 
 export const RULE_STRENGTH_LEGEND = 'MUST and MUST NOT are hard rules: a breach is a defect. SHOULD and SHOULD NOT are strong defaults: depart from one only with a stated reason. Automated means a named gate check fails a breach of the rule\'s headline; manual means a reviewer or the anti-slop judge checks it.';
 
@@ -20,18 +20,15 @@ const CHECK_SOURCES = {
   qa: () => ['qa.mjs'],
 };
 
-export const ruleLevelLabel = (rule) => LEVEL_LABEL[rule.level] || '';
-
-export function ruleStrengthText(rule) {
-  const label = ruleLevelLabel(rule);
-  if (!label) return '';
-  return rule.checkedBy === 'automated' ? `${label} · automated: ${(rule.checks || []).join(', ')}` : `${label} · manual`;
-}
+const ruleLevelLabel = (rule) => LEVEL_LABEL[rule.level] || '';
 
 export function ruleStrengthMd(rule) {
-  const text = ruleStrengthText(rule);
-  return text ? `**[${text}]** ` : '';
+  const label = ruleLevelLabel(rule);
+  if (!label) return '';
+  return `**[${label} · ${rule.checkedBy === 'automated' ? `automated: ${(rule.checks || []).join(', ')}` : 'manual'}]** `;
 }
+
+export const ruleMdLine = (rule) => `- ${ruleStrengthMd(rule)}${rule.rule} (${(rule.ref || []).join(', ')})`;
 
 export function ruleStrengthHtml(rule, esc) {
   const label = ruleLevelLabel(rule);
@@ -56,11 +53,10 @@ export function ruleStrengthSummary(rules) {
 
 const checkSourceCache = new Map();
 function checkSourceText(root, tool) {
-  if (!checkSourceCache.has(tool)) {
-    const files = CHECK_SOURCES[tool] ? CHECK_SOURCES[tool](root) : [];
-    checkSourceCache.set(tool, files.filter(f => existsSync(join(root, f))).map(f => readFileSync(join(root, f), 'utf8')).join('\n'));
-  }
-  return checkSourceCache.get(tool);
+  const key = `${root}\0${tool}`;
+  if (!checkSourceCache.has(key))
+    checkSourceCache.set(key, CHECK_SOURCES[tool](root).filter(f => existsSync(join(root, f))).map(f => readFileSync(join(root, f), 'utf8')).join('\n'));
+  return checkSourceCache.get(key);
 }
 
 export function gateCheckProblem(check, root) {

@@ -34,7 +34,7 @@ import { loadEnvironmentTable, routeLines, withRouteHeader } from './environment
 import { documentTitle, documentHead, withDocumentHead, uniqueTitleRegistry, FAVICON_FOLDER, ROOT_FAVICON_FILE } from './document-head.mjs';
 import { customElementsManifest, tokensDtcg, countDtcgTokens } from './machine-formats.mjs';
 import { notAllowedHtml, notAllowedMd, notAllowedLlmsLine } from './not-allowed.mjs';
-import { RULE_STRENGTH_CSS, RULE_STRENGTH_LEGEND, ruleStrengthHtml, ruleStrengthMd, ruleStrengthSummary } from './rule-strength.mjs';
+import { RULE_STRENGTH_CSS, RULE_STRENGTH_LEGEND, ruleStrengthHtml, ruleStrengthMd, ruleMdLine, ruleStrengthSummary } from './rule-strength.mjs';
 import { COLOUR_RULES_FILE, COLOUR_RULES_TEMPLATE_FILE, COLOUR_RULES_PAGE, BACKGROUND_LIBRARY_PAGE, loadColourRules, loadBackgrounds, renderColourRulesPage, splitFragment, renderColourRulesAgent, renderColourRulesMd, renderBackgroundLibrary, colourRulesIndexLines, answerSection, markupToHtml } from './colour-rules.mjs';
 import { SEARCH_RESULT_HOST_CSS } from './lib/search-result-css.js';
 import { VOICE_RULES_FILE, VOICE_RULES_TEMPLATE_FILE, VOICE_RULES_PAGE, loadVoiceRules, renderVoiceRulesPage, renderVoiceRulesAgent, renderVoiceRulesMd, voiceRulesIndexLines } from './voice-rules.mjs';
@@ -1451,7 +1451,7 @@ function renderLlms(c) {
 ${c.summary}
 Tier: ${c.tier}. Frameworks: ${frameworksLine(c)}.
 ${hubLine}${htmlLead}${surf}Props:
-${props}${notAllowedLlmsLine(c) ? '\n' + notAllowedLlmsLine(c) : ''}
+${props}${notAllowedLlmsLine(c)}
 Tokens: ${(c.tokensUsed||[]).join(', ')}.
 ${use}${typeDefaultsMd(c)}
 `;
@@ -2718,7 +2718,7 @@ function renderGuidelineMd(p) {
   const skill = p.skillRef || {};
   const antiSlop = ANTISLOP?.surfaces?.[p.slug];
   const co = (p.composedOf || []).map(x => `- ${x.ref} (${x.as}) — ${x.use} [${x.status}]`).join('\n');
-  const rules = (p.rules || []).map(r => `- ${ruleStrengthMd(r)}${r.rule} (${(r.ref||[]).join(', ')})`).join('\n');
+  const rules = (p.rules || []).map(ruleMdLine).join('\n');
   const surf = (p.surfaceChoice || []).map(s => `- **${s.surface}** — ${s.useFor} (e.g. ${s.example})`).join('\n');
   const examplesMd = p.examples ? `## Examples\n${p.examples.map(ex => `\n### ${ex.title}\n${ex.summary}\n\n\`\`\`html\n${guidelineExampleCode(ex, p)}\n\`\`\`\n`).join('')}\n` : '';
   return `# ${p.name} — pattern
@@ -2905,6 +2905,7 @@ function renderSettingsHub() {
     </div>
     <h4>API</h4>
     ${propsTable(c.props)}
+    ${notAllowedHtml(c, esc, mdInline, { tag: 'h4', id: '' })}
     ${c.opinion ? `<h4>When to use</h4>${opinionBlock(c.opinion)}` : ''}
     ${c.spec && c.spec.length ? `<h4>Spec</h4><div class="spec-line">${specList(c.spec)}</div>` : ''}
     </section>`;
@@ -2956,13 +2957,13 @@ ${HUB_ANCHOR_CSS}
 /* Consolidated Settings page as a Markdown feed — the same self-contained content, flat, for agents. */
 function renderSettingsHubMd() {
   const guide = GUIDELINES.find(p => p.slug === 'settings');
-  const rules = guide ? (guide.rules || []).map(r => `- ${ruleStrengthMd(r)}${r.rule} (${(r.ref||[]).join(', ')})`).join('\n') : '';
+  const rules = guide ? (guide.rules || []).map(ruleMdLine).join('\n') : '';
   const co = guide ? (guide.composedOf || []).map(x => `- ${x.ref} (${x.as}) — ${x.use} [${x.status}]`).join('\n') : '';
   const surf = guide ? (guide.surfaceChoice || []).map(s => `- **${s.surface}** — ${s.useFor} (e.g. ${s.example})`).join('\n') : '';
   const propLines = (c) => (c.props || []).map(p => `  - \`${p.name}\` (${p.type}) — ${p.desc}`).join('\n');
   const ctrlMd = (c) => {
     const spec = (c.spec || []).map(s => `${s.label}: ${s.value}`).join(' · ');
-    return `### ${c.name}${c.element ? ` (<${c.element}>)` : ''}\n${c.summary}\n${spec ? `\nSpec: ${spec}\n` : ''}${(c.props||[]).length ? `\nProps:\n${propLines(c)}\n` : ''}`;
+    return `### ${c.name}${c.element ? ` (<${c.element}>)` : ''}\n${c.summary}\n${spec ? `\nSpec: ${spec}\n` : ''}${(c.props||[]).length ? `\nProps:\n${propLines(c)}\n` : ''}${notAllowedMd(c, '####')}`;
   };
   // Every component inline, grouped exactly as the on-page IA (Composition, then Controls).
   const groupsMd = SETTINGS_CATALOG.map(g => {
@@ -4073,7 +4074,7 @@ writeFileSync(join(OUT, 'llms-full.txt'), fullDocs.join('\n---\n\n') + '\n---\n\
 
 function writeStandardFormats() {
   const manifest = customElementsManifest(contracts, PKG);
-  const dtcg = tokensDtcg(TOK, { version: PKG.version });
+  const dtcg = tokensDtcg(JSON.parse(read(join(root, 'tokens.canonical.json'))), { version: PKG.version });
   for (const [file, data] of [['custom-elements.json', manifest], ['tokens.dtcg.json', dtcg]]) {
     const text = JSON.stringify(data, null, 2) + '\n';
     writeFileSync(join(root, file), text);
