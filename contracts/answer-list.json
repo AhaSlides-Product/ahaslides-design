@@ -161,7 +161,13 @@
       "name": "option-labels",
       "type": "alphabet | number",
       "default": "—",
-      "desc": "Opt-in. A letter chip on every row in list order: A … Z, AA, AB … or 1, 2, 3 (answerOptionLabel(style, index), exported from the same module). Visual only"
+      "desc": "Opt-in. A letter chip on every row in list order: A … Z, AA, AB … or 1, 2, 3 (answerOptionLabel(style, index), exported from the same module). The chip is hidden from assistive technology; each row announces its key instead (see letter-keys)"
+    },
+    {
+      "name": "letter-keys",
+      "type": "on | off",
+      "default": "on",
+      "desc": "With option-labels, pressing a row's letter or number on a keyboard picks it like a tap, while the question is open (single characters only, so not AA or 10). Ignored with a modifier key, while typing in a field and under an open dialog; with several lettered lists on the page it needs focus in the list. off turns it off: offer people that choice, or use it where the host binds the same keys"
     },
     {
       "name": "option-colours",
