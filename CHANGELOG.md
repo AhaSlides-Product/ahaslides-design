@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1205.3 — 2026-12-15
 ### Fixed
-- Audience criterion C3 (one column on a phone) now passes the design system's picture answer grid, `<aha-answer-list columns="tiles">`, whose tiles sit two across on a phone. It is one control in the column, not side-by-side panels. A hand-built two-column grid of answers still fails. The audience guideline and guide say the same. (#PRNUM)
+- Audience criterion C3 (one column on a phone) now passes the design system's picture answer grid, `<aha-answer-list columns="tiles">`, whose tiles sit two across on a phone. It is one control in the column, not side-by-side panels. A hand-built two-column grid of answers still fails. The audience guideline and guide say the same. (#851)
 
 ## 0.1205.2 — 2026-12-15
 ### Fixed
