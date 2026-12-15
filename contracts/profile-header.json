@@ -42,6 +42,21 @@
     "note": "Keep labels in sentence case (\"Last post\", \"Invited by\", \"Trust level\"); in Discourse they come from core strings, so override them in Admin > Customise > Text. One primary button per header (Follow); Message is secondary. Figures and names are SemiBold 600, never Bold.",
     "dsv3": "EXTENSION — DS V3 has no profile header. Built from User info (avatar beside a name over a secondary line) at page scale, on --aha-* tokens, reusing <aha-avatar>, and taking <aha-button>, <aha-statistic> and <aha-tabs> in slots as they are."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter"], "action": "follows the link", "when": "focus is on a details value that has an href"}
+      ],
+      "focus": {
+        "tab": "the header has no tab stop of its own; each details value with an href is a link and a tab stop in document order, and slotted actions, stats and nav (aha-button, aha-tabs) keep their own tab stops and keys; the avatar, name and username are not focusable",
+        "disabled": "no disabled state; a slotted button that is disabled is skipped by Tab"
+      },
+      "notSupported": [],
+      "basis": "lib/aha-profile-header.js: _sync() builds an <a href> only for details entries with an href, and the name is a role=heading div; no tabindex, keydown handler or native control; slots actions, stats and nav only host the page's own controls",
+      "note": "Mostly a layout container: the keys come from the slotted controls and details links."
+    }
+  },
   "surfaces": ["dashboard", "web"],
   "reuse": { "entry": "./aha-profile-header", "registers": "aha-profile-header", "exportsNamed": ["AhaProfileHeader", "defineAhaProfileHeader"] },
   "snippets": [

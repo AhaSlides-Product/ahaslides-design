@@ -48,6 +48,24 @@
     "note": "Keep the message to one or two lines; lead with what happened, then what to do. Reserve error for real failures — over-using red trains people to ignore it. A retryable error is warning with a calm Try again (ux-writing UXW-5).",
     "dsv3": "COVERED — enumerated from the DS V3 Figma sets (Alert + Alert-banner, fileKey MwjvUjVI0HnfwD9EwPXRAy): five types (info · success · warning · error · branding), regular + small sizes, an optional heading + description, a showIcon toggle (hide-icon), a closable ✕, a trailing action slot, and a full-width square banner mode (the separate Alert-banner set). The four status types sit on gray-25 with no border, told apart by icon, role and text; branding on bg-accent + color-primary, no border. Radius on the scale (radius-default = 8). The status glyph is a real DS icon summoned by name, never an inline SVG."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "dismisses the alert: emits the composed `close` event, then fades out and removes the element", "when": "`closable` is set and focus is on the ✕ (a native button inside <aha-button>)"},
+        {"keys": ["Enter"], "action": "follows the link", "when": "focus on a plain `<a href>` written in the message (inline text link)"},
+        {"keys": ["Enter", "Space"], "action": "presses the button", "when": "focus on a control in `slot=\"action\"`, for example an <aha-button>"}
+      ],
+      "focus": {
+        "tab": "the alert text is not focusable; with `closable` the ✕ is one tab stop, and slotted links and action buttons keep their own; no focus is moved when it appears (role=\"alert\" for error and warning, role=\"status\" otherwise)",
+        "disabled": "no disabled state; without `closable` the ✕ is hidden and not in the tab order"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "does not dismiss a closable alert; only the ✕ does"}
+      ],
+      "basis": "lib/aha-alert.js: no keydown handler and no tabindex; the ✕ is <aha-button class=\"close\"> with a click listener calling _dismiss(), hidden unless `closable`; lib/aha-button.js native <button>; slotted <a href> and action controls are light DOM"
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./aha-alert", "registers": "aha-alert", "exportsNamed": ["AhaAlert", "defineAhaAlert"] },
   "snippets": [

@@ -40,6 +40,33 @@
     "note": "Match format to the precision you need — HH:mm hides seconds. Use minuteStep to snap to sensible increments rather than every minute. Times use Day.js.",
     "dsv3": "COVERED — antd v6 TimePicker (DatePicker internals) themed by the shared timePickerTheme, no re-implementation. Matrix: size (small 24 / default 40 / large 48) · status (error / warning) · disabled · format (HH:mm / HH:mm:ss / h:mm a via use12Hours) · allowClear · RangePicker (start → end). Field look inherits the DS V3 input treatment (radius 8, 1px #E3E3E3 border, brand #E70E68 selected cell, error #1A1A1A). Verified via Figma search_design_system against the DS V3 set (fileKey MwjvUjVI0HnfwD9EwPXRAy): no dedicated TimePicker component exists in DS V3 — the DS themes antd rather than redrawing it, so antd v6's TimePicker API is the reference; field styling matches the measured DS V3 input matrix (inp|{sm,md,lg})."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Characters"], "action": "types a time in the field's format", "when": "the field is not disabled or read-only"},
+        {"keys": ["Enter"], "action": "opens the panel", "when": "the panel is closed"},
+        {"keys": ["Enter"], "action": "confirms the typed time and closes the panel", "when": "the typed text is valid for the format"},
+        {"keys": ["Tab"], "action": "confirms the typed time and moves focus on", "when": "React"},
+        {"keys": ["Tab"], "action": "confirms the typed time and moves focus on"},
+        {"keys": ["ArrowDown", "ArrowUp"], "action": "moves focus to the next or previous enabled value in the column, wrapping at the ends", "when": "focus is on a value in the hour, minute, second or AM/PM column (React)"},
+        {"keys": ["Enter", "Space"], "action": "picks the focused value", "when": "focus is on a value in a column (React)"},
+        {"keys": ["Tab"], "action": "switches from typing to panel navigation; the arrow keys then move between columns and values and Enter picks", "when": "ant-design-vue 4 with the panel open"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the text input; in React each column of the open panel also has one roving tab stop (only the active value has tabIndex 0), but the panel is portaled so how Tab reaches it was not confirmed in code",
+        "open": "the panel opens as soon as the input gets focus; focus stays in the input",
+        "close": "focus stays in the input",
+        "disabled": "the input is disabled, so it leaves the tab order and the panel cannot open"
+      },
+      "notSupported": [
+        {"keys": ["ArrowLeft", "ArrowRight"], "note": "do not move between columns in AntD 6; use Tab. In the input they move the caret"},
+        {"keys": ["ArrowDown"], "note": "does not open a closed panel in AntD 6; the panel already opens on focus, and Enter reopens it after Escape"},
+        {"keys": ["Home", "End", "PageUp", "PageDown"], "note": "do not jump to the first or last value in a column"}
+      ],
+      "basis": "AntD 6.7.4 @rc-component/picker: PickerInput/SinglePicker.js onSelectorFocus (triggerOpen(true)) and onSelectorKeyDown (Tab confirms weakly, Escape discards and closes); Selector/hooks/useInputProps.js (Escape closes, Enter opens); Selector/Input.js (Enter submits valid text); PickerPanel/TimePanel/TimePanelBody/TimeColumn.js onCellKeyDown (ArrowUp/Down wrap over enabled cells, Enter and ' ' select; li role=option, roving tabIndex). ant-design-vue 4 vc-picker/hooks/usePickerInput.js (Enter, Tab and Esc) and panels/TimePanel/index.js createKeydownHandler: arrows move between columns (Left/Right) and values (Up/Down), Enter picks"
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings"],
   "reuse": { "entry": "./time-picker-theme", "exportsNamed": ["timePickerTheme"] },
   "snippets": [

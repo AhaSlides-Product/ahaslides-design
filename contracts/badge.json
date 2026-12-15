@@ -61,6 +61,13 @@
     "note": "A count/dot marks another element — wrap the element it belongs to so the pill anchors to its top-right. Keep counts meaningful; cap large numbers with overflowCount so the bubble stays small. A dot takes only default, disabled or active. A standalone state label is `<aha-status-badge>`, shown with the badges and sized by the same switch; its rules are in the Status badge section. Counts are black unless a new count needs attention now: then one Vivid Pink count per screen, never several.",
     "dsv3": "COVERED — enumerated from the DS V3 Badge component-set taxonomy: Badge/Count, Badge/Dot, Badge/Text, Badge/On-Icon, Badge/On-Image, Badge/Dot-On-Text, Badge/Ribbon — i.e. the family carries a count pill, a bare dot, placement over a wrapped icon/image/text child, AND a corner ribbon banner wrapping a card. antd Badge conventions supply the count sizing (18px bubble, 8×8 dot, 11/18 SemiBold), overflowCount N+, showZero, the count status set (success/processing/error/default/warning), and Badge.Ribbon (a corner banner, 22px tall, radius-xs on the outer corner, a darkened triangular fold, placement start/end, colour default primary). Token layer: count/dot default color-error, count status→color-success/warning/primary(processing)/text-tertiary(default), dot→icon-strong/icon-disabled/icon-active, ribbon default color-primary + radius-xs fold, radius-pill, text-inverse, bg-container ring. The measured component standard has no badge cell — a deliberate, documented extension, not a measured match."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-badge.js: renders spans with role=\"status\" (marker, ribbon) around a slot; no tabindex, native control or key handler",
+      "note": "A static marker. A wrapped child, such as a button, keeps its own keys and tab stop."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": {
     "entry": "./aha-badge",

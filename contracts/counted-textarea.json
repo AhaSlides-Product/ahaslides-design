@@ -51,6 +51,23 @@
     "note": "Never show a permanent counter on every field — it reads as heavy. The counter belongs inside the field, revealed on focus. Cap the growth: a textarea that grows without bound pushes the rest of the panel down; grow to maxRows then scroll.",
     "dsv3": "COVERED — the settings-lab CountedTextarea control mapped into the DS. Box, border, focus ring and error status reuse the DS V3 field family; the autogrow-then-scroll behaviour and the focus-only bottom-right counter are the settings-specific additions (SETTINGS-21/42)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Characters", "Backspace", "Delete"], "action": "edits the value (fires input on each change); maxlength caps the length"},
+        {"keys": ["Enter"], "action": "inserts a new line; the field grows from minrows to maxrows, then scrolls"},
+        {"keys": ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown"], "action": "moves the caret within the text"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the inner native <textarea>. The host has no delegatesFocus and no focus() method, so host.focus() does not reach the field; focus the textarea in the shadow root. The counter shows while it has focus",
+        "disabled": "the inner textarea gets the disabled attribute, so it leaves the tab order and takes no keys; readonly keeps it in the tab order but blocks editing keys"
+      },
+      "notSupported": [],
+      "basis": "lib/aha-counted-textarea.js: shadow content is a native <textarea class=\"field\" rows=\"1\">; _sync sets disabled, readOnly, maxlength (default 100, 'none' removes it); no keydown handler, tabindex, delegatesFocus or focus() method; input and change events are re-dispatched from the field's own",
+      "note": "No key submits: plain Enter is always a new line (a parent such as aha-composer adds its own submit key)."
+    }
+  },
   "surfaces": ["editor", "settings"],
   "reuse": { "entry": "./aha-counted-textarea", "registers": "aha-counted-textarea", "exportsNamed": ["AhaCountedTextarea", "defineAhaCountedTextarea"] },
   "snippets": [

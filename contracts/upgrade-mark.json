@@ -52,6 +52,13 @@
     ],
     "note": "Use this, never aha-icon system-crown-badge-fill, as the icon of a locked action: the bare glyph renders flat and sits off-centre."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-upgrade-mark.js: a decorative crown glyph; sets aria-hidden=\"true\" on itself; no tabindex, no key handler",
+      "note": "Never focusable. Inside an <aha-button> the button carries the keys."
+    }
+  },
   "surfaces": [
     "editor",
     "dashboard"

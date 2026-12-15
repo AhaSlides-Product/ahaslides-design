@@ -126,6 +126,13 @@
     ],
     "note": "One primary submit per form, named for what it does (\"Send invite\", not \"Submit\"). Validate on leaving a field and on submit; say how to fix the error under the field. Keep the vertical layout on narrow surfaces."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-form.js: a plain container (shadow DOM with one slot, not a native <form>); no tabindex; one keydown listener on the host handles Enter for implicit submit; a click listener handles type=\"submit\" and type=\"reset\" buttons",
+      "note": "No tab stop of its own: the fields and buttons inside keep theirs. Enter in a one-line text field (<aha-input>, <aha-counted-input> or a native text-like <input>) calls submit(), which validates every <aha-form-item>, focuses the first invalid control and fires `submit` or `invalid`; it works even when the form has no submit button, and does nothing when its submit button is disabled or loading. Enter with Shift, Alt, Ctrl or Meta held, during IME composition, or in a textarea, select, <aha-select> or any other control does not submit. Enter or Space on a type=\"submit\" or type=\"reset\" button acts through the button's click."
+    }
+  },
   "surfaces": [
     "dashboard",
     "settings",

@@ -57,6 +57,29 @@
     ],
     "note": "Feature label is a short noun phrase; body is exactly one sentence about the benefit (not \"This is a Pro feature\"); the unlock line keeps its English format; a translated product passes `unlock-label` with `{plan}` instead of rewording it in place, and `mark-label` for the crown mark's accessible name. Popover/placement mechanics defer to aha-design-overlays; a single plan-gated setting row lives in the Settings surface."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "opens the popover, or closes it if open, and fires paywall-shown on open", "when": "focus is on the anchor (the crown mark button, or a slotted native button or link) and trigger is click (default)"},
+        {"keys": ["Escape"], "action": "closes the popover first, before any host handler sees the key, and returns focus to the control that opened it (the anchor if that is gone)", "when": "the popover is open and trigger is click (default)"},
+        {"keys": ["Enter", "Space"], "action": "fires paywall-upgrade (cancelable), closes the popover and opens the upgrade page in a new tab", "when": "focus is on the Upgrade button"},
+        {"keys": ["Enter", "Space"], "action": "fires paywall-plans (cancelable), closes the popover and opens the plans page in a new tab", "when": "focus is on See all plans (show-plans)"}
+      ],
+      "focus": {
+        "tab": "one tab stop for the anchor: the crown mark is a native <button>, or the slotted child's own tab stop; while the popover is open the Upgrade (and See all plans) buttons follow it in Tab order, and slotted body links are reachable too; while closed the popover is visibility hidden, so none of its content is a tab stop",
+        "open": "focus does not move; it stays on the anchor, and Tab then reaches the Upgrade button",
+        "close": "Escape and close() return focus to the opener recorded when it opened (the anchor if that is gone or refuses focus); click-away, Upgrade, See all plans and the anchor toggle close without moving focus"
+      },
+      "notSupported": [
+        {"keys": ["Enter", "Space"], "note": "do not open the popover with trigger=hover: it opens on mouseenter only, with no focus handler, so keyboard users cannot open it"},
+        {"keys": ["Escape"], "note": "does not close the popover with trigger=hover"},
+        {"keys": ["Tab"], "note": "does not trap or loop focus in the popover, and leaving it does not close it"}
+      ],
+      "basis": "lib/aha-paywall.js: _build() makes a native <button class=mark> anchor or a slot; anchor click toggles when trigger is click; window keydown (capture) _onKey handles Escape with stopImmediatePropagation then close() -> _restoreFocus(); the CTAs are aha-button (native button in a delegatesFocus shadow root); .pop is visibility:hidden unless [open]; mouseenter and mouseleave handle trigger=hover with no key listener",
+      "note": "A slotted anchor must itself be a native button or link (or have tabindex) for Enter and Space to work; the component adds no key handling to it."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./aha-paywall", "registers": "aha-paywall", "exportsNamed": ["AhaPaywall", "defineAhaPaywall", "fitPaywall", "fitPaywallFromAnchor", "toggleLockedPaywall"] },
   "snippets": [

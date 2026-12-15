@@ -90,7 +90,10 @@
   },
   "a11y": {
     "role": "role=\"img\" with aria-label \"Correct\" / \"Incorrect\" (or `label`); `decorative` sets aria-hidden instead",
-    "keyboard": "static (nothing to focus)",
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-answer-mark.js: a static disc with an <aha-icon>; no tabindex, no key handler, no native control; role=\"img\" with aria-label, or aria-hidden when `decorative`"
+    },
     "note": "`result`, `label` and `decorative` are observed, so the name follows the attributes."
   },
   "surfaces": [

@@ -33,6 +33,25 @@
     "note": "One line, past tense, no title. Never put an action inside a toast that disappears — if the user must respond, use a Notification or a Modal.",
     "dsv3": "COVERED — antd v6 message API, themed by the shared toastTheme (white pill · radius 8 · ink #1A1A1A text · top-centre). Matrix: type × { success, info, warning, error, loading } — each rendered via the message.useMessage() hook + contextHolder inside <ConfigProvider> (the DS forbids the static message.success(), which bypasses the theme). duration (3s default, 0 = sticky) is the second axis. Verified via Figma search_design_system against the DS V3 message set (Component/MD-Message text style — 'toast, alert, message')."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "dismisses the toast", "when": "focus is on the DS close button of a sticky toast (dismissibleToast)"}
+      ],
+      "focus": {
+        "tab": "a toast never takes focus when it appears; only a sticky toast (duration 0) with dismissibleToast has a tab stop, its close button",
+        "open": "focus stays where it was; the toast is announced with role=alert",
+        "close": "focus is not moved when a toast closes"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "does not dismiss a toast"},
+        {"keys": ["Tab"], "note": "focusing a toast does not pause its auto-close timer; only mouse hover does, so an auto-dismissing toast can disappear before a keyboard user reaches it"}
+      ],
+      "basis": "AntD 6.7.4 antd/lib/message/useMessage.js (closable: false) over @rc-component/notification Notification.js: role='alert' default, only onMouseEnter/onMouseLeave, no key handler. DS close is lib/close-button-row.js, an <aha-button> whose shadow root delegates focus to a native <button>; ant-design-vue 4 message has no close control of its own (vc-notification Notice.js)",
+      "note": "A plain auto-dismissing toast has no focusable content, so do not put the only way to act on something inside one."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings"],
   "reuse": { "entry": "./toast-theme", "exportsNamed": ["toastTheme", "dismissibleToast"] },
   "snippets": [

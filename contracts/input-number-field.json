@@ -226,7 +226,27 @@
   ],
   "a11y": {
     "role": "the inner <input> is role=\"spinbutton\" with aria-valuenow (absent when empty), aria-valuemin and aria-valuemax; aria-invalid follows status",
-    "keyboard": "ArrowUp / ArrowDown step, Shift steps ten times, Enter commits; the stepper buttons are tabindex=-1, so the field is one tab stop",
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowUp"], "action": "steps the value up by one step"},
+        {"keys": ["ArrowDown"], "action": "steps the value down by one step"},
+        {"keys": ["Shift+ArrowUp"], "action": "steps up by ten steps"},
+        {"keys": ["Shift+ArrowDown"], "action": "steps down by ten steps"},
+        {"keys": ["Enter"], "action": "commits the typed text: clamps to min and max, rounds to precision, and fires change"},
+        {"keys": ["Characters", "Backspace", "Delete", "ArrowLeft", "ArrowRight"], "action": "type and edit the number; characters that cannot be part of a number are refused"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the inner <input role=\"spinbutton\"> (delegatesFocus); the stepper buttons have tabindex -1; leaving the field (blur) also commits",
+        "disabled": "the inner input is disabled, so it leaves the tab order and takes no keys; read-only stays focusable but the arrow keys do nothing"
+      },
+      "notSupported": [
+        {"keys": ["Home", "End"], "note": "do not jump to min or max, though the spinbutton role usually offers it"},
+        {"keys": ["PageUp", "PageDown"], "note": "do not step by a larger amount"},
+        {"keys": ["Escape"], "note": "does not revert the typed text"}
+      ],
+      "basis": "lib/aha-input-number.js: attachShadow with delegatesFocus: true; <input role=\"spinbutton\"> keydown handles ArrowUp/ArrowDown (Shift = ten times) and Enter; blur calls _commit(); stepper <button>s are tabindex=\"-1\"; _step() returns early when disabled or read-only; _sync() sets f.disabled"
+    },
     "note": "The stepper buttons are named Increase and Decrease (increase-label / decrease-label)."
   },
   "opinion": {

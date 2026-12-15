@@ -63,7 +63,10 @@
   },
   "a11y": {
     "role": "role=\"status\" with aria-live=\"polite\"",
-    "keyboard": "static (nothing to focus)",
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-canvas-status.js: a role=\"status\" aria-live=\"polite\" text node; no native control, tabindex, key handler or delegatesFocus"
+    },
     "note": "Updates change the text of a persistent node, so a screen reader hears each new line once and nothing is re-announced on unrelated renders."
   },
   "surfaces": [

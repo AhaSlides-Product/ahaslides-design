@@ -1,4 +1,5 @@
 {
+  "environment": ["audience"],
   "name": "Swipe card",
   "slug": "swipe-card",
   "group": "Audience",
@@ -91,6 +92,25 @@
       }
     ],
     "note": "Never wrap the whole audience screen in a card: the screen is transparent over the deck. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
+  },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowLeft"], "action": "commits a left throw: fires swipe with detail.direction \"left\"", "when": "not static, and the key did not come from a focusable slotted control"},
+        {"keys": ["ArrowRight"], "action": "commits a right throw: fires swipe with detail.direction \"right\"", "when": "not static, and the key did not come from a focusable slotted control"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the card (role=\"group\", tabindex 0, aria-keyshortcuts \"ArrowLeft ArrowRight\"); slotted links and controls are their own tab stops",
+        "disabled": "static turns the gesture off: the card gets tabindex -1 and the arrow keys do nothing (there is no disabled attribute)"
+      },
+      "notSupported": [
+        {"keys": ["Enter", "Space"], "note": "do nothing on the card; only the two arrow keys answer"},
+        {"keys": ["ArrowUp", "ArrowDown"], "note": "do nothing"}
+      ],
+      "basis": "lib/aha-swipe-card.js: keydown on .card maps ArrowLeft/ArrowRight to _emit, returns early when static or fromInteractiveChild; _sync sets tabIndex = swipeable ? 0 : -1 and aria-keyshortcuts",
+      "note": "arrow keys are not mirrored in right-to-left layouts: ArrowLeft always emits \"left\""
+    }
   },
   "surfaces": [
     "audience"

@@ -49,6 +49,22 @@
     "note": "Titles are sentence case and name the group — 'Live results', not 'LIVE RESULTS'. Keep one idea per card; reach for interactive when the whole card is clickable (it adds the keyboard path hoverable lacks) and keep other controls out of it; use stretch for a grid of cards with uneven content. Use a cover for a media-led card, footer actions for card-level operations, and loading while the body fetches.",
     "dsv3": "COVERED — enumerated from the DS V3 Card component-set taxonomy (Card + Card_Image_Wrapper for the cover, Card_Meta_Wrapper for the title/body meta, plus size/bordered/hoverable states matching antd Card). DS V3's measured set has no Card cell, so px/rgb are derived from the token layer (radius-lg, border, border-hover, split, bg-container, text-default/secondary, ink-a10) + antd Card conventions (16/24 header + 20 body default; 8/12 header + 12 body small). A deliberate, documented extension — not a measured match."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter"], "action": "clicks the card (once per press; held-key repeats are ignored)", "when": "interactive is set, the card is not disabled or loading, and focus is on the card itself"},
+        {"keys": ["Space"], "action": "clicks the card on key release", "when": "interactive is set, the card is not disabled or loading, and focus is on the card itself"}
+      ],
+      "focus": {
+        "tab": "static by default, so no tab stop; with interactive the host gets role=\"button\" and tabindex=\"0\" (an author-set role or tabindex is kept) and is one tab stop; slotted links and buttons inside stay separate tab stops",
+        "disabled": "only applies with interactive: the host gets aria-disabled=\"true\" and tabindex=\"-1\" (leaves the tab order), keys and clicks are ignored. disabled without interactive does nothing"
+      },
+      "notSupported": [],
+      "basis": "lib/aha-card.js: _syncInteractive sets role=\"button\" and tabindex=\"0\" when interactive; _onKeyDown handles Enter (calls click()) and ' ' (arms), _onKeyUp fires click() on ' '; _isOwnKey requires interactive, not disabled, not loading, event.target === this and no Alt, Ctrl or Meta; click() is a no-op while disabled",
+      "note": "Keys typed in a slotted control (an input or button inside the card) are not intercepted, because the handlers only act when the card itself is the event target."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings"],
   "reuse": { "entry": "./aha-card", "registers": "aha-card", "exportsNamed": ["AhaCard", "defineAhaCard"] },
   "snippets": [

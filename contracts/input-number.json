@@ -48,6 +48,31 @@
     "note": "Set min/max to the real limits so the field constrains instead of validating after the fact. Pre-fill a sensible default rather than empty; use precision for currency/percentages.",
     "dsv3": "COVERED — antd v6 InputNumber themed by the shared inputNumberTheme; matrix: size (small 24 · default 40 · large 48) × status (none · error) × state (steppers on/off · disabled · read-only), plus min/max/step/precision, prefix and addonBefore/addonAfter. Verified via Figma search_design_system against the DS V3 InputNumber component_set (fileKey MwjvUjVI0HnfwD9EwPXRAy); size + status axes match the measured input contract (inp|sm/md/lg · rest/focus/error, 24/32/40 · font 14)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowUp"], "action": "raises the value by step, clamped to max and rounded to precision", "when": "focus is in the field, it is not disabled or readOnly, and the keyboard prop is not false"},
+        {"keys": ["ArrowDown"], "action": "lowers the value by step, clamped to min and rounded to precision", "when": "focus is in the field, it is not disabled or readOnly, and the keyboard prop is not false"},
+        {"keys": ["Shift+ArrowUp", "Shift+ArrowDown"], "action": "steps by ten times step", "when": "React only; Vue ignores Shift and steps by step"},
+        {"keys": ["Enter"], "action": "commits the typed text as the value (parsed, clamped, rounded) and fires onPressEnter", "when": "focus is in the field"},
+        {"keys": ["Characters"], "action": "types into the field; the text is parsed and clamped when the field blurs or Enter is pressed", "when": "not disabled or readOnly"},
+        {"keys": ["Tab", "Shift+Tab"], "action": "moves focus in or out of the field and commits the typed text", "when": "the field is the only tab stop"}
+      ],
+      "focus": {
+        "tab": "one tab stop on the inner input (role spinbutton with aria-valuemin, aria-valuemax and aria-valuenow); the up and down stepper buttons are spans with no tabindex and are not reachable by keyboard",
+        "disabled": "a disabled field is not focusable and ignores every key; readOnly stays focusable but ArrowUp, ArrowDown and typing do not change the value"
+      },
+      "notSupported": [
+        {"keys": ["PageUp", "PageDown"], "note": "do not step the value"},
+        {"keys": ["Home", "End"], "note": "only move the text cursor; they do not jump to min or max"},
+        {"keys": ["Enter", "Space"], "note": "the stepper buttons cannot be focused, so they cannot be pressed from the keyboard; use ArrowUp and ArrowDown"},
+        {"keys": ["Shift+ArrowUp", "Shift+ArrowDown"], "note": "Vue does not multiply the step"}
+      ],
+      "basis": "AntD 6.7.4 @rc-component/input-number/es/InputNumber.js onKeyDown handles Enter (flushInputValue, onPressEnter) and Up/ArrowUp/Down/ArrowDown (onInternalStep, preventDefault) unless keyboard is false or composing; shiftKeyRef gives getDecupleSteps; onInternalStep returns early when readOnly or disabled; StepHandler.js renders span role=button with no tabIndex and only mouse handlers; input has role=spinbutton; ant-design-vue 4 es/input-number/src/InputNumber.js onKeyDown handles ENTER, UP and DOWN by keyCode with no shift step, and StepHandler.js is the same mouse-only span",
+      "note": "The DS theme adds no key handling. The up and down arrow keys are the only keyboard way to step."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings"],
   "reuse": { "entry": "./input-number-theme", "exportsNamed": ["inputNumberTheme"] },
   "snippets": [

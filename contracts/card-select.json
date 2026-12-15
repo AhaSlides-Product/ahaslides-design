@@ -46,6 +46,24 @@
     "note": "Reach for CardSelect only when each option carries a visual. Do not hand-roll a grid of bespoke <button>/<div> tiles with inline <svg> icons and a manual selected state (SETTINGS-51) — the roving radiogroup a11y is the hard part and it lives here. A tile that needs an app-drawn preview (a certificate look, a theme, a template) is `tile=\"preview\"` with a slotted child, never a raw radio input with a ds-lint-allow.",
     "dsv3": "COVERED — the settings-lab CardSelect control mapped into the DS. The card, tint and brand-border selection reuse the DS V3 radio-card family; the icon+label grid and its roving radiogroup keyboard model are the settings-specific shape (SETTINGS-51)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowRight", "ArrowDown"], "action": "moves focus to the next card and selects it (fires change); wraps from the last to the first"},
+        {"keys": ["ArrowLeft", "ArrowUp"], "action": "moves focus to the previous card and selects it (fires change); wraps from the first to the last"},
+        {"keys": ["Space", "Enter"], "action": "selects the focused card (fires change); does nothing if it is already selected"}
+      ],
+      "focus": {
+        "tab": "roving tabindex: one tab stop, the selected card (the first card when none is selected); the other cards have tabindex -1. Each card is a native <button role=\"radio\"> with aria-checked",
+        "disabled": "every card button gets the disabled attribute, so none can be focused or pressed; the key handler also returns early"
+      },
+      "notSupported": [
+        {"keys": ["Home", "End"], "note": "do not jump to the first or last card"}
+      ],
+      "basis": "lib/aha-card-select.js: _select sets aria-checked and tabindex 0 or -1 on each card and c.disabled = this.disabled; _onKeydown handles ArrowRight/Down, ArrowLeft/Up (move, _choose, focus) and ' '/Enter (_choose); cards are created as <button type=\"button\" role=\"radio\">"
+    }
+  },
   "surfaces": ["editor", "settings"],
   "reuse": { "entry": "./aha-card-select", "registers": "aha-card-select", "exportsNamed": ["AhaCardSelect", "defineAhaCardSelect"] },
   "snippets": [

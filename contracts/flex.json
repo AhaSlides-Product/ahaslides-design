@@ -39,6 +39,13 @@
     "note": "Keep gaps on the named scale (small/middle/large) so spacing stays consistent across surfaces — reach for a raw pixel number only for a genuine one-off. Flex is layout, never decoration: it paints no background.",
     "dsv3": "COVERED — DS V3 has no measured Flex cell; spec derived from the DS spacing scale (8/16/24) + AntD Flex conventions (gap steps, direction/align/justify/wrap). A deliberate, documented layout extension; the only visual token it binds is inherited text colour."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-flex.js is a layout container: shadow root holds a <slot>; no tabindex, key handler or native control",
+      "note": "Slotted controls keep their own keys and tab order; DOM order is the tab order, so a flex direction that reorders items visually does not reorder Tab."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./aha-flex", "registers": "aha-flex", "exportsNamed": ["AhaFlex", "defineAhaFlex"] },
   "snippets": [

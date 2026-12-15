@@ -54,6 +54,26 @@
     "note": "Lay rows out in your own grid (three columns on a wide page); the row has no outer margin. Turn on compact where the list drops to one column, with compact-below and compact-within, so Try stays visible where the card has no room. Pass the video and a thumbnail together: the thumbnail is what reduced-motion visitors and slow networks see.",
     "dsv3": "EXTENSION — DS V3 has no slide type row. Built from the List row conventions (icon tile, title and description, hover Vivid Pink at 5%) and the Card anatomy for the preview, all on --aha-* tokens, reusing <aha-button>, <aha-rate> and registry icons."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter"], "action": "follows the row link to href", "when": "href is set; the row link is a native <a>"},
+        {"keys": ["Enter"], "action": "follows the Try link to href", "when": "focus is on Try and href is set (it renders a native <a>)"},
+        {"keys": ["Enter", "Space"], "action": "fires a plain click for the host to handle", "when": "focus is on Try and href is not set (it renders a native <button>)"}
+      ],
+      "focus": {
+        "tab": "two tab stops in order: the row link (only when href is set, it is a plain <a> otherwise), then the Try button; Try is hidden until the row is hovered or has focus (always shown in compact mode and on touch screens), so Tab from the link reaches it",
+        "disabled": "there is no disabled state"
+      },
+      "notSupported": [
+        {"keys": ["Space"], "note": "does not follow the row link; a native link takes Enter only"},
+        {"keys": ["Escape"], "note": "nothing to close; the preview card is decorative (aria-hidden, inert) and never takes focus"}
+      ],
+      "basis": "lib/aha-slide-type-row.js: shadow DOM holds <a class=\"link\"> (href set only when the href attribute is non-empty) and <aha-button class=\"try\"> (href forwarded; renders <a> with href, <button> without); no keydown handler; .try is visibility:hidden until :hover or :focus-within; .peek is aria-hidden and inert; lib/aha-button.js native button/link",
+      "note": "the Try button's visible label comes from the action attribute"
+    }
+  },
   "surfaces": ["web"],
   "reuse": { "entry": "./aha-slide-type-row", "registers": "aha-slide-type-row", "exportsNamed": ["AhaSlideTypeRow", "defineAhaSlideTypeRow"] },
   "snippets": [

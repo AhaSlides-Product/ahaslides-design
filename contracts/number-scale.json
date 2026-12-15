@@ -133,6 +133,27 @@
     ],
     "note": "Replaces a hand-built row of number buttons, which re-opens the radio keyboard contract, the deck ink, the frosted surface and the submission lock. NPS bands (detractor, passive, promoter) are not coloured: that is a colour-rules decision. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowRight", "ArrowDown"], "action": "moves focus to the next number and picks it (stops at the max); ArrowLeft takes this role in right-to-left text", "when": "focus is on a number"},
+        {"keys": ["ArrowLeft", "ArrowUp"], "action": "moves focus to the previous number and picks it (stops at the min); ArrowRight takes this role in right-to-left text", "when": "focus is on a number"},
+        {"keys": ["Home"], "action": "moves focus to the lowest number and picks it", "when": "focus is on a number"},
+        {"keys": ["End"], "action": "moves focus to the highest number and picks it", "when": "focus is on a number"},
+        {"keys": ["Enter", "Space"], "action": "picks the focused number and fires change", "when": "focus is on a number"}
+      ],
+      "focus": {
+        "tab": "one tab stop (roving tabindex): the picked number, else the lowest; the other numbers are tabindex -1",
+        "disabled": "with disabled or a locked lock-key the picked (or first) number stays a tab stop with aria-disabled, and arrows still move focus, but nothing is picked and no change fires"
+      },
+      "notSupported": [
+        {"keys": ["Characters"], "note": "typing a digit does not jump to or pick that number"},
+        {"keys": ["PageUp", "PageDown"], "note": "do not move focus"}
+      ],
+      "basis": "lib/aha-number-scale.js: keydown on the .scale container runs _onKey (ArrowLeft/Right with an rtl swap, ArrowUp/Down, Home, End, Enter, ' '); the numbers are native <button role=\"radio\"> with tabIndex 0 on the picked or first one in _sync(); _pick() returns early when disabled or locked"
+    }
+  },
   "surfaces": [
     "audience"
   ],

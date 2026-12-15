@@ -49,6 +49,23 @@
     "note": "Never show a permanent counter on every field — it reads as heavy and steals width. The counter belongs inside the field, revealed on focus. Label the field with a noun phrase; use placeholder for an example, never as the label.",
     "dsv3": "COVERED — the settings-lab CountedInput control mapped into the DS. Box, sizes, border, focus ring and error status reuse the DS V3 field family (input) tokens; the counter is the settings-specific addition — a focus-only overlay (SETTINGS-21/42), not a standing sibling."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Characters", "Backspace", "Delete"], "action": "edits the value (fires input on each change); maxlength caps the length"},
+        {"keys": ["ArrowLeft", "ArrowRight", "Home", "End"], "action": "moves the caret within the text"},
+        {"keys": ["Enter"], "action": "commits the value: the native change event fires (only if the value changed since focus)"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the inner native <input>; delegatesFocus is on, and focus(options) and autofocus focus the inner field. The counter shows while it has focus",
+        "disabled": "the inner input gets the disabled attribute, so it leaves the tab order and takes no keys; readonly keeps it in the tab order, with the caret and selection keys, but blocks editing keys"
+      },
+      "notSupported": [],
+      "basis": "lib/aha-counted-input.js: attachShadow with delegatesFocus: true; shadow content is a native <input class=\"field\">; _sync sets type (default text), disabled, readOnly, maxlength (default 100, 'none' removes it); no keydown handler or tabindex; the input and change events are re-dispatched from the field's own",
+      "note": "Enter does not submit the surrounding form: the input sits in the component's shadow root and is not form-associated."
+    }
+  },
   "surfaces": ["editor", "settings"],
   "reuse": { "entry": "./aha-counted-input", "registers": "aha-counted-input", "exportsNamed": ["AhaCountedInput", "defineAhaCountedInput"] },
   "snippets": [

@@ -35,6 +35,7 @@ import { documentTitle, documentHead, withDocumentHead, uniqueTitleRegistry, FAV
 import { COLOUR_RULES_FILE, COLOUR_RULES_TEMPLATE_FILE, COLOUR_RULES_PAGE, BACKGROUND_LIBRARY_PAGE, loadColourRules, loadBackgrounds, renderColourRulesPage, splitFragment, renderColourRulesAgent, renderColourRulesMd, renderBackgroundLibrary, colourRulesIndexLines, answerSection, markupToHtml } from './colour-rules.mjs';
 import { SEARCH_RESULT_HOST_CSS } from './lib/search-result-css.js';
 import { VOICE_RULES_FILE, VOICE_RULES_TEMPLATE_FILE, VOICE_RULES_PAGE, loadVoiceRules, renderVoiceRulesPage, renderVoiceRulesAgent, renderVoiceRulesMd, voiceRulesIndexLines } from './voice-rules.mjs';
+import { keyboardHtml, keyboardMd, keyboardLlms } from './keyboard.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const ENVIRONMENTS = loadEnvironmentTable(root);
@@ -1361,6 +1362,8 @@ function renderHtml(c) {
 
   ${c.opinion ? `<h2>When to use</h2>${opinionBlock(c.opinion)}${surfaceBlock(c.surfaces)}` : ''}
 
+  ${keyboardHtml(c, { esc, docTable })}
+
   <h2>Spec</h2>
   <div class="spec-line">${specList(c.spec)}</div>${mergedSections(c)}`;
   return docShell({ base: '../', active: c.slug, title: c.name, section: area, main, noSidebar: Boolean(c.libraryArea) });
@@ -1417,7 +1420,7 @@ ${props}
 
 ## Visual standard (measured)
 ${spec}
-${use}${typeDefaultsMd(c)}
+${use}${keyboardMd(c)}${typeDefaultsMd(c)}
 `;
 }
 function patternHubUrl(p) { return p.hub ? `${SITE}/${p.hub}/index.html` : `${SITE}/guidelines/${p.slug}/index.html`; }
@@ -1449,7 +1452,7 @@ Tier: ${c.tier}. Frameworks: ${frameworksLine(c)}.
 ${hubLine}${htmlLead}${surf}Props:
 ${props}
 Tokens: ${(c.tokensUsed||[]).join(', ')}.
-${use}${typeDefaultsMd(c)}
+${use}${keyboardLlms(c)}${typeDefaultsMd(c)}
 `;
 }
 function renderAgent(c) {
@@ -1496,7 +1499,8 @@ function renderAgent(c) {
       : null,
     frameworks,
     props: c.props || [], tokens: c.tokensUsed || [], spec: c.spec || [],
-    opinion: c.opinion || null, surfaces: c.surfaces || null, environment: c.environment || null, snippets,
+    opinion: c.opinion || null, surfaces: c.surfaces || null, environment: c.environment || null,
+    a11y: c.a11y || null, snippets,
     ...((c.typeDefaults || []).length ? { typeDefaults: typeDefaultsMap(c) } : {}),
   }, null, 2) + '\n';
 }
@@ -3993,6 +3997,7 @@ const indexLines = [
   `> Icons: search the icon library by meaning before drawing one ("help" → system-question, "delete" → system-trash): ${SITE}/icons.llms.txt "Find by meaning", npm run icon-search <words> (in an app: node node_modules/@ahaslides-product/design/icon-search.mjs <words>) or ${SITE}/icons/index.html?q=<words>. Never inline an <svg>; a new glyph that looks nearly identical to an existing one fails the build.`,
   `> Reports, as static images (charts, tables, number plates and KPI tiles rendered to PNG for Slack, email or an export) or as read-only report pages a report routine publishes: follow ${SITE}/guidelines/report-images/report-images.md (light grey zebra tables, <aha-stat-tile look="accent"> plates, colour rule 3.11); a report page head loads lib/tokens.css, lib/fonts.css (the Plus Jakarta Sans @font-face) and lib/all.js from https://assets-cdn-public.ahaslides.com/ahaslides-design/latest/lib/; in an image, take status and how-to glyphs as single-colour SVG from https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@${CDN_REF}/lib/static-icons/<ink>/<size>/<name>.svg (registry names; ink or white; 12, 16, 24, 32).`,
   `> Logos: every logo, AhaSlides or third-party brand, comes from the DS: the AhaSlides logo from the Logo library (${SITE}/foundations/logo.html), a third-party brand from the brand family of the Icon library (${SITE}/${BRANDS_HOME}) — never redrawn, inlined as a hand-made SVG, recoloured or swapped for a letter tile. A third-party brand logo in any interface, website headers and page rows included, is <aha-icon name="brand-<id>"> and follows the icon rules (sizes, stroke by size, currentColor ink), no tile or border around it, the name beside it; the brand's own file (${SITE}/logo/original/<id>.svg) only on a page listing other products (Marketplace: greyscale at rest, colour on hover and keyboard focus) and on a Sign in with Google, Microsoft or Apple button; colour rule 2.6.`,
+  `> Keyboard: every component's feed names its keys (${SITE}/<slug>.agent.json → a11y.keyboard; the Keyboard section of <slug>.llms.txt): the keys that work and what each does, where focus goes on open, close and when disabled, and the keys that do not work yet. Build against that list, and never promise a key it lists under not supported.`,
   `> Page title and favicon: every page, route, site and app sets its own document <title> as "<specific part> | AhaSlides" (brand last, one " | " separator; a named site ends "| AhaSlides <Site name>"; only the marketing home page is brand-first) and links the one favicon set, The Splash in ${SITE}/logo/favicon/, with /favicon.ico answering at the site root. Rules: ${SITE}/guidelines/page-title-favicon/page-title-favicon.md`,
   `> Product lockup: the top-left brand of EVERY AhaSlides site, microsite, docs site, careers, landing or pricing page and app header is <aha-product-lockup product="<name>"> (${SITE}/product-lockup/index.html; spec on ${SITE}/foundations/logo.html#product-lockup) — The Splash + AhaSlides + the product name as one mark, full above a 480px header and compact below; no product attribute when no name is approved. Never hand-set it from the logo file and a text span, and never type the word AhaSlides in a font: it is always the wordmark artwork.`,
   '>',

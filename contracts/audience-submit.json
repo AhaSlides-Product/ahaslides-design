@@ -118,6 +118,20 @@
     ],
     "note": "Announce the submission with the host toast (xprops.showToastSuccess), then move to the submitted or waiting state; never an in-iframe banner. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "submits the answer: fires a cancelable submit-answer and shows the loading state until it is unlocked or the event is cancelled"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the inner native <button> of <aha-button> (delegatesFocus); host.focus() lands on it",
+        "disabled": "`disabled`, `closed` and `locked` (including a locked `lock-key`) natively disable the button, so it leaves the tab order; while `loading` it stays in the tab order but Enter and Space do nothing"
+      },
+      "notSupported": [],
+      "basis": "lib/aha-audience-submit.js: shadow <aha-button variant=\"primary\" block>; click handler _onClick returns early when _blocked() (disabled, loading, closed, locked); _sync toggles disabled and loading on the button; lib/aha-button.js renders a native <button> with delegatesFocus: true and ignores clicks while loading; no keydown handler, native button activation"
+    }
+  },
   "surfaces": [
     "audience"
   ],

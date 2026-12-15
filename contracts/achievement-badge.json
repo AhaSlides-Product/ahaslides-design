@@ -42,6 +42,20 @@
     "note": "Never colour a tier: gold, silver and bronze are words in the tier label, and the glyph stays ink. Pass the description as plain text. In Discourse, load the class layer rather than rendering the element, so Discourse's own badge links, favourites and grant pages keep working.",
     "dsv3": "EXTENSION — DS V3 has no achievement badge. Built from the Card container (1px border-default, radius 12, padding 20) and the List meta conventions, with a 32px registry glyph, reusing <aha-icon> and a neutral <aha-tag> for the tier, all on --aha-* tokens."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter"], "action": "follows the title link", "when": "only when `href` is set; the title is an <a href>"}
+      ],
+      "focus": {
+        "tab": "no tab stop without `href`; with `href` one tab stop, the title link in the shadow DOM"
+      },
+      "notSupported": [],
+      "basis": "lib/aha-achievement-badge.js: no key handler and no tabindex; the title is a native <a> that only gets an href attribute when `href` is set (_sync); native link behaviour (Enter follows it)",
+      "note": "The card, tag, description and meta row are static text. There is no disabled state."
+    }
+  },
   "surfaces": ["dashboard", "web"],
   "reuse": { "entry": "./aha-achievement-badge", "registers": "aha-achievement-badge", "exportsNamed": ["AhaAchievementBadge", "defineAhaAchievementBadge"] },
   "snippets": [

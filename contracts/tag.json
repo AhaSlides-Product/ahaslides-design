@@ -54,6 +54,26 @@
     "note": "Keep tag text to one or two words, sentence case. Colour carries meaning — reserve success/processing/warning/error for real states, not decoration. Use `href` when the tag navigates (a blog category): a link, not a button. Use `closable` for user-removable keywords; use `checkable` for an inline filter toggle. For the state of a domain object, or read-only information beside it (a counter, a slide type), use Status badge (`<aha-status-badge>`), not a Tag. A forum category is `color=\"category\"`: ink only, the name tells categories apart, never a per-category colour square (sm in dense meta rows, md beside a title or in a list row).",
     "dsv3": "COVERED — enumerated from the DS V3 Tag component sets (`Tag` + `Tag/Outlined`, fileKey MwjvUjVI0HnfwD9EwPXRAy) and the measured `tag|*` / `tagz|*` reference cells. The measured `tag` cell is an OUTLINED chip (radius 4, 1px border #D4D4D4, rest→hover→active tinting toward color-primary) — captured here as the `bordered` shape. The filled tint flavour (neutral/primary/success/processing/warning/error) is the DS label-chip form derived from the bg/text positive·informative·warning·negative token families. `icon` (leading system glyph), `closable` (system-x ✕ with animate-out + composed close), and `checkable` (the selectable toggle with a brand-fill checked state + aria-pressed + composed change) complete the matrix. Radius from the 4/6/8/12/16 scale (radius-xs). Motion bound to the shared motion tokens on persistent nodes — the checked flip and the close collapse both animate; the checked toggle syncs on the persistent chip (no subtree rebuild). Not-yet-modelled: the five discrete tagz sizes (xs/sm/md/lg/xl) — this element ships the h24 label size plus `size=\"large\"` (h36, the filter chip); the intermediate tagz sizes remain unmodelled."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "toggles the checked state and fires change", "when": "checkable; the chip is a native <button aria-pressed>"},
+        {"keys": ["Enter"], "action": "follows the link to href", "when": "href is set and the tag is not checkable or closable; the chip is a native <a>"},
+        {"keys": ["Enter", "Space"], "action": "removes the tag: fires close, fades out, then removes it", "when": "closable and focus is on the close button"}
+      ],
+      "focus": {
+        "tab": "a plain tag is not focusable; a checkable tag is one tab stop (the chip button); a link tag is one tab stop (the <a>); a closable tag is one tab stop on its close button (the chip itself stays a <span>)",
+        "disabled": "there is no disabled state"
+      },
+      "notSupported": [
+        {"keys": ["Backspace", "Delete"], "note": "do not remove a focused closable tag; only the close button does"},
+        {"keys": ["Space"], "note": "does not follow a link tag; a native link takes Enter only"}
+      ],
+      "basis": "lib/aha-tag.js: _render emits <button class=\"chip\" aria-pressed> when checkable, <a class=\"chip\"> when href without checkable or closable, else <span class=\"chip\">; closable adds <button class=\"x\" aria-label>; click listeners only, no keydown handler, no tabindex",
+      "note": "a tag that is both checkable and closable nests the close button inside the chip button"
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./aha-tag", "registers": "aha-tag", "exportsNamed": ["AhaTag", "defineAhaTag"] },
   "snippets": [

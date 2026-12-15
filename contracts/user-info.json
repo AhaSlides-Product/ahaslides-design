@@ -33,6 +33,13 @@
     "note": "Always provide `name` — it's both the visible label and the avatar's initials/alt. Reach for User info over a plain Avatar whenever the name (and email) belong next to the face; reach for the bare Avatar when only the picture is wanted. Omit `email` (or set size=\"compact\") for a tight one-line identity in menus and dense lists.",
     "dsv3": "COVERED — the DS V3 User info component (fileKey P764iQ6y4ZwW7W3f7FLZyW, node 2684:2721): Email=Yes shows avatar + name + email (40px avatar), Email=No shows avatar + name only (24px avatar). Name = 14px / SemiBold 600 / #1A1A1A (text-default); email = 12px / Regular 400 / #8A8A8A (text-secondary); gap 8. No visible card border (the dashed box in the mock is a Figma annotation) — spacing only. Reuses the shared Avatar for the picture/initials rather than re-drawing one."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-user-info.js: renders spans and a decorative <aha-avatar aria-hidden=\"true\"> without a tooltip; no tabindex, no key handler",
+      "note": "Static identity block. Wrap it in a link or button if the row should be clickable; that control then owns the keys."
+    }
+  },
   "surfaces": ["dashboard", "settings", "editor", "audience"],
   "reuse": { "entry": "./aha-user-info", "registers": "aha-user-info", "exportsNamed": ["AhaUserInfo", "defineAhaUserInfo"] },
   "snippets": [

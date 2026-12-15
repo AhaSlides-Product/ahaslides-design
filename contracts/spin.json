@@ -32,6 +32,13 @@
     "note": "Reach for Spin only when you cannot show a percentage or hold the layout. Keep one spinner per waiting region; pair it with a short tip for waits over ~1s. To block a region while it loads, wrap the content and toggle `spinning` rather than swapping it for a bare centred spinner — the layout holds and the child stays mounted.",
     "dsv3": "COVERED — the DS V3 Spin component-set (componentKey 0f625bc383160251659708805c0382aa8acd4d68, filePath design_systems/Design System V3/components/_Spin_) has no measured cell; spec derived from the token layer (head color-primary, track bg-accent) and antd Spin conventions: size (small/default/large), optional `tip`, a `spinning` toggle, and the WRAPPER mode (spinner overlays slotted content behind a dimmed scrim). A deliberate, documented extension."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-spin.js: a CSS ring (role=\"status\", aria-label \"Loading\") plus an optional tip; no tabindex, no key handler, no native control",
+      "note": "a loading indicator is never focusable; in wrapper mode the slotted content keeps its own keys and tab order"
+    }
+  },
   "surfaces": ["editor", "dashboard", "audience"],
   "reuse": { "entry": "./aha-spin", "registers": "aha-spin", "exportsNamed": ["AhaSpin", "defineAhaSpin"] },
   "snippets": [

@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1204.0 — 2026-12-15
+### Added
+- Every component names its keys: `a11y.keyboard` in each contract lists the keys that work and what each does, where focus goes (tab order, on open, on close, when disabled), the keys that do not work yet, and the code it was read from. It renders as a Keyboard section on each component page, in `<slug>.md`, `llms-full.txt` and `<slug>.llms.txt`, and as `a11y` in `<slug>.agent.json`. `standards.mjs` fails a contract without it, and one that claims nothing to focus while its `lib/` source has a control, `tabindex` or key handler (#PR).
+
 ## 0.1201.0 — 2026-12-14
 ### Removed
 - Breaking: `<aha-loader logo-only>` is gone (the logo alone, with no dot ring), with its examples and playground control; an element that still carries `logo-only` shows the default splash. No app rendered it (#846).

@@ -232,6 +232,29 @@
     ],
     "note": "Phrase the title as a question and name OK the action. A destructive confirm sets `ok-danger`, so Cancel is the primary and Enter on the focused button keeps the item. Keep the description to one or two short lines; anything longer is a Modal."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "opens the prompt (the click handler on the trigger wrapper) and, on a second press, cancels it with source \"trigger\"", "when": "focus on the slotted trigger, if it is a native button or link that turns Enter or Space into a click"},
+        {"keys": ["Escape"], "action": "cancels: emits the cancelable `cancel` with source \"escape\", then `close`, then closes", "when": "open, topmost prompt, not `confirm-loading`, not `inline`"},
+        {"keys": ["Enter", "Space"], "action": "OK emits the cancelable `confirm` and closes; Cancel emits `cancel` and closes", "when": "focus on the OK or Cancel button (native buttons inside <aha-button>); OK does nothing while `ok-disabled` or `confirm-loading`"},
+        {"keys": ["Tab", "Shift+Tab"], "action": "moves through the prompt's buttons and on to the rest of the page in DOM order; the prompt sits right after the trigger", "when": "open"}
+      ],
+      "focus": {
+        "tab": "no focus trap: the trigger keeps its own tab stop and, while open, Cancel and OK follow it in DOM order",
+        "open": "focus moves to OK, or to Cancel when `ok-danger` or `ok-disabled` is set, retried for up to four frames",
+        "close": "returns to the trigger, except after an outside click or when focus had already left the prompt",
+        "disabled": "`disabled`, or a disabled or aria-disabled trigger, stops it opening; `ok-disabled` disables OK; `confirm-loading` disables Cancel and makes OK and Escape do nothing"
+      },
+      "notSupported": [
+        {"keys": ["Tab"], "note": "does not trap focus or close the prompt when focus leaves it; only Escape, an outside click, OK, Cancel or a second trigger press close it"},
+        {"keys": ["Escape"], "note": "does nothing in an `inline` prompt (no key handling) or during `confirm-loading`"}
+      ],
+      "basis": "lib/aha-popconfirm.js: window keydown (capture) _onKey handles Escape only; trigger wrapper click calls _onTrigger; _focusPrimary focuses OK or Cancel; _onClosed calls _focusTrigger; _sync toggles disabled and loading on the two <aha-button>; _confirm and _cancel return early for ok-disabled and confirm-loading; lib/aha-popover.js supplies the panel (role=\"dialog\" aria-modal=\"false\") with no focus trap; lib/aha-button.js native <button>",
+      "note": "The trigger is slotted content, so its own keys apply; the wrapper only reacts to click."
+    }
+  },
   "surfaces": [
     "editor",
     "dashboard",

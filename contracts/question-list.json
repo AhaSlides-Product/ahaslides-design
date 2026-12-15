@@ -278,6 +278,31 @@
     "note": "The add buttons span the full panel width (SETTINGS-31) — never hugged to one side. The \"N questions\" count is a total, never an \"X of Y\" (SETTINGS-36): the add buttons disable at max and the deletes at min. Header slots take non-interactive content only (the header is a button; use `body-<id>` for interactive content), and the status line is for state, not validation of the prompt field. Composes SettingRow, Collapse, CountedInput, OptionRow, AddItemButton and FieldError; it does not re-implement any of them. A slide type's settings use this list with `notices`, `accordion`, `multiline`, `singlecorrect` and the toggle and leave events; a missing feature is added here, never hand-assembled from Collapse, InfoBox and FieldError.",
     "dsv3": "COVERED — the settings-lab QuestionList mapped into the DS: an Ant Collapse per question in the lab, the DS Collapse here; the lab's SettingRow + Input prompt, OptionRow answers and default-Button adds are the DS SettingRow, CountedInput, OptionRow and AddItemButton. The question header takes the lab's look through the Collapse's `head` part, scoped to this list (the Collapse itself is unchanged): 14/22 regular on --aha-gray-15 (the lab's 2% grey fill), 52px high, a hairline under it when open."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "opens or closes the question and fires a cancelable question-toggle", "when": "focus is on a question header (a native button inside aha-collapse)"},
+        {"keys": ["Enter", "Space"], "action": "adds a question (or an option) after a cancelable question-add event", "when": "focus is on Add question or Add option, which are disabled at max or maxoptions"},
+        {"keys": ["Enter", "Space"], "action": "deletes the question after a cancelable question-delete event", "when": "focus is on the question's delete button, which is disabled at min"},
+        {"keys": ["Characters"], "action": "edits the question prompt or an option's text", "when": "focus is in a prompt or option field"},
+        {"keys": ["Enter"], "action": "moves focus to the question's next option row (the last stays put)", "when": "focus is in an option field; enternext=\"false\" on the list turns it off"},
+        {"keys": ["Backspace"], "action": "deletes the empty option and focuses the previous option row", "when": "focus is in an empty option field and the question has more than minoptions options"},
+        {"keys": ["Enter", "Space"], "action": "marks the option correct or not (singlecorrect makes it exclusive)", "when": "focus is on an option's correct toggle (scored lists, not colordots)"}
+      ],
+      "focus": {
+        "tab": "no roving tabindex; every control is its own tab stop in document order: each question header, then its slotted body controls, prompt field, option fields, toggles and Add option (an open question only), then its delete button, and finally Add question; the delete button is faded until the card is hovered or focused but stays a tab stop",
+        "disabled": "the list's disabled attribute only disables the Add question button; the questions, options and delete buttons stay editable"
+      },
+      "notSupported": [
+        {"keys": ["ArrowUp", "ArrowDown"], "note": "do not reorder options: the option drag handle is decorative and not a tab stop because the list sets orderable without reorderable"},
+        {"keys": ["ArrowUp", "ArrowDown"], "note": "do not move between question headers; each header is its own tab stop"},
+        {"keys": ["Delete"], "note": "does not delete a question or option"}
+      ],
+      "basis": "lib/aha-question-list.js adds no key handler; it composes aha-collapse (header is a native <button>, click toggles), aha-option-row (field keydown Enter and Backspace, correct toggle a native button), aha-add-item-button and aha-button (native button in a delegatesFocus shadow root); _optionRow sets orderable but not reorderable; a closed question's body slot is visibility:hidden",
+      "note": "Slotted body-<id> controls keep their own keys and never toggle the collapse."
+    }
+  },
   "surfaces": [
     "editor",
     "settings"

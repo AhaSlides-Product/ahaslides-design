@@ -120,6 +120,28 @@
     ],
     "note": "Keep `open` with the host and listen for `close`; never toggle the lightbox from inside the image. Turn the toolbar on only where people inspect the image itself (an uploaded image in an editor), not for a decorative picture."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Escape"], "action": "asks to close: emits a cancelable close event (source \"escape\") and closes unless the host cancels it", "when": "while open and this is the top-most modal"},
+        {"keys": ["Tab"], "action": "moves to the next control and wraps from the last to the close button", "when": "while open"},
+        {"keys": ["Shift+Tab"], "action": "moves to the previous control and wraps from the close button to the last tool", "when": "while open"},
+        {"keys": ["Enter", "Space"], "action": "presses the focused control: the close button closes, a tool zooms, rotates or flips", "when": "while open, on the close button or a toolbar tool"}
+      ],
+      "focus": {
+        "tab": "nothing is focusable while closed; while open the tab order is the close button, then each toolbar tool (only when toolbar is set), trapped inside the lightbox",
+        "open": "the close button (retried for up to four animation frames until the layer is visible)",
+        "close": "back to the element that was focused when it opened, if this was the top-most modal",
+        "disabled": "there is no disabled prop; a zoom tool is disabled (and skipped) at its zoom limit"
+      },
+      "notSupported": [
+        {"keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"], "note": "the toolbar has role=\"toolbar\" but no arrow-key roving; each tool is its own tab stop, and arrows do not pan the image"},
+        {"keys": ["Characters"], "note": "no + / - / R shortcuts for zoom, rotate or flip"}
+      ],
+      "basis": "lib/aha-image-preview.js: _engage() adds a capture keydown on document and calls _focusClose(); _onKey() handles Escape and Tab only; _release() refocuses the opener; tools are <aha-button> (native button inside), the close button is a native <button>; focusableWithin() from lib/aha-audience-modal.js builds the Tab loop"
+    }
+  },
   "surfaces": [
     "editor",
     "dashboard"

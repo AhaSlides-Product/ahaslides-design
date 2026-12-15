@@ -154,6 +154,35 @@
     "note": "The main half must do something on its own; if the label only opens the menu, use a Dropdown. Keep the menu to variants of the main action, not unrelated actions. Name the caret with caret-label. Do not join an aha-button and an aha-dropdown by hand with ::part radius or margins: use this element.",
     "dsv3": "GAP FILLED — DS V3 has no split button; this joins the V3 Button and the V3 Dropdown-Menu, following Ant Design Dropdown.Button."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "runs the main action (native click on the element)", "when": "focus is on the main half"},
+        {"keys": ["Enter", "Space", "ArrowDown"], "action": "opens the menu and focuses the first enabled row", "when": "focus is on the caret; it sets aria-haspopup=\"menu\" and aria-expanded"},
+        {"keys": ["ArrowDown"], "action": "moves to the next enabled row, wrapping from last to first", "when": "menu open, focus on a row"},
+        {"keys": ["ArrowUp"], "action": "moves to the previous enabled row, wrapping from first to last", "when": "menu open, focus on a row"},
+        {"keys": ["Home"], "action": "moves to the first enabled row", "when": "menu open, focus on a row"},
+        {"keys": ["End"], "action": "moves to the last enabled row", "when": "menu open, focus on a row"},
+        {"keys": ["Enter", "Space"], "action": "chooses the row: closes the menu, returns focus to the caret and fires select with its key", "when": "menu open, focus on a row"},
+        {"keys": ["ArrowRight", "Enter", "Space"], "action": "opens the row's flyout and focuses its first enabled row", "when": "focus is on a row that has children"},
+        {"keys": ["ArrowLeft", "Escape"], "action": "closes the flyout and returns focus to its parent row", "when": "focus is inside a flyout"},
+        {"keys": ["Escape"], "action": "closes the menu and returns focus to the caret", "when": "menu open"},
+        {"keys": ["Tab", "Shift+Tab"], "action": "moves through the rows in order; Tab past the last row, or Shift+Tab from the first, closes the menu and focuses the caret", "when": "menu open"}
+      ],
+      "focus": {
+        "tab": "two tab stops, the main half then the caret (each an inner native button inside an aha-button); host.focus() delegates to the first",
+        "open": "the first enabled row of the menu (keyboard open); a mouse click opens it without moving focus",
+        "close": "the caret",
+        "disabled": "both halves are disabled native buttons and leave the tab order; an open menu is closed. loading keeps the main half in the tab order but blocks its click and Enter or Space"
+      },
+      "notSupported": [
+        {"keys": ["Characters"], "note": "typing does not jump to a row by its first letter"}
+      ],
+      "basis": "lib/aha-split-button.js: main half and caret are <aha-button> (native <button> in shadow DOM, delegatesFocus) and the caret is the slot=\"trigger\" of <aha-dropdown>; lib/aha-dropdown.js _onKey handles ArrowDown/Enter/Space on the trigger, arrows, Home, End, Enter, Space, Escape and Tab on rows, ArrowRight/ArrowLeft on submenu rows; lib/aha-button.js blocks click while loading or disabled",
+      "note": "locked rows open a paywall popover on Enter, Space or click: Escape closes it back to the row and Tab moves into its Upgrade button"
+    }
+  },
   "surfaces": [
     "editor",
     "dashboard"

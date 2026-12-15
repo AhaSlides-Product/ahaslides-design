@@ -49,6 +49,30 @@
     "note": "Keep rows to one shape — a title, optionally a description and a small trailing actions cluster. Reserve `bordered` for a standalone list; drop the border when the list sits inside a card. For dense multi-column data reach for the Table instead.",
     "dsv3": "COVERED — DS V3's measured set has no dedicated data-List container cell (search returns only list icons + the distinct Upload List Item primitive); the matrix follows antd List conventions over the DS token layer: size (small/default/large row padding), bordered (outer border), split (row dividers), optional header/footer, item content = optional avatar + title/description meta + trailing actions, and a loading state. Tokens: white surface, border #E3E3E3, split #F1F1F1, radius-lg 12, bg-accent avatar, color-primary glyph, color-error danger action, text-default/secondary/tertiary. Motion bound to the shared motion tokens on persistent nodes. A deliberate, documented extension — not a measured match."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowDown"], "action": "moves focus to the next row (stops at the last); does not select", "when": "selectable, focus is on a row"},
+        {"keys": ["ArrowUp"], "action": "moves focus to the previous row (stops at the first); does not select", "when": "selectable, focus is on a row"},
+        {"keys": ["Home"], "action": "moves focus to the first row", "when": "selectable"},
+        {"keys": ["End"], "action": "moves focus to the last row", "when": "selectable"},
+        {"keys": ["Enter", "Space"], "action": "selects the row, sets value and fires select", "when": "selectable, focus is on a row"},
+        {"keys": ["Enter", "Space"], "action": "presses the row's action button and fires action", "when": "not selectable and the row has actions, focus is on an action button"}
+      ],
+      "focus": {
+        "tab": "plain list: rows are not focusable, each action button is its own tab stop. selectable: one tab stop on the selected row (or the first row), with the other rows at tabindex -1 (roving)",
+        "disabled": "there is no disabled prop; a loading list shows skeleton rows with nothing focusable"
+      },
+      "notSupported": [
+        {"keys": ["Characters"], "note": "no type-ahead to jump to a row"},
+        {"keys": ["PageUp", "PageDown"], "note": "do not move focus"},
+        {"keys": ["Escape"], "note": "has no effect"}
+      ],
+      "basis": "lib/aha-list.js: selectable rows are role=\"option\" tabindex -1 with a keydown on .rows handling ArrowUp, ArrowDown, Home, End, Enter and ' ' (_roveTo sets tabIndex 0 on one row); actions are native <button class=\"act\"> and only render when not selectable; non-selectable rows have no tabindex",
+      "note": "Slotted children (the default slot) keep their own keys."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./aha-list", "registers": "aha-list", "exportsNamed": ["AhaList", "defineAhaList"] },
   "snippets": [

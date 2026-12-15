@@ -1,4 +1,5 @@
 {
+  "environment": ["product", "audience"],
   "name": "QR code",
   "slug": "qr-code",
   "group": "Data display",
@@ -33,6 +34,20 @@
     ],
     "note": "Keep the encoded value short so the code stays low-density and scans fast. Always show the human-readable link or join code beside it as a fallback.",
     "dsv3": "COVERED — antd v6 QRCode (ant-design-vue v4 in Vue), framed once by the shared qrCodeTheme; matrix: value · size (120/160/200) · errorLevel (L/M/Q/H) · status (active/expired/loading/scanned) · color + bgColor · icon · bordered (off — the .aha-qr container owns the DS frame). The DS keeps ink modules on white in a 1px radius-8 padding-16 frame; verified via Figma search_design_system against the DS V3 system-qr-code component (key 74513a3c66281fccc173cf04ebed74f404a7995e)."
+  },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "calls onRefresh to generate a new code", "when": "status is expired: the Refresh link-button is shown (React only when onRefresh is set; Vue always)"}
+      ],
+      "focus": {
+        "tab": "the code itself is not focusable (canvas or svg, role=img); the only tab stop is the Refresh button shown when status is expired"
+      },
+      "notSupported": [],
+      "basis": "AntD 6.7.4 @rc-component/qrcode QRCodeCanvas.js / QRCodeSVG.js render role='img' with no tabindex or key handler; antd/lib/qr-code/QrcodeStatus.js renders <Button type=link onClick=onRefresh> only for status expired and only when onRefresh is set. ant-design-vue 4 qrcode/index.js renders the same button for status expired whether or not a refresh listener exists, and emits refresh on click",
+      "note": "A static code has no keyboard behaviour, so show the encoded link as text next to it for keyboard and screen reader users."
+    }
   },
   "surfaces": ["audience", "editor", "dashboard"],
   "reuse": { "entry": "./qr-code-theme", "exportsNamed": ["qrCodeTheme"] },

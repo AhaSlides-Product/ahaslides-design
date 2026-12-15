@@ -42,6 +42,13 @@
     "note": "Use Progress only when you can measure completion. A line for inline flow, steps for a discrete multi-stage task, a circle for a compact score dial. Let the fill colour carry success/exception, not a separate label. For an indeterminate wait use Spin.",
     "dsv3": "COVERED — enumerated from the DS V3 Progress component-set taxonomy: Progress line (Bare · Status Success/Exception), Progress-Line-Mini (small size · Success/Exception), Progress-Circle + Progress-Circle-Mini (Status Normal/Success/Exception), Progress-Step (Default/Small). i.e. the family carries type (line · circle), size (default · Mini/small), steps, and status (normal/success/exception; antd adds active/warning). No measured px cell exists; sizes/colours derived from the token layer (fill color-primary + status color-success/warning/error, track gray-30, radius-pill) and antd Progress conventions (8px line, trailing percent). A deliberate, documented extension."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-progress.js: the host is role=progressbar and draws a line or ring in shadow DOM; no native control, tabindex or key handler",
+      "note": "A read-only status indicator: it takes no focus and no keys."
+    }
+  },
   "surfaces": ["editor", "dashboard", "audience"],
   "reuse": { "entry": "./aha-progress", "registers": "aha-progress", "exportsNamed": ["AhaProgress", "defineAhaProgress"] },
   "snippets": [

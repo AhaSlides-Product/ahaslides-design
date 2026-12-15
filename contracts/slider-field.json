@@ -136,7 +136,23 @@
   ],
   "a11y": {
     "role": "the handle is role=\"slider\" with aria-valuemin, aria-valuemax, aria-valuenow and, with valueText, aria-valuetext; aria-disabled when disabled; aria-invalid follows status",
-    "keyboard": "ArrowRight / ArrowUp step up, ArrowLeft / ArrowDown step down (left and right swap right to left), Page Up / Page Down move a tenth of the range, Home / End go to min / max; the handle is the one tab stop",
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowRight", "ArrowUp"], "action": "raises the value by one step and fires input and change", "when": "ArrowRight lowers instead in right-to-left layouts"},
+        {"keys": ["ArrowLeft", "ArrowDown"], "action": "lowers the value by one step and fires input and change", "when": "ArrowLeft raises instead in right-to-left layouts"},
+        {"keys": ["PageUp"], "action": "raises the value by a tenth of the range, at least one step"},
+        {"keys": ["PageDown"], "action": "lowers the value by a tenth of the range, at least one step"},
+        {"keys": ["Home"], "action": "jumps to the minimum"},
+        {"keys": ["End"], "action": "jumps to the maximum"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the handle (role=\"slider\", tabindex 0); host.focus() delegates to it, and the value label shows on keyboard focus",
+        "disabled": "the handle gets tabindex -1 and aria-disabled, so it leaves the tab order, and the key handler returns early"
+      },
+      "notSupported": [],
+      "basis": "lib/aha-slider.js: keydown on the handle (_key) maps ArrowRight/Left/Up/Down, PageUp/PageDown, Home, End; handle tabIndex = disabled ? -1 : 0; attachShadow delegatesFocus: true; arrow direction flips with computed direction rtl"
+    },
     "note": "Name it with a visible label (aria-labelledby) or aria-label; give a percent or unit readout through valueText so the spoken value matches the label."
   },
   "opinion": {

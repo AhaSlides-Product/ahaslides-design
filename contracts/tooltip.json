@@ -51,6 +51,27 @@
     "note": "Never hide essential information in a tooltip — it is unavailable on touch (a tap does not show it unless trigger=\"hover-tap\") and to keyboard users who don't focus the trigger. Keep it to one short plain-text sentence (see UXW-9 in the UX writing guideline); the trigger must be focusable.",
     "dsv3": "COVERED — enumerated from the DS V3 / AntD Tooltip matrix: `placement` now ships the FULL 12-placement set — the 4 cardinal sides (top/bottom/left/right, centred) PLUS the 8 edge-aligned ones (top-start, top-end, bottom-start, bottom-end, left-start, left-end, right-start, right-end — same side, aligned to the trigger's start/end edge with the arrow on the trigger's centre, -end the mirror of -start, AntD naming) — a `title` (our `text`), a `color` (default dark vs a brand fill), an `arrow` on/off, and `trigger` (hover/focus/click). All ship on the element. The measured DS V3 `tooltip|card` cell is a distinct rich 260px info CARD (white text, 16px padding, an icon) — a popover, not this simple text hint — and remains a separate future component. This `aha-tooltip` is the black hint bubble the settings skill's `?` help tooltip points to; spec derived from that convention + tokens (bg-dark, color-primary, text-inverse, radius-sm, 12/18). Motion is the shared .2s ease-out pop on a PERSISTENT node (class/attr toggle, never a subtree rebuild — the historic MOTION_DEBT trap is clean)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Escape"], "action": "hides the bubble until pointer and focus have both left", "when": "it is showing from hover or keyboard focus"},
+        {"keys": ["Escape"], "action": "closes the bubble", "when": "trigger click or hover-tap, while it is open"},
+        {"keys": ["Enter", "Space"], "action": "toggles the bubble, as the slotted trigger's click fires", "when": "trigger click, on a slotted button (a link takes Enter only); hover-tap does not open on a keyboard click"}
+      ],
+      "focus": {
+        "tab": "adds no tab stop of its own: the slotted trigger keeps its own place in the tab order; with `help` the built-in ? button (tabindex 0, aria-label \"More info\") is the one tab stop and the slot is hidden",
+        "open": "focus stays on the trigger; the bubble is role=\"tooltip\" and is never focused",
+        "close": "focus stays where it was"
+      },
+      "notSupported": [
+        {"keys": ["Enter", "Space"], "note": "on the hover, focus and hover-tap triggers they do not open the bubble; keyboard focus (:focus-visible) shows it"},
+        {"keys": ["Tab"], "note": "the bubble holds no focusable content, so focus never moves into it"}
+      ],
+      "basis": "lib/aha-tooltip.js: focusin sets data-focus only when the target matches :focus-visible (or trigger=focus); document keydown (capture) _onEscape sets data-dismissed; trigger=click and hover-tap add a keydown Escape handler and a click handler; help builds <button class=\"help\" tabindex=\"0\">; the host sets no tabindex and no delegatesFocus",
+      "note": "The trigger is whatever you slot, so its own keys (a button's Enter and Space) are unchanged."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./aha-tooltip", "registers": "aha-tooltip", "exportsNamed": ["AhaTooltip", "defineAhaTooltip"] },
   "snippets": [
