@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1204.0 — 2026-12-15
 ### Added
-- Every component names its keys: `a11y.keyboard` in each contract lists the keys that work and what each does, where focus goes (tab order, on open, on close, when disabled), the keys that do not work yet, and the code it was read from. It renders as a Keyboard section on each component page, in `<slug>.md`, `llms-full.txt` and `<slug>.llms.txt`, and as `a11y` in `<slug>.agent.json`. `standards.mjs` fails a contract without it, and one that claims nothing to focus while its `lib/` source has a control, `tabindex` or key handler (#PR).
+- Every component names its keys: `a11y.keyboard` in each contract lists the keys that work and what each does, where focus goes (tab order, on open, on close, when disabled), the keys that do not work yet, and the code it was read from. It renders as a Keyboard section on each component page, in `<slug>.md`, `llms-full.txt` and `<slug>.llms.txt`, and as `a11y` in `<slug>.agent.json`. `standards.mjs` fails a contract without it, and one that claims nothing to focus while its `lib/` source has a control, `tabindex` or key handler (#847).
 
 ## 0.1201.0 — 2026-12-14
 ### Removed
