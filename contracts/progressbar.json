@@ -82,6 +82,15 @@
       "desc": "Passed through to the visual bar; ink and accent apply only with palette=\"deck\""
     }
   ],
+  "notAllowed": [
+    {
+      "combination": "ink or accent without palette=\"deck\"",
+      "why": "ink and accent apply only with palette=\"deck\".",
+      "source": [
+        "props.status · size · type · steps · show-info · palette · ink · accent"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       {

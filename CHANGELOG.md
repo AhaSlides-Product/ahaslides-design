@@ -29,6 +29,13 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 ### Added
 - Every component names its keys: `a11y.keyboard` in each contract lists the keys that work and what each does, where focus goes (tab order, on open, on close, when disabled), the keys that do not work yet, and the code it was read from. It renders as a Keyboard section on each component page, in `<slug>.md`, `llms-full.txt` and `<slug>.llms.txt`, and as `a11y` in `<slug>.agent.json`. `standards.mjs` fails a contract without it, and one that claims nothing to focus while its `lib/` source has a control, `tabindex` or key handler (#847).
 
+## 0.1203.0 — 2026-12-15
+### Added
+- Every guideline rule states how strong it is: `level` (must, must-not, should, should-not) and `checkedBy` (automated or manual), with `checks` naming the gate check for the 28 automated rules. Guideline pages, `.md` files and `agent.json` feeds show it as a label, e.g. **[MUST · manual]**; `standards.mjs` fails a rule with no level or a `checks` id that no gate has (#848)
+- `notAllowed` on component contracts: the prop combinations and uses a component does not support, each citing the prop description or gate check that already says so. 21 components carry 36 entries; they show as a "Not allowed" table on the component page, on the Settings page and its `.md`, in the component's `.md` and `.llms.txt`, and in its `agent.json` (#848)
+- `custom-elements.json`, a Custom Elements Manifest 2.x for every `<aha-*>` element (attributes with type, default and description, events, slots, methods, CSS properties and parts), set as `customElements` in `package.json` and served on the docs site (#848)
+- `tokens.dtcg.json`, every token in the W3C Design Tokens Format (`$value`, `$type`, aliases kept), exported as `@ahaslides-product/design/tokens.dtcg.json` and served on the docs site; `llms.txt` lists both files (#848)
+
 ## 0.1201.0 — 2026-12-14
 ### Removed
 - Breaking: `<aha-loader logo-only>` is gone (the logo alone, with no dot ring), with its examples and playground control; an element that still carries `logo-only` shows the default splash. No app rendered it (#846).

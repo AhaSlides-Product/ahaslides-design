@@ -168,56 +168,72 @@
       "rule": "Use the full pattern (illustration, title, body, optional action) when the empty thing is a page or a panel that is the main content of its area: page or panel scale at 240 px tall or more, compact scale for a card or panel under 240 px whose content is the empty thing (the Session detail Insights card). In a table body use <aha-empty> with the empty-table illustration in its image slot at 64 px and one caption (DataTable does this by default; a plain antd Table passes it as locale.emptyText). Use plain <aha-empty> in a list, dropdown or widget: its built-in empty-list illustration (48 px with image=\"simple\" when tight) does not crowd the items. In antd, pass createRenderEmpty({ h }) from antd-render-empty as the root ConfigProvider's renderEmpty, so no Select, Cascader, TreeSelect, Transfer, List or Table shows antd's grey Empty picture. Never put the full pattern inside a table row, and never leave a full page on a plain <aha-empty> or a bare table placeholder.",
       "ref": [
         "EMPTY-01"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "anatomy",
       "rule": "The full pattern has these parts, in this order, in one centred column: the spot illustration, a title, a body, and at most one action. Nothing else: no second paragraph, no link list, no second button.",
       "ref": [
         "EMPTY-02"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "illustration",
       "rule": "The illustration is <aha-illustration name=\"empty-…\"> from the registry, sized by one edge, flat (the Illustration tints and white, solid lines with no dashed stroke, no gradient, filter, mask, opacity, texture, ground shadow or face), and it names what is missing: empty-report for a session or report with no data, empty-sessions, empty-slides, empty-insights, empty-leaderboard, empty-responses, empty-participants, empty-feedback, empty-presentation-list, empty-templates, empty-courses, empty-automation, empty-trash, empty-files for a mixed list of files, empty-audio for no audio tracks, empty-folder, empty-search for a search or filter with no match on any list, empty-shared, empty-notifications, empty-document, empty-surveys, empty-lessons, empty-knowledge-base, empty-learners, empty-groups, empty-team for teammates, editors and presenters, empty-certificates, empty-activity, empty-fields, empty-domains, empty-sign-in, the brand kit's empty-logos, empty-colours, empty-fonts, empty-images, empty-themes and empty-voice, empty-table for a table body with no rows (inside <aha-empty>, at 64 px), and empty-list, the built-in art of <aha-empty> in lists, dropdowns and widgets. It is never inline SVG or a PNG, and it keeps its fixed pink tints (never recoloured, never tinted by currentColor). Import @ahaslides-product/design/illustrations to draw these names: <aha-empty> loads only empty-list and empty-table, and any other name stays blank until the full set loads. Search the registry first; when no empty-* fits, add the missing one under illustrations/svg/empty/ as the Illustration contract describes, and never borrow an illustration for a different thing. Only empty-table in a table body and empty-list in a list, dropdown or widget repeat by design, because there the art marks the slot, not the subject.",
       "ref": [
         "EMPTY-03"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "page-scale",
       "rule": "Page scale (the whole content area): the column is centred horizontally and vertically in the content area and fills its height. Illustration size 128, then 16 px (--aha-space-16) to the title, 16 px to the body, 16 px to the action, all one gap. Title 18 px (--aha-size-h6) semibold. Body 14 px (--aha-size-default) regular, centred, at most 480 px wide.",
       "ref": [
         "EMPTY-04"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "panel-scale",
       "rule": "Panel scale (inside a card or tab panel): the column is centred in the panel with padding above and below of calc(var(--aha-space-80) + var(--aha-space-64)) (144 px, built from two spacing tokens because the scale has no 144). Illustration size 100, then 16 px to the title, 8 px (--aha-space-8) to the body, 16 px to the optional action. Title 16 px (--aha-size-l) semibold. Body 14 px regular, centred, at most 480 px wide. The panel keeps its tabs and card border; only its body is replaced.",
       "ref": [
         "EMPTY-05"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "compact-scale",
       "rule": "Compact scale (a card or panel under 240 px whose content is the empty thing): the column is centred with --aha-space-24 (24 px) padding on every side. Illustration size 64, then 16 px (--aha-space-16) to the title, 8 px (--aha-space-8) to the body. Title 14 px (--aha-size-default) semibold. Body 12 px (--aha-size-sm) regular, centred. No action: the body names the next step. Same illustration, wording and no-error rules as the other scales.",
       "ref": [
         "EMPTY-12"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "repeated-item",
       "rule": "A small item repeated per slide or per row (an answer card for every skipped slide, a row per item) shows a plain one-line caption such as \"No answer\", with no illustration and no title and body. Never repeat the pattern: the same picture on every card is noise.",
       "ref": [
         "EMPTY-13"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "title-weight",
       "rule": "The title is semibold (600) at every scale, never regular. It is short and friendly, in sentence case, with at most one exclamation mark and no full stop. The report app's approved title is \"All quiet here!\".",
       "ref": [
         "EMPTY-06"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "body-copy",
@@ -225,14 +241,18 @@
       "ref": [
         "EMPTY-07",
         "UXW-6"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "one-action",
       "rule": "At most one action, and only when the user can fill the empty state from here. Page scale: one <aha-button variant=\"secondary\"> with a sentence-case verb label (\"Open the presentation\"); primary only when it is the one primary action of the view. Panel scale: usually none, because the next step is on another screen and the body names it. Two buttons, a link beside a button, or a menu is not an empty state.",
       "ref": [
         "EMPTY-08"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "not-an-error",
@@ -240,21 +260,27 @@
       "ref": [
         "EMPTY-09",
         "UXW-6"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "manual"
     },
     {
       "id": "never-blank",
       "rule": "Every tab, list and panel that can be empty has a message. A tab that renders nothing (no copy, no art) when its data is empty is a defect, not a quiet state; use the pattern at panel scale, or <aha-empty> if the area is small.",
       "ref": [
         "EMPTY-10"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "accessibility",
       "rule": "The illustration is decorative next to the title and body (the text says everything it says), so it carries decorative or an empty label. The title is a heading or strong text, not a clickable element. An empty state that replaces content after a user action (filtering, searching) is announced through the DS live region.",
       "ref": [
         "EMPTY-11"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     }
   ],
   "reuse": null,

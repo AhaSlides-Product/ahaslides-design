@@ -38,6 +38,15 @@
     { "name": "select", "type": "CustomEvent", "default": "—", "desc": "With `selectable`: composed event when a row is picked (click, Enter or Space), detail { key, index }. Fires after `value` is set" },
     { "name": "action", "type": "CustomEvent", "default": "—", "desc": "Composed event on a trailing action click, detail { key, index }" }
   ],
+  "notAllowed": [
+    {
+      "combination": "actions on items of a selectable list",
+      "why": "actions are ignored with selectable.",
+      "source": [
+        "props.items"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       { "what": "List", "when": "many uniform rows of the same shape (recent items, participants, feeds)" },

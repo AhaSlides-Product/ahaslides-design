@@ -75,6 +75,102 @@
     { "name": "--aha-close-inset", "type": "CSS length", "default": "—", "desc": "with corner: optional fixed distance from the container's end edge, measured against --aha-close-container-padding (the container's end padding, border included), instead of the -2px corner margin" },
     { "name": "<aha-close-button>", "type": "deprecated alias", "default": "—", "desc": "kept so existing code resolves (AhaCloseButton, defineAhaCloseButton, label prop); renders the xs tertiary icon-only button above. Use <aha-button> directly" }
   ],
+  "notAllowed": [
+    {
+      "combination": "size=\"inline\" without variant=\"text-link\"",
+      "why": "On any other variant it silently renders a 36px line.",
+      "instead": "variant=\"text-link\" size=\"inline\" inside a sentence",
+      "source": [
+        "props.size",
+        "screen-lint:inline-button"
+      ]
+    },
+    {
+      "combination": "size=\"inline\" with shortcut",
+      "why": "The inline size draws no icon, spinner or shortcut.",
+      "source": [
+        "props.size",
+        "screen-lint:inline-button"
+      ]
+    },
+    {
+      "combination": "size=\"inline\" with block",
+      "why": "The inline size sits inside a sentence, so it is never full width.",
+      "source": [
+        "props.size"
+      ]
+    },
+    {
+      "combination": "size=\"xs\" without icon-only",
+      "why": "xs exists for icon-only only: it is the dismiss ✕.",
+      "instead": "size=\"sm\" or larger for a button with a label",
+      "source": [
+        "props.size"
+      ]
+    },
+    {
+      "combination": "icon-only without aria-label",
+      "why": "An icon-only button has no visible name, so it has no accessible name either.",
+      "instead": "icon-only aria-label=\"<what it does>\"",
+      "source": [
+        "props.iconOnly",
+        "screen-lint:icon-only-no-name"
+      ]
+    },
+    {
+      "combination": "shortcut on icon-only",
+      "why": "The shortcut chip is not drawn on an icon-only button.",
+      "instead": "put the shortcut on its <aha-tooltip>",
+      "source": [
+        "props.shortcut"
+      ]
+    },
+    {
+      "combination": "tone=\"ink\" on a variant other than text-link",
+      "why": "tone is ignored by every other variant.",
+      "source": [
+        "props.tone"
+      ]
+    },
+    {
+      "combination": "wrap with icon-only or size=\"inline\"",
+      "why": "wrap is ignored by icon-only and size inline.",
+      "source": [
+        "props.wrap"
+      ]
+    },
+    {
+      "combination": "sheet on anything but variant=\"tertiary-deck\" icon-only size=\"md\"",
+      "why": "sheet is for the audience close ✕ only.",
+      "source": [
+        "props.sheet"
+      ]
+    },
+    {
+      "combination": "size=\"xl\" on the presenter canvas or the audience phone",
+      "why": "The 52px size is retired there: presenter controls are size=\"lg\", a phone action is size=\"touch\".",
+      "instead": "size=\"lg\" on the canvas, size=\"touch\" on the phone",
+      "source": [
+        "screen-lint:button-size-xl"
+      ]
+    },
+    {
+      "combination": "height, padding or font-size set by inline style or ::part(button)",
+      "why": "A button is sized by its size attribute only.",
+      "instead": "the size attribute",
+      "source": [
+        "screen-lint:button-hand-sizing"
+      ]
+    },
+    {
+      "combination": "a hand-made <kbd> key chip inside <aha-button>",
+      "why": "The key chip is the button's own shortcut attribute.",
+      "instead": "shortcut=\"N\"",
+      "source": [
+        "screen-lint:hand-made-key-chip"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       { "what": "primary", "when": "the single most important action on a view (one per screen)" },

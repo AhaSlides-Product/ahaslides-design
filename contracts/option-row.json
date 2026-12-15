@@ -209,6 +209,15 @@
       "desc": "Focuses the row's drag handle — call after the host moves the row element on a keyboard reorder-move, to put focus back on the handle"
     }
   ],
+  "notAllowed": [
+    {
+      "combination": "colordot with correctable",
+      "why": "A row never shows the colour dot and the correct toggle together; colordot is ignored.",
+      "source": [
+        "props.colordot"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       {

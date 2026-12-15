@@ -33,6 +33,16 @@
     { "name": "ink", "type": "colour", "default": "—", "desc": "The deck ink (xprops.slide.textColour) for this element only, and only with palette=\"deck\" (ignored without it); normally inherited from applyDeck()" },
     { "name": "accent", "type": "colour", "default": "—", "desc": "The deck accent (presentationColorPalette[0]) for this element only, and only with palette=\"deck\" (ignored without it); normally inherited from applyDeck()" }
   ],
+  "notAllowed": [
+    {
+      "combination": "ink or accent without palette=\"deck\"",
+      "why": "ink and accent apply only with palette=\"deck\" and are ignored without it.",
+      "source": [
+        "props.ink",
+        "props.accent"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       { "what": "Progress", "when": "a determinate task with a known percentage (upload, steps, a timer)" },

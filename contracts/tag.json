@@ -44,6 +44,15 @@
     { "name": "close", "type": "CustomEvent", "default": "—", "desc": "Composed event when the × is pressed" },
     { "name": "change", "type": "CustomEvent", "default": "—", "desc": "Composed event on a checkable toggle, detail { checked } (the requested state; applied by the tag itself unless `controlled`)" }
   ],
+  "notAllowed": [
+    {
+      "combination": "href on a checkable or closable tag",
+      "why": "href is ignored on a checkable or closable tag.",
+      "source": [
+        "props.href"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       { "what": "Tag", "when": "labelling content with a category/keyword, or showing a non-urgent state inline" },

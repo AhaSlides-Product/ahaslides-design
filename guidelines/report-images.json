@@ -105,98 +105,128 @@
       "rule": "An image is drawn at 2x: a full-width chart is 1,200 by 675 px at 1x and exported at 2,400 by 1,350. Keep text at least 12 px at 1x (ticks, notes) and 14 px for labels and values, a 24 px margin on a white background, one chart, table or plate row per image, and the file under 1 MB so Slack shows the preview. A report page is a white page that reflows from a 360 px phone up with no horizontal scroll, the same text sizes, and as many charts, tables and plate rows as the report needs.",
       "ref": [
         "C1"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "type",
       "rule": "Plus Jakarta Sans only, from the bundled font files, in two weights: 400 for ticks, captions, notes and table text; 600 for titles, values, end labels and table headers.",
       "ref": [
         "C2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:off-ds-font"]
     },
     {
       "id": "page-head",
       "rule": "A report page loads the DS in its head (lib/tokens.css, lib/fonts.css and lib/all.js from the AhaSlides CDN, https://assets-cdn-public.ahaslides.com/ahaslides-design/latest/lib/) and declares itself with <meta name=\"aha-surface\" content=\"report\">, and takes every colour and its font from the --aha-* tokens: no private palette in raw hex custom properties, no dark-mode palette, no system font stack. screen-lint fails all three (ds-not-loaded, custom-property-hex, off-ds-font).",
       "ref": [
         "C2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:ds-not-loaded"]
     },
     {
       "id": "series-order",
       "rule": "Colour series in the chart order (Vivid Pink, Vivid Pink at 30%, dark grey #303030, light grey #A8A8A8), the main series first. A breakdown with more than four parts shows the top three by value and folds the rest into Other, in light grey and last. Never more than four colours.",
       "ref": [
         "C3"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "end-labels",
       "rule": "Every line carries its latest value at its right end, formatted like its axis. Labels never overlap: when two would touch, push them apart and join each to its line with a short leader in the series colour. A series in Vivid Pink at 30% or grey is always labelled (colour rule 8.3).",
       "ref": [
         "C4"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "twin-axis",
       "rule": "Add a right axis only when a series has a different unit (a rate beside a count). Both axes share the grid lines, and the legend names each series' axis: Sessions (left axis), Conversion (right axis).",
       "ref": [
         "C5"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "gaps",
       "rule": "A missing period breaks the line. Never draw it as zero and never join across it; a point with no neighbour keeps its marker so it still shows.",
       "ref": [
         "C6"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "zero-runs",
       "rule": "When a series is really zero for three or more periods in a row (not missing), add a short note on the chart in secondary text, such as No sessions from 3 to 9 Oct, so the flat run is not read as missing data.",
       "ref": [
         "C7"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "ticks-formats",
       "rule": "Use 3 to 6 y-axis divisions on round steps, starting at zero for counts. Thin the x labels until none overlap, counting back from the latest period so it is always labelled. Write 1,000 and above as K or M with at most one decimal (12K, 1.3M), percentages as whole numbers (46%), and use the same format on the axis, the labels and any table.",
       "ref": [
         "C8"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "titles",
       "rule": "Titles are sentence case and say what and when (Weekly sign-ups, last 12 weeks). No em or en dashes anywhere on the image: use a comma, or to for a range (3 to 9 Oct). No full stop at the end of a title.",
       "ref": [
         "C9"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "missing-glyph",
       "rule": "Every character renders. Set a fallback font that covers every script the data can hold (Noto Sans for Vietnamese and other diacritics), so a name never turns into empty boxes; draw arrows and status marks from lib/static-icons, never from font characters or emoji.",
       "ref": [
         "C10"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "static-table",
       "rule": "A table in a report, image or page, has zebra rows alternating white and light grey (#F7F7F7, --aha-bg-container-secondary, the light grey rule 3.6 allows for table surfaces), never pale pink, with no horizontal row dividers (the zebra does that job, and lines on top of it only add clutter), header labels in black semibold over a 2px Vivid Pink rule, figures in black tabular numerals aligned right and text aligned left, and no vertical rules or status colours. This is colour rule 3.11 and applies to reports only: a table on a screen of the product app keeps plain rows with dividers, because people work in it with a hover highlight; a report is read, not worked in.",
       "ref": [
         "C11"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "plates",
       "rule": "A number plate (the KPI tile) is a flat card in Vivid Pink at 5% with a 4px Vivid Pink top bar and 8px corners: the label in black 400, the value in black 600, the change as an absolute number and a whole percent, then the comparison caption in secondary text. A rise is black with the up arrow; a fall is white on a black pill with the down arrow. No green, red or other status colour, and no shadow. On a report page it is <aha-stat-tile look=\"accent\">, as many as the report needs; in an image it is drawn to the same spec. Colour rule 3.11 allows the pale pink card in both.",
       "ref": [
         "C12"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "static-glyphs",
       "rule": "Status marks are DS glyphs called by their registry names (system-arrow-up, system-arrow-down, system-warning-circle, system-hourglass-high …) at 12, 16, 24 or 32 px, in ink or white: <aha-icon> on a report page, the SVG files in lib/static-icons in an image. Never draw a triangle, a circle or an emoji in their place.",
       "ref": [
         "C13"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     }
   ],
   "selfCheck": [

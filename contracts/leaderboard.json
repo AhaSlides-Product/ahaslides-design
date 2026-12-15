@@ -247,6 +247,22 @@
       "desc": "Deck ink and accent for this element only; normally inherited from applyCanvasDeck or applyDeck"
     }
   ],
+  "notAllowed": [
+    {
+      "combination": "me on the canvas",
+      "why": "me is phone only and ignored on the canvas.",
+      "source": [
+        "props.me"
+      ]
+    },
+    {
+      "combination": "winner with size=\"phone\"",
+      "why": "The winner banner is canvas only and shows nothing on size=\"phone\".",
+      "source": [
+        "props.winner"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       {

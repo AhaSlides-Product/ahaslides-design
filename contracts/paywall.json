@@ -47,6 +47,16 @@
     { "name": "close()", "type": "method", "default": "—", "desc": "For a host closing the popover from code. Closes it and returns focus to the element that opened it (the anchor when that element is gone or refuses focus); no-op when closed; leaves focus alone when no opener was recorded and focus is not inside the popover. Click-away and the CTAs close without moving focus" },
     { "name": "paywall-shown / paywall-upgrade / paywall-plans", "type": "CustomEvent<{feature,plan}>", "default": "—", "desc": "Analytics contract; paywall-upgrade + paywall-plans are cancelable (preventDefault to run your own flow)" }
   ],
+  "notAllowed": [
+    {
+      "combination": "plans-label or plans-url without show-plans",
+      "why": "Both apply only with show-plans.",
+      "source": [
+        "props.plans-label",
+        "props.plans-url"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       { "what": "aha-paywall", "when": "any feature locked behind a paid plan — editor affordance, share option, results feature, dashboard action" },

@@ -37,6 +37,16 @@
     { "name": "disabled", "type": "boolean", "default": "false", "desc": "Non-interactive; grey fill" },
     { "name": "change", "type": "CustomEvent<{value}>", "default": "—", "desc": "Composed event on selection; read e.detail.value" }
   ],
+  "notAllowed": [
+    {
+      "combination": "tile=\"preview\" or minTileWidth with iconOnly",
+      "why": "Both are ignored with iconOnly.",
+      "source": [
+        "props.tile",
+        "props.minTileWidth"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       { "what": "Card select", "when": "pick one of N options, each carrying a visual (icon/preview) — a chart-type, layout or mode picker" },

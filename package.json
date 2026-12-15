@@ -172,6 +172,7 @@
     "./lib/aha-audience-date.js",
     "./lib/aha-audience-contact.js"
   ],
+  "customElements": "custom-elements.json",
   "unpkg": "./lib/all.js",
   "jsdelivr": "./lib/all.js",
   "browser": "./lib/all.js",
@@ -368,6 +369,8 @@
     "./segmented-theme": "./lib/segmented-theme.js",
     "./screen-lint.mjs": "./screen-lint.mjs",
     "./tokens.canonical.json": "./tokens.canonical.json",
+    "./tokens.dtcg.json": "./tokens.dtcg.json",
+    "./custom-elements.json": "./custom-elements.json",
     "./guidelines/*": "./guidelines/*",
     "./colour-rules.json": "./brand/colour-rules.json",
     "./voice-rules.json": "./brand/voice-rules.json",
@@ -383,6 +386,8 @@
   },
   "files": [
     "screen-lint.mjs",
+    "custom-elements.json",
+    "tokens.dtcg.json",
     "cdp.mjs",
     "icon-search.mjs",
     "lib/",

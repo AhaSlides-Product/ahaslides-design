@@ -39,6 +39,16 @@
     { "name": "slot=\"action\"", "type": "slot", "default": "—", "desc": "Trailing action — on the inline alert a <aha-button variant=\"secondary\" size=\"sm\">; on a `banner` the pink <aha-button variant=\"text-link\" size=\"sm\">. Sits beside the text, 16 px after it (14 small), centred vertically on the text block; when the alert is too narrow to keep 200 px of text beside it, it wraps below the text, 8 px under it (6 small). Follows the alert's own width, not the viewport." },
     { "name": "close", "type": "CustomEvent", "default": "—", "desc": "Composed event when the banner is dismissed" }
   ],
+  "notAllowed": [
+    {
+      "combination": "an <aha-button> used as a link inside the message sentence",
+      "why": "It renders as a button and breaks the line spacing.",
+      "instead": "a plain <a href> in the sentence; a separate action goes in slot=\"action\"",
+      "source": [
+        "screen-lint:alert-button-link"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       { "what": "Alert", "when": "a persistent, inline message tied to a region of the page (a form warning, a page-level notice)" },
