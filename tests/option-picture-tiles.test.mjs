@@ -169,7 +169,8 @@ test('a tile shows the tick or cross and the count in the middle of its picture,
 const placeholder = String.raw`(() => {
   const shown = (id) => [...document.getElementById(id).shadowRoot.querySelectorAll('aha-answer-option')].map((option) => {
     const icon = option.shadowRoot.querySelector('.no-picture');
-    return icon.getBoundingClientRect().width > 0 && getComputedStyle(icon).visibility === 'visible';
+    const { width } = icon.getBoundingClientRect();
+    return width && (width > 48 ? 'behind' : 'alone');
   });
   const counted = document.getElementById('rtl');
   const idle = shown('rtl');
@@ -181,11 +182,10 @@ const placeholder = String.raw`(() => {
   return { idle, noVotes, voted: shown('rtl'), revealed: shown('revealed'), grid: shown('grid') };
 })()`;
 
-test('only a tile with no picture shows the placeholder, and a count or the result takes its place', { skip }, async () => {
+test('only a tile with no picture shows the placeholder, and it stays behind a count or the result', { skip }, async () => {
   const result = await evaluateInPage(fixture, placeholder, ready);
-  const none = [false, false, false, false];
-  const last = [false, false, false, true];
-  assert.deepEqual(result, { idle: last, noVotes: last, voted: none, revealed: none, grid: none });
+  const last = (state) => [0, 0, 0, state];
+  assert.deepEqual(result, { idle: last('alone'), noVotes: last('alone'), voted: last('behind'), revealed: last('behind'), grid: last(0) });
 });
 
 const brokenPicture = String.raw`(async () => {

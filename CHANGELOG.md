@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1205.2 — 2026-12-15
 ### Fixed
-- `<aha-answer-list columns="tiles">` and `<aha-answer-option tile>`: a picture that fails to load now shows the same placeholder picture icon as an option with no picture, instead of an empty grey box, and drops its expand button. A new `image` value is tried again. Rows outside tiles are unchanged. (#850)
+- `<aha-answer-list columns="tiles">` and `<aha-answer-option tile>`: a picture that fails to load now shows the same placeholder picture icon as an option with no picture, instead of an empty grey box, and drops its expand button. A new `image` value is tried again, and a picture that loads later comes back. The placeholder now also stays behind a count or the reveal result, larger and fainter, instead of leaving a plain grey panel. Rows outside tiles are unchanged. (#850)
 
 ## 0.1205.1 — 2026-12-15
 ### Fixed
