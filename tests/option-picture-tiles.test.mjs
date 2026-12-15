@@ -104,24 +104,6 @@ test('columns="grid" rows stay list rows with the 44px picture', { skip }, async
   assert.deepEqual(result, { tile: false, dataTile: false, picture: [44, 44] });
 });
 
-const revealed = String.raw`(() => [...document.getElementById('revealed').shadowRoot.querySelectorAll('aha-answer-option')].map((option) => {
-  const row = option.shadowRoot.querySelector('.row');
-  const label = row.querySelector('.label').getBoundingClientRect();
-  const count = row.querySelector('.count').getBoundingClientRect();
-  return { tile: row.getBoundingClientRect().width, label: label.width, labelBottom: label.bottom, countTop: count.top, countRight: count.right, labelRight: label.right, text: row.querySelector('.count-text').textContent, chip: getComputedStyle(row.querySelector('.expand')).opacity, touch: matchMedia('(hover: none)').matches };
-}))()`;
-
-test('a revealed tile puts its count on its own line under the label, so the label keeps the tile width', { skip }, async () => {
-  const [mine, correct] = await evaluateInPage(fixture, revealed, ready);
-  assert.equal(mine.text, '30%');
-  for (const tile of [mine, correct]) {
-    assert.ok(tile.countTop >= tile.labelBottom, 'count under the label');
-    assert.ok(tile.label > tile.tile - 60, 'label ' + tile.label + ' wide in a ' + tile.tile + ' tile');
-    assert.ok(Math.abs(tile.countRight - tile.labelRight) < 0.5, 'count at the trailing edge');
-    assert.equal(tile.chip, tile.touch ? '1' : '0', 'a revealed tile keeps its chip openable on touch');
-  }
-});
-
 const pickedChip = String.raw`(async () => {
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
   const list = document.querySelector('#w343 aha-answer-list');
@@ -138,37 +120,48 @@ test('on a touch device the chip shows only on the picked tile', { skip }, async
   assert.equal(result.picked, result.touch ? '1' : '0', 'picked tile shows the chip on touch only');
 });
 
-const markPlace = String.raw`(async () => {
+const reveal = String.raw`(async () => {
   const source = document.getElementById('revealed');
-  const centre = (element) => { const r = element.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
   const out = [];
-  for (const attributes of [{}, { 'result-position': 'end' }, { 'control-at-reveal': 'keep' }, { 'selection-mode': 'multiple' }, { 'option-labels': 'alphabet' }, { dir: 'rtl', 'option-labels': 'alphabet' }]) {
+  for (const attributes of [{}, { 'count-mode': 'people' }, { 'count-mode': 'percent', 'result-position': 'end' }, { 'control-at-reveal': 'drop' }, { 'selection-mode': 'multiple' }, { dir: 'rtl', 'option-labels': 'alphabet', 'count-mode': 'people' }]) {
     const list = document.createElement('aha-answer-list');
-    for (const [name, value] of Object.entries({ columns: 'tiles', ...attributes })) list.setAttribute(name, value);
+    for (const [name, value] of Object.entries({ columns: 'tiles', total: '40', counts: '{"a":12,"b":22,"c":4,"d":2}', ...attributes })) list.setAttribute(name, value);
     list.options = source.options;
     source.parentElement.append(list);
-    await new Promise((done) => setTimeout(done, 100));
     const rows = [...list.shadowRoot.querySelectorAll('aha-answer-option')].map((option) => option.shadowRoot.querySelector('.row'));
-    const read = (row, part) => { const origin = row.getBoundingClientRect(); const [x, y] = centre(row.querySelector(part)); return [x - origin.left, y - origin.top]; };
-    const labelStart = (row) => row.querySelector('.label').getBoundingClientRect().left - row.getBoundingClientRect().left;
-    const open = rows.map((row) => ({ at: read(row, '.control'), label: labelStart(row) }));
+    const measure = () => rows.map((row) => {
+      const box = (part) => { const r = row.querySelector(part).getBoundingClientRect(); return { x: r.left + r.width / 2, top: r.top, bottom: r.bottom, width: r.width }; };
+      const tile = row.getBoundingClientRect();
+      const picture = box('.picture');
+      return { height: tile.height, label: row.querySelector('.label').getBoundingClientRect().left - tile.left, control: box('.control').width,
+        mark: box('.verdict'), count: box('.count'), picture, middle: (picture.top + picture.bottom) / 2 };
+    });
+    await new Promise((done) => setTimeout(done, 100));
+    const open = measure();
     list.setAttribute('revealed', '');
     await new Promise((done) => setTimeout(done, 300));
-    const name = JSON.stringify(attributes);
-    rows.forEach((row, index) => out.push({ name: name + ' option ' + index, open: open[index], revealed: { at: read(row, '.verdict'), label: labelStart(row) },
-      markShown: getComputedStyle(row.querySelector('.verdict')).visibility === 'visible' && row.querySelector('.verdict').offsetWidth > 0, controlGone: getComputedStyle(row.querySelector('.control')).display === 'none' }));
+    measure().forEach((after, index) => out.push({ name: JSON.stringify(attributes) + ' option ' + index, counted: 'count-mode' in attributes, open: open[index], after }));
     list.remove();
   }
   return out;
 })()`;
 
-test('at the reveal the tick or cross takes the exact place of the control in every tile setup, and the label stays put', { skip }, async () => {
-  const tiles = await evaluateInPage(fixture, markPlace, ready);
+test('a tile shows the tick or cross and the count in the middle of its picture, and nothing else moves at the reveal', { skip }, async () => {
+  const tiles = await evaluateInPage(fixture, reveal, ready);
   assert.equal(tiles.length, 24);
-  for (const tile of tiles) {
-    assert.ok(tile.markShown, tile.name + ' mark shown');
-    assert.ok(tile.controlGone, tile.name + ' control gone');
-    for (const axis of [0, 1]) assert.ok(Math.abs(tile.revealed.at[axis] - tile.open.at[axis]) < 0.6, tile.name + ' mark at ' + tile.revealed.at + ', control was at ' + tile.open.at);
-    assert.ok(Math.abs(tile.revealed.label - tile.open.label) < 0.6, tile.name + ' label moved');
+  const near = (a, b, message) => assert.ok(Math.abs(a - b) < 0.6, message + ': ' + a + ' and ' + b);
+  for (const { name, counted, open, after } of tiles) {
+    assert.ok(after.mark.width > 0, name + ' mark shown');
+    near(after.mark.x, after.picture.x, name + ' mark centred across');
+    near((after.mark.top + (counted ? after.count : after.mark).bottom) / 2, after.middle, name + ' result centred down the picture');
+    if (counted) {
+      near(open.count.x, open.picture.x, name + ' open count centred across');
+      near((open.count.top + open.count.bottom) / 2, open.middle, name + ' open count centred down the picture');
+      near(after.count.x, after.picture.x, name + ' count centred across');
+      assert.ok(after.count.top >= after.mark.bottom, name + ' count under the mark');
+    }
+    assert.ok(after.control > 0, name + ' control kept');
+    near(after.label, open.label, name + ' label start');
+    near(after.height, open.height, name + ' tile height');
   }
 });

@@ -473,7 +473,7 @@
               "type": {
                 "text": "start | end"
               },
-              "description": "end puts the reveal tick or cross after the text on the trailing edge; the slot is reserved, so the row height and text position do not move when it appears. No effect with columns tiles, where the mark always takes the control's place",
+              "description": "end puts the reveal tick or cross after the text on the trailing edge; the slot is reserved, so the row height and text position do not move when it appears. No effect with columns tiles, where the mark sits in the middle of the picture",
               "default": "start"
             },
             {
@@ -793,7 +793,7 @@
               "type": {
                 "text": "fade | keep"
               },
-              "description": "keep keeps the radio or checkbox control at the reveal, disabled and non-interactive, a picked row still checked. With the mark at the start the order is control, mark, text and the mark slot is reserved from the open state; with result-position end the control shows in its reserved slot. The default drops the control at the reveal. No effect on a tile",
+              "description": "keep keeps the radio or checkbox control at the reveal, disabled and non-interactive, a picked row still checked. With the mark at the start the order is control, mark, text and the mark slot is reserved from the open state; with result-position end the control shows in its reserved slot. The default drops the control at the reveal. No effect on a tile, which always keeps it",
               "default": "fade"
             },
             {
@@ -801,7 +801,7 @@
               "type": {
                 "text": "start | end"
               },
-              "description": "end puts the reveal tick or cross after the text, on the trailing edge, with its slot reserved so nothing moves when it appears. No effect on a tile, where the mark always takes the control's place",
+              "description": "end puts the reveal tick or cross after the text, on the trailing edge, with its slot reserved so nothing moves when it appears. No effect on a tile, where the mark sits in the middle of the picture",
               "default": "start"
             },
             {
