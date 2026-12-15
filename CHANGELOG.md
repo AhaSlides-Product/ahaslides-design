@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1205.2 — 2026-12-15
+### Fixed
+- `<aha-answer-list columns="tiles">` and `<aha-answer-option tile>`: a picture that fails to load now shows the same placeholder picture icon as an option with no picture, instead of an empty grey box, and drops its expand button. A new `image` value is tried again, and a picture that loads later comes back. The placeholder now also stays behind a count or the reveal result, larger and fainter, instead of leaving a plain grey panel. Rows outside tiles are unchanged. (#850)
+
 ## 0.1205.1 — 2026-12-15
 ### Fixed
 - `<aha-answer-list columns="tiles">` and `<aha-answer-option tile>`: an option with no picture now shows a placeholder picture icon on its 4:3 panel, so the panel no longer looks like an empty grey box. The icon is decorative and steps aside when a count or the reveal result sits in the middle of the panel. Nothing to change in consumer code; rows outside tiles are unchanged. (#849)

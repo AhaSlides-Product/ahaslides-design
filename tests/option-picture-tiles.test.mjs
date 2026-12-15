@@ -169,7 +169,8 @@ test('a tile shows the tick or cross and the count in the middle of its picture,
 const placeholder = String.raw`(() => {
   const shown = (id) => [...document.getElementById(id).shadowRoot.querySelectorAll('aha-answer-option')].map((option) => {
     const icon = option.shadowRoot.querySelector('.no-picture');
-    return icon.getBoundingClientRect().width > 0 && getComputedStyle(icon).visibility === 'visible';
+    const { width } = icon.getBoundingClientRect();
+    return width && (width > 48 ? 'behind' : 'alone');
   });
   const counted = document.getElementById('rtl');
   const idle = shown('rtl');
@@ -181,9 +182,38 @@ const placeholder = String.raw`(() => {
   return { idle, noVotes, voted: shown('rtl'), revealed: shown('revealed'), grid: shown('grid') };
 })()`;
 
-test('only a tile with no picture shows the placeholder, and a count or the result takes its place', { skip }, async () => {
+test('only a tile with no picture shows the placeholder, and it stays behind a count or the result', { skip }, async () => {
   const result = await evaluateInPage(fixture, placeholder, ready);
-  const none = [false, false, false, false];
-  const last = [false, false, false, true];
-  assert.deepEqual(result, { idle: last, noVotes: last, voted: none, revealed: none, grid: none });
+  const last = (state) => [0, 0, 0, state];
+  assert.deepEqual(result, { idle: last('alone'), noVotes: last('alone'), voted: last('behind'), revealed: last('behind'), grid: last(0) });
+});
+
+const brokenPicture = String.raw`(async () => {
+  const option = document.getElementById('rtl').shadowRoot.querySelector('aha-answer-option');
+  const row = option.shadowRoot.querySelector('.row');
+  const img = row.querySelector('.picture img');
+  const working = option.getAttribute('image');
+  const state = () => ({ placeholder: getComputedStyle(row.querySelector('.no-picture')).display !== 'none', expand: getComputedStyle(row.querySelector('.expand')).display !== 'none' });
+  const settled = (name) => new Promise((done) => img.addEventListener(name, () => setTimeout(done, 50), { once: true }));
+  const failed = settled('error');
+  option.setAttribute('image', 'data:image/png;base64,AAAA');
+  await failed;
+  const broken = state();
+  const loaded = settled('load');
+  option.setAttribute('image', working);
+  await loaded;
+  const replaced = state();
+  img.dispatchEvent(new Event('error'));
+  const failedOnce = state();
+  const other = settled('load');
+  option.setAttribute('image', 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7');
+  await other;
+  const back = settled('load');
+  option.setAttribute('image', working);
+  await back;
+  return { broken, replaced, failedOnce, recovered: state() };
+})()`;
+
+test('a tile whose picture fails to load shows the placeholder with no expand button, until it gets a picture that loads', { skip }, async () => {
+  assert.deepEqual(await evaluateInPage(fixture, brokenPicture, ready), { broken: { placeholder: true, expand: false }, replaced: { placeholder: false, expand: true }, failedOnce: { placeholder: true, expand: false }, recovered: { placeholder: false, expand: true } });
 });
