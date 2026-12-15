@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1205.1 — 2026-12-15
+### Fixed
+- `<aha-answer-list columns="tiles">` and `<aha-answer-option tile>`: an option with no picture now shows a placeholder picture icon on its 4:3 panel, so the panel no longer looks like an empty grey box. The icon is decorative and steps aside when a count or the reveal result sits in the middle of the panel. Nothing to change in consumer code; rows outside tiles are unchanged. (#849)
+
 ## 0.1205.0 — 2026-12-15
 ### Added
 - `<aha-answer-list columns="tiles">`: a picture grid for the audience phone. Tiles are at least 140px wide (two across from 288px), each with its picture on top at 4:3 (whole picture shown), the control and the whole label under it with no line limit, and the expand button as a corner chip that is hidden until the tile is hovered, keyboard focused, or (on touch devices) picked, so a tap on the picture picks the option and reveals the chip; it stays in the tab order and the accessibility tree, fades in over 200ms and does not move under reduced motion. Tiles side by side are always the same height, with the pictures level. An option with no picture keeps an empty grey picture panel so the row lines up. At the reveal the picture darkens and the tick or cross sits in its middle with the count under it, as in the classic audience app; the radio, checkbox or letter chip stays, disabled, so the label never moves, and `result-position` and `control-at-reveal` have no effect in tiles. Before the reveal a count sits in the middle of the picture in a dark pill. Tiles draw no colour strip, so `option-colours` has no effect on them; list rows keep it. New `tile` attribute on `<aha-answer-option>`, which the list sets. `stack` and `grid` are unchanged; Other and expandable rows are not supported in tiles (#845)
