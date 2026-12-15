@@ -45,6 +45,15 @@
     { "name": "compact-within", "type": "string (CSS selector)", "default": "parent element", "desc": "The ancestor compact-below measures, e.g. the page column that switches to one column" },
     { "name": "::part(row | link | tile | title | description | action | preview)", "type": "CSS part", "default": "—", "desc": "Layout hooks only; never restyle the colours or the button" }
   ],
+  "notAllowed": [
+    {
+      "combination": "icon-src with icon",
+      "why": "icon-src is ignored when icon is set.",
+      "source": [
+        "props.icon-src"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       { "what": "Slide type row", "when": "a list or grid of slide types a visitor browses and opens: a profile's Slide types tab, a library category" },

@@ -110,6 +110,16 @@
       "desc": "Accessible name of the group; pass a translated string in the product"
     }
   ],
+  "notAllowed": [
+    {
+      "combination": "size=\"sm\" on the presenter canvas",
+      "why": "sm is the audience and self-paced phone step; presenter canvases never use it.",
+      "instead": "the 40px default",
+      "source": [
+        "props.size"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       {

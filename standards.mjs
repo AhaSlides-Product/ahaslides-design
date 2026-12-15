@@ -31,6 +31,7 @@ import { ART_SOURCES, ILLUSTRATION_TINTS, coloursInSvg, notFlatIn, recolourSvg }
 import { FROZEN_SNAPSHOT, validateEvalSets, selfTest as evalHarnessSelfTest } from './anti-slop/evals-harness.mjs';
 import { DUPLICATE_BASELINE_FILE, DUPLICATE_BASELINE_ABOUT, DUPLICATE_THRESHOLD, readGlyphSources, rasteriseAll, nearDuplicatePairs, readDuplicateBaseline, readIntentionalPairs, evaluateDuplicateGate } from './icon-similarity.mjs';
 import { ruleStrengthProblems } from './rule-strength.mjs';
+import { notAllowedProblems } from './not-allowed.mjs';
 import { ENVIRONMENT_TABLE_FILE, ENVIRONMENT_BASELINE_FILE, ENVIRONMENT_BASELINE_ABOUT, loadEnvironmentTable, fileSystemReader, gitReader, collectItems, evaluateEnvironmentGate } from './environments.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -206,6 +207,8 @@ for (const ct of contracts) {
   chk('HTML snippet leads (listed first)', snippetKeys[0] === 'html', 'list the { key:"html" } snippet FIRST — docs + feed lead with it');
   chk('ships React + Vue snippets (all three)', snippetKeys.includes('react') && snippetKeys.includes('vue'), 'every component supports HTML/React/Vue — add the missing snippet');
   chk('≥1 prop documented', Array.isArray(ct.props) && ct.props.length >= 1);
+  const notAllowed = notAllowedProblems(ct, root);
+  chk('notAllowed entries are well formed and cite a prop or a real gate check', notAllowed.length === 0, notAllowed.join('; '));
 
   // 2) declares reuse
   const r = ct.reuse;

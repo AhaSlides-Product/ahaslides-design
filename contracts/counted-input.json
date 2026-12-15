@@ -40,6 +40,25 @@
     { "name": "input", "type": "CustomEvent<{value}>", "default": "—", "desc": "Composed event on each keystroke; read e.detail.value" },
     { "name": "change", "type": "CustomEvent<{value}>", "default": "—", "desc": "Composed event on commit (blur/enter)" }
   ],
+  "notAllowed": [
+    {
+      "combination": "size=\"small\" or size=\"large\" in a settings panel",
+      "why": "A settings panel uses the default size only.",
+      "instead": "the default size",
+      "source": [
+        "props.size",
+        "screen-lint:field-size"
+      ]
+    },
+    {
+      "combination": "a participant text field without size=\"lg\" on an audience or self-paced page",
+      "why": "Every participant text field is the large 48px size with 16px text.",
+      "instead": "size=\"lg\"",
+      "source": [
+        "screen-lint:audience-field-size"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       { "what": "Counted input", "when": "a settings option/answer/label field that needs a character cap — the counter appears only on focus" },

@@ -63,6 +63,13 @@ function checkSourceText(root, tool) {
   return checkSourceCache.get(tool);
 }
 
+export function gateCheckProblem(check, root) {
+  const [tool, id] = String(check).split(':');
+  if (!CHECK_SOURCES[tool] || !id) return `check "${check}" is not <tool>:<id> with tool one of ${Object.keys(CHECK_SOURCES).join(', ')}`;
+  const quoted = new RegExp(`['"\\[]${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}['"\\]]`);
+  return quoted.test(checkSourceText(root, tool)) ? '' : `check "${check}": no rule id "${id}" in the ${tool} source`;
+}
+
 export function ruleStrengthProblems(rule, root) {
   const problems = [];
   if (!RULE_LEVELS.includes(rule.level)) problems.push(`level must be one of ${RULE_LEVELS.join(', ')}`);
@@ -70,10 +77,8 @@ export function ruleStrengthProblems(rule, root) {
   if (rule.checkedBy === 'automated') {
     if (!Array.isArray(rule.checks) || !rule.checks.length) problems.push('an automated rule names its gate checks: checks: ["screen-lint:<rule-id>"]');
     for (const check of rule.checks || []) {
-      const [tool, id] = String(check).split(':');
-      if (!CHECK_SOURCES[tool] || !id) { problems.push(`check "${check}" is not <tool>:<id> with tool one of ${Object.keys(CHECK_SOURCES).join(', ')}`); continue; }
-      const quoted = new RegExp(`['"\\[]${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}['"\\]]`);
-      if (!quoted.test(checkSourceText(root, tool))) problems.push(`check "${check}": no rule id "${id}" in the ${tool} source`);
+      const problem = gateCheckProblem(check, root);
+      if (problem) problems.push(problem);
     }
   } else if (rule.checks) {
     problems.push('a manual rule names no checks: drop checks, or set checkedBy to automated');

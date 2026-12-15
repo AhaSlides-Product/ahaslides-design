@@ -32,6 +32,8 @@ import { ILLUSTRATION_TINTS } from './recolour-art.mjs';
 import { ALTERNATIVE_ENTRIES } from './loader-entries.mjs';
 import { loadEnvironmentTable, routeLines, withRouteHeader } from './environments.mjs';
 import { documentTitle, documentHead, withDocumentHead, uniqueTitleRegistry, FAVICON_FOLDER, ROOT_FAVICON_FILE } from './document-head.mjs';
+import { customElementsManifest, tokensDtcg, countDtcgTokens } from './machine-formats.mjs';
+import { notAllowedHtml, notAllowedMd, notAllowedLlmsLine } from './not-allowed.mjs';
 import { RULE_STRENGTH_CSS, RULE_STRENGTH_LEGEND, ruleStrengthHtml, ruleStrengthMd, ruleStrengthSummary } from './rule-strength.mjs';
 import { COLOUR_RULES_FILE, COLOUR_RULES_TEMPLATE_FILE, COLOUR_RULES_PAGE, BACKGROUND_LIBRARY_PAGE, loadColourRules, loadBackgrounds, renderColourRulesPage, splitFragment, renderColourRulesAgent, renderColourRulesMd, renderBackgroundLibrary, colourRulesIndexLines, answerSection, markupToHtml } from './colour-rules.mjs';
 import { SEARCH_RESULT_HOST_CSS } from './lib/search-result-css.js';
@@ -1357,6 +1359,7 @@ function renderHtml(c) {
 
   <h2>API</h2>
   ${propsTable(c.props)}
+  ${notAllowedHtml(c, esc, mdInline)}
 
   ${componentConsume(c)}
 
@@ -1415,7 +1418,7 @@ Tier: **${c.tier}**. Frameworks: ${frameworksLine(c)}.${surf}
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 ${props}
-
+${notAllowedMd(c)}
 ## Visual standard (measured)
 ${spec}
 ${use}${typeDefaultsMd(c)}
@@ -1448,7 +1451,7 @@ function renderLlms(c) {
 ${c.summary}
 Tier: ${c.tier}. Frameworks: ${frameworksLine(c)}.
 ${hubLine}${htmlLead}${surf}Props:
-${props}
+${props}${notAllowedLlmsLine(c) ? '\n' + notAllowedLlmsLine(c) : ''}
 Tokens: ${(c.tokensUsed||[]).join(', ')}.
 ${use}${typeDefaultsMd(c)}
 `;
@@ -1496,7 +1499,7 @@ function renderAgent(c) {
       ? `Emit the HTML snippet by default — ${htmlKind(c)}. Paste into an .html file and it renders with no build step.`
       : null,
     frameworks,
-    props: c.props || [], tokens: c.tokensUsed || [], spec: c.spec || [],
+    props: c.props || [], ...((c.notAllowed || []).length ? { notAllowed: c.notAllowed } : {}), tokens: c.tokensUsed || [], spec: c.spec || [],
     opinion: c.opinion || null, surfaces: c.surfaces || null, environment: c.environment || null, snippets,
     ...((c.typeDefaults || []).length ? { typeDefaults: typeDefaultsMap(c) } : {}),
   }, null, 2) + '\n';
@@ -3229,7 +3232,8 @@ function consumeBlock() {
       <li><b>Index feed</b> — <a href="${SITE}/llms.txt"><code>${SITE}/llms.txt</code></a> — one entry per component; the entry point.</li>
       <li><b>Full docs</b> — <a href="${SITE}/llms-full.txt"><code>${SITE}/llms-full.txt</code></a> — every component concatenated.</li>
       <li><b>Visual language</b> — <a href="${SITE}/design.md"><code>${SITE}/design.md</code></a> · <b>Token layer</b> — <a href="${SITE}/variables.css"><code>${SITE}/variables.css</code></a></li>
-      <li><b>Per component</b> — <code>${SITE}/&lt;slug&gt;.agent.json</code> — machine feed: props, tokens, spec, opinion, install, both snippets.</li>
+      <li><b>Per component</b> — <code>${SITE}/&lt;slug&gt;.agent.json</code> — machine feed: props, not allowed, tokens, spec, opinion, install, both snippets.</li>
+      <li><b>Standard formats</b> — <a href="${SITE}/custom-elements.json"><code>custom-elements.json</code></a> (Custom Elements Manifest, every element’s attributes, events and slots) · <a href="${SITE}/tokens.dtcg.json"><code>tokens.dtcg.json</code></a> (W3C Design Tokens Format)</li>
     </ul>
   </section>`;
 }
@@ -4019,7 +4023,9 @@ const indexLines = [
   `>   ${SITE}/course-theme/index.html  Foundations › Course theme — re-skin every <aha-*> component under a customer's course theme with applyCourseTheme(root, { primary, pageBg, surface, textBody, textHeading, accent, fontBody, fontHeading, radius }) from @ahaslides-product/design/course-theme; every state contrast-floored; machine feed ${SITE}/course-theme.agent.json`,
   `>   ${SITE}/deck-tokens/index.html  Foundations › Deck tokens — the one --aha-deck-* ladder the canvas and the audience phone share (@ahaslides-product/design/deck, written by applyDeck and applyCanvasDeck), plus the canvas container and modal tokens`,
   `>   ${SITE}/guidelines.llms.txt  composition patterns (settings, overlays, app shell…) — read before components`,
-  `>   ${SITE}/<slug>.agent.json per-component machine feed (props, tokens, spec, opinion, install, snippets)`,
+  `>   ${SITE}/<slug>.agent.json per-component machine feed (props, not allowed, tokens, spec, opinion, install, snippets)`,
+  `>   ${SITE}/custom-elements.json  Custom Elements Manifest 2.x for every <aha-*> element: attributes (type, default, description), events, slots, methods, CSS properties and parts; also in the package ("customElements" in package.json)`,
+  `>   ${SITE}/tokens.dtcg.json  every token in the W3C Design Tokens Format ($value, $type, aliases kept) for token tools; also in the package as ${PKGNAME}/tokens.dtcg.json`,
   '>',
   '> Claude Code agents: install the DS agent plugin (skill aha-design + hooks, versioned with each release):',
   '>   /plugin marketplace add AhaSlides-Product/ahaslides-design',
@@ -4060,9 +4066,22 @@ for (const c of contracts) {
 }
 if (libraryIndexLines.length) indexLines.push('', '## Canvas and Audience Library components', '', ...libraryIndexLines);
 writeFileSync(join(OUT, 'llms.txt'), indexLines.join('\n') + '\n');
+writeStandardFormats();
 // Full-context feed ends with the changelog, so an agent reading the whole thing knows what
 // changed per release (and which version these docs describe).
 writeFileSync(join(OUT, 'llms-full.txt'), fullDocs.join('\n---\n\n') + '\n---\n\n' + read(join(root, 'CHANGELOG.md')) + '\n');
+
+function writeStandardFormats() {
+  const manifest = customElementsManifest(contracts, PKG);
+  const dtcg = tokensDtcg(TOK, { version: PKG.version });
+  for (const [file, data] of [['custom-elements.json', manifest], ['tokens.dtcg.json', dtcg]]) {
+    const text = JSON.stringify(data, null, 2) + '\n';
+    writeFileSync(join(root, file), text);
+    writeFileSync(join(OUT, file), text);
+  }
+  const skipped = dtcg.$extensions?.['io.ahaslides.design']?.notExported?.length || 0;
+  console.log(`  ✓ custom-elements.json (${manifest.modules.length} elements) · tokens.dtcg.json (${countDtcgTokens(dtcg)} tokens${skipped ? `, ${skipped} not expressible` : ''})`);
+}
 
 /* patterns — doc page + md + agent feed per pattern, plus the two index feeds */
 for (const p of GUIDELINES) {

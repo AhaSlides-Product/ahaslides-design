@@ -135,6 +135,17 @@
       "desc": "Copy for screen readers (rise, fall), the no-change text and the percentage-point unit; pass translations here"
     }
   ],
+  "notAllowed": [
+    {
+      "combination": "more than one look=\"accent\" tile on one app screen",
+      "why": "The accent look is the one highlighted panel colour rule 3.7 allows per screen.",
+      "instead": "look=\"plain\" for the other tiles",
+      "source": [
+        "props.look",
+        "screen-lint:stat-tile-accent"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       {
