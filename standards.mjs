@@ -270,7 +270,7 @@ for (const ct of contracts) {
 
   // 6e) NAMED KEYS — every contract says which keys work, where focus goes and which keys do not
   //     work yet. A "nothing to focus" claim is cross-checked against the lib/ source.
-  const kbIssues = keyboardIssues(ct, r && r.entry && EXPORTS[r.entry] ? iconEntry : null);
+  const kbIssues = keyboardIssues(ct, iconEntry);
   chk('names its keyboard keys (a11y.keyboard)', kbIssues.length === 0, kbIssues.join('; '));
 
   // 6b) EVERY component ships a paste-and-run HTML snippet — no exceptions — so end-users can

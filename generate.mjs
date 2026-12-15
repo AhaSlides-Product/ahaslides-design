@@ -1291,6 +1291,7 @@ function renderChartsPage(c) {
   </div>` },
     { id: 'choosing-a-chart', title: 'Choosing a chart', html: `<h2 id="choosing-a-chart">Choosing a chart</h2>${c.opinion ? opinionBlock(c.opinion) + surfaceBlock(c.surfaces) : ''}` },
     { id: 'api', title: 'API', html: `<h2 id="api">API</h2>\n  ${propsTable(c.props)}` },
+    { id: 'keyboard', title: 'Keyboard', html: keyboardHtml(c, { esc, docTable, heading: '<h2 id="keyboard">Keyboard</h2>' }) },
     { id: 'install', title: 'Install and use', html: `<h2 id="install">Install and use</h2>${componentConsume(c, { heading: false })}<div class="demo">${codeWidget(c)}</div>` },
     { id: 'spec', title: 'Spec', html: `<h2 id="spec">Spec</h2>\n  <div class="spec-line">${specList(c.spec)}</div>` },
   ];
@@ -1329,6 +1330,8 @@ function mergedSections(host) {
 
   <h3 id="${esc(m.slug)}-when-to-use">${esc(m.name)}: when to use</h3>
   ${opinionBlock(m.opinion)}${surfaceBlock(m.surfaces)}
+
+  ${keyboardHtml(m, { esc, docTable, heading: `<h3 id="${esc(m.slug)}-keyboard">${esc(m.name)}: keyboard</h3>` })}
 
   <h3 id="${esc(m.slug)}-spec">${esc(m.name)} spec</h3>
   <div class="spec-line">${specList(m.spec)}</div>`).join('');

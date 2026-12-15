@@ -51,6 +51,7 @@ export function keyboardIssues(ct, src) {
   const badKeys = (list, field) => {
     if (!Array.isArray(list)) { out.push(`a11y.keyboard.${field} must be a list`); return; }
     list.forEach((k, i) => {
+      if (!k || typeof k !== 'object') { out.push(`a11y.keyboard.${field}[${i}] must be an object`); return; }
       if (!Array.isArray(k.keys) || !k.keys.length) out.push(`a11y.keyboard.${field}[${i}].keys must be a non-empty list`);
       else for (const key of k.keys) if (!KEY_RE.test(key)) out.push(`a11y.keyboard.${field}[${i}]: "${key}" is not a key name (${NAMED.replace(/\|/g, ' ')}, with Shift+ Alt+ Ctrl+ Meta+)`);
       const text = field === 'keys' ? k.action : k.note;
@@ -106,7 +107,7 @@ export function keyboardMd(ct) {
   return lines ? `\n## Keyboard\n${lines.join('\n')}\n` : '';
 }
 
-export function keyboardHtml(ct, { esc, docTable }) {
+export function keyboardHtml(ct, { esc, docTable, heading = '<h2>Keyboard</h2>' }) {
   const a = ct.a11y || {};
   const kb = a.keyboard;
   if (!kb || typeof kb !== 'object') return '';
@@ -129,7 +130,7 @@ export function keyboardHtml(ct, { esc, docTable }) {
   }
   body += p('Source:', kb.basis);
   if (a.note) body += p('Screen readers:', a.note);
-  return `<h2>Keyboard</h2>${body}`;
+  return heading + body;
 }
 
 export function keyboardLlms(ct) {
