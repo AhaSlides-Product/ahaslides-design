@@ -101,6 +101,16 @@
       "desc": "Which dot ring the full splash plays. sized-dots (default) plays four-dots when the logo is 48px or less and six-dots above, re-picked when the size crosses 48px (six-dots with no layout to measure); four-dots pins four bigger dots turning at a steady speed on its own loop (element.cycleMs 4000); six-dots pins six smaller dots turning a full turn per loop (cycleMs 4000). Unset, it follows <html data-aha-loader-look>, read when the loader connects; an unknown value shows sized-dots. Ignored by the tiles variant"
     }
   ],
+  "notAllowed": [
+    {
+      "combination": "engine or look with the tiles variant",
+      "why": "Both are ignored by the tiles variant.",
+      "source": [
+        "props.engine",
+        "props.look"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       {

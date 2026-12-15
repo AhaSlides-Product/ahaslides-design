@@ -94,35 +94,45 @@
       "rule": "A popup, popover, modal, drawer, toast, coachmark, product tour or announcement opens only as the direct result of an explicit user action on that screen: a click, tap, key press or submit on the thing it belongs to (for a tooltip, a hover or focus on its trigger).",
       "ref": [
         "usability U11"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "never-unasked",
       "rule": "Nothing opens by itself: not on page load, on a timer, on scroll, when idle, on exit intent, after sign-in or on a first visit, and never to announce a feature or ask for a rating, survey or upgrade. Put that information in the page where the user will meet it.",
       "ref": [
         "usability U11"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "manual"
     },
     {
       "id": "user-set-timer",
       "rule": "A timer the user set is their own action: when a slide timer the presenter set runs out and the presenting screen closes submissions and shows Time's up, or a countdown the user started ends, that is the consequence of their setting, not an uninvited popup.",
       "ref": [
         "usability U11"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "exceptions",
       "rule": "Two exceptions only: (1) information that, if missed, would cause the user obvious damage (unsaved work about to be lost, a session about to expire, a failed payment that will cut access); (2) a promotional popup shown to a free-plan user who signed up more than 14 days ago.",
       "ref": [
         "usability U11"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "judges-additions",
       "rule": "The rule judges what a change adds; it never asks to change or remove an existing feature.",
       "ref": [
         "usability U11"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "manual"
     }
   ],
   "reuse": null,

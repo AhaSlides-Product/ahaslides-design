@@ -194,21 +194,28 @@
       "ref": [
         "§1",
         "C9"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Keep a shadowed element's shadow INSIDE the stage padding — the iframe clips box-shadows/glows painted past its box. Size the shadow so its reach (offset + blur − spread) fits the margin, keep it near-symmetric, and don't let a scale-up animation grow the element into the padding the shadow needs.",
       "ref": [
         "§1",
         "C9"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Read colours and fonts from xprops (slide.baseColour, slide.textColour, slide.backgroundImage, presentation.fontFamily, presentationColorPalette, presentationLighterColorPalette) — never hard-code hex colours, Tailwind colour utilities, or font families. The slide must look right on light, dark, and image backgrounds. Every DS element on the canvas takes the deck font: pass `font: xprops.presentation.fontFamily` to applyCanvasDeck, which writes `--aha-deck-font` for the elements' shadow roots (a font-family on the slide root never reaches them); prove it on a serif and a display deck by reading getComputedStyle(…).fontFamily inside the shadow roots, never by eye on the default deck. screen-lint --surface=canvas hard-fails an `<aha-*>` with no deck-font binding in the file (canvas-deck-font).",
       "ref": [
         "§2",
         "C1"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:canvas-hardcoded-colour"]
     },
     {
       "rule": "Use the accent palette for chart/accent marks so the slide feels native to the deck — but NEVER pair two palette entries as fill-and-text; the palette has no guaranteed fill/foreground contrast. When text sits on a coloured fill, pick only its label ink by contrast against that fill (readable white or #1A1A1A); never recompute the fill itself.",
@@ -216,14 +223,19 @@
         "§2",
         "C1",
         "C5"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Loading the font NAME is not enough — inject the deck face into the cross-origin iframe via the shared useDeckFont(fontFamily) helper in EVERY role that renders text (presenter Canvas AND Audience/report iframes are separate documents). Binding fontFamily without loading the face is the serif-fallback bug.",
       "ref": [
         "§2",
         "C14"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:canvas-deck-font"]
     },
     {
       "rule": "When textColour is unset (the common default deck) and the ink sits on a bounded filled surface whose polarity can vary, derive the fallback from that surface's own background with a luminance flip (readableInkOn(fill)) — never a fixed ?? '#fff' or ?? '#313131' constant that goes invisible on the opposite polarity. Bind every copy of the derived ink to one computed source.",
@@ -231,14 +243,18 @@
         "§2",
         "C5",
         "C15"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Keep the two colour jobs separate: the chart/visualization layer (bar fills, ring segments, dots) pulls from the accent palette and NEVER carries state meaning; the state-indicator layer (✓/✗, status badge, border accent) is where correctness lives. The one exception is a quiz result reveal: the correct answer's column takes the correct green (--aha-answer-correct) and every other column stays the chart's neutral grey, never red (colour rules section 11). No other bar is painted green or red.",
       "ref": [
         "§2a",
         "C2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Semantic state colours (colorSuccess/colorError/colorWarning/colorInfo) must be the design-system FUNCTION tokens bundled into the plugin's own build (imported from the DS package or plugin-local constants matching it) — not host CSS vars (they don't cross the iframe), not xprops, and not a lookalike accent that merely reads green/red. A correct or wrong answer mark uses the answer pair (--aha-answer-correct, --aha-answer-wrong and their tints, colour rules section 11), bundled the same way; the pair is for answers only, never success, error, warning or info.",
@@ -246,14 +262,18 @@
         "§2a",
         "C2",
         "C4"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A ✓/✗ glyph is a correct/incorrect signal, never decoration. Use it only where the slide has a real verdict (quiz answer, validation pass/fail); don't drop a ✓ on an opinion poll / This-or-That / word cloud as a 'done' ornament — use a neutral affordance instead.",
       "ref": [
         "§2a",
         "C6"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Avoid the four 'AI-generated' tells: no pastel/tinted wash under same-hue icon+text (monotone, low-contrast); rectangular content containers stay on the DS radius scale — cards and panels 12px (--aha-radius-lg, as the DS card measures), option tiles, inputs and buttons 8px, nothing above 12px (pills/chips/badges/avatars/dots/bar tracks stay fully rounded); display-text weight 400 or 600 only (no 700/800/900); no decorative brand watermark or meaningless chrome — every on-canvas element must carry a real datum.",
@@ -262,14 +282,18 @@
         "C7",
         "C8",
         "C20"
-      ]
+      ],
+      "level": "should-not",
+      "checkedBy": "manual"
     },
     {
       "rule": "Attach a per-option metric (vote count, tally, share) to that option's own card — a bounded corner responder-count badge (a darker tint of the option's accent with white ink), not a detached legend or a separate vote-count strip. Don't hand-draw a second redundant rendering (a colour-split progress bar) of a metric the option already states.",
       "ref": [
         "§2c",
         "C2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Meet WCAG AA as the floor — 4.5:1 for text, 3:1 for large text and meaningful shapes — checked against the REAL composited background (baseColour blended with backgroundImage). This includes text over a deck background image: if it falls below the floor, pick a textColour or photo that clears it. Never add a slide-wide panel on a framed slide. Go higher when you can.",
@@ -278,7 +302,9 @@
         "C10",
         "C11",
         "C18"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A slide-painted surface re-anchors the contrast check against that composited surface — but a translucent tint is NOT a contrast guarantee (only an opaque surface is), and any fixed-colour mark on it (a semantic ✓/✗ token, a palette-accent border) must clear the floor on BOTH a light and a dark deck. A dark semantic token on a dark deck fails — put it on a bounded light fill, or invert it to a white glyph on a black pill.",
@@ -286,42 +312,55 @@
         "§3",
         "C10",
         "C11"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Size every meaningful text with a fixed logical px from the Tailwind preset roles (text-base 16 / text-lg 18 / text-2xl 24 / text-5xl 48 / text-7xl 72). Primary content (title/question/answer) sits at body 18px or larger; only secondary meta may touch the 16px floor. The floor is the build default: a smaller size passes only when the slide-type developer explicitly asked for it and its declaring line carries ds-lint-allow: size (developer request: <their words>); contrast and every other rule still apply.",
       "ref": [
         "§3",
         "C12"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Never a vh/vw font-size on the canvas (vh resolves against the framed iframe viewport ~498px, not the 720 stage, so text-[2.3vh] ≈ 11px), no clamp() px floor (it breaks proportion on the transform-scaled stage), never text-xs/text-sm (12/14px), and no arbitrary text-[…] font-size — pick a role. (em is fine.) The one exception is the 14px / 400 key inside a shortcut chip, which aha-button and aha-tooltip draw themselves. A developer-requested smaller size (the rule above) may use text-xs/text-sm; a vh/vw or clamp() font-size stays out.",
       "ref": [
         "§3",
         "C12"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:canvas-viewport-font"]
     },
     {
       "rule": "Text is for reading, not decorating — a real word renders as normal running text; never stack its letters vertically, rotate it, or over-track it into a mark (e.g. 'OR' stacked O-over-R in a pill). If a divider must be compact, keep the word horizontal at a smaller in-scale role or let it wrap — never stack or rotate.",
       "ref": [
         "§3",
         "C13"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Never rely on colour alone — pair colour with a non-colour cue (icon shape, label, or position). Prefer an icon (trophy, ✓/✗) over a spelled-out chip; use words only when no glyph conveys the meaning (e.g. 'Closed', 'Beta'), and almost never stack icon + word together.",
       "ref": [
         "§3",
         "C6"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "manual"
     },
     {
       "rule": "Keep chart geometry honest — a decorative indicator (leader chip, trophy) must not change a row's spatial accuracy. Reserve a fixed-width decoration slot on EVERY row (empty when undecorated) or render the decoration as a positioned overlay, so a chip doesn't narrow one row's track and make the chart lie.",
       "ref": [
         "§3",
         "C2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Borders are ornament — never derive them directly from textColour and never use a 2px outline at heavy ink. A bounded white card takes a 1px neutral hairline (--aha-border-default #E3E3E3); a chip takes 1.5px; a deck-owned (transparent) surface takes a 1px theme-aware hairline (--aha-deck-stroke, the deck ink at 12%); a dashed empty state is 1px. Fix a marginal contrast check on a solid fill, not with a heavier border. Pick the palette shade (saturated vs lighter) that actually clears the floor on the current composited background.",
@@ -329,35 +368,45 @@
         "§3",
         "C10",
         "C20"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Don't depend on fast or subtle motion to convey meaning.",
       "ref": [
         "§3",
         "C10"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "manual"
     },
     {
       "rule": "Declare the framed-vs-full-canvas choice EXPLICITLY in the plugin manifest (setting.enableFullScreen) — an absent setting reads as 'we forgot', not 'we chose'. Framed for a standard question+answer slide; full-canvas for a bespoke layout.",
       "ref": [
         "§4",
         "C3"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A FRAMED slide's root element must stay transparent in every display mode and let the deck theme (baseColour/backgroundImage the host composites behind it) show through — it must not render its own title (the host draws it) nor paint a slide-wide background/backdrop/scrim. The only opaque fill it may paint is a surface bounded to its content (a card, a chip).",
       "ref": [
         "§4",
         "C3"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "In FULL-CANVAS mode you MUST render the presenter's title yourself from slideProps.title (slideProps.value?.title ?? '') — the host hides all its chrome including the title bar, so rendering only per-item prompts/labels silently drops the title the presenter typed.",
       "ref": [
         "§4",
         "C16"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Never set enableFullScreen: true and enableQuestionTitle: true together — full-canvas hides the host title bar, so an enableQuestionTitle value renders nowhere and vanishes. Pick framed (enableFullScreen off, enableQuestionTitle on) OR full-canvas (enableFullScreen on, render slideProps.title yourself, enableQuestionTitle off).",
@@ -365,14 +414,18 @@
         "§4",
         "C3",
         "C16"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "manual"
     },
     {
       "rule": "On a BUILT slide plugin (manifest actions, host control bar available), slide-specific actions (Next / Summarise / Previous) are DECLARED in the plugin manifest and painted by the host in the presenter control bar (NCB) as <aha-antd-button> — never rendered inside the canvas. You don't pick the button component, size, or styling; declare the action data, the host does the rest. This is for consistency (theming, shortcut chips, sound), not audience visibility. A build-less Developer Platform slide type has no manifest actions — see the in-canvas controls rule.",
       "ref": [
         "§5",
         "C3"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "On the Developer Platform (build-less HTML slide types — presenter.html / audience.html / settings.html, each loading its own entry: lib/canvas.js, lib/audience.js, lib/settings.js) presenter controls render INSIDE the canvas: a row of <aha-button size=\"lg\"> (40px, 8px corners, 20px side padding, 16px / 600 label; icon-only 40 × 40). Size only through the size attribute — never ::part(button) height / padding / font-size overrides or inline sizing; colour only through applyCanvasDeck from lib/canvas.js, which puts the deck accent on --aha-color-primary and the primary, picks a black or white label by contrast, darkens hover 12% and pressed 22%, and drops the hover shadow (hover is a fill change only). Text on a deck palette colour (an option card, bar or chip) takes `palette: presentationColorPalette` so applyCanvasDeck writes --aha-deck-palette-<n> and --aha-deck-palette-<n>-ink (the DS text ink or white, AA) per colour; never a hand-rolled luminance flip. One primary per row; the rest secondary-deck; tertiary-deck never directly on the photo of a photographic deck, where the action becomes a secondary-deck; on a bounded surface the slide fills itself (card, panel, popover, sheet, chip) over the photo it is allowed when its glyph clears 3:1 (a text label 4.5:1) against that surface as rendered. The host-control-bar rule applies only to built plugins that declare manifest actions. The demo, the sizes and these rules live on the Canvas Library › Components page (https://design.ahaslides.io/canvas/index.html).",
@@ -381,28 +434,37 @@
         "C3",
         "C4",
         "C17"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:raw-button", "screen-lint:button-hand-sizing"]
     },
     {
       "rule": "A declared action's secondary variant is a SOLID WHITE button (white fill, subtle border, dark label) — the correct resting style for almost every slide action — never a transparent/ghost/outline button. Declare variant: 'secondary' (or omit it, the default); never hand-render a transparent/border-only button inside the canvas.",
       "ref": [
         "§5",
         "C3"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Reserve the one primary action for a genuinely singular climactic step (reveal final result, finish activity) — or use no primary at all. A repeated per-round advance stepper (This or That's 'Next pair', a per-question 'Next') is secondary, not primary, so the accent keeps signalling the one decisive action.",
       "ref": [
         "§5",
         "C3"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Pass a reactive boolean to a declared action's disabled / loading — NOT a function. The host coerces with Boolean(action.disabled), and a function literal is always truthy, so disabled: () => votes === 0 makes the button permanently disabled. label is likewise raw text ({{ action.label }}), not a function.",
       "ref": [
         "§5",
         "C3"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Plugin-declared action buttons are gated behind canUsePluginActionButtons; when the flag is off the host doesn't expose setActionButtons/onActionInvoke, so keep an in-canvas button fallback. Build that fallback from the component library (your own Ant <Button> under ConfigProvider), never a raw <button>/<div>/<input> with hand-written fill/border/radius CSS, and place it bottom-centre where the host bar would be.",
@@ -410,56 +472,72 @@
         "§5",
         "C3",
         "C4"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "An in-canvas modal/overlay/popover traps focus — move keyboard focus to an element inside it on open, keep Tab/Shift+Tab cycling within it, and return focus to the trigger on close. An overlay that opens but leaves focus on the page behind is invisible to keyboard and screen-reader users.",
       "ref": [
         "§6",
         "C13"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Every actionable in-canvas button carries a keyboard-shortcut indicator — aha-button's `shortcut` attribute — and a single-character key renders as a 24 × 24 SQUARE with radius 4; a longer key keeps the 24px height and grows with 6px side padding — never a wide pill (a pill reads as a tag/label, a square reads as a key). The key is 14px / 400, the one exception to the 16px canvas floor.",
       "ref": [
         "§6",
         "C13"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A labelled in-canvas button shows its shortcut chip INLINE next to the label (8px after it), always visible — never hidden in a hover-only title=\"Press X\" tooltip (which makes the presenter hunt for it and hides it from touch).",
       "ref": [
         "§6",
         "C13"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A segmented switch whose tabs each have their own key (a leaderboard's Rank by: 1 = Whole quiz, 2 = This round) shows each key INSIDE its tab, after the label: give each <aha-segmented size=\"canvas\"> option a `shortcut` (and an `ariaLabel` such as 'Whole quiz (1)'), never one chip beside the whole switch and never a hand-made <kbd>. The chip only shows the key; the slide binds the keydown and sets the switch's `value`.",
       "ref": [
         "§6",
         "C10"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "An icon-only in-canvas button sits in <aha-tooltip size=\"lg\" shortcut=\"…\">: the tooltip shows the button's NAME followed by the shortcut chip ('Mute music' + M), and the button's aria-label is the name plus the shortcut in parentheses — 'Mute music (M)'. A bare icon with no tooltip, or one that drops the name or the shortcut, leaves the control undiscoverable.",
       "ref": [
         "§6",
         "C13"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Display in the presentation's language — the plugin runs its own i18n instance and does NOT inherit the host's locale. Initialise locale from xprops.presentation.language (or xprops.currentUser.presenterLanguage) at startup and update on host change; no hard-coded English; use Intl.NumberFormat(locale) for percentages/counts, not .toFixed() with an assumed decimal separator.",
       "ref": [
         "§7",
         "C1"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Hand the right-panel settings form off to the `settings` guide — the canvas pattern covers only the visual surface, not the settings form.",
       "ref": [
         "§4",
         "§8"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "One accent per deck: map presentationColorPalette[0] onto --aha-color-primary on the iframe's :root (document.documentElement), together with --aha-button-primary-bg-hover / -bg-press (a mix of the accent toward the ink) and --aha-button-primary-text — the --aha-button-* layer resolves at :root, so a value set on a descendant never reaches the buttons. The canvas, the audience view and every button then show the SAME accent; only the label ink is picked by contrast. Never re-derive, darken in steps, or 'toward-ink' the accent per surface, and never reuse a semantic colour (success teal, error red) as a data or series colour.",
@@ -467,7 +545,9 @@
         "§2",
         "C1",
         "C19"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A FRAMED slide over a photo background (slide.backgroundImage set) keeps the deck showing: no slide-wide scrim, panel or backdrop behind the whole answer area. Only bounded surfaces such as cards may be opaque; text over the photo needs no backing.",
@@ -475,35 +555,45 @@
         "§4",
         "C3",
         "C18"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "One fixed dark ink on every surface: --aha-text-default #1A1A1A (the canonical body colour). Never the retired indigo #1A1A2E as text ink, and never a second near-black (#000, #111) beside it.",
       "ref": [
         "§2",
         "C21"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Every interactive state on the canvas (hover, selected, expanded, revealed) animates with --aha-motion-* durations and --aha-ease-* curves on a PERSISTENT node — patch the DOM (toggle a class or attribute, update text) instead of rebuilding with innerHTML on each update, which kills the transition. Respect prefers-reduced-motion.",
       "ref": [
         "§3",
         "C22"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A stage indicator is <aha-stepper> and a type-to-pick field is <aha-autocomplete> (both in lib/canvas.js and lib/audience.js); a sentiment glyph is the matching face (system-smiley / system-sad-face / system-angry-face). Never hand-roll stepper pills or a combobox, and never mark the current stage with the primary accent — the stepper marks it with ink so the accent stays on the one action that advances the flow.",
       "ref": [
         "C16",
         "C23"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Every presenter interaction works with the keyboard alone (Slide Plugin Policy section 6): each control is focusable in reading order with a visible focus ring and activated by Enter or Space (or a declared shortcut); anything shown on hover is also shown on :focus-visible; a drag, draw or pointer gesture has a keyboard alternative; no keyboard trap; never swallow ArrowRight/ArrowLeft, PageDown/PageUp or Space except to claim a build step through the SDK. A display-only canvas passes. C10 covers shortcut chips and tooltips; this covers reachability.",
       "ref": [
         "C10",
         "C24"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     }
   ],
   "reuse": null,

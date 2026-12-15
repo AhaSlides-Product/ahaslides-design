@@ -76,87 +76,115 @@
       "rule": "Put the whole article body inside one .aha-article-prose root and load lib/tokens.css then lib/article.css. Never restyle the body elements per page, and never copy the rules into a page stylesheet.",
       "ref": [
         "ARTICLE-01"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Body text is 16 px (--aha-size-l) at a 720 px measure; h2 is 32 px and h3 24 px, stepping down to 24 px and 20 px below 768 px. Use h2 for sections and h3 inside them; the article title (h1) sits outside the prose root.",
       "ref": [
         "ARTICLE-02"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Every h2 carries an id so a table of contents or a shared link can jump to it; the heading lands 96 px below the top of the window.",
       "ref": [
         "ARTICLE-03"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A callout is info, tip or warning: the tone class plus its icon (system-info, system-lightbulb-filament, system-warning-circle). The icon carries the tone; never add a status colour, border or tinted text.",
       "ref": [
         "ARTICLE-04"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Wrap every table in .aha-article-prose__table with tabindex=\"0\", role=\"region\" and an aria-label. It has one header row in thead and no merged cells; a wide table scrolls sideways inside its frame while the page stays put.",
       "ref": [
         "ARTICLE-05"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Inline marks are b or strong, i or em, code, s or del, and links. A link is underlined in the link colour, keeps that colour once visited, and shows the focus ring on keyboard focus; inside a quote or callout it is the text colour at rest and turns Darker Pink on hover and press (colour rule 6.5).",
       "ref": [
         "ARTICLE-06"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Content cards are the Marketing Cards inside .aha-article-cards, never new article card classes, and the FAQ is the Marketing FAQ section outside the prose root. Videos, games, charts, calls to action and polls use their own article classes (ARTICLE-12 to ARTICLE-17).",
       "ref": [
         "ARTICLE-07"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Every picture has alt text, and a caption goes in figcaption, never in a paragraph under the image.",
       "ref": [
         "ARTICLE-08"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Use .aha-article-pullquote only to repeat and highlight a sentence from the article itself, at most once between two sections; a quote from a person or a source is a plain blockquote.",
       "ref": [
         "ARTICLE-09"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A gallery is a figure.aha-article-gallery with 2 to 4 .aha-article-gallery__item figures inside .aha-article-gallery__grid, and one optional figcaption after the grid. Every picture has alt text.",
       "ref": [
         "ARTICLE-10"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Size a picture only with aha-article-figure--wide, --full or --small on a direct child figure of the prose root; wide and full bleed need the .aha-article-frame wrapper around the root. Never set a figure width or negative margin per page.",
       "ref": [
         "ARTICLE-11"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A video is a click-to-load facade: figure.aha-article-video holding .aha-article-video__frame with one <button type=\"button\" class=\"aha-article-video__play\" aria-label=\"Play video: <title>\" data-provider data-video-id>, a poster img (YouTube only; else the neutral tile), the play icon and the visible title. lib/article-video.js swaps the button for the provider's iframe (youtube-nocookie.com, player.vimeo.com or loom.com/embed) on click; nothing plays or loads from the provider before the click, and nothing ever plays with sound on its own.",
       "ref": [
         "ARTICLE-12",
         "W9"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A chart is figure.aha-article-chart: a title, an optional unit line, one <aha-chart palette=\"brand\"> (column, bar, line or donut), a server-rendered table in <details class=\"aha-article-chart__data\"> under a Show data summary, and a figcaption \"Source: …\". The table holds the same numbers as the chart and its region is labelled \"Data for <title>\"; before the chart upgrades the table shows open in its place.",
       "ref": [
         "ARTICLE-13"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A row of content cards is div.aha-article-cards, a direct child of the prose root, holding 1 to 3 Marketing Cards (Course, Game, Template or Article card) and loading lib/marketing/cards.css. One card lies on its side, two or three share the row, and every row stacks below 768 px. Each card is one link that opens in a new tab, with rel=\"noopener\" and a visually hidden \"(opens in a new tab)\" (W15). Title, cover and counts come from the catalogue.",
       "ref": [
         "ARTICLE-14",
         "W15"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A call to action is aside.aha-article-cta: an optional h3.aha-article-cta__title, one p.aha-article-cta__text line, and .aha-article-cta__actions with one primary <aha-button> and at most one secondary. The labels name the action in this article's context (\"Make a poll\", \"Use the icebreaker template\"), never \"Get started free\" (W4, W18). It also carries the old blog promo box.",
@@ -164,19 +192,25 @@
         "ARTICLE-15",
         "W4",
         "W18"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A playable game is figure.aha-article-game: .aha-article-game__stage holding the cover img (empty alt), and a white .aha-article-game__panel with the game title and one primary <aha-button class=\"aha-article-game__play\" data-play-url aria-label=\"Play <title>\">Play</aha-button>. lib/article-game.js swaps the stage for the game iframe (the play URL with embed=1) on click; only https://audience.ahaslides.com play URLs load, and nothing from the game loads before the click.",
       "ref": [
         "ARTICLE-16"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A poll or quiz is a div.aha-article-poll with role=\"region\" and aria-labelledby on its question (add aha-article-poll--quiz) with a label, the question, 2 to 6 <button class=\"aha-article-poll__option\"> in a group, and one aria-live .aha-article-poll__result. data-state is open, answered or pending (answered, but too few answers to show); results are an <aha-chart type=\"bar\" number-format=\"percent\">. A quiz marks the right option with data-answer=\"correct\" and a wrong pick with data-answer=\"wrong\", each with its <aha-answer-mark>, so the shape carries the meaning beside the answer colour. The page owns voting and storage; the DS only renders the states.",
       "ref": [
         "ARTICLE-17"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     }
   ],
   "reuse": {
