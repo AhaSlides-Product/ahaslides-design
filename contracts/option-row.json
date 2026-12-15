@@ -232,6 +232,31 @@
     "note": "The row is the one border; the field inside is borderless — never a box-in-a-box (SETTINGS-34). The drag handle lives INSIDE the border and only when order matters (SETTINGS-39). The delete is revealed on hover and whenever the row or the delete has focus, and is a Tab stop after the field (skipped when disabled); Backspace in an empty field is the quick keyboard delete (`delete` with detail.source \"keyboard\"; the host calls previousRow.focus()). It disables (not hides) at the minimum count (SETTINGS-23). No \"X of Y\" counter — the +Add disables at max and delete at min (SETTINGS-36). The correct-answer toggle keeps its own drawing rather than an <aha-answer-mark>: it is a checkbox that animates from an empty 1px outline to the marked state, and has a square shape, while the answer mark is a static result. Marked, it matches the 20px answer mark (white tick on the solid --aha-answer-correct disc).",
     "dsv3": "COVERED — the settings-lab OptionRow control mapped into the DS. It composes the DS borderless field, checkbox and image control into the reference option-row anatomy (SETTINGS-20/34/23/39)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Characters"], "action": "types the option text in the field", "when": "focus is in the text field"},
+        {"keys": ["Enter"], "action": "moves focus to the next enabled aha-option-row, caret at the end of its text, after firing a cancelable enter-next event; on the last row focus stays", "when": "focus is in the field, enternext is not \"false\" and the row is not disabled"},
+        {"keys": ["Shift+Enter"], "action": "inserts a new line", "when": "focus is in the field and singleline is not set"},
+        {"keys": ["Backspace"], "action": "fires delete with detail.source \"keyboard\"", "when": "the field is empty and candelete is not \"false\""},
+        {"keys": ["Enter", "Space"], "action": "toggles the correct-answer checkbox and fires correct-change", "when": "focus is on the correct toggle (correctable rows)"},
+        {"keys": ["Enter", "Space"], "action": "presses the delete button and fires delete with detail.source \"pointer\"", "when": "focus is on the delete button and candelete is not \"false\""},
+        {"keys": ["ArrowUp", "ArrowDown"], "action": "fires reorder-move with direction up or down; the host moves the row and calls focusHandle()", "when": "focus is on the drag handle (orderable and reorderable, row not disabled)"},
+        {"keys": ["Enter", "Space"], "action": "fires reorder-activate; the host decides what it does", "when": "focus is on the drag handle (orderable and reorderable, row not disabled)"}
+      ],
+      "focus": {
+        "tab": "the text field (inside aha-counted-textarea), then the correct toggle when shown, the image control when shown, then the delete button; the drag handle is a tab stop (tabindex 0, role=button) only with orderable and reorderable. focus() puts focus in the text field and focusHandle() on the handle",
+        "disabled": "the row's disabled attribute turns off Enter-to-next and the reorder handle tab stop; it does not disable the text field or the buttons"
+      },
+      "notSupported": [
+        {"keys": ["Enter", "Space"], "note": "on the drag handle without reorderable: the handle is decorative, not a tab stop and has no key handler"},
+        {"keys": ["Delete"], "note": "does not delete the row; only Backspace in an empty field does"}
+      ],
+      "basis": "lib/aha-option-row.js: keydown on the .field handles Enter (enter-next) and Backspace (delete) and blocks Enter when singleline; keydown on .handle handles ArrowUp, ArrowDown, Enter and ' '; tabindex 0 is set on the handle only when _reorderActive(); the correct toggle is a native <button role=checkbox> and the delete is an aha-button (native button inside a delegatesFocus shadow root); the text field is the textarea of aha-counted-textarea",
+      "note": "The per-option image control keeps its own keys (aha-image-action-button)."
+    }
+  },
   "surfaces": [
     "editor",
     "settings"

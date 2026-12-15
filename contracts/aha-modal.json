@@ -244,6 +244,28 @@
     ],
     "note": "Name the OK button the action and phrase a confirmation title as a question. A destructive confirmation sets `ok-danger`, so Cancel is the primary and a stray mask click cannot confirm it. For async work, cancel the `ok` event, set `confirm-loading`, and close only once the work succeeds; show a failure inline in the body. Never hand-draw a dialog with a fixed div: the trap, the scroll lock and the focus return come with the element."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Escape"], "action": "asks to cancel: emits the cancelable `cancel` event with source \"escape\", then `close`, then closes unless cancelled", "when": "open and the topmost layer, `keyboard` not \"false\" and not `confirm-loading`; ignored while a select, dropdown, menu or click popover inside it is open, or when the key comes from another aria-modal dialog"},
+        {"keys": ["Tab"], "action": "moves to the next stop (header, scrolling body if it overflows, slotted content, footer buttons) and wraps from the last stop to the first", "when": "open, not `inline`"},
+        {"keys": ["Shift+Tab"], "action": "moves to the previous stop and wraps from the first stop to the last", "when": "open, not `inline`"},
+        {"keys": ["Enter", "Space"], "action": "presses the focused button: OK emits `ok`, Cancel and the ✕ emit `cancel`", "when": "focus on a footer button or the ✕ (native buttons inside <aha-button>)"}
+      ],
+      "focus": {
+        "tab": "while open, Tab is trapped inside the dialog: the ✕, the body (only when it overflows, tabindex 0), slotted content and the footer buttons; with `inline` there is no trap and nothing is moved",
+        "open": "the panel (role=\"dialog\", tabindex -1) takes focus, retried for up to four frames while the layer is still hidden",
+        "close": "returns to the element that had focus when it opened, if it is still in the page and the modal was the topmost layer",
+        "disabled": "`ok-disabled` disables the OK button (out of the tab order, Enter and Space do nothing); `confirm-loading` disables OK, Cancel and the ✕ and makes Escape do nothing"
+      },
+      "notSupported": [
+        {"keys": ["Enter"], "note": "pressed in a field or in the body does not trigger OK; only a focused OK button does"},
+        {"keys": ["Escape"], "note": "does nothing with `keyboard=\"false\"`, during `confirm-loading`, or in an `inline` modal (no key handling)"}
+      ],
+      "basis": "lib/aha-modal.js: document keydown (capture) _onKey handles Escape (skipped when keyboard=\"false\") and Tab only, with _tabStops for the wrap; _cancel returns early while confirm-loading; _sync toggles disabled on the OK, Cancel and ✕ <aha-button>; panel role=\"dialog\" aria-modal tabindex=\"-1\"; _focusPanel and _release set and restore focus; lib/aha-button.js native <button>"
+    }
+  },
   "surfaces": [
     "editor",
     "dashboard",

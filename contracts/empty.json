@@ -35,6 +35,13 @@
     "note": "The caption says what's missing and, ideally, the next step — 'No responses yet — share the join link'. Keep one action; an empty state is a nudge, not a menu. <aha-empty> is for small, tight surfaces (a table body, a list, a dropdown, under 240 px). In a table body it holds the pink empty-table illustration in slot=\"image\" at 64 px (DataTable does this by default); a list, dropdown or widget shows its built-in pink empty-list illustration (image=\"simple\" when tight). antd components get the same through createRenderEmpty on the root ConfigProvider, so no screen shows antd's grey Empty picture. A page or a panel uses the full Empty state pattern, with a pink empty-* illustration (guidelines/empty-state).",
     "dsv3": "COVERED — enumerated from the DS V3 <Empty> component-set (fileKey MwjvUjVI0HnfwD9EwPXRAy: <Empty> set + Empty/Customize + a separate Illustration component), matching antd Empty's matrix: a default illustration vs a smaller `simple` image, a `description` (or none), a custom picture (Customize / slot=\"image\"), and an optional action. The caption colour comes from the token layer (text-tertiary); the art is the DS empty-list illustration in the illustration tints, replacing the grey line art — a deliberate extension, not a per-cell measured match."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-empty.js renders an illustration, a caption and <slot>s; no tabindex, key handler or native control of its own",
+      "note": "A static placeholder. A button or link placed in slot=\"action\" (or a custom slot=\"image\") keeps its own keys and tab stop."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./aha-empty", "registers": "aha-empty", "exportsNamed": ["AhaEmpty", "defineAhaEmpty"] },
   "snippets": [

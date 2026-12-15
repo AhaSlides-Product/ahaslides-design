@@ -210,7 +210,35 @@
   ],
   "a11y": {
     "role": "the inner <input> is role=\"combobox\" with aria-haspopup=\"grid\", aria-expanded and aria-controls; the calendar is a role=\"grid\" named by its month heading, each day a gridcell with its full date as its name, aria-selected on the value, aria-current=\"date\" on today and aria-disabled outside min and max; the field points at the keyboard day with aria-activedescendant",
-    "keyboard": "ArrowDown opens; open: Alt+ArrowUp closes, arrows move a day or a week, Home / End the start or end of the week, PageUp / PageDown a month, Shift+PageUp / PageDown a year, Enter picks (or commits a typed date), Escape closes and restores the text, Tab closes. Closed: Enter commits the typed date. The panel buttons are tabindex=-1, so the control is one tab stop",
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Characters", "Backspace", "Delete"], "action": "type or edit the date as text (YYYY-MM-DD); while the calendar is open a valid typed date moves the highlighted day"},
+        {"keys": ["ArrowDown"], "action": "opens the calendar", "when": "calendar closed"},
+        {"keys": ["Enter"], "action": "commits the typed text as the value (an empty field clears it; an invalid or out-of-range date is ignored)", "when": "calendar closed"},
+        {"keys": ["ArrowLeft", "ArrowRight"], "action": "moves the highlighted day by one day back or forward", "when": "calendar open"},
+        {"keys": ["ArrowUp", "ArrowDown"], "action": "moves the highlighted day by one week", "when": "calendar open"},
+        {"keys": ["Home", "End"], "action": "moves to the first or last day of the week (per week-start)", "when": "calendar open"},
+        {"keys": ["PageUp", "PageDown"], "action": "moves one month back or forward", "when": "calendar open"},
+        {"keys": ["Shift+PageUp", "Shift+PageDown"], "action": "moves one year back or forward", "when": "calendar open"},
+        {"keys": ["Enter"], "action": "picks the highlighted day (or commits the text if it was edited) and closes the calendar", "when": "calendar open; a day outside min and max is not picked"},
+        {"keys": ["Alt+ArrowUp"], "action": "closes the calendar", "when": "calendar open"},
+        {"keys": ["Escape"], "action": "closes the calendar, restores the field text to the current value, and does not reach a surrounding modal", "when": "calendar open"},
+        {"keys": ["Tab"], "action": "closes the calendar and moves on; typed text is committed on blur", "when": "calendar open"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the inner text <input role=\"combobox\">; host.focus() delegates to it; the Clear, month and Today buttons are tabindex -1",
+        "open": "stays on the input; the highlighted day is announced with aria-activedescendant",
+        "close": "stays on the input",
+        "disabled": "the inner input is disabled, so it leaves the tab order and the key handler returns early; the calendar closes"
+      },
+      "notSupported": [
+        {"keys": ["ArrowUp"], "note": "does not open the calendar when it is closed (only ArrowDown does)"},
+        {"keys": ["Escape"], "note": "does nothing when the calendar is closed (it does not clear the field)"},
+        {"keys": ["Tab"], "note": "the Clear, previous-month, next-month and Today buttons cannot be reached by keyboard (use Backspace then Enter to clear, PageUp and PageDown for months; there is no key for Today)"}
+      ],
+      "basis": "lib/aha-datepicker.js: _key() on the inner <input> keydown handles ArrowDown, Enter, Alt+ArrowUp, arrows, Home, End, PageUp, PageDown, Escape, Tab; panel and Clear buttons are tabindex=-1 and mousedown is prevented so focus stays on the input; blur calls _close and _commitText; attachShadow delegatesFocus: true; f.disabled = disabled"
+    },
     "note": "Escape while the calendar is open does not reach a surrounding modal. The month heading is a polite live region, so paging months is announced."
   },
   "opinion": {

@@ -49,6 +49,24 @@
     "note": "Always provide `name` even when `src` is set — it becomes the alt text and the initials shown when the image fails to load, until `src` changes. Prefer initials or a photo over a generic icon for a real identity; reserve the icon mode for a placeholder/guest slot. In a group, keep sizes uniform and set `max` so the +N chip stays legible. Give the add button an `add-label` that says what it adds ('Invite people', not 'Add'): it has no visible text. Set `add-label` on every real use so it names the action (e.g. 'Invite people', 'Add co-host'); the default 'Add person' is only a fallback. One add button per group; use an <aha-button> when the action is not about the people in the stack. For a person's name on hover, set `tooltip` on each avatar rather than a native `title` or a wrapping <aha-tooltip>: a wrapped avatar is not a direct child, so the group loses it from the stack, the tint cycle and the +N count. Pair it with `overflow-tooltip` so the hidden people can be read too, and `add-tooltip` on an icon-only add button. Third-party initials avatars follow the same Initials style (never a hashed colour). Discourse cannot take a CSS-only fix, because its letter avatars are server-rendered PNGs: use the Discourse tab, a theme initializer that replaces each letter-avatar <img> with <aha-avatar name>, loaded from the pinned jsDelivr lib files. Photo avatars are left as they are. Not built: pointing Discourse's `external_system_avatars_url` at a DS-hosted letter-image set, which needs the DS to host per-letter assets.",
     "dsv3": "COVERED — enumerated from the DS V3 Avatar + Avatar-Group component sets (fileKey MwjvUjVI0HnfwD9EwPXRAy): 'supports images, Icons, or letters' → three content modes; circle/square shapes; small/default/large sizes; a colour ground; and a stacked group (pale pink then light greys, never solid pink) with a +N overflow. Initials/icon ground uses bg-accent (#E70E680D) with text-default (#1A1A1A) — pale pink with black text, since pink text fails contrast on the tint; `color` overrides the ground with any --aha-* token. Circle is the pill radius; square is the default 8 radius. Group children wear a 2px bg-container ring and overlap; the +N chip inherits the group size/shape. The add button takes the secondary Button's colours and focus ring, drawn round on the avatar grid so it sits flush in the stack (the Presenter top bar)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Tab", "Shift+Tab"], "action": "focuses the avatar and shows its tooltip", "when": "the avatar has `tooltip` (aha-avatar), or the +N chip has `overflow-tooltip`"},
+        {"keys": ["Escape"], "action": "hides the tooltip while it is shown; it returns after focus and pointer have left", "when": "a tooltip is showing"},
+        {"keys": ["Enter", "Space"], "action": "fires aha-add", "when": "aha-avatar-group has `add` and focus is on the add button, which is a native <button>"}
+      ],
+      "focus": {
+        "tab": "an avatar without `tooltip` is not focusable. With `tooltip` it is one tab stop (the inner role=\"img\" span, tabindex 0). Each avatar in a group is its own stop, then the +N chip if `overflow-tooltip` is set, then the add button if `add` is set",
+        "disabled": "no `disabled` prop; `add-disabled` natively disables the add button, so it leaves the tab order and Enter and Space do nothing"
+      },
+      "notSupported": [
+        {"keys": ["Enter", "Space"], "note": "on an avatar do nothing; it is a labelled image, not a button, even when focusable for its tooltip"}
+      ],
+      "basis": "lib/aha-avatar.js: the avatar span is role=\"img\" and gets tabindex=\"0\" only when a tooltip exists, inside <aha-tooltip> (lib/aha-tooltip.js: shows on focusin when :focus-visible; capture keydown Escape sets data-dismissed); AhaAvatarGroup adds a native <button type=\"button\" class=\"add\"> whose click fires aha-add, disabled by add-disabled; the +N chip is an <aha-avatar> given a tooltip only by overflow-tooltip; no keydown handler in avatar.js"
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./aha-avatar", "registers": "aha-avatar", "exportsNamed": ["AhaAvatar", "AhaAvatarGroup", "defineAhaAvatar"] },
   "snippets": [

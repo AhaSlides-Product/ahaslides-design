@@ -46,6 +46,28 @@
     "note": "Prefer autoSize with a minRows/maxRows band so the field grows with content but never dominates the layout. For a capped field use the counted variant (maxLength plus the remaining-count formatter): the count sits inside the field and appears on focus, so the limit is visible without a line below the field.",
     "dsv3": "COVERED — antd v6 Input.TextArea themed by textareaTheme; matrix: size {small,middle(default),large} × status {none,error} × extras {autoSize,showCount+maxLength,disabled,readOnly}, placeholder throughout. Sizes map to control heights 24/40/48 and status to #1A1A1A/#1A1A1A borders (measured inp|{sm,md,lg}|{rest,focus,disabled,error}); verified via Figma search_design_system against the DS V3 Textarea + Form-Item/Textarea set (fileKey MwjvUjVI0HnfwD9EwPXRAy)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Characters"], "action": "types text into the field", "when": "not disabled or readOnly"},
+        {"keys": ["Enter"], "action": "inserts a new line", "when": "not disabled or readOnly; onPressEnter also fires"},
+        {"keys": ["Backspace", "Delete"], "action": "deletes text before or after the caret"},
+        {"keys": ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown"], "action": "moves the caret as in any textarea"},
+        {"keys": ["Ctrl+A"], "action": "selects all text"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the native <textarea>; Tab moves on and never inserts a tab character",
+        "disabled": "the native disabled attribute removes it from the tab order and blocks all keys; readOnly stays focusable and selectable but cannot be edited"
+      },
+      "notSupported": [
+        {"keys": ["Ctrl+Enter"], "note": "no submit shortcut; wire one through onKeyDown or onPressEnter"},
+        {"keys": ["Escape"], "note": "does nothing"}
+      ],
+      "basis": "AntD 6.7.4 @rc-component/input TextArea.js: renders a native <textarea>; handleKeyDown calls onPressEnter on Enter (not while composing) then onKeyDown, and never prevents the default; antd/lib/input/TextArea.js passes disabled and readOnly through. ant-design-vue 4 input/TextArea.js handleKeyDown (keyCode 13 emits pressEnter) over a native textarea",
+      "note": "The character counter (showCount) and autoSize add no keys. The optional clear button (allowClear) is a native button and a separate tab stop."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./textarea-theme", "exportsNamed": ["textareaTheme", "textareaRemainingCount", "textareaCountedClassName"] },
   "snippets": [

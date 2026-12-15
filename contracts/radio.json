@@ -46,6 +46,27 @@
     "note": "Pre-select a sensible default rather than leaving the group empty. Labels are sentence case and state the choice — 'Show results after each question', not 'Show Results'. Keep product nouns: Q&A, Word cloud. Reach for variant='button' when the options are short, mutually-exclusive views (Grid/List, Day/Week/Month) that read better as a segmented control. Reach for variant='card' when each option carries a title plus a line of explanation and the whole tile should be the click target (plan pickers, mode choosers).",
     "dsv3": "COVERED — enumerated from the DS V3 Radio component-set taxonomy: Radio-Group / Radio Group (dot radio + label, states rest·hover·checked·unchecked·disabled), Radio-Button-Group & Components/Radio-Button/Solid & Form-Item/Segmented-radio (the segmented connected-pill button variant: regular-weight label, hover = brand text with a grey border, selected = brand border + brand text on white, selected-disabled = btn-disabled-bg fill), and Radio-Card (the whole bordered card is the selectable target — dot + title + optional description; selected = brand border + bg-accent fill), with size (default·small) and group direction (horizontal·vertical). Measured reference (radio|rest·hover·checked·disabled): 16px ring, rest border #D4D4D4, hover border border-hover, checked brand ring + brand dot, disabled #F1F1F1 fill / #EBEBEB border. Token layer: color-primary dot + button fill + card selected border (bg-accent fill), border-strong rest, border-hover hover, border-disabled + bg-container-disabled disabled, radius-default pills + cards, text-secondary card description. Motion bound to shared motion tokens on persistent nodes (dot scale, ring/button border-color, card border-color + background)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowDown", "ArrowRight"], "action": "moves focus to the next enabled, unlocked radio in the same name group (wraps) and selects it"},
+        {"keys": ["ArrowUp", "ArrowLeft"], "action": "moves focus to the previous enabled, unlocked radio in the group (wraps) and selects it"},
+        {"keys": ["Space"], "action": "selects the focused radio and fires change"},
+        {"keys": ["Space"], "action": "opens the plan upgrade popover instead of selecting", "when": "the radio is locked"}
+      ],
+      "focus": {
+        "tab": "roving tabindex: one tab stop per name group, the checked radio (else the first enabled, unlocked one); the others are tabindex -1. A locked, enabled radio is always tabindex 0. The host is the radio (role=radio); the \"?\" help button and crown inside are not tab stops",
+        "disabled": "a disabled radio ignores keys and is tabindex -1 (not in the tab order); arrow keys skip it"
+      },
+      "notSupported": [
+        {"keys": ["Enter"], "note": "does not select the radio; only Space does"},
+        {"keys": ["Home", "End"], "note": "do not jump to the first or last radio"}
+      ],
+      "basis": "lib/aha-radio.js: _onKeydown handles Arrow keys and ' ' on the host; _updateRoving sets tabindex; _move skips disabled and locked radios; lib/option-adornment.js: consumeAdornmentKey opens the paywall on Space when locked and removeNestedTabStops takes the \"?\" and crown out of the tab order",
+      "note": "Without a name attribute the radio is its own group, so arrow keys have nowhere to go."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./aha-radio", "registers": "aha-radio", "exportsNamed": ["AhaRadio", "defineAhaRadio"] },
   "snippets": [

@@ -92,6 +92,24 @@
     "note": "Drawn by the DS Alert; reach for <aha-alert> directly in new code. Keep callouts rare: most explanation is a ? tooltip or nothing (SETTINGS-28). Use error/warning for a consequence, not decoration.",
     "dsv3": "COVERED — the settings-lab InfoBox control mapped onto the DS Alert (<aha-alert>), which owns the surface, glyphs, roles and dismiss; the info box keeps the settings API (variant, icon, dismissible, dismiss)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "dismisses the box (fires dismiss)", "when": "dismissible is set and focus is on the close button"},
+        {"keys": ["Enter"], "action": "follows a link written in the message", "when": "focus is on a slotted <a href>"}
+      ],
+      "focus": {
+        "tab": "static by default; with dismissible the close button is one tab stop, and each slotted link is its own tab stop in document order",
+        "disabled": "there is no disabled prop"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "does not dismiss the box"}
+      ],
+      "basis": "lib/aha-info-box.js passes dismissible to <aha-alert closable>; lib/aha-alert.js renders the close <aha-button> (native button inside, hidden unless closable) and dismisses on its click; no keydown handler or focus() call in either file",
+      "note": "Focus is not moved when the box is dismissed, so the focused close button leaves the page with it."
+    }
+  },
   "surfaces": [
     "editor",
     "settings"

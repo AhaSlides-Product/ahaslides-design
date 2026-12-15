@@ -35,6 +35,13 @@
     "note": "Reserve Result for a whole-region outcome — lead with the glyph + a clear title, keep the subtitle to one line, and give a primary next action in slot=\"extra\". For an in-context message use an Alert; for a transient confirmation use a Toast.",
     "dsv3": "COVERED — DS V3 has no measured Result component-set (a Figma search for Result/Empty state/Status page on MwjvUjVI0HnfwD9EwPXRAy returns only unrelated legacy/mockup nodes). The matrix is therefore derived from antd Result conventions + the token layer (status colours color-success/error/warning/info, error reused for 500, warning for 403) + the DS icon library (check-circle, x-circle, warning-circle, info, magnifying-glass-exclamation, lock, cloud-disconnected). Full status axis success/error/info/warning/404/403/500 plus a custom `icon` override. A deliberate, documented extension."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-result.js: renders an icon, an <h2>, a <p> and a named slot; no native control, tabindex or key handler",
+      "note": "Static status block. Controls placed in the extra slot (for example a Back button) keep their own keys and tab stops."
+    }
+  },
   "surfaces": ["editor", "dashboard", "audience"],
   "reuse": { "entry": "./aha-result", "registers": "aha-result", "exportsNamed": ["AhaResult", "defineAhaResult"] },
   "snippets": [

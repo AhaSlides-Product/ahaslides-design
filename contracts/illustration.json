@@ -31,6 +31,13 @@
     ],
     "note": "Call by name from the registry — never inline an <svg>, never paste a raster PNG. An illustration is drawn in the illustration tints (a Vivid Pink ramp), which are fixed: it does NOT follow currentColor (that is <aha-icon>). Size it by a single edge; the aspect ratio is fixed by the source. If an illustration is genuinely missing, add the original SVG export under illustrations/svg, run recolour-art.mjs to map it onto the tints, and re-run build-illustrations.mjs. A new empty-* is drawn flat like its siblings, never imported: standards.mjs fails one with a dashed stroke, a gradient, filter, mask, opacity or a colour off the tints. Raster-backed art (embedded bitmaps) is intentionally excluded — the library stays pure-SVG."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-illustration.js renders multi-colour art in the shadow root; no tabindex, key handler or native control",
+      "note": "A graphic only. To make it actionable, wrap it in a button or link, which supplies the keys and the accessible name."
+    }
+  },
   "surfaces": ["dashboard", "editor", "settings", "audience"],
   "reuse": { "entry": "./illustrations", "registers": "aha-illustration", "exportsNamed": ["illustrations", "ILLUSTRATION_NAMES", "defineAhaIllustration", "AhaIllustration"] },
   "snippets": [

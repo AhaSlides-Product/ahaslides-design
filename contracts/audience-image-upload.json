@@ -106,6 +106,27 @@
     ],
     "note": "No <input type=\"file\">, FileReader or FormData in a slide: the host owns picking and hosting. Gate the control on the slide's image-submission setting. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font. Delete is a neutral secondary button until the DS ships an outlined danger tier (DSN-927)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "calls the host's uploadImage() to pick an image; fires change with the result, or error if it fails", "when": "variant area with no image, focus on the dashed drop area (role=\"button\")"},
+        {"keys": ["Enter", "Space"], "action": "picks an image, as the drop area does", "when": "variant button with no image, focus on the upload button"},
+        {"keys": ["Enter", "Space"], "action": "replaces the image through uploadImage()", "when": "an image is attached, focus on Change"},
+        {"keys": ["Enter", "Space"], "action": "removes the image and fires change with value null", "when": "an image is attached, focus on Delete"}
+      ],
+      "focus": {
+        "tab": "area variant: one tab stop, the drop area (tabindex 0); once an image is attached, Change and Delete are two tab stops; variant button: one stop for the upload button, then Change and Delete",
+        "disabled": "no host uploader, `disabled`, or an upload in flight: the drop area gets tabindex -1 and aria-disabled so it leaves the tab order, and its keys do nothing; the buttons are natively disabled (Delete also while uploading); while uploading, Change and the upload button show a spinner and ignore activation but stay in the tab order"
+      },
+      "notSupported": [
+        {"keys": ["Delete", "Backspace"], "note": "do not remove an attached image; activate the Delete button instead"},
+        {"keys": ["Escape"], "note": "does not cancel an upload in progress; the host's own picker owns that"}
+      ],
+      "basis": "lib/aha-audience-image-upload.js: .drop is role=\"button\" tabindex=\"0\" with a keydown handler for Enter and ' ' (preventDefault, then _pick); _sync sets drop.tabIndex = interactive ? 0 : -1; the compact and Change/Delete controls are <aha-button> (lib/aha-button.js: inner native <button>, delegatesFocus) with click handlers; _pick returns early unless uploadImage exists, not disabled and not busy; no focus() calls",
+      "note": "The picker itself is the host's uploadImage(); this component never moves focus into or back from it."
+    }
+  },
   "surfaces": [
     "audience"
   ],

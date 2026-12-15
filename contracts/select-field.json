@@ -268,7 +268,48 @@
   },
   "a11y": {
     "role": "the trigger is a <button role=\"combobox\" aria-haspopup=\"listbox\" aria-expanded> controlling a themed role=\"listbox\"; with show-search the open popup is driven from an <input role=\"combobox\" aria-autocomplete=\"list\"> carrying aria-activedescendant; in mode=\"multiple\" (and tags with options) the inline <input role=\"combobox\" aria-haspopup=\"listbox\"> controls a role=\"listbox\" with aria-multiselectable=\"true\", each row carrying aria-selected; an option group is a role=\"group\" labelled by its header row",
-    "keyboard": "Space / Enter / Arrow keys open; Arrow / Home / End move and typeahead jumps in the list; Enter picks; Escape closes without closing a surrounding drawer or modal; Tab closes. show-search: typing filters, Arrow Up/Down move, Enter picks. allow-clear: Delete / Backspace on the closed trigger clears. mode=\"tags\": the text field is the tab stop, Enter or a separator adds a tag, Backspace in an empty field removes the last, each chip's × is a button. mode=\"multiple\": Arrow Down / Up open and move, Enter (or Space while not searching) toggles the active row and keeps the list open, Escape and Tab close, Backspace in an empty field removes the last chip. Option groups: Arrow keys move only between options, never onto a header",
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space", "ArrowDown", "ArrowUp"], "action": "opens the list with the selected option (else the first enabled) active", "when": "single mode, list closed, focus on the trigger"},
+        {"keys": ["Characters"], "action": "opens the search field seeded with the typed character", "when": "single mode with show-search, list closed, focus on the trigger"},
+        {"keys": ["Delete", "Backspace"], "action": "clears the value and fires change and clear", "when": "single mode with allow-clear and a value, list closed"},
+        {"keys": ["ArrowDown", "ArrowUp"], "action": "moves the active option (wraps); disabled options and group headers are skipped", "when": "single mode, list open"},
+        {"keys": ["Home", "End"], "action": "jumps to the first or last enabled option", "when": "single mode, list open, no show-search"},
+        {"keys": ["Enter", "Space"], "action": "picks the active option, fires change and closes", "when": "single mode, list open, no show-search"},
+        {"keys": ["Characters"], "action": "jumps to the first enabled option whose label starts with that single character", "when": "single mode, list open, no show-search"},
+        {"keys": ["Characters"], "action": "filters the options (emits search)", "when": "single mode with show-search, list open"},
+        {"keys": ["Enter"], "action": "picks the active option, fires change and closes", "when": "single mode with show-search, list open"},
+        {"keys": ["Escape"], "action": "closes the list and returns focus to the trigger; the key press is stopped, so a surrounding drawer or modal stays open", "when": "single mode, list open"},
+        {"keys": ["Tab", "Shift+Tab"], "action": "closes the list and lets focus move on", "when": "single mode, list open"},
+        {"keys": ["ArrowDown", "ArrowUp"], "action": "opens the list, then moves the active row (wraps)", "when": "mode=multiple, or mode=tags with options, focus in the field"},
+        {"keys": ["Enter"], "action": "toggles the active row and keeps the list open; with no active row it opens the list (multiple) or adds the typed text (tags)", "when": "mode=multiple, or mode=tags with options"},
+        {"keys": ["Space"], "action": "toggles the active row, or opens the list when none is active", "when": "mode=multiple without show-search"},
+        {"keys": ["Home", "End"], "action": "jumps to the first or last enabled row", "when": "mode=multiple without show-search, list open"},
+        {"keys": ["Characters"], "action": "filters the rows (emits search)", "when": "mode=multiple with show-search, or mode=tags"},
+        {"keys": ["Escape"], "action": "closes the list, focus stays in the field; the key press is stopped", "when": "multiple or tags, list open"},
+        {"keys": ["Tab", "Shift+Tab"], "action": "closes the list and lets focus move on", "when": "multiple or tags"},
+        {"keys": ["Backspace"], "action": "removes the last chip and fires change", "when": "mode=multiple or mode=tags, field empty, not disabled"},
+        {"keys": ["Enter"], "action": "adds the typed text as a tag and fires change", "when": "mode=tags, no active row"},
+        {"keys": ["Characters"], "action": "typing a separator (default , or ;) adds the text before it as a tag", "when": "mode=tags"},
+        {"keys": ["Enter", "Space"], "action": "removes that chip and fires change", "when": "focus is on a chip's × button (multiple or tags)"}
+      ],
+      "focus": {
+        "tab": "single mode: one tab stop, the trigger button (role=combobox); host.focus() lands on it. The clear button and search field are tabindex -1. multiple and tags: the inline text field is the tab stop, preceded by each chip's × button (native buttons, also tab stops); the clear button is tabindex -1",
+        "open": "single mode: focus moves to the listbox (active option via aria-activedescendant), or to the search field with show-search. multiple and tags: focus stays in the inline field and the active row moves via aria-activedescendant",
+        "close": "single mode: picking or Escape returns focus to the trigger; Tab or an outside click does not move focus. multiple and tags: focus stays in the field",
+        "disabled": "single mode: the trigger button is disabled, so it leaves the tab order and takes no keys. multiple and tags: the text field is disabled and chips lose their × buttons"
+      },
+      "notSupported": [
+        {"keys": ["Home", "End"], "note": "with show-search these move the text caret in the search field; they do not jump in the list"},
+        {"keys": ["PageUp", "PageDown"], "note": "do not move through the list"},
+        {"keys": ["ArrowLeft", "ArrowRight"], "note": "do not move between chips or options"},
+        {"keys": ["Delete"], "note": "does not clear in multiple or tags mode, and no key reaches the allow-clear button (tabindex -1); Backspace removes one chip at a time"},
+        {"keys": ["Escape"], "note": "does nothing while the list is closed (the key passes to the page)"}
+      ],
+      "basis": "lib/aha-select.js: trigger keydown (_onTriggerKey), list keydown (_onListKey), search keydown (_onSearchKey); trigger is a native <button role=combobox>, delegatesFocus shadow root; lib/select-multiple.js onKey (multiple and tags with options); lib/select-tags.js onKey, onInput, onPaste; chip × is the native <button class=x> in lib/aha-tag.js",
+      "note": "Pressing Escape stops propagation only while the list is open. Typeahead in the single list matches one character at a time, not a typed word."
+    },
     "note": "The clear button is tabindex=-1 so the field stays one tab stop; Delete / Backspace is its keyboard path, and it carries an aria-label (clear-label). While loading, the listbox is aria-busy. An option prefix is aria-hidden, so a flag emoji is not read before the country name. In mode=\"tags\" the chips sit in a role=\"list\". In mode=\"multiple\" a row disabled by max-count is aria-disabled and skipped by the keyboard."
   },
   "surfaces": [

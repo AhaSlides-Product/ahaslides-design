@@ -71,6 +71,13 @@
     ],
     "note": "The chips show a theme's own colours, so they take any colour the theme holds; they are a read-only preview, never a control. Put the click on the card that contains them, not on the chips."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-palette-swatch.js: a shadow frame of five span chips, with no native control, tabindex or key handler; with label it is role=img, without it aria-hidden",
+      "note": "A purely visual swatch; a host that makes a theme card selectable puts the control around it, and that control owns the keys."
+    }
+  },
   "surfaces": [
     "editor",
     "dashboard"

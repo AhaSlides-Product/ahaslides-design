@@ -258,6 +258,34 @@
     ],
     "note": "Lobby, Rule and Countdown render no options at all: the row hides itself before quiz-status 4. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "picks the row (emits the composed `pick` event)", "when": "focus on an open row (the row, or its label or control on an `expandable` or `other` row); nothing happens once the row is answered, awaiting the reveal, revealed, or the round is closed"},
+        {"keys": ["ArrowDown", "ArrowRight"], "action": "moves focus to the next open row, wrapping from the last to the first; in single-choice it also picks that row", "when": "focus on a row; in multiple-choice only focus moves; with `roving` in right-to-left, ArrowRight and ArrowLeft swap"},
+        {"keys": ["ArrowUp", "ArrowLeft"], "action": "moves focus to the previous open row, wrapping from the first to the last; in single-choice it also picks that row", "when": "focus on a row; in multiple-choice only focus moves; with `roving` in right-to-left, ArrowRight and ArrowLeft swap"},
+        {"keys": ["Home"], "action": "moves focus to the first open row; in single-choice it also picks it", "when": "`roving` is set and focus is on a row"},
+        {"keys": ["End"], "action": "moves focus to the last open row; in single-choice it also picks it", "when": "`roving` is set and focus is on a row"},
+        {"keys": ["Characters"], "action": "types into the inline text field, and emits `other-input` on every edit", "when": "`other` row that is the participant's pick (the field replaces the label)"},
+        {"keys": ["Enter"], "action": "moves focus back to the row's control", "when": "focus in the `other` text field"},
+        {"keys": ["Enter", "Space"], "action": "emits `expand` with source \"more\"", "when": "focus on the More link (an <aha-button>) of an `expandable` row whose text is cut"},
+        {"keys": ["Enter", "Space"], "action": "emits `expand` with source \"image\"", "when": "focus on the picture of an `expandable` row (role=\"button\", tabindex 0)"},
+        {"keys": ["Enter", "Space"], "action": "opens the picture large in a bottom sheet", "when": "focus on the 'View larger picture' overlay button of a row with an `image` that is not `expandable`"}
+      ],
+      "focus": {
+        "tab": "without `roving` each open row is its own tab stop (tabindex 0); with `roving` the rows of one parent are a single tab stop (the last focused row, else the picked row, else the first open row) and the others are tabindex -1; the role is radio, or checkbox in multiple-choice, on the row, or on the label or control for an `expandable` or `other` row",
+        "disabled": "a row that is answered, awaiting the reveal, past the question stage or revealed is not interactive: aria-disabled and tabindex -1 (and no role or tabindex at all once revealed, when the row becomes a list item), so Tab skips it and the arrow keys skip it as a target"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "does nothing; nothing here can be dismissed"},
+        {"keys": ["Home", "End"], "note": "do nothing without `roving`"},
+        {"keys": ["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"], "note": "arrow keys inside the `other` text field move the caret only; they do not move to another row"}
+      ],
+      "basis": "lib/aha-answer-option.js: keydown on the row (_onKey, only for a target that is the row's choice node) handles Enter, ' ' (pick) and the arrows through KEY_STEP, Home and End when `roving`; syncRovingTabStops sets tabIndex; _sync sets role radio or checkbox, aria-disabled and tabindex from answerOptionState().interactive; other-input keydown handles Enter; picture keydown handles Enter and ' ' (lib/expandable-option.js syncExpandPicture gives tabindex 0 and role=button); More is <aha-button variant=\"link\"> (lib/aha-button.js, native button); overlay is a native <button class=\"expand\"> (lib/picture-expand.js)",
+      "note": "The arrow keys work on rows without `roving`; `roving` only collapses the rows into one tab stop and adds Home and End."
+    }
+  },
   "surfaces": [
     "audience"
   ],

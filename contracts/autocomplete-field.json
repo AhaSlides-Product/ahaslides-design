@@ -135,7 +135,32 @@
   },
   "a11y": {
     "role": "ARIA 1.2 combobox: <input role=\"combobox\" aria-autocomplete=\"list\" aria-expanded aria-controls aria-activedescendant> + role=\"listbox\" of role=\"option\"",
-    "keyboard": "typing filters and opens; ArrowDown / ArrowUp open and move the active option; Alt+ArrowDown opens without moving; Enter picks; Escape closes, or clears when already closed; Tab closes; Home / End stay with the text caret",
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Characters", "Backspace", "Delete"], "action": "types in the field, filters the suggestions and opens the list without an active option; fires input"},
+        {"keys": ["ArrowDown"], "action": "opens the list on the first option, or moves the active option down (wraps from last to first)"},
+        {"keys": ["ArrowUp"], "action": "opens the list on the last option, or moves the active option up (wraps)"},
+        {"keys": ["Alt+ArrowDown"], "action": "opens the list without moving to an option", "when": "the list is closed"},
+        {"keys": ["Enter"], "action": "picks the active option, fills the field with its label and fires change", "when": "the list is open and an option is active"},
+        {"keys": ["Escape"], "action": "closes the list", "when": "the list is open"},
+        {"keys": ["Escape"], "action": "clears the typed text", "when": "the list is closed and the field has text"},
+        {"keys": ["Tab"], "action": "closes the list and moves on"},
+        {"keys": ["Home", "End"], "action": "move the text caret in the field; they do not move the active option"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the inner <input role=\"combobox\">; focus stays in the input while options are active (aria-activedescendant)",
+        "open": "stays in the input",
+        "close": "stays in the input; blur or a press outside also closes the list",
+        "disabled": "the inner input is natively disabled, so it leaves the tab order; the list closes and the keys do nothing"
+      },
+      "notSupported": [
+        {"keys": ["PageUp", "PageDown"], "note": "do not page through the suggestions"},
+        {"keys": ["Enter"], "note": "with no active option does nothing; the typed text stays as the free value"}
+      ],
+      "basis": "lib/aha-autocomplete.js: shadow <input type=\"text\" role=\"combobox\" aria-autocomplete=\"list\" aria-controls aria-expanded> and a role=\"listbox\"; _onKey switch handles ArrowDown, ArrowUp, Enter, Escape, Tab (no Home or End case, so the native caret keys apply); _onType opens the list on input; blur calls _close; _sync sets field.disabled",
+      "note": "Options are never tab stops; pointer clicks pick them."
+    },
     "note": "DOM focus never leaves the input — the active option is announced through aria-activedescendant, so typing and arrowing work together."
   },
   "surfaces": [

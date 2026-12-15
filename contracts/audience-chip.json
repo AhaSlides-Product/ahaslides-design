@@ -1,4 +1,5 @@
 {
+  "environment": ["audience"],
   "name": "Audience chip",
   "slug": "audience-chip",
   "group": "Audience",
@@ -84,6 +85,22 @@
       }
     ],
     "note": "The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
+  },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "toggles selected on or off and fires change"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the inner native <button aria-pressed>; no roving, so several chips are several tab stops",
+        "disabled": "the inner button is natively disabled, so it leaves the tab order and Enter and Space do nothing"
+      },
+      "notSupported": [
+        {"keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"], "note": "do not move between chips; each chip is its own tab stop"}
+      ],
+      "basis": "lib/aha-audience-chip.js: shadow DOM holds <button type=\"button\" aria-pressed>; its click handler toggles `selected` and dispatches change; _sync sets button.disabled from the disabled attribute; no keydown handler, native button activation"
+    }
   },
   "surfaces": [
     "audience"

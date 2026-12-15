@@ -123,6 +123,23 @@
     "note": "Keep one row playing and one selected at a time. Show the empty-audio illustration in an Empty state when there are no tracks.",
     "dsv3": "NEW — no audio track row existed in the DS."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "toggles the preview: flips `playing` and fires play or pause", "when": "focus is on the preview button"},
+        {"keys": ["Enter", "Space"], "action": "selects the track: sets `selected` and fires select (it stays selected; the consumer clears the others)", "when": "focus is on the track name and duration button"}
+      ],
+      "focus": {
+        "tab": "two tab stops per row, in order: the preview button, then the select button (a native <button aria-pressed>); no roving across rows",
+        "disabled": "no `disabled` prop; both controls are always active"
+      },
+      "notSupported": [
+        {"keys": ["ArrowUp", "ArrowDown"], "note": "do not move between rows; the consumer's list would have to add that"}
+      ],
+      "basis": "lib/aha-audio-track.js: shadow <aha-button class=\"preview\"> (lib/aha-button.js, inner native <button>) and <button class=\"select\" type=\"button\" aria-pressed>; click handlers on the preview and the row; no keydown handler, native button activation"
+    }
+  },
   "surfaces": [
     "editor",
     "dashboard"

@@ -1,4 +1,5 @@
 {
+  "environment": ["audience"],
   "name": "Instruction line",
   "slug": "instruction-line",
   "group": "Audience",
@@ -58,6 +59,12 @@
       }
     ],
     "note": "Never semibold, muted grey, or in a tinted box: that is how every slide ended up styling it differently. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
+  },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-instruction-line.js: a <p aria-live=\"polite\"> around a slot; no tabindex, key handler or native control"
+    }
   },
   "surfaces": [
     "audience"

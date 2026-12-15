@@ -50,6 +50,29 @@
     "note": "A fixed unit is an inline suffix inside the field (SETTINGS-41) — a bordered box beside the input implies the unit is selectable. Write the unit IN FULL, rendered exactly as passed (`seconds`, `points`) — never truncated to a short label. Ship pre-filled with the recommended default and clamp immediately.",
     "dsv3": "COVERED — the settings-lab NumberWithUnit control mapped into the DS. Box, border and focus ring reuse the DS V3 field family; the inline unit, hover stepper, digit cap, clamp-on-change/blur and errorMessage line are the settings-specific additions (SETTINGS-45/46/41/25)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Characters"], "action": "types digits into the field; anything that is not a digit is stripped and the value is capped at maxdigits"},
+        {"keys": ["ArrowUp"], "action": "raises the value by step, clamped to max, and fires change"},
+        {"keys": ["ArrowDown"], "action": "lowers the value by step, clamped to min, and fires change"},
+        {"keys": ["PageUp"], "action": "raises the value by ten steps, clamped to max, and fires change"},
+        {"keys": ["PageDown"], "action": "lowers the value by ten steps, clamped to min, and fires change"},
+        {"keys": ["ArrowLeft", "ArrowRight", "Home", "End", "Backspace", "Delete"], "action": "native text-field editing and caret movement inside the field"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the inner input; the Increase and Decrease buttons have tabindex -1, so keyboard users step with the arrow keys instead",
+        "disabled": "the inner input is disabled, so it leaves the tab order and takes no keys; the stepper buttons are disabled too"
+      },
+      "notSupported": [
+        {"keys": ["Home", "End"], "note": "do not jump to min or max, they only move the caret as in any text field"},
+        {"keys": ["Enter"], "note": "does nothing special, the value is only clamped and committed on change or blur"}
+      ],
+      "basis": "lib/aha-number-with-unit.js: keydown on the inner input.field handles ArrowUp, ArrowDown, PageUp and PageDown through _nudge(); the input handler strips non-digits; step buttons are native <button tabindex=\"-1\"> that only act on click; the input is disabled when the host is",
+      "note": "Only the keydown handler on the input is wired; the host carries role=spinbutton only while no name is set, and is never a tab stop itself."
+    }
+  },
   "surfaces": ["editor", "settings"],
   "reuse": { "entry": "./aha-number-with-unit", "registers": "aha-number-with-unit", "exportsNamed": ["AhaNumberWithUnit", "defineAhaNumberWithUnit"] },
   "snippets": [

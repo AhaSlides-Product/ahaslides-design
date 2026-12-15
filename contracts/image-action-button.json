@@ -38,6 +38,29 @@
     "note": "Per-option image support is all-or-nothing: present with its FULL state set, or the control is omitted entirely — never a disabled/greyed stub when unsupported (SETTINGS-22). It is a compact icon button, not a text \"Image\" button (SETTINGS-32). It emits intents; the host owns the upload/crop modals — never a self-built uploader.",
     "dsv3": "COVERED — the settings-lab ImageActionButton control mapped into the DS. The icon button, overlay and menu reuse DS V3 tokens; the empty/loading/filled state machine + intent events are the settings-specific shape (SETTINGS-22/32)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "fires add", "when": "state=\"empty\""},
+        {"keys": ["Enter", "Space"], "action": "opens or closes the Change / Edit / Delete menu", "when": "state=\"filled\""},
+        {"keys": ["Enter", "Space"], "action": "fires change, edit or delete and closes the menu", "when": "focus on a menu item"},
+        {"keys": ["Tab", "Shift+Tab"], "action": "moves from the trigger into the open menu's three items and back out", "when": "menu open"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the trigger (a native <button>); while the menu is open its Change, Edit and Delete buttons are three more stops after it, with no roving or focus trap",
+        "open": "stays on the trigger when the menu opens",
+        "close": "focus is not moved when the menu closes; after choosing an item the focused button is hidden, so focus is lost",
+        "disabled": "the trigger is natively disabled, so it leaves the tab order and cannot open the menu; state=\"loading\" keeps it focusable but Enter and Space do nothing"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "does not close the menu; it closes only on an outside mouse press, on choosing an item, or when the state leaves filled"},
+        {"keys": ["ArrowUp", "ArrowDown"], "note": "do not move between menu items; use Tab"},
+        {"keys": ["Tab"], "note": "tabbing out of the open menu does not close it"}
+      ],
+      "basis": "lib/aha-image-action-button.js: native <button class=\"trigger\"> and native <button class=\"mi\"> menu items; click handlers only (no keydown listener, no tabindex, no focus() call); _onTrigger by state; trigger.disabled mirrors the disabled attribute; .menu is display:none until .open; document mousedown closes it"
+    }
+  },
   "surfaces": ["editor", "settings"],
   "reuse": { "entry": "./aha-image-action-button", "registers": "aha-image-action-button", "exportsNamed": ["AhaImageActionButton", "defineAhaImageActionButton"] },
   "snippets": [

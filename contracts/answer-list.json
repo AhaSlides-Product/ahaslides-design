@@ -251,6 +251,29 @@
     ],
     "note": "Replaces a hand-built tappable answer row, which re-opens the submission lock, the deck ink, the frosted surface and the accent. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "picks the focused answer (the list's `change` event carries the new value); in multiple-choice it toggles that answer", "when": "focus on an open answer row; nothing happens once the list is locked, answered, awaiting the reveal or revealed"},
+        {"keys": ["ArrowDown", "ArrowRight"], "action": "moves focus to the next open answer, wrapping; in single-choice it also picks it", "when": "focus on an answer row; in multiple-choice only focus moves"},
+        {"keys": ["ArrowUp", "ArrowLeft"], "action": "moves focus to the previous open answer, wrapping; in single-choice it also picks it", "when": "focus on an answer row; in multiple-choice only focus moves"},
+        {"keys": ["Home", "End"], "action": "moves focus to the first or last open answer; in single-choice it also picks it", "when": "`roving` is set"},
+        {"keys": ["Characters"], "action": "types into the Other row's text field, and emits `other-input` on every edit", "when": "an `other` option is the participant's pick"},
+        {"keys": ["Characters"], "action": "the letter or number on an answer's chip (A, B, C or 1, 2, 3) picks that answer like a tap; in multiple-choice it toggles it; focus moves to the answer only when it was already in the list", "when": "`option-labels` is set and `letter-keys` is not off, from anywhere on the page while the question is open; not with Ctrl, Alt or Meta, while typing in a field or under an open dialog; with several lettered lists on the page, only when focus is in the list"}
+      ],
+      "focus": {
+        "tab": "the list has no tab stop of its own (role radiogroup, or group in multiple-choice); each open answer is a tab stop, or with `roving` the whole list is one tab stop (last focused answer, else the picked one, else the first open)",
+        "disabled": "once the list is locked, answered, awaiting the reveal or revealed the rows are not interactive (tabindex -1, aria-disabled; after the reveal the list is a plain list with no tab stops)"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "does nothing; nothing here can be dismissed"},
+        {"keys": ["Home", "End"], "note": "do nothing without `roving`"},
+        {"keys": ["Characters"], "note": "a chip of two characters (AA, 10) has no key"}
+      ],
+      "basis": "lib/aha-answer-list.js: its one key handler is the document keydown for chip letters and numbers (_pickByLetter); it renders <aha-answer-option> rows, forwards `roving` and the quiz flags, and its pick listener ignores picks once locked; the keys are the rows' in lib/aha-answer-option.js (_onKey, syncRovingTabStops, other-input keydown)"
+    }
+  },
   "surfaces": [
     "audience"
   ],

@@ -87,6 +87,24 @@
   "note": "Prefer <aha-tooltip> for new UI. This theme only stops existing antd tooltips from drifting: the 14px translucent antd bubble was the second tooltip look in apps that use both.",
   "dsv3": "COVERED by the leaf: <aha-tooltip> is the DS component. This contract only maps antd's Tooltip onto the same look so apps that still render it do not drift; measured against the aha-tooltip values."
  },
+ "a11y": {
+  "keyboard": {
+    "focusable": true,
+    "keys": [
+      {"keys": ["Tab"], "action": "shows the tooltip when focus lands on the wrapped element", "when": "trigger includes 'focus', for example trigger={['hover', 'focus']}"},
+      {"keys": ["Shift+Tab", "Tab"], "action": "hides the tooltip when focus leaves the wrapped element", "when": "trigger includes 'focus'"}
+    ],
+    "focus": {
+      "tab": "the tooltip adds no tab stop; focus stays on the wrapped child, which must be focusable itself (a button, link or element with tabindex)"
+    },
+    "notSupported": [
+      {"keys": ["Tab"], "note": "with the default trigger ('hover' in AntD 6 and ant-design-vue 4) a keyboard user never sees the tooltip; the app has to pass a trigger that includes 'focus'"},
+      {"keys": ["Escape"], "note": "does not dismiss the tooltip while the element keeps focus"}
+    ],
+    "basis": "AntD 6.7.4 antd/es/tooltip/index.js: mergedTrigger = trigger || contextTrigger || 'hover'; @rc-component/tooltip/es/Tooltip.js default is overridden by it; @rc-component/trigger/es/index.js wires onFocus/onBlur only when the action set has 'focus' and has no keydown or Escape handling; ant-design-vue 4 es/tooltip/Tooltip.js trigger default 'hover', vc-trigger/Trigger.js onFocus shows when the trigger includes 'focus'; the DS tooltipTheme, brandTooltip and vueTooltip do not set a trigger",
+    "note": "The popup has role=\"tooltip\" and is not focusable."
+  }
+ },
  "surfaces": [
   "editor",
   "dashboard",

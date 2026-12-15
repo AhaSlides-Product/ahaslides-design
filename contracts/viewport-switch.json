@@ -1,4 +1,5 @@
 {
+  "environment": ["product", "audience"],
   "name": "Viewport switch (useIsMobile)",
   "slug": "viewport-switch",
   "group": "Layout",
@@ -89,6 +90,13 @@
     ],
     "note": "Never an ad-hoc useMediaQuery('(max-width: 600px)') or window.innerWidth check, and never 768px / 767px in a media query — one breakpoint, 767.98px. Replaces the aha-design plugin's aha-design-shared-components registry entry (SHARED-05).",
     "dsv3": "No DS V3 frame — a behavioural primitive. The breakpoint matches the house responsive rule in aha-design-shared-components §3."
+  },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-viewport-switch.js: shadow root holds two <slot> wrappers toggled by the `mobile` attribute; no tabindex, no key handler",
+      "note": "A layout switch. The slotted content for the active viewport keeps its own keys; the other slot is display:none, so its controls leave the tab order."
+    }
   },
   "surfaces": [
     "editor",

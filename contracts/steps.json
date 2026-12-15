@@ -1,4 +1,5 @@
 {
+  "environment": ["product"],
   "name": "Steps",
   "slug": "steps",
   "group": "Navigation",
@@ -37,6 +38,23 @@
     ],
     "note": "Keep titles to a short noun phrase per stage. Reserve Steps for genuinely ordered flows — if the sections have no order, use Tabs. Show a description only when the title alone is ambiguous.",
     "dsv3": "COVERED — antd v6 Steps themed to DS V3 (32px brand icon, colorPrimary #E70E68, radius 8). Matrix demonstrated interactively: direction horizontal/vertical, size default/small, numbered vs progressDot rail, per-step wait/process/finish/error status, optional descriptions, and clickable navigation. Verified via Figma search_design_system against the DS V3 Steps set."
+  },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "goes to that step and fires onChange", "when": "onChange is set and the step is not disabled; the step is role=button (React only)"}
+      ],
+      "focus": {
+        "tab": "static by default; when onChange is set each enabled step becomes its own tab stop (tabIndex 0), in step order",
+        "disabled": "a disabled step is not clickable and has no tabindex; without onChange no step is focusable"
+      },
+      "notSupported": [
+        {"keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"], "note": "steps are separate tab stops, not a roving group, so arrow keys do nothing"},
+        {"keys": ["Enter", "Space"], "note": "ant-design-vue 4 sets role=button and tabindex 0 but has no key handler, so these keys do not activate a step there; only a click does"}
+      ],
+      "basis": "AntD 6.7.4 @rc-component/steps Step.js: clickable = onClick or onItemClick and not disabled, then role='button', tabIndex 0, onKeyDown handles Enter and ' ' (only when the event target is the step itself) by calling click(); Steps.js onStepClick calls onChange(next) only when the index changed; antd/lib/steps/index.js disables items when onChange is absent. ant-design-vue 4 vc-steps/Step.js sets role and tabindex but no keydown"
+    }
   },
   "surfaces": ["editor", "dashboard", "settings"],
   "reuse": { "entry": "./steps-theme", "exportsNamed": ["stepsTheme"] },

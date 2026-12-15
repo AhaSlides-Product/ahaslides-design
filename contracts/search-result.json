@@ -40,6 +40,23 @@
     "note": "Mark only the searched words, never a whole phrase or the row. The mark is a fill, not a weight or a colour change, so a match reads the same in a SemiBold title and a Regular blurb. Pass the blurb as plain text. A result count beside the search field is the default black Badge count. In Discourse use the class layer on Discourse's own markup (see the Discourse tab).",
     "dsv3": "EXTENSION — DS V3 has no search results row. Built from the Topic row and List conventions (title link, tertiary meta, secondary two-line text, row dividers) with the selected-state fill, Vivid Pink at 5% (--aha-bg-accent, colour rule 3.7), as the match mark; reuses <aha-tag>."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter"], "action": "follows the title link to href", "when": "href is set and focus is on the title"},
+        {"keys": ["Enter"], "action": "follows the category link to category-href", "when": "category-href is set and focus is on the category chip"}
+      ],
+      "focus": {
+        "tab": "without href and category-href nothing is focusable. The title <a> is a tab stop only when href is set; the category chip (a real <a> inside <aha-tag>) is a tab stop only when category-href is set, after the title"
+      },
+      "notSupported": [
+        {"keys": ["Space"], "note": "does not follow a link (native link behaviour)"}
+      ],
+      "basis": "lib/aha-search-result.js: the title is an <a> given href only when href is set, the category is <aha-tag> with href set from category-href; no key handler or tabindex of its own; lib/aha-tag.js renders a real <a class=chip> when href is set",
+      "note": "Query matches are <mark> text and not focusable."
+    }
+  },
   "surfaces": ["dashboard", "web"],
   "reuse": { "entry": "./aha-search-result", "registers": "aha-search-result", "exportsNamed": ["AhaSearchResult", "defineAhaSearchResult", "stripUrls"] },
   "snippets": [
