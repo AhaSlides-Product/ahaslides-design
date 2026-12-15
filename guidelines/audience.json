@@ -297,7 +297,9 @@
       "ref": [
         "C1",
         "§intro"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "single-column-mobile",
@@ -305,14 +307,18 @@
       "ref": [
         "C4",
         "§1"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "fluid-width",
       "rule": "Be fluid up to the host's max-width cap (~710–840px framed); don't set or fight the width.",
       "ref": [
         "§1"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "height-by-content",
@@ -320,7 +326,9 @@
       "ref": [
         "C5",
         "§1"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "cold-start-skeleton",
@@ -328,7 +336,9 @@
       "ref": [
         "§1",
         "§2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "self-paced-mode-c",
@@ -340,7 +350,9 @@
         "C14",
         "C19",
         "§1"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "self-paced-rules-screen",
@@ -348,7 +360,9 @@
       "ref": [
         "C15",
         "§1"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "native-type-scale",
@@ -356,7 +370,9 @@
       "ref": [
         "C19",
         "§1"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "transform-inside-box",
@@ -364,7 +380,9 @@
       "ref": [
         "C8",
         "§1a"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "bounded-scroll-fade",
@@ -372,21 +390,27 @@
       "ref": [
         "C9",
         "§1a"
-      ]
+      ],
+      "level": "should",
+      "checkedBy": "manual"
     },
     {
       "id": "swipe-60fps",
       "rule": "Keep a dragged/flung card at 60fps: drop expensive continuous effects (backdrop-filter, large box-shadow, any filter) while a `moving` flag is true and restore on settle; animate only transform/opacity (never width/height/top/left/margin); set will-change: transform.",
       "ref": [
         "§1b"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "commit-on-velocity",
       "rule": "Commit a swipe on EITHER the distance threshold OR a flick-velocity threshold (px/ms across pointermoves), so a fast flick flings instead of springing back.",
       "ref": [
         "§1b"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "palette-for-chart",
@@ -394,7 +418,9 @@
       "ref": [
         "C2",
         "§2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "bundle-semantic-state",
@@ -402,7 +428,9 @@
       "ref": [
         "C3",
         "§2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "function-token-not-lookalike",
@@ -410,7 +438,9 @@
       "ref": [
         "C10",
         "§2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "textcolour-for-text",
@@ -418,7 +448,9 @@
       "ref": [
         "C11",
         "§2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "choose-own-background",
@@ -427,7 +459,9 @@
         "C12",
         "§2",
         "§7"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "load-deck-font",
@@ -435,7 +469,9 @@
       "ref": [
         "C16",
         "§2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "controls-track-deck",
@@ -444,7 +480,9 @@
         "C17",
         "C31",
         "§2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "publish-accent-var",
@@ -452,7 +490,9 @@
       "ref": [
         "C17",
         "§2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "slider-fill-hairline",
@@ -460,7 +500,9 @@
       "ref": [
         "C18",
         "§2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "slider-rail-flush",
@@ -468,7 +510,9 @@
       "ref": [
         "C20",
         "§2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "section-rhythm",
@@ -476,7 +520,9 @@
       "ref": [
         "C21",
         "§2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "no-pastel-wash",
@@ -484,7 +530,9 @@
       "ref": [
         "C2",
         "§2a"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "manual"
     },
     {
       "id": "radius-cap-8",
@@ -493,7 +541,10 @@
         "C6",
         "C32",
         "§2a"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:radius-off-scale"]
     },
     {
       "id": "weight-400-600",
@@ -501,21 +552,28 @@
       "ref": [
         "C6",
         "§2a"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:off-scale-weight"]
     },
     {
       "id": "no-redundant-label",
       "rule": "Delete any label, header or divider that merely repeats an adjacent control — two labelled True/False buttons don't need a 'True or False' header or an 'OR' divider; the buttons are the prompt. A word earns its place only if it says something the controls don't.",
       "ref": [
         "§2b"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "plain-micro-instruction",
       "rule": "A micro-instruction is the shortest possible phrase in the DEFAULT body (16px, regular 400, the deck's textColour) — never a pill, tinted card, shadowed chip or button-shaped box, and never semibold or muted-grey. Use ONE shared instruction component across every slide so it never drifts between slides.",
       "ref": [
         "§2b"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "primary-copy-16px",
@@ -523,7 +581,9 @@
       "ref": [
         "C19",
         "§2b"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "declare-fullscreen",
@@ -531,7 +591,9 @@
       "ref": [
         "C22",
         "§3"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "self-render-states",
@@ -539,14 +601,18 @@
       "ref": [
         "C13",
         "§4"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "smooth-state-transitions",
       "rule": "Keep state transitions smooth — re-report height via onHeightChange when a state change legitimately changes content height, but avoid layout jumps >16px between adjacent states.",
       "ref": [
         "§4"
-      ]
+      ],
+      "level": "should",
+      "checkedBy": "manual"
     },
     {
       "id": "submit-via-toast",
@@ -555,7 +621,9 @@
         "C14",
         "§4",
         "§6"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "submit-button-spec",
@@ -564,7 +632,9 @@
         "C15",
         "C9",
         "§5"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "submit-disabled-neutral",
@@ -572,7 +642,9 @@
       "ref": [
         "C15",
         "§5"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "submit-submitting",
@@ -580,7 +652,9 @@
       "ref": [
         "C15",
         "§5"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "submit-locked",
@@ -588,7 +662,9 @@
       "ref": [
         "C15",
         "§5"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "submit-post-complete",
@@ -596,14 +672,18 @@
       "ref": [
         "C15",
         "§5"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "secondary-actions",
       "rule": "Secondary actions (Change answer, Start voting; Skip and back go quieter still) use a lower-contrast variant (surface + border, or a desaturated palette shade; in the DS secondary-deck, or tertiary-deck for the quietest), same height, same i18n discipline — the hierarchy must read clearly as primary vs side option. Never paint two visually equal buttons.",
       "ref": [
         "§5"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "submit-height-change",
@@ -611,14 +691,18 @@
       "ref": [
         "§5",
         "§6"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "testid-kebab",
       "rule": "Put a kebab-case data-testid scoped to the slide type on every interactive element (e.g. audience-<slidetype>-submit-button, audience-<slidetype>-option-3) so QA can target it across slide types and releases.",
       "ref": [
         "§5"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "i18n-labels",
@@ -626,7 +710,9 @@
       "ref": [
         "§5",
         "§9"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "use-host-utilities",
@@ -634,35 +720,45 @@
       "ref": [
         "C20-util",
         "§6"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "countdown-logic-not-ui",
       "rule": "In framed mode the host already paints the countdown progress bar above the iframe — do NOT duplicate it with your own pill/widget. Use xprops.timeLimit as LOGIC only (e.g. lock submit when timeLimit <= 0). In the rare full-canvas case, render the countdown bound to the live xprops.timeLimit, never static text or your own setInterval.",
       "ref": [
         "§6"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "host-owns-expiry",
       "rule": "The host owns the countdown EXPIRY notice — it announces 'Time's up' in its chrome. Don't draw your own 'Time's up' / deadline card in the iframe (it double-announces and drifts from the host clock); let the round-end state you DO own carry the meaning.",
       "ref": [
         "§6"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "no-static-time-text",
       "rule": "Never write static time text ('30 seconds', '1 phút', 'đếm ngược 30s') anywhere — description, label or helper — it drifts from reality the moment the timer ticks.",
       "ref": [
         "§6"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "manual"
     },
     {
       "id": "out-of-reach",
       "rule": "Don't render or assume-broken host-owned layers: edge states (lost connection, poll closed, kicked, last slide, slide skipped) overlay from the host — don't draw your own; logo / watermark / branding / plan-gating are host layers; baseColour / backgroundImage never reach the iframe.",
       "ref": [
         "§7"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "manual"
     },
     {
       "id": "locale-from-host",
@@ -670,35 +766,45 @@
       "ref": [
         "§7",
         "§9"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "close-button",
       "rule": "A modal, sheet or overlay on the audience phone closes with the DS close ✕: <aha-button variant=\"tertiary-deck\" size=\"md\" icon-only aria-label=\"Close\"> with the 16px system-x (36 x 36 drawn, an invisible 44 x 44 hit area; add `sheet` on a white surface for the muted grey glyph). Never the 48px touch icon-only for a ✕, and never a hand-rolled one; actions (Skip, Back, Remove) stay size touch unless the slide-type developer explicitly asked for a smaller one, marked ds-lint-allow: size (developer request: <their words>).",
       "ref": [
         "§8"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "wcag-aa",
       "rule": "Meet WCAG AA against your CHOSEN background — 4.5:1 text, 3:1 large text and meaningful shapes — verified on both light and dark decks (since baseColour isn't forwarded, you make and defend the background choice).",
       "ref": [
         "§8"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "focus-visible",
       "rule": "Keep a visible focus ring — keyboard users on tablets/laptops still join; don't remove the default ring without replacing it.",
       "ref": [
         "§8"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "no-motion-meaning",
       "rule": "Don't use motion alone to convey meaning — it's lost on bad connections and for prefers-reduced-motion users.",
       "ref": [
         "§8"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "manual"
     },
     {
       "id": "non-colour-cue",
@@ -706,28 +812,36 @@
       "ref": [
         "§8",
         "§4"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "honest-chart-geometry",
       "rule": "Keep chart geometry honest — if a row has an indicator only sometimes (e.g. a leader trophy), reserve a fixed-width slot on every row so all bar tracks share width; a 55% bar must occupy 55%, not 48% because the chip ate the difference.",
       "ref": [
         "§8"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "i18n-from-xprops",
       "rule": "The iframe has its own i18n instance (not inherited from host): initialise locale from xprops.presentation.language with xprops.currentUser.presenterLanguage as fallback, and subscribe to host language changes mid-session.",
       "ref": [
         "§9"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "intl-number-format",
       "rule": "Format numbers / percentages with Intl.NumberFormat(locale), not .toFixed(...) + '%' (some locales use ',' as the decimal separator).",
       "ref": [
         "§9"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "consume-ds-elements",
@@ -735,7 +849,9 @@
       "ref": [
         "C15",
         "§5"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "one-accent-per-deck",
@@ -743,7 +859,9 @@
       "ref": [
         "C31",
         "§2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "border-weight",
@@ -751,7 +869,9 @@
       "ref": [
         "C32",
         "§2a"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "one-dark-ink",
@@ -759,7 +879,9 @@
       "ref": [
         "C33",
         "§2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "motion-persistent-nodes",
@@ -767,7 +889,9 @@
       "ref": [
         "C34",
         "§4"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "ds-stepper-combobox",
@@ -775,7 +899,9 @@
       "ref": [
         "C15",
         "C35"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     }
   ],
   "reuse": null,

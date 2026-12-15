@@ -110,7 +110,9 @@
       "rule": "Pick the surface by the job: Modal for a blocking decision or short flow, Drawer for a detail/medium-complexity panel that supplements the page, Popover for a small anchored snippet — never a multi-step flow in a popover.",
       "ref": [
         "OVERLAY-01"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "no-uninvited-overlays",
@@ -118,77 +120,100 @@
       "ref": [
         "usability U11",
         "guideline interruptions"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "destructive-no-mask-close",
       "rule": "Destructive overlays MUST NOT dismiss on outside/mask click — set mask={{ closable: false }} on the Modal, leaving Esc (keyboard) and the X button as the only dismiss paths. Non-destructive overlays may allow mask-close.",
       "ref": [
         "OVERLAY-02"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "manual"
     },
     {
       "id": "no-dismiss-while-busy",
       "rule": "While an async action is in flight (busy), disable cancel and suppress onCancel/onClose so the user cannot dismiss mid-operation.",
       "ref": [
         "OVERLAY-03"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "state-reset",
       "rule": "Always set destroyOnHidden (Modal) / destroyOnClose (Drawer) so transient state — form input, error text, busy flag — resets between opens. If the instance can stay mounted, also clear local error and busy on open; don't rely on unmount alone.",
       "ref": [
         "OVERLAY-04"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "drawer-placement-width",
       "rule": "Side drawers default to placement=\"right\" with responsive width width={isMobile ? '100%' : 720} via useIsMobile(). A launch surface opened from a list of objects (one click on a deck) is a bottom sheet: <aha-drawer placement=\"bottom\"> in every framework, full width, 48px top gap that closes on click, 16px top corners, grab handle, Esc, ✕ and swipe down close it, full page under 768px. Never hand-build a sheet from a fixed div.",
       "ref": [
         "OVERLAY-05"
-      ]
+      ],
+      "level": "should",
+      "checkedBy": "manual"
     },
     {
       "id": "drawer-footer-body",
       "rule": "Put navigation/actions (prev/next, retry, position indicator) in the drawer footer, and use styles={{ body: { padding: 0 } }} when the body renders its own padded content.",
       "ref": [
         "OVERLAY-05"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "confirm-title-question",
       "rule": "For confirmations, the modal title is a question (\"Delete this survey permanently?\").",
       "ref": [
         "OVERLAY-06"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "danger-confirm-button",
       "rule": "A destructive confirm uses okButtonProps={{ type: 'default', loading: busy }} — a plain default button (white, 1px #E3E3E3 border, #1A1A1A label, the look of aha-button secondary), never the danger prop and never a solid dark fill, and nothing on the title or body — and Cancel, the safe choice, is the primary button (cancelButtonProps={{ type: 'primary', disabled: busy }}), disabled while busy. A Popconfirm gets both from destructiveConfirm in popconfirm-theme.",
       "ref": [
         "OVERLAY-06"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "async-confirm-pattern",
       "rule": "onConfirm returns a promise: guard re-entry (if (busy) return), set busy, clear prior error, then await the action. On rejection stay open, surface the error inline, and clear busy; on success the caller closes. Never close a destructive overlay before its action resolves, and never fire-and-forget.",
       "ref": [
         "OVERLAY-07"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "errors-inline",
       "rule": "Surface failures inside the overlay with an inline DS V3 Alert (AhaAlert, styling owned by the `feedback` guide, type owned by `ux-writing` UXW-5: a retryable error is type=\"warning\", a failure trying again can't fix is type=\"error\") — never a bare AntD Alert, never a nested modal stacked on top, never a downgrade to a transient toast. The overlay stays open on failure so the user can retry without re-opening.",
       "ref": [
         "OVERLAY-08"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "overlay-never-clipped",
       "rule": "An overlay is never clipped by its panel or the viewport: a tooltip, popover or menu inside a drawer, modal or scroll area shows its whole bubble even when its trigger sits at the edge. Use <aha-tooltip>, which moves to the side with room inside its clipping panel and slides along it (placement stays the preference), <aha-popover flip> or <aha-dropdown>, which open on the roomier side, and <aha-select>, whose list sits in the top layer so an overflow:hidden card cannot cut it off; never hand-position a bubble on a fixed side. Gated: screen-lint.mjs --measure hard-fails overlay-clip on a consumer screen, and qa.mjs runs the same check on every built DS page.",
       "ref": [
         "OVERLAY-09"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:overlay-clip"]
     },
     {
       "id": "focus-ring-never-clipped",
@@ -196,7 +221,10 @@
       "ref": [
         "OVERLAY-10",
         "C9"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:focus-ring-clip"]
     },
     {
       "id": "tooltip-size-by-surface",
@@ -204,7 +232,10 @@
       "ref": [
         "OVERLAY-11",
         "C10"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:tooltip-size"]
     }
   ],
   "reuse": null,

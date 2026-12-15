@@ -30,6 +30,7 @@ import { execFileSync } from 'node:child_process';
 import { ART_SOURCES, ILLUSTRATION_TINTS, coloursInSvg, notFlatIn, recolourSvg } from './recolour-art.mjs';
 import { FROZEN_SNAPSHOT, validateEvalSets, selfTest as evalHarnessSelfTest } from './anti-slop/evals-harness.mjs';
 import { DUPLICATE_BASELINE_FILE, DUPLICATE_BASELINE_ABOUT, DUPLICATE_THRESHOLD, readGlyphSources, rasteriseAll, nearDuplicatePairs, readDuplicateBaseline, readIntentionalPairs, evaluateDuplicateGate } from './icon-similarity.mjs';
+import { ruleStrengthProblems } from './rule-strength.mjs';
 import { ENVIRONMENT_TABLE_FILE, ENVIRONMENT_BASELINE_FILE, ENVIRONMENT_BASELINE_ABOUT, loadEnvironmentTable, fileSystemReader, gitReader, collectItems, evaluateEnvironmentGate } from './environments.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -604,6 +605,9 @@ for (const p of guidelines) {
   chk('every rule traces to a skill assertion (ref)',
     (p.rules || []).every(x => x && x.rule && Array.isArray(x.ref) && x.ref.length >= 1),
     'each rule needs ref: ["SETTINGS-xx", …] back to the skill');
+  const strengthProblems = (p.rules || []).flatMap((x, i) => ruleStrengthProblems(x || {}, root).map(problem => `rule ${x?.id || i + 1}: ${problem}`));
+  chk('every rule states its strength (level, checkedBy) and an automated rule names a real gate check', strengthProblems.length === 0,
+    strengthProblems.slice(0, 5).join('; ') + (strengthProblems.length > 5 ? `; and ${strengthProblems.length - 5} more` : ''));
 
   // 3b) anti-slop consistency — for a surface wired into the store, every C\d+ rule ref must
   //     resolve to a real criterion id; non-C\d+ refs (UXW-n, §n) are build-assertion ids and are

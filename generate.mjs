@@ -32,6 +32,7 @@ import { ILLUSTRATION_TINTS } from './recolour-art.mjs';
 import { ALTERNATIVE_ENTRIES } from './loader-entries.mjs';
 import { loadEnvironmentTable, routeLines, withRouteHeader } from './environments.mjs';
 import { documentTitle, documentHead, withDocumentHead, uniqueTitleRegistry, FAVICON_FOLDER, ROOT_FAVICON_FILE } from './document-head.mjs';
+import { RULE_STRENGTH_CSS, RULE_STRENGTH_LEGEND, ruleStrengthHtml, ruleStrengthMd, ruleStrengthSummary } from './rule-strength.mjs';
 import { COLOUR_RULES_FILE, COLOUR_RULES_TEMPLATE_FILE, COLOUR_RULES_PAGE, BACKGROUND_LIBRARY_PAGE, loadColourRules, loadBackgrounds, renderColourRulesPage, splitFragment, renderColourRulesAgent, renderColourRulesMd, renderBackgroundLibrary, colourRulesIndexLines, answerSection, markupToHtml } from './colour-rules.mjs';
 import { SEARCH_RESULT_HOST_CSS } from './lib/search-result-css.js';
 import { VOICE_RULES_FILE, VOICE_RULES_TEMPLATE_FILE, VOICE_RULES_PAGE, loadVoiceRules, renderVoiceRulesPage, renderVoiceRulesAgent, renderVoiceRulesMd, voiceRulesIndexLines } from './voice-rules.mjs';
@@ -1574,8 +1575,8 @@ function composedOfTable(items) {
 }
 function rulesTable(rules) {
   const rows = (rules || []).map(r =>
-    `<tr><td>${mdInline(r.rule)}</td><td>${(r.ref || []).map(x => `<span class="ref">${esc(x)}</span>`).join(' ')}</td></tr>`).join('');
-  return docTable('<th>Rule</th><th>Skill assertion</th>', rows);
+    `<tr><td>${ruleStrengthHtml(r, esc)}<br>${mdInline(r.rule)}</td><td>${(r.ref || []).map(x => `<span class="ref">${esc(x)}</span>`).join(' ')}</td></tr>`).join('');
+  return `<p class="body">${esc(RULE_STRENGTH_LEGEND)}</p>` + docTable('<th>Rule</th><th>Skill assertion</th>', rows);
 }
 function surfaceChoiceTable(rows) {
   if (!rows || !rows.length) return '';
@@ -2703,7 +2704,7 @@ function renderGuidelineHtml(p) {
   .skillref b{font-weight:var(--aha-weight-semibold);color:var(--aha-text-default);margin-right:6px}
   .pill.warn{background:var(--aha-text-default);color:var(--aha-white)}
   .note.warn{background:var(--aha-bg-container);border-color:var(--aha-text-default);color:var(--aha-text-default)}
-  .ref{font-family:Menlo,monospace;font-size:10.5px;color:var(--aha-text-tertiary);background:var(--aha-gray-20);border-radius:5px;padding:1px 6px;white-space:nowrap}
+  .ref{font-family:Menlo,monospace;font-size:10.5px;color:var(--aha-text-tertiary);background:var(--aha-gray-20);border-radius:5px;padding:1px 6px;white-space:nowrap}${RULE_STRENGTH_CSS}
   .pat-guide h2{font-size:17px;line-height:24px;margin:28px 0 10px}
   .pat-h3{font-size:14px;font-weight:600;margin:16px 0 6px}
   .pat-hr{border:none;border-top:1px solid var(--aha-split);margin:22px 0}
@@ -2714,7 +2715,7 @@ function renderGuidelineMd(p) {
   const skill = p.skillRef || {};
   const antiSlop = ANTISLOP?.surfaces?.[p.slug];
   const co = (p.composedOf || []).map(x => `- ${x.ref} (${x.as}) — ${x.use} [${x.status}]`).join('\n');
-  const rules = (p.rules || []).map(r => `- ${r.rule} (${(r.ref||[]).join(', ')})`).join('\n');
+  const rules = (p.rules || []).map(r => `- ${ruleStrengthMd(r)}${r.rule} (${(r.ref||[]).join(', ')})`).join('\n');
   const surf = (p.surfaceChoice || []).map(s => `- **${s.surface}** — ${s.useFor} (e.g. ${s.example})`).join('\n');
   const examplesMd = p.examples ? `## Examples\n${p.examples.map(ex => `\n### ${ex.title}\n${ex.summary}\n\n\`\`\`html\n${guidelineExampleCode(ex, p)}\n\`\`\`\n`).join('')}\n` : '';
   return `# ${p.name} — pattern
@@ -2733,6 +2734,8 @@ ${co}
 ${p.componentBacklog ? `\n> Backlog: ${p.componentBacklog}` : ''}
 
 ## Rules
+${RULE_STRENGTH_LEGEND}
+
 ${rules}
 
 ## Composition code
@@ -2757,7 +2760,7 @@ function renderGuidelinesLlms(patterns) {
   let s = `# AhaSlides Design System — patterns\n\n> Composition guides over existing components. Each pattern reuses the DS's components and documents the conventions for a use case; the narrative "why" lives in the linked aha-design skill.\n\n`;
   for (const p of patterns) {
     const missing = (p.composedOf || []).filter(x => x.status === 'missing').map(x => x.ref);
-    s += `## ${p.name} (guidelines/${p.slug}/${p.slug}.md)\n${p.summary}\nBased on: ${(p.skillRef||{}).build || '—'}. Surfaces: ${(p.surfaces||[]).join(', ')}.\nReuses: ${(p.composedOf||[]).map(x=>x.ref).join(', ')}.${missing.length?` Component backlog: ${missing.join(', ')}.`:''}\nRules: ${(p.rules||[]).length}. Ships code: ${p.reuse?'yes':'no (doc-only)'}.\n\n`;
+    s += `## ${p.name} (guidelines/${p.slug}/${p.slug}.md)\n${p.summary}\nBased on: ${(p.skillRef||{}).build || '—'}. Surfaces: ${(p.surfaces||[]).join(', ')}.\nReuses: ${(p.composedOf||[]).map(x=>x.ref).join(', ')}.${missing.length?` Component backlog: ${missing.join(', ')}.`:''}\nRules: ${(p.rules||[]).length} (${ruleStrengthSummary(p.rules)}). Ships code: ${p.reuse?'yes':'no (doc-only)'}.\n\n`;
   }
   return s;
 }
@@ -2936,7 +2939,7 @@ function renderSettingsHub() {
   const extraCss = `
   .badge.pattern{color:var(--aha-text-default);background:var(--aha-bg-container-secondary);border:1px solid var(--aha-border-default)}
   .pill.warn{background:var(--aha-text-default);color:var(--aha-white)}
-  .ref{font-family:Menlo,monospace;font-size:10.5px;color:var(--aha-text-tertiary);background:var(--aha-gray-20);border-radius:5px;padding:1px 6px;white-space:nowrap}
+  .ref{font-family:Menlo,monospace;font-size:10.5px;color:var(--aha-text-tertiary);background:var(--aha-gray-20);border-radius:5px;padding:1px 6px;white-space:nowrap}${RULE_STRENGTH_CSS}
 ${HUB_ANCHOR_CSS}
   .hub-body>h2{scroll-margin-top:84px}
   .grp-h{margin:36px 0 4px;border-bottom:1px solid var(--aha-split);padding-bottom:8px;scroll-margin-top:84px}
@@ -2950,7 +2953,7 @@ ${HUB_ANCHOR_CSS}
 /* Consolidated Settings page as a Markdown feed — the same self-contained content, flat, for agents. */
 function renderSettingsHubMd() {
   const guide = GUIDELINES.find(p => p.slug === 'settings');
-  const rules = guide ? (guide.rules || []).map(r => `- ${r.rule} (${(r.ref||[]).join(', ')})`).join('\n') : '';
+  const rules = guide ? (guide.rules || []).map(r => `- ${ruleStrengthMd(r)}${r.rule} (${(r.ref||[]).join(', ')})`).join('\n') : '';
   const co = guide ? (guide.composedOf || []).map(x => `- ${x.ref} (${x.as}) — ${x.use} [${x.status}]`).join('\n') : '';
   const surf = guide ? (guide.surfaceChoice || []).map(s => `- **${s.surface}** — ${s.useFor} (e.g. ${s.example})`).join('\n') : '';
   const propLines = (c) => (c.props || []).map(p => `  - \`${p.name}\` (${p.type}) — ${p.desc}`).join('\n');
@@ -3291,7 +3294,7 @@ function renderAntiSlop(store, guidelines) {
     md += `## Surface: ${key}${p ? ` (guidelines/${key}/${key}.md)` : ''}\n`;
     md += p ? `${p.summary}\n\n` : '\n';
     if (p && p.rules?.length) {
-      md += `Rules:\n${p.rules.map(r => `- ${r.rule}${r.ref?.length ? ` [${r.ref.join(', ')}]` : ''}`).join('\n')}\n\n`;
+      md += `Rules:\n${p.rules.map(r => `- ${ruleStrengthMd(r)}${r.rule}${r.ref?.length ? ` [${r.ref.join(', ')}]` : ''}`).join('\n')}\n\n`;
     }
     const targets = (s.targets || []).map(t => ({ ...t, url: antiSlopTargetUrl(t.source) }));
     if (targets.length) {
