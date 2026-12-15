@@ -187,3 +187,24 @@ test('only a tile with no picture shows the placeholder, and a count or the resu
   const last = [false, false, false, true];
   assert.deepEqual(result, { idle: last, noVotes: last, voted: none, revealed: none, grid: none });
 });
+
+const brokenPicture = String.raw`(async () => {
+  const option = document.getElementById('rtl').shadowRoot.querySelector('aha-answer-option');
+  const row = option.shadowRoot.querySelector('.row');
+  const img = row.querySelector('.picture img');
+  const working = option.getAttribute('image');
+  const state = () => ({ placeholder: getComputedStyle(row.querySelector('.no-picture')).display !== 'none', expand: getComputedStyle(row.querySelector('.expand')).display !== 'none' });
+  const settled = (name) => new Promise((done) => img.addEventListener(name, () => setTimeout(done, 50), { once: true }));
+  const failed = settled('error');
+  option.setAttribute('image', 'data:image/png;base64,AAAA');
+  await failed;
+  const broken = state();
+  const loaded = settled('load');
+  option.setAttribute('image', working);
+  await loaded;
+  return { broken, replaced: state() };
+})()`;
+
+test('a tile whose picture fails to load shows the placeholder with no expand button, until it gets a picture that loads', { skip }, async () => {
+  assert.deepEqual(await evaluateInPage(fixture, brokenPicture, ready), { broken: { placeholder: true, expand: false }, replaced: { placeholder: false, expand: true } });
+});
