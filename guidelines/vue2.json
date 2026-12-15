@@ -19,12 +19,12 @@
     { "ref": "stepper", "as": "component", "use": "stage indicators — <aha-stepper :steps.prop :current>", "status": "available" }
   ],
   "rules": [
-    { "rule": "New UI in a Vue 2 app (new screen, panel, dialog or control) uses the DS <aha-*> elements — never a stpancras-storybook-app component.", "ref": ["VUE2-1"] },
-    { "rule": "Existing screens built on the kit stay as they are; migrate one to <aha-*> only when the task asks for it.", "ref": ["VUE2-2"] },
-    { "rule": "Load lib/all.js and tokens.css once for the whole app, pinned to a release tag — never @master and never per component.", "ref": ["VUE2-3"] },
-    { "rule": "Set Vue.config.ignoredElements = [/^aha-/] before new Vue(...).", "ref": ["VUE2-4"] },
-    { "rule": "Bind strings, numbers and booleans as attributes; bind arrays and objects as DOM properties with the .prop modifier; read event data from the CustomEvent's detail and ignore native events that bubble out of an input.", "ref": ["VUE2-5"] },
-    { "rule": "Size and style an <aha-*> only through its attributes and --aha-* tokens — never ::part sizing or recolouring. Even alert padding (top equal to the sides) is <aha-alert padding=\"even\">, never a ::part(alert) padding override.", "ref": ["VUE2-6"] }
+    { "rule": "New UI in a Vue 2 app (new screen, panel, dialog or control) uses the DS <aha-*> elements — never a stpancras-storybook-app component.", "ref": ["VUE2-1"], "level": "must", "checkedBy": "manual" },
+    { "rule": "Existing screens built on the kit stay as they are; migrate one to <aha-*> only when the task asks for it.", "ref": ["VUE2-2"], "level": "should", "checkedBy": "manual" },
+    { "rule": "Load lib/all.js and tokens.css once for the whole app, pinned to a release tag — never @master and never per component.", "ref": ["VUE2-3"], "level": "must", "checkedBy": "manual" },
+    { "rule": "Set Vue.config.ignoredElements = [/^aha-/] before new Vue(...).", "ref": ["VUE2-4"], "level": "must", "checkedBy": "manual" },
+    { "rule": "Bind strings, numbers and booleans as attributes; bind arrays and objects as DOM properties with the .prop modifier; read event data from the CustomEvent's detail and ignore native events that bubble out of an input.", "ref": ["VUE2-5"], "level": "must", "checkedBy": "manual" },
+    { "rule": "Size and style an <aha-*> only through its attributes and --aha-* tokens — never ::part sizing or recolouring. Even alert padding (top equal to the sides) is <aha-alert padding=\"even\">, never a ::part(alert) padding override.", "ref": ["VUE2-6"], "level": "must", "checkedBy": "manual" }
   ],
   "reuse": null,
   "reuseNote": "Doc-only guide — the elements it uses are the ordinary DS exports in lib/all.js.",

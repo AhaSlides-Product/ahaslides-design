@@ -203,7 +203,9 @@
       "ref": [
         "SETTINGS-01",
         "SETTINGS-40"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "labels-say-what-the-setting-does",
@@ -211,14 +213,18 @@
       "ref": [
         "SETTINGS-01",
         "UXW-10"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "toggle-vs-checkbox",
       "rule": "Toggle when the change takes effect immediately; checkbox when options are saved together as a group or express consent. Never mix toggles and checkboxes in one group.",
       "ref": [
         "SETTINGS-11"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "help-text-is-exception",
@@ -227,7 +233,9 @@
         "SETTINGS-02",
         "SETTINGS-28",
         "SETTINGS-29"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "help-glyph",
@@ -236,28 +244,36 @@
         "SETTINGS-26",
         "SETTINGS-30",
         "SETTINGS-35"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "required-field",
       "rule": "A required setting uses the `required` attribute on the row (a neutral \"Required\" tag after the label and aria-required on the control), never a plain-text \"Required\" line and never a bare asterisk.",
       "ref": [
         "DESY-574"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "spacing-not-dividers",
       "rule": "Hierarchy and separation come from --aha-size* spacing tokens (4 name→help, 16 sub→parent with a 24 indent, 24 sibling, 32 group, 48 danger zone) — never divider lines, never raw px.",
       "ref": [
         "SETTINGS-13"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "no-container-around-plain-settings",
       "rule": "Plain settings and groups sit directly on the panel surface, separated by spacing — never wrapped in a card or tinted/bordered container. Card styling is reserved for genuinely selectable items and the repeatable composite-item wrapper.",
       "ref": [
         "SETTINGS-15"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "group-shape",
@@ -266,7 +282,9 @@
         "SETTINGS-05",
         "SETTINGS-06",
         "SETTINGS-37"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "no-control-in-group-header",
@@ -274,7 +292,9 @@
       "ref": [
         "SETTINGS-05",
         "SETTINGS-06"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "manual"
     },
     {
       "id": "map-composed-controls",
@@ -282,7 +302,10 @@
       "ref": [
         "SETTINGS-15",
         "SETTINGS-33"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:raw-control", "screen-lint:unregistered-element"]
     },
     {
       "id": "numbered-item-chip-stock",
@@ -290,7 +313,9 @@
       "ref": [
         "SETTINGS-15",
         "SETTINGS-43"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "manual"
     },
     {
       "id": "sub-settings",
@@ -298,21 +323,27 @@
       "ref": [
         "SETTINGS-07",
         "SETTINGS-14"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "plan-gated",
       "rule": "A plan-gated setting stays visible but locked — never hidden. It reads: label, the Paywall crown badge in the place of the \"?\" help (no \"?\" while locked), and the real control disabled; the crown never replaces the control. The badge opens the shared Paywall popover (owned by the `paywall` guide), not a bespoke one.",
       "ref": [
         "SETTINGS-08"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "status-badge-placement",
       "rule": "A New or Beta tag on a setting sits on the label side: in the `badge` slot of the row, as a DS <aha-badge kind=\"new\"> or kind=\"beta\", right after the \"?\" help or the Paywall crown. It never sits beside the control, so the control column stays aligned.",
       "ref": [
         "SETTINGS-08"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "danger-zone",
@@ -321,14 +352,18 @@
         "SETTINGS-09",
         "SETTINGS-10",
         "SETTINGS-12"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "control-placement",
       "rule": "A narrow control sits inline with its label (label left / control right); a wide control (textarea, wide select, radio group, image dropzone) drops below it. Never stack a narrow control or cram a wide one inline.",
       "ref": [
         "SETTINGS-47"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "field-size-and-width",
@@ -337,14 +372,19 @@
         "SETTINGS-21",
         "SETTINGS-42",
         "SETTINGS-47"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:field-size"]
     },
     {
       "id": "no-empty-height",
       "rule": "Every object occupies only its real content height. A container that renders nothing visible is removed or collapsed to zero — never left holding space (the #1 source of editor mystery-gaps).",
       "ref": [
         "SETTINGS-19"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     }
   ],
   "reuse": null,

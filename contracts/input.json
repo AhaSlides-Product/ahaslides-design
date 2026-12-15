@@ -57,6 +57,16 @@
     { "name": "input", "type": "CustomEvent<{value}>", "default": "—", "desc": "Composed event on each keystroke; read e.detail.value" },
     { "name": "clear", "type": "CustomEvent<{value}>", "default": "—", "desc": "Composed event when the ✕ clears the field" }
   ],
+  "notAllowed": [
+    {
+      "combination": "maxlength on <aha-input> in a settings panel",
+      "why": "<aha-input> has no character counter, so a cap invites a hand-made counter beside the field.",
+      "instead": "<aha-counted-input maxlength=\"…\">",
+      "source": [
+        "screen-lint:input-maxlength"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       { "what": "Input", "when": "short single-line free text — a name, a search term, a number" },

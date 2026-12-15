@@ -1,0 +1,2218 @@
+{
+  "$description": "AhaSlides design tokens 0.1203.0 in the W3C Design Tokens Format (2025.10). Generated from tokens.canonical.json, do not edit by hand; the CSS layer is tokens.css (--aha-*).",
+  "color": {
+    "$description": "Colour rules of 7 October 2026 (brand guideline v8) override the DS V3 values below: Vivid Pink #E70E68 is the one primary, Darker Pink #DB005B is hover and press, Vivid Pink at 5% (#E70E680D, about #FEF3F7 on white) is light hover and selected backgrounds, status (success, warning, error, info) is the default ink with an icon, never red, amber, green or blue (the tokens alias textDefault, so they cannot drift from it), and links are Darker Pink (textLink aliases vividPink.dark, which reaches 4.5 to 1 on white, the alert grey and Vivid Pink at 5%; textLinkHover aliases primaryHover and adds the underline). Black is #1A1A1A: primitives.black aliases primitives.gray.100, bgDark aliases primitives.black and bgDarkRaised is gray.95 #303030, one step above it; pure black #000000 is never a solid token value, only a transparency (bgOverlay, the inkA alphas, shadows). The only other colour tokens are primitives.logoPurple #6A1EBB, for the logo alone, primitives.g2Orange #FF492C, G2's own brand colour, for the stars of a G2 rating badge on hover and focus alone (colour rules 2.6c), and the correct and wrong answer pair under answer, for marking an answer correct or wrong and nothing else (colour rules section 11); the DS V3 hue ramps (purple, pink, teal, coral, red, yellow, indigo, soft indigo, lavender) and the 13 brand slots are removed, and standards.mjs fails any colour token that is not on the allowed list.",
+    "primary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9059,
+          0.0549,
+          0.4078
+        ],
+        "alpha": 1,
+        "hex": "#e70e68"
+      }
+    },
+    "primaryHover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8588,
+          0,
+          0.3569
+        ],
+        "alpha": 1,
+        "hex": "#db005b"
+      }
+    },
+    "primaryActive": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8588,
+          0,
+          0.3569
+        ],
+        "alpha": 1,
+        "hex": "#db005b"
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{color.textDefault}"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.textDefault}"
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{color.textDefault}"
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{color.textDefault}"
+    },
+    "textDefault": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.102,
+          0.102,
+          0.102
+        ],
+        "alpha": 1,
+        "hex": "#1a1a1a"
+      }
+    },
+    "textSecondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2902,
+          0.2902,
+          0.2902
+        ],
+        "alpha": 1,
+        "hex": "#4a4a4a"
+      }
+    },
+    "textTertiary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3804,
+          0.3804,
+          0.3804
+        ],
+        "alpha": 1,
+        "hex": "#616161"
+      }
+    },
+    "textPlaceholder": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3804,
+          0.3804,
+          0.3804
+        ],
+        "alpha": 1,
+        "hex": "#616161"
+      }
+    },
+    "textDisabled": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7098,
+          0.7098,
+          0.7098
+        ],
+        "alpha": 1,
+        "hex": "#b5b5b5"
+      }
+    },
+    "textInverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#ffffff"
+      }
+    },
+    "textLink": {
+      "$type": "color",
+      "$value": "{color.primitives.vividPink.dark}"
+    },
+    "textLinkHover": {
+      "$type": "color",
+      "$value": "{color.primaryHover}"
+    },
+    "textPrimaryInk": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2902,
+          0.2902,
+          0.2902
+        ],
+        "alpha": 1,
+        "hex": "#4a4a4a"
+      }
+    },
+    "textPositive": {
+      "$type": "color",
+      "$value": "{color.textDefault}"
+    },
+    "textNegative": {
+      "$type": "color",
+      "$value": "{color.textDefault}"
+    },
+    "textWarning": {
+      "$type": "color",
+      "$value": "{color.textDefault}"
+    },
+    "borderDefault": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8902,
+          0.8902,
+          0.8902
+        ],
+        "alpha": 1,
+        "hex": "#e3e3e3"
+      }
+    },
+    "borderInput": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8314,
+          0.8314,
+          0.8314
+        ],
+        "alpha": 1,
+        "hex": "#d4d4d4"
+      }
+    },
+    "borderSecondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9451,
+          0.9451,
+          0.9451
+        ],
+        "alpha": 1,
+        "hex": "#f1f1f1"
+      }
+    },
+    "borderStrong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8314,
+          0.8314,
+          0.8314
+        ],
+        "alpha": 1,
+        "hex": "#d4d4d4"
+      }
+    },
+    "borderDisabled": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9216,
+          0.9216,
+          0.9216
+        ],
+        "alpha": 1,
+        "hex": "#ebebeb"
+      }
+    },
+    "borderHover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9059,
+          0.0549,
+          0.4078
+        ],
+        "alpha": 1,
+        "hex": "#e70e68"
+      }
+    },
+    "borderActive": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8588,
+          0,
+          0.3569
+        ],
+        "alpha": 1,
+        "hex": "#db005b"
+      }
+    },
+    "borderError": {
+      "$type": "color",
+      "$value": "{color.textDefault}"
+    },
+    "borderSuccess": {
+      "$type": "color",
+      "$value": "{color.textDefault}"
+    },
+    "borderWarning": {
+      "$type": "color",
+      "$value": "{color.textDefault}"
+    },
+    "borderInfo": {
+      "$type": "color",
+      "$value": "{color.textDefault}"
+    },
+    "checkboxBorder": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8314,
+          0.8314,
+          0.8314
+        ],
+        "alpha": 1,
+        "hex": "#d4d4d4"
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9059,
+          0.0549,
+          0.4078
+        ],
+        "alpha": 1,
+        "hex": "#e70e68"
+      }
+    },
+    "focusRingSoft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9059,
+          0.0549,
+          0.4078
+        ],
+        "alpha": 0.3,
+        "hex": "#e70e68"
+      }
+    },
+    "bgBase": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#ffffff"
+      }
+    },
+    "bgContainer": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#ffffff"
+      }
+    },
+    "bgContainerSecondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9686,
+          0.9686,
+          0.9686
+        ],
+        "alpha": 1,
+        "hex": "#f7f7f7"
+      }
+    },
+    "bgContainerDisabled": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9451,
+          0.9451,
+          0.9451
+        ],
+        "alpha": 1,
+        "hex": "#f1f1f1"
+      }
+    },
+    "bgElevated": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#ffffff"
+      }
+    },
+    "bgLayout": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9686,
+          0.9686,
+          0.9686
+        ],
+        "alpha": 1,
+        "hex": "#f7f7f7"
+      }
+    },
+    "bgAccent": {
+      "$type": "color",
+      "$value": "{color.primitives.vividPink.5}"
+    },
+    "bgInformative": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#ffffff"
+      }
+    },
+    "bgHover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9686,
+          0.9686,
+          0.9686
+        ],
+        "alpha": 1,
+        "hex": "#f7f7f7"
+      }
+    },
+    "bgPositive": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#ffffff"
+      }
+    },
+    "bgNegative": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#ffffff"
+      }
+    },
+    "bgWarning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#ffffff"
+      }
+    },
+    "bgWarningSubtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#ffffff"
+      }
+    },
+    "bgOverlay": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 0.4,
+        "hex": "#000000"
+      }
+    },
+    "bgDark": {
+      "$type": "color",
+      "$value": "{color.primitives.black}"
+    },
+    "bgDarkRaised": {
+      "$type": "color",
+      "$value": "{color.primitives.gray.95}"
+    },
+    "iconDefault": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2902,
+          0.2902,
+          0.2902
+        ],
+        "alpha": 1,
+        "hex": "#4a4a4a"
+      }
+    },
+    "iconStrong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.102,
+          0.102,
+          0.102
+        ],
+        "alpha": 1,
+        "hex": "#1a1a1a"
+      }
+    },
+    "iconMuted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5412,
+          0.5412,
+          0.5412
+        ],
+        "alpha": 1,
+        "hex": "#8a8a8a"
+      }
+    },
+    "iconDisabled": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7098,
+          0.7098,
+          0.7098
+        ],
+        "alpha": 1,
+        "hex": "#b5b5b5"
+      }
+    },
+    "iconInverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#ffffff"
+      }
+    },
+    "iconActive": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9059,
+          0.0549,
+          0.4078
+        ],
+        "alpha": 1,
+        "hex": "#e70e68"
+      }
+    },
+    "button": {
+      "$description": "DS V3 Button component (Figma node 56611-11049) — latest & authoritative per Brian. Supersedes the older export for hover/fg where they disagreed.",
+      "primaryBg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9059,
+            0.0549,
+            0.4078
+          ],
+          "alpha": 1,
+          "hex": "#e70e68"
+        }
+      },
+      "primaryBgHover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8588,
+            0,
+            0.3569
+          ],
+          "alpha": 1,
+          "hex": "#db005b"
+        }
+      },
+      "primaryBgPress": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8588,
+            0,
+            0.3569
+          ],
+          "alpha": 1,
+          "hex": "#db005b"
+        }
+      },
+      "primaryFg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#ffffff"
+        }
+      },
+      "secondaryBg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#ffffff"
+        }
+      },
+      "secondaryBgHover": {
+        "$type": "color",
+        "$value": "{color.primitives.vividPink.5}"
+      },
+      "secondaryBorder": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8902,
+            0.8902,
+            0.8902
+          ],
+          "alpha": 1,
+          "hex": "#e3e3e3"
+        }
+      },
+      "secondaryBorderHover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9059,
+            0.0549,
+            0.4078
+          ],
+          "alpha": 1,
+          "hex": "#e70e68"
+        }
+      },
+      "secondaryBorderPress": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8588,
+            0,
+            0.3569
+          ],
+          "alpha": 1,
+          "hex": "#db005b"
+        }
+      },
+      "tertiaryBgHover": {
+        "$type": "color",
+        "$value": "{color.primitives.vividPink.5}"
+      },
+      "tertiaryBgActive": {
+        "$type": "color",
+        "$value": "{color.primitives.vividPink.5}"
+      },
+      "disabledBg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8902,
+            0.8902,
+            0.8902
+          ],
+          "alpha": 1,
+          "hex": "#e3e3e3"
+        }
+      },
+      "disabledFg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7098,
+            0.7098,
+            0.7098
+          ],
+          "alpha": 1,
+          "hex": "#b5b5b5"
+        }
+      },
+      "dangerBg": {
+        "$type": "color",
+        "$value": "{color.textDefault}"
+      },
+      "dangerBgHover": {
+        "$type": "color",
+        "$value": "{color.primitives.gray.90}"
+      },
+      "dangerBgPress": {
+        "$type": "color",
+        "$value": "{color.primitives.gray.80}"
+      },
+      "dangerRing": {
+        "$type": "color",
+        "$value": "{color.textDefault}"
+      },
+      "positiveBg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9059,
+            0.0549,
+            0.4078
+          ],
+          "alpha": 1,
+          "hex": "#e70e68"
+        }
+      },
+      "positiveBgHover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8588,
+            0,
+            0.3569
+          ],
+          "alpha": 1,
+          "hex": "#db005b"
+        }
+      },
+      "positiveBgPress": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8588,
+            0,
+            0.3569
+          ],
+          "alpha": 1,
+          "hex": "#db005b"
+        }
+      },
+      "positiveFg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#ffffff"
+        }
+      },
+      "focusRing": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9059,
+            0.0549,
+            0.4078
+          ],
+          "alpha": 1,
+          "hex": "#e70e68"
+        }
+      },
+      "focusRingSuccess": {
+        "$type": "color",
+        "$value": "{color.textDefault}"
+      },
+      "elevatePrimary": {
+        "$type": "shadow",
+        "$value": {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.04,
+            "hex": "#000000"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      },
+      "elevatePrimaryHover": {
+        "$type": "shadow",
+        "$value": {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9059,
+              0.0549,
+              0.4078
+            ],
+            "alpha": 0.32,
+            "hex": "#e70e68"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 12,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      },
+      "elevateSecondary": {
+        "$type": "shadow",
+        "$value": {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.016,
+            "hex": "#000000"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      },
+      "encourageBg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9059,
+            0.0549,
+            0.4078
+          ],
+          "alpha": 1,
+          "hex": "#e70e68"
+        }
+      },
+      "encourageBgHover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8588,
+            0,
+            0.3569
+          ],
+          "alpha": 1,
+          "hex": "#db005b"
+        }
+      },
+      "encourageBgPress": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8588,
+            0,
+            0.3569
+          ],
+          "alpha": 1,
+          "hex": "#db005b"
+        }
+      }
+    },
+    "primitives": {
+      "white": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#ffffff"
+        }
+      },
+      "black": {
+        "$type": "color",
+        "$value": "{color.primitives.gray.100}"
+      },
+      "vividPink": {
+        "5": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9059,
+              0.0549,
+              0.4078
+            ],
+            "alpha": 0.051,
+            "hex": "#e70e68"
+          }
+        },
+        "30": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9059,
+              0.0549,
+              0.4078
+            ],
+            "alpha": 0.302,
+            "hex": "#e70e68"
+          }
+        },
+        "100": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9059,
+              0.0549,
+              0.4078
+            ],
+            "alpha": 1,
+            "hex": "#e70e68"
+          }
+        },
+        "dark": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8588,
+              0,
+              0.3569
+            ],
+            "alpha": 1,
+            "hex": "#db005b"
+          }
+        }
+      },
+      "logoPurple": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4157,
+            0.1176,
+            0.7333
+          ],
+          "alpha": 1,
+          "hex": "#6a1ebb"
+        }
+      },
+      "g2Orange": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.2863,
+            0.1725
+          ],
+          "alpha": 1,
+          "hex": "#ff492c"
+        }
+      },
+      "gray": {
+        "0": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "hex": "#ffffff"
+          }
+        },
+        "10": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9922,
+              0.9922,
+              0.9922
+            ],
+            "alpha": 1,
+            "hex": "#fdfdfd"
+          }
+        },
+        "15": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9804,
+              0.9804,
+              0.9804
+            ],
+            "alpha": 1,
+            "hex": "#fafafa"
+          }
+        },
+        "20": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9686,
+              0.9686,
+              0.9686
+            ],
+            "alpha": 1,
+            "hex": "#f7f7f7"
+          }
+        },
+        "25": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9529,
+              0.9529,
+              0.9529
+            ],
+            "alpha": 1,
+            "hex": "#f3f3f3"
+          }
+        },
+        "30": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9451,
+              0.9451,
+              0.9451
+            ],
+            "alpha": 1,
+            "hex": "#f1f1f1"
+          }
+        },
+        "35": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9216,
+              0.9216,
+              0.9216
+            ],
+            "alpha": 1,
+            "hex": "#ebebeb"
+          }
+        },
+        "40": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8902,
+              0.8902,
+              0.8902
+            ],
+            "alpha": 1,
+            "hex": "#e3e3e3"
+          }
+        },
+        "50": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8314,
+              0.8314,
+              0.8314
+            ],
+            "alpha": 1,
+            "hex": "#d4d4d4"
+          }
+        },
+        "55": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "alpha": 1,
+            "hex": "#cccccc"
+          }
+        },
+        "60": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7098,
+              0.7098,
+              0.7098
+            ],
+            "alpha": 1,
+            "hex": "#b5b5b5"
+          }
+        },
+        "65": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6588,
+              0.6588,
+              0.6588
+            ],
+            "alpha": 1,
+            "hex": "#a8a8a8"
+          }
+        },
+        "70": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5412,
+              0.5412,
+              0.5412
+            ],
+            "alpha": 1,
+            "hex": "#8a8a8a"
+          }
+        },
+        "80": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3804,
+              0.3804,
+              0.3804
+            ],
+            "alpha": 1,
+            "hex": "#616161"
+          }
+        },
+        "90": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2902,
+              0.2902,
+              0.2902
+            ],
+            "alpha": 1,
+            "hex": "#4a4a4a"
+          }
+        },
+        "95": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1882,
+              0.1882,
+              0.1882
+            ],
+            "alpha": 1,
+            "hex": "#303030"
+          }
+        },
+        "100": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.102,
+              0.102,
+              0.102
+            ],
+            "alpha": 1,
+            "hex": "#1a1a1a"
+          }
+        }
+      }
+    },
+    "viz": {
+      "$description": "Data-visualisation palette for <aha-chart>. Every value aliases ({color.…}) a colour token; generate.mjs emits var(--aha-…) in tokens.css and resolves hex in tokens.js. Brand charts use four colours in order (colour rules section 8): Vivid Pink for the main series, Vivid Pink at 30% for the second, dark grey #303030 for the third, light grey #A8A8A8 for the fourth; series 5 and 6 repeat the first two, so a chart past four series also separates them with a dashed line or pattern and a written label. Vivid Pink at 30% and light grey are faint on white, so every mark carries its value as text and a tooltip. Tints sit behind ink text: Vivid Pink at 5% for the pink series, light grey for the two grey series. Ink is textDefault, the inverse is textInverse, and neutral (Other, non-correct Pick Answer) is iconMuted. Secondary/tertiary text, axis, grid, track, hover and mark outlines use textSecondary, textTertiary, borderStrong, borderDefault, borderSecondary, bgHover and inkA10 inside the element. A deck-palette chart replaces the series with the deck's presentationColorPalette (customer content, exempt from the colour rules).",
+      "ink": {
+        "$type": "color",
+        "$value": "{color.textDefault}"
+      },
+      "inkInverse": {
+        "$type": "color",
+        "$value": "{color.textInverse}"
+      },
+      "neutral": {
+        "$type": "color",
+        "$value": "{color.iconMuted}"
+      },
+      "series": {
+        "1": {
+          "$type": "color",
+          "$value": "{color.primitives.vividPink.100}"
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{color.primitives.vividPink.30}"
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{color.primitives.gray.95}"
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{color.primitives.gray.65}"
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{color.primitives.vividPink.100}"
+        },
+        "6": {
+          "$type": "color",
+          "$value": "{color.primitives.vividPink.30}"
+        }
+      },
+      "tint": {
+        "1": {
+          "$type": "color",
+          "$value": "{color.bgAccent}"
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{color.bgAccent}"
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{color.primitives.gray.20}"
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{color.primitives.gray.20}"
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{color.bgAccent}"
+        },
+        "6": {
+          "$type": "color",
+          "$value": "{color.bgAccent}"
+        }
+      }
+    },
+    "answer": {
+      "$description": "Colour rules section 11 (the requester's round 18 mockup): one green and one red that mark an answer correct or wrong after a quiz reveal, on the presenting screen, the audience phone and the report, and nothing else: never status, alerts, validation, a rise or a fall, a button or decoration; in a chart only the correct answer's column of a quiz result, never any other series or column. correct and wrong are the solid colours for the tick or cross disc, a row edge and the correct chart column; the Tint5 and Tint30 steps are each colour at 5% and 30% flattened on white, for areas. Labels stay the default ink or white on a tint, never green or red text. standards.mjs allows these values at these paths only.",
+      "correct": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.5412,
+            0.0196
+          ],
+          "alpha": 1,
+          "hex": "#008a05"
+        }
+      },
+      "wrong": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7804,
+            0.251,
+            0.1176
+          ],
+          "alpha": 1,
+          "hex": "#c7401e"
+        }
+      },
+      "correctTint5": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.949,
+            0.9765,
+            0.949
+          ],
+          "alpha": 1,
+          "hex": "#f2f9f2"
+        }
+      },
+      "correctTint30": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.698,
+            0.8627,
+            0.7059
+          ],
+          "alpha": 1,
+          "hex": "#b2dcb4"
+        }
+      },
+      "wrongTint5": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9882,
+            0.9608,
+            0.9569
+          ],
+          "alpha": 1,
+          "hex": "#fcf5f4"
+        }
+      },
+      "wrongTint30": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9333,
+            0.7765,
+            0.7373
+          ],
+          "alpha": 1,
+          "hex": "#eec6bc"
+        }
+      }
+    },
+    "alpha": {
+      "inkA10": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.1,
+          "hex": "#000000"
+        }
+      },
+      "inkA30": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.3,
+          "hex": "#000000"
+        }
+      },
+      "inkA50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.5,
+          "hex": "#000000"
+        }
+      },
+      "inkA70": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.7,
+          "hex": "#000000"
+        }
+      },
+      "inkA90": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.9,
+          "hex": "#000000"
+        }
+      },
+      "whiteA0": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 0,
+          "hex": "#ffffff"
+        }
+      },
+      "whiteA50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 0.5,
+          "hex": "#ffffff"
+        }
+      },
+      "whiteA70": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 0.7,
+          "hex": "#ffffff"
+        }
+      },
+      "whiteA90": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 0.9,
+          "hex": "#ffffff"
+        }
+      }
+    }
+  },
+  "font": {
+    "product": {
+      "$type": "fontFamily",
+      "$value": [
+        "Plus Jakarta Sans",
+        "Cairo",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "sans-serif"
+      ]
+    },
+    "display": {
+      "$type": "fontFamily",
+      "$value": [
+        "Plus Jakarta Sans",
+        "Cairo",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "sans-serif"
+      ]
+    },
+    "secondary": {
+      "$type": "fontFamily",
+      "$value": [
+        "Plus Jakarta Sans",
+        "Cairo",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "Menlo",
+        "Monaco",
+        "monospace"
+      ]
+    },
+    "$description": "--aha-font-display and --aha-font-secondary are deprecated aliases of --aha-font-product: the font is Plus Jakarta Sans only (colour rule 2.4), and Nunito and Nunito Sans are no longer used. Use --aha-font-product."
+  },
+  "weight": {
+    "regular": {
+      "$type": "fontWeight",
+      "$value": 400
+    },
+    "semibold": {
+      "$type": "fontWeight",
+      "$value": 600
+    },
+    "$description": "400/600 ONLY (design-owner decision 2026-09-14: 700 dropped from the product type scale — Display uses 600, not Bold). Export's unused 500 also removed. The sole remaining literal font-weight:700 is the MEASURED aha-tabs primary-tab active label (lib/aha-tabs.js) — a component-standard exception pending re-measure, not part of the scale."
+  },
+  "lineHeight": {
+    "tight": {
+      "$type": "number",
+      "$value": 1.2
+    },
+    "heading": {
+      "$type": "number",
+      "$value": 1.3
+    },
+    "body": {
+      "$type": "number",
+      "$value": 1.5
+    },
+    "$description": "Unitless RATIOS, not px. body 1.5 → 21px at 14 — matches the MEASURED shipped components (checkbox 21px). The export token file's px line-heights (22/28) are drift from what ships; export's --aha-lh-tight:8px is a bug, discarded."
+  },
+  "letterSpacing": {
+    "headlines": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "subheadings": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.2,
+        "unit": "px"
+      }
+    },
+    "paragraph": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.2,
+        "unit": "px"
+      }
+    },
+    "subtext": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.3,
+        "unit": "px"
+      }
+    }
+  },
+  "size": {
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "default": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
+    },
+    "l": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "h6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "h4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "h3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "h2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "h1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "display2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      }
+    },
+    "display1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      }
+    },
+    "$description": "18 (h6) added from skill; export's size-tiny 8px is spacing, not a text role — smallest text role is 10 (skill 'tiny')."
+  },
+  "radius": {
+    "xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    },
+    "default": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      }
+    },
+    "marketing": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "$description": "MEASURED wins: default=8 (button md / input / modal), card=12. Export MISLABELS default as 6 and lg as 8 — corrected. Export's radius-64 is off-scale (audit: likely 80) — see open items."
+  },
+  "controlHeight": {
+    "root": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "button": {
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 52,
+          "unit": "px"
+        }
+      }
+    },
+    "$description": "MEASURED wins: fields (Input/Select/DatePicker) inherit root 32 (sm 24 / lg 40); Button carries 28/36/40/52 via components.Button. Export specimen field heights (32/36/40) are drift."
+  },
+  "space": {
+    "0": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "14": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "28": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "36": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "44": {
+      "$type": "dimension",
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      }
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "56": {
+      "$type": "dimension",
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      }
+    },
+    "60": {
+      "$type": "dimension",
+      "$value": {
+        "value": 60,
+        "unit": "px"
+      }
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      }
+    },
+    "68": {
+      "$type": "dimension",
+      "$value": {
+        "value": 68,
+        "unit": "px"
+      }
+    },
+    "80": {
+      "$type": "dimension",
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      }
+    },
+    "96": {
+      "$type": "dimension",
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      }
+    },
+    "100": {
+      "$type": "dimension",
+      "$value": {
+        "value": 100,
+        "unit": "px"
+      }
+    }
+  },
+  "sectionSpace": {
+    "$description": "Website section spacing levels (guideline W2). One ladder 96, 64, 48, 32, 24, 16: each level is one step below the level above, and each smaller breakpoint moves every level one step down. desktop is the default; tablet applies when the nearest container is 767px or narrower, phone at 479px or narrower. Spacing inside a component is not a level.",
+    "block": {
+      "desktop": {
+        "$type": "dimension",
+        "$value": "{space.96}"
+      },
+      "tablet": {
+        "$type": "dimension",
+        "$value": "{space.64}"
+      },
+      "phone": {
+        "$type": "dimension",
+        "$value": "{space.48}"
+      }
+    },
+    "header": {
+      "desktop": {
+        "$type": "dimension",
+        "$value": "{space.64}"
+      },
+      "tablet": {
+        "$type": "dimension",
+        "$value": "{space.48}"
+      },
+      "phone": {
+        "$type": "dimension",
+        "$value": "{space.32}"
+      }
+    },
+    "group": {
+      "desktop": {
+        "$type": "dimension",
+        "$value": "{space.48}"
+      },
+      "tablet": {
+        "$type": "dimension",
+        "$value": "{space.32}"
+      },
+      "phone": {
+        "$type": "dimension",
+        "$value": "{space.24}"
+      }
+    },
+    "item": {
+      "desktop": {
+        "$type": "dimension",
+        "$value": "{space.32}"
+      },
+      "tablet": {
+        "$type": "dimension",
+        "$value": "{space.24}"
+      },
+      "phone": {
+        "$type": "dimension",
+        "$value": "{space.16}"
+      }
+    }
+  },
+  "webFrame": {
+    "$description": "Website page frame (guideline W2, W3): the Navigation, every section and the Footer put their content in one frame, contentMax wide at most and centred, padded on each side by the gutter, so the logo, headings, text, buttons and images of every band line up on the Navigation's edges. A section box is max-width calc(contentMax + 2 * gutter) with gutter side padding. The gutter steps like sectionSpace: desktop is the default, tablet when the nearest container is 767px or narrower, phone at 479px or narrower.",
+    "contentMax": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      }
+    },
+    "gutter": {
+      "desktop": {
+        "$type": "dimension",
+        "$value": "{space.32}"
+      },
+      "tablet": {
+        "$type": "dimension",
+        "$value": "{space.24}"
+      },
+      "phone": {
+        "$type": "dimension",
+        "$value": "{space.16}"
+      }
+    }
+  },
+  "breakpoints": {
+    "phone": {
+      "$type": "dimension",
+      "$value": {
+        "value": 375,
+        "unit": "px"
+      }
+    },
+    "tablet": {
+      "$type": "dimension",
+      "$value": {
+        "value": 768,
+        "unit": "px"
+      }
+    },
+    "desktop": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      }
+    },
+    "$description": "From the export README; export space.css omits 375 (internal export nit) — README value used."
+  },
+  "layout": {
+    "contentMaxWidth": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1440,
+        "unit": "px"
+      }
+    },
+    "tooltipMaxWidth": {
+      "$type": "dimension",
+      "$value": {
+        "value": 280,
+        "unit": "px"
+      }
+    },
+    "$description": "Default max-width for centred app content: the page/screen container caps here and centres with auto side margins (max-width:var(--aha-content-max-width); margin-inline:auto). 1440 is the DS V3 desktop content ceiling — one step above the 1280 desktop breakpoint. Consume via --aha-content-max-width."
+  },
+  "effect": {
+    "$description": "Visual effects. blur.md is the frosted-glass backdrop blur behind translucent surfaces (chart tracks, chips, legend hover, mind-map controls), from the PRO38-69 chart mockup (--viz-backdrop-blur 20px). New token; px.",
+    "blur": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "viz": {
+    "$description": "Chart geometry + deck ink mixes for <aha-chart>. Geometry aliases the spacing scale ({space.N}) where a step exists; barThickness 38 and plotHeight 260 have no step and stay literal. Type sizes come from the type scale (--aha-size-*), not viz tokens. mix.* apply only to deck-palette charts, where the greys must be derived from the deck's own text colour; brand charts use the semantic text/border/bg tokens. The exceptions are mix.dim and mix.fade, which apply on both palettes: dim (40) is the rest state of marks outside highlight-top and the text of an out-of-focus series, fade (15) is the mark of an out-of-focus series while another is hovered or focused, lighter than the 30% series so it cannot be mistaken for it.",
+    "barThickness": {
+      "$type": "dimension",
+      "$value": {
+        "value": 38,
+        "unit": "px"
+      }
+    },
+    "barGap": {
+      "$type": "dimension",
+      "$value": "{space.32}"
+    },
+    "columnWidth": {
+      "$type": "dimension",
+      "$value": "{space.96}"
+    },
+    "columnGap": {
+      "$type": "dimension",
+      "$value": "{space.28}"
+    },
+    "plotHeight": {
+      "$type": "dimension",
+      "$value": {
+        "value": 260,
+        "unit": "px"
+      }
+    },
+    "stubLength": {
+      "$type": "dimension",
+      "$value": "{space.12}"
+    },
+    "markMinLength": {
+      "$type": "dimension",
+      "$value": "{space.24}"
+    },
+    "columnMinHeight": {
+      "$type": "dimension",
+      "$value": "{space.16}"
+    },
+    "legendSwatch": {
+      "$type": "dimension",
+      "$value": "{space.14}"
+    },
+    "mix": {
+      "secondary": {
+        "$type": "number",
+        "$value": 76
+      },
+      "tertiary": {
+        "$type": "number",
+        "$value": 54
+      },
+      "axis": {
+        "$type": "number",
+        "$value": 24
+      },
+      "grid": {
+        "$type": "number",
+        "$value": 12
+      },
+      "track": {
+        "$type": "number",
+        "$value": 8
+      },
+      "stroke": {
+        "$type": "number",
+        "$value": 12
+      },
+      "strokeChip": {
+        "$type": "number",
+        "$value": 20
+      },
+      "hover": {
+        "$type": "number",
+        "$value": 12
+      },
+      "active": {
+        "$type": "number",
+        "$value": 16
+      },
+      "dim": {
+        "$type": "number",
+        "$value": 40
+      },
+      "fade": {
+        "$type": "number",
+        "$value": 15
+      }
+    }
+  },
+  "$extensions": {
+    "io.ahaslides.design": {
+      "notExported": [
+        "lineHeight.normal"
+      ]
+    }
+  }
+}

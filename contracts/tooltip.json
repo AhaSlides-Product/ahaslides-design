@@ -39,6 +39,24 @@
     { "name": "open-change", "type": "CustomEvent<{ open: boolean }>", "default": "—", "desc": "Event, fired when the bubble is shown or hidden, by any trigger or the `open` attribute; bubbles and is composed. Never fires twice in a row with the same value, so the first `open: true` marks the first reveal for analytics" },
     { "name": "aha-tooltip-room", "type": "CustomEvent<{ open: boolean, bottom: number, top: number }>", "default": "—", "desc": "Event, fired with every show, again when the bubble's reach changes while shown, and once on hide; bubbles and is composed. bottom / top are the y of the bubble's bottom edge below the trigger / top edge above it, in the tooltip's own viewport (0 when closed). An auto-height embed grows to at least bottom plus a margin while open is true" }
   ],
+  "notAllowed": [
+    {
+      "combination": "size=\"lg\" on a product, settings, audience or website screen",
+      "why": "lg is the canvas tooltip: only inside the slide canvas and on the presenting view's control bar.",
+      "instead": "the default size",
+      "source": [
+        "props.size",
+        "screen-lint:tooltip-size"
+      ]
+    },
+    {
+      "combination": "help-label without help",
+      "why": "help-label is only used with help.",
+      "source": [
+        "props.help-label"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       { "what": "Tooltip", "when": "a brief, non-essential hint — an icon-only button's name, a ? help elaboration" },

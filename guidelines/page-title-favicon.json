@@ -99,103 +99,137 @@
       "rule": "Every page and every routed screen sets its own document `<title>`. No two pages of one site share a title, and none ships the framework default, a bare URL, an empty title or a tagline repeated on every route.",
       "ref": [
         "TITLE-1"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Format: `<specific part> | <site name>`. The specific part comes first because a crowded tab, a history row and a search result all cut the end. The only brand-first title is the marketing home page: `AhaSlides | <what it is>`. The home page of a named site is the site name alone.",
       "ref": [
         "TITLE-2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "One separator everywhere: a vertical bar with a space on each side (` | `). No hyphen, dash, colon, middle dot or bullet between parts. At most three parts; the middle part (a section or a view) is added only when two pages would otherwise have the same title.",
       "ref": [
         "TITLE-3"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "The brand is spelt `AhaSlides`: one word, capital A and capital S, never translated, abbreviated or set in capitals. The site name is `AhaSlides` for the product and the marketing site and `AhaSlides <Site name>` for a named site, matching `<aha-product-lockup>`. The brand appears once in a title.",
       "ref": [
         "TITLE-4"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "The specific part is the page's own name in sentence case, the same words as its on-page heading (`<aha-breadcrumb size=\"page-title\">`) and its navigation label. No keyword lists, no marketing tagline on inner pages, no emoji, no all-capitals.",
       "ref": [
         "TITLE-5"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "An indexable public page keeps the whole title at 60 characters or fewer so a search result shows it uncut, and puts the words a person would search for in the first part. Shorten the specific part to fit; never drop the brand to make room.",
       "ref": [
         "TITLE-6"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A page that search engines do not index (a screen behind a login, a join link, a build that is not production) is written only for the person looking for the tab: the name of the screen or the open object, with no keywords. A build that is not production is `noindex`.",
       "ref": [
         "TITLE-7"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A single-page app updates `document.title` on every route change, in the same step as the URL change, so the tab, the history entry and the bookmark all carry the new page's name. While data loads, the title is the screen's static name (`Presentation | AhaSlides`), never blank and never `Loading…`; it switches to the object's name when the data arrives.",
       "ref": [
         "TITLE-8"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A state goes at the very front of the title, on app screens only: an unread count as `(3) ` (hidden at zero, `(99+)` above 99) and a running session as `Live: `. Change the title when the state changes; never flash, scroll or alternate it on a timer. Indexable pages have no state in the title.",
       "ref": [
         "TITLE-9"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "A name a person typed (a presentation, a workspace, a folder) goes in as plain text: whitespace and line breaks collapsed, cut to 60 characters on a word boundary with `…`, and escaped, never parsed as HTML. The brand suffix is never cut. An empty name uses the same fallback label the screen shows.",
       "ref": [
         "TITLE-10"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Titles are translated with the page: the specific part and any state word follow the interface language and `<html lang>`, the separator and its order stay the same in every language, right-to-left included, and `AhaSlides` is never translated or transliterated. Each language version of an indexable page has its own title within the 60 characters.",
       "ref": [
         "TITLE-11"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "The title is the first thing a screen reader announces when a page loads (WCAG 2.4.2 Page Titled), so it names the page before the brand. A title change on a client-side route change is not announced by itself, so the app also announces the new page: move focus to its heading, or use the framework's route announcer.",
       "ref": [
         "TITLE-12"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "One favicon on every AhaSlides surface, third-party-hosted sites included: The Splash set in `logo/favicon/` of the Logo library. No per-product icon, letter tile, recoloured or tinted mark, and nothing drawn on top of it (no badge, dot or environment ribbon).",
       "ref": [
         "ICON-1"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "Every page links the same set: `<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"16x16 32x32 48x48\">`, `<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"…/favicon-32.png\">` and `<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"…/favicon-180.png\">` (the white-ground file, because iOS fills transparency black). In a single-page app the hrefs are root-relative or absolute: a path relative to the page re-resolves against the new URL after a client-side route change and the icon 404s.",
       "ref": [
         "ICON-2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "`/favicon.ico` answers 200 at the root of every origin that serves pages or files to a browser. Browsers and crawlers ask for that exact path when a response has no `<head>` (a PDF, a text or JSON file, an error from a proxy), so the `<link>` tags alone are not enough.",
       "ref": [
         "ICON-3"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "An app a person can add to a home screen (the product apps, the audience app) also links a web app manifest whose `name` and `short_name` are `AhaSlides` and whose icons include `favicon-512.png`, and sets `<meta name=\"theme-color\">` to the page background (white in the product). A content site (marketing, docs, help) does not need a manifest.",
       "ref": [
         "ICON-4"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "rule": "The favicon never changes with state, theme or environment: no canvas-drawn badge, no swapped file for unread or live, no separate dark-scheme file, and never `thesplash-white.svg` or `thesplash-black.svg` as a favicon. State and environment are said in the title (`(3) `, `Live: `, `[staging] `).",
       "ref": [
         "ICON-5"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "manual"
     }
   ],
   "reuse": null,

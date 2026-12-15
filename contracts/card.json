@@ -40,6 +40,15 @@
     { "name": "extra", "type": "slot", "default": "—", "desc": "Right-aligned header action (a link or button)" },
     { "name": "actions", "type": "slot", "default": "—", "desc": "Ruled-off footer row of actions" }
   ],
+  "notAllowed": [
+    {
+      "combination": "disabled on a card without interactive",
+      "why": "disabled is ignored on a card without interactive.",
+      "source": [
+        "props.disabled"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       { "what": "Card", "when": "grouping related content into a titled surface on a dashboard or settings page" },

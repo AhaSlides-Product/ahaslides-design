@@ -128,6 +128,15 @@
       "desc": "Points variant: pins the bar at this share of full instead of draining off ends-at / total-ms (the host drives it). Read the points left from the element's value property (an integer, min to max)"
     }
   ],
+  "notAllowed": [
+    {
+      "combination": "urgent-below-ms with the points variant",
+      "why": "The points variant keeps the deck accent down to min and ignores it.",
+      "source": [
+        "props.urgent-below-ms"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       {
