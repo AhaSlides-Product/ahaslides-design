@@ -165,3 +165,25 @@ test('a tile shows the tick or cross and the count in the middle of its picture,
     near(after.height, open.height, name + ' tile height');
   }
 });
+
+const placeholder = String.raw`(() => {
+  const shown = (id) => [...document.getElementById(id).shadowRoot.querySelectorAll('aha-answer-option')].map((option) => {
+    const icon = option.shadowRoot.querySelector('.no-picture');
+    return icon.getBoundingClientRect().width > 0 && getComputedStyle(icon).visibility === 'visible';
+  });
+  const counted = document.getElementById('rtl');
+  const idle = shown('rtl');
+  counted.setAttribute('count-mode', 'people');
+  counted.setAttribute('total', '3');
+  counted.setAttribute('counts', '{"a":1,"b":2,"c":0,"d":0}');
+  const noVotes = shown('rtl');
+  counted.setAttribute('counts', '{"a":1,"b":1,"c":0,"d":1}');
+  return { idle, noVotes, voted: shown('rtl'), revealed: shown('revealed'), grid: shown('grid') };
+})()`;
+
+test('only a tile with no picture shows the placeholder, and a count or the result takes its place', { skip }, async () => {
+  const result = await evaluateInPage(fixture, placeholder, ready);
+  const none = [false, false, false, false];
+  const last = [false, false, false, true];
+  assert.deepEqual(result, { idle: last, noVotes: last, voted: none, revealed: none, grid: none });
+});
