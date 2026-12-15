@@ -442,7 +442,7 @@
               "type": {
                 "text": "palette"
               },
-              "description": "palette gives each row a 6px leading strip in the next deck palette colour (row 1 colour 1, row 2 colour 2, …), cycling; held at 3:1 against the row surface and faded out at the reveal. Off by default"
+              "description": "palette gives each row a 6px leading strip in the next deck palette colour (row 1 colour 1, row 2 colour 2, …), cycling; held at 3:1 against the row surface and faded out at the reveal. Off by default. No effect with columns=\"tiles\""
             },
             {
               "name": "palette-size",
@@ -778,7 +778,7 @@
               "type": {
                 "text": "number (1-based)"
               },
-              "description": "Draws a 6px leading strip in deck palette colour N (--aha-deck-palette-N-graphic, held at 3:1 against the row surface); falls back to the deck accent when the deck defines no colour N. Fades out at the reveal"
+              "description": "Draws a 6px leading strip in deck palette colour N (--aha-deck-palette-N-graphic, held at 3:1 against the row surface); falls back to the deck accent when the deck defines no colour N. Fades out at the reveal. No effect on a tile"
             },
             {
               "name": "strip-at-reveal",
