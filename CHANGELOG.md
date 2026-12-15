@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1205.3 — 2026-12-15
+### Fixed
+- Audience criterion C3 (one column on a phone) now passes the design system's picture answer grid, `<aha-answer-list columns="tiles">`, whose tiles sit two across on a phone. It is one control in the column, not side-by-side panels. A hand-built two-column grid of answers still fails. The audience guideline and guide say the same. (#PRNUM)
+
 ## 0.1205.2 — 2026-12-15
 ### Fixed
 - `<aha-answer-list columns="tiles">` and `<aha-answer-option tile>`: a picture that fails to load now shows the same placeholder picture icon as an option with no picture, instead of an empty grey box, and drops its expand button. A new `image` value is tried again, and a picture that loads later comes back. The placeholder now also stays behind a count or the reveal result, larger and fainter, instead of leaving a plain grey panel. Rows outside tiles are unchanged. (#850)

@@ -303,7 +303,7 @@
     },
     {
       "id": "single-column-mobile",
-      "rule": "Lay out one vertical mobile-first column — question on top, answer area beneath, feedback after. No side-by-side panels. No horizontal scroll at any width; fit the narrowest phone (~320px). A mode C self-paced view follows self-paced-mode-c from 480px wide.",
+      "rule": "Lay out one vertical mobile-first column — question on top, answer area beneath, feedback after. No side-by-side panels; the picture answer grid (aha-answer-list columns=\"tiles\") counts as one control in the column, so its tiles may sit two across on a phone. No horizontal scroll at any width; fit the narrowest phone (~320px). A mode C self-paced view follows self-paced-mode-c from 480px wide.",
       "ref": [
         "C4",
         "§1"
