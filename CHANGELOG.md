@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1205.1 — 2026-12-15
 ### Fixed
-- `<aha-answer-list columns="tiles">` and `<aha-answer-option tile>`: an option with no picture now shows a placeholder picture icon on its 4:3 panel, so the panel no longer looks like an empty grey box. The icon is decorative and steps aside when a count or the reveal result sits in the middle of the panel. Nothing to change in consumer code; rows outside tiles are unchanged. ([#849](https://github.com/AhaSlides-Product/ahaslides-design/pull/849))
+- `<aha-answer-list columns="tiles">` and `<aha-answer-option tile>`: an option with no picture now shows a placeholder picture icon on its 4:3 panel, so the panel no longer looks like an empty grey box. The icon is decorative and steps aside when a count or the reveal result sits in the middle of the panel. Nothing to change in consumer code; rows outside tiles are unchanged. (#849)
 
 ## 0.1205.0 — 2026-12-15
 ### Added
