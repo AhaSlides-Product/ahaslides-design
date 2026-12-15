@@ -132,6 +132,20 @@
     ],
     "note": "While the rules show, the page hides its timer, progress row, question and its own Skip and Next: the element is the whole scene. It draws the screen only: when to show it, how long the rules last and what Skip does are the page's. Every text comes from the page, translated. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "activates the Skip button (Play now) and fires skip", "when": "focus is on the Skip button"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the Skip button (an <aha-button> whose inner native button takes focus); the rules list and heading are static text"
+      },
+      "notSupported": [],
+      "basis": "lib/aha-quiz-rules.js: no key handler or tabindex of its own; the skip <aha-button> click fires skip; lib/aha-button.js: delegatesFocus shadow root around a native <button>, so Enter and Space click it",
+      "note": "The skip button is never disabled by this component, and the countdown label only changes the text."
+    }
+  },
   "surfaces": [
     "audience"
   ],

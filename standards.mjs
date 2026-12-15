@@ -30,6 +30,7 @@ import { execFileSync } from 'node:child_process';
 import { ART_SOURCES, ILLUSTRATION_TINTS, coloursInSvg, notFlatIn, recolourSvg } from './recolour-art.mjs';
 import { FROZEN_SNAPSHOT, validateEvalSets, selfTest as evalHarnessSelfTest } from './anti-slop/evals-harness.mjs';
 import { DUPLICATE_BASELINE_FILE, DUPLICATE_BASELINE_ABOUT, DUPLICATE_THRESHOLD, readGlyphSources, rasteriseAll, nearDuplicatePairs, readDuplicateBaseline, readIntentionalPairs, evaluateDuplicateGate } from './icon-similarity.mjs';
+import { keyboardIssues } from './keyboard.mjs';
 import { ruleStrengthProblems } from './rule-strength.mjs';
 import { notAllowedProblems } from './not-allowed.mjs';
 import { ENVIRONMENT_TABLE_FILE, ENVIRONMENT_BASELINE_FILE, ENVIRONMENT_BASELINE_ABOUT, loadEnvironmentTable, fileSystemReader, gitReader, collectItems, evaluateEnvironmentGate } from './environments.mjs';
@@ -270,6 +271,11 @@ for (const ct of contracts) {
     chk(`icon "${nm}" is in the DS icon library`, ICON_NAMES.has(nm),
       `not a glyph in icons/registry.json — pick a name from the gallery (${ICON_GALLERY}) or add the SVG + re-run build-icons.mjs`);
   }
+
+  // 6e) NAMED KEYS — every contract says which keys work, where focus goes and which keys do not
+  //     work yet. A "nothing to focus" claim is cross-checked against the lib/ source.
+  const kbIssues = keyboardIssues(ct, iconEntry);
+  chk('names its keyboard keys (a11y.keyboard)', kbIssues.length === 0, kbIssues.join('; '));
 
   // 6b) EVERY component ships a paste-and-run HTML snippet — no exceptions — so end-users can
   //     vibe-code decks/courses/hubs with no build step. LEAF: the custom element is the native

@@ -37,6 +37,28 @@
     "note": "Keep it to a handful of slides and always show the dots so people know there is more. Autoplay only for ambient galleries — never for content people need to read.",
     "dsv3": "COVERED — antd v6 Carousel themed once by carouselTheme; matrix: dotPosition (top/bottom/left/right) · effect (scrollx slide/fade) · autoplay (on/off) · arrows (on/off) · dots (on/off), all live in the playground. Verified via Figma search_design_system against the DS V3 Carousel set (Carousel-wrapper) — the DS themes antd's Carousel rather than re-implementing it, so the antd v6 API is the variant reference."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowLeft"], "action": "goes to the previous slide (the next slide in right-to-left layouts)", "when": "focus is inside the slide area, not in an input, textarea or select"},
+        {"keys": ["ArrowRight"], "action": "goes to the next slide (the previous slide in right-to-left layouts)", "when": "focus is inside the slide area, not in an input, textarea or select"},
+        {"keys": ["Enter", "Space"], "action": "jumps to that slide (a dot) or steps back or forward (an arrow)", "when": "focus is on a dot button or, with arrows, an arrow button (native buttons)"}
+      ],
+      "focus": {
+        "tab": "no tab stop on the carousel itself. Each dot is a native button and each arrow (when arrows is on) is a native button, so each is its own tab stop. Slides have tabindex -1, so they take focus only by click or script, and inactive slides are aria-hidden",
+        "disabled": "the carousel has no disabled state; an arrow at the end of a non-infinite carousel gets the slick-disabled class"
+      },
+      "notSupported": [
+        {"keys": ["ArrowLeft", "ArrowRight"], "note": "do nothing while focus is on a dot or arrow button, because the key handler sits on the slide list and those buttons are outside it"},
+        {"keys": ["ArrowUp", "ArrowDown"], "note": "do not change slides, including with dotPosition left or right"},
+        {"keys": ["Home", "End"], "note": "do not jump to the first or last slide"},
+        {"keys": ["Escape"], "note": "does not stop autoplay; autoplay pauses on hover only (pauseOnFocus is off), so keyboard users cannot pause it"}
+      ],
+      "basis": "AntD 6.7.4 @ant-design/react-slick/lib/inner-slider.js: keyHandler on the slick-list div (accessibility defaults true), utils/innerSliderUtils.js keyHandler maps keyCode 37 and 39 only; track.js slides tabIndex -1 and aria-hidden; dots.js customPaging default <button>; arrows.js <button type=button>; antd/es/carousel/index.js passes arrows (default false) and dots; ant-design-vue 4 vc-slick/inner-slider.js, utils/innerSliderUtils.js, dots.js and arrows.js are the same",
+      "note": "The DS carouselDotsCss adds a visible focus ring on the dot buttons; it does not change key handling."
+    }
+  },
   "surfaces": ["editor", "dashboard", "audience"],
   "reuse": { "entry": "./carousel-theme", "exportsNamed": ["carouselTheme"] },
   "snippets": [

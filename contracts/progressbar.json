@@ -109,6 +109,13 @@
     "note": "Never a bespoke <div style=\"width:%\"> bar — it has no role, no value and no name. Always give a label; add value-text when the raw number is not what a person would say. Replaces the aha-design plugin's aha-design-shared-components registry entry (SHARED-04).",
     "dsv3": "Visual is the DS V3 Progress family (see Progress); this contract adds only the accessibility layer."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-progressbar.js: the host is role=progressbar with aria-valuenow, aria-valuemin and aria-valuemax and wraps an aria-hidden aha-progress; no native control, tabindex or key handler",
+      "note": "A read-only status indicator: it takes no focus and no keys, and a screen reader reads it in browse mode."
+    }
+  },
   "surfaces": [
     "editor",
     "dashboard",

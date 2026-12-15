@@ -46,6 +46,31 @@
     ],
     "note": "The collapsed bar is a real <aha-input>, so a screen reader hears a text field named by the placeholder, and opening it lands in the editor, which is the same kind of field; focus alone never opens it, so a keyboard user tabbing past is not pulled into the editor. Never draw the bar as a div with role=button and a 16px radius: it is a field by look and by role. For a signed-out reader, a host opens sign-in on the `open` event, or shows an <aha-button> \"Log in to reply\" in place of the bar. The element writes Markdown and never renders it: the host's renderer and sanitiser own the preview HTML. The blockquote button is not in the toolbar until the registry has a quote glyph."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "opens the composer and moves focus to the text area, caret at the end", "when": "closed, focus is on the collapsed bar"},
+        {"keys": ["Characters"], "action": "starts the draft: the typed text becomes the value, the composer opens and focus moves to the text area", "when": "closed, focus is on the collapsed bar"},
+        {"keys": ["Ctrl+Enter", "Meta+Enter"], "action": "submits (fires submit; if not cancelled it clears the value, closes and refocuses the bar); ignored while the value is empty", "when": "open, focus anywhere in the panel"},
+        {"keys": ["Ctrl+B", "Meta+B"], "action": "wraps the selection in bold markers", "when": "open, focus anywhere in the panel"},
+        {"keys": ["Ctrl+I", "Meta+I"], "action": "wraps the selection in italic markers", "when": "open, focus anywhere in the panel"},
+        {"keys": ["Enter", "Space"], "action": "runs the toolbar tool (formatting, preview toggle, upload), Reply or Cancel", "when": "open, focus on that button"},
+        {"keys": ["Enter"], "action": "inserts a new line", "when": "open, focus in the text area"}
+      ],
+      "focus": {
+        "tab": "closed: one tab stop, the collapsed bar (an aha-input). Open: the bar is hidden and the tab order is the toolbar buttons (Preview last, Upload only with uploads), the text area, Reply (skipped while the value is empty) and Cancel",
+        "open": "the text area, caret at the end of the value",
+        "close": "the collapsed bar, after submit or cancel",
+        "disabled": "the Reply button is disabled while the value is blank, so Ctrl+Enter and Meta+Enter do nothing either; the composer has no disabled prop"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "does not cancel or close the composer; use the Cancel button"}
+      ],
+      "basis": "lib/aha-composer.js: _bar keydown handles Enter and ' ' (_openAndFocus) and its input event handles typing; _panel keydown handles Ctrl or Meta with Enter, B and I; _openAndFocus calls textarea.focus(); _doClose calls _bar.focus(); no Escape handling; the panel is display:none unless [open]; tools are aha-button (native button inside); text area is the aha-counted-textarea's native <textarea>",
+      "note": "Plain Enter in the text area is a native new line; it does not submit. Space in the closed bar opens the composer rather than typing a space."
+    }
+  },
   "surfaces": ["dashboard", "editor"],
   "reuse": { "entry": "./aha-composer", "registers": "aha-composer", "exportsNamed": ["AhaComposer", "defineAhaComposer"] },
   "snippets": [

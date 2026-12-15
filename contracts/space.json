@@ -35,6 +35,13 @@
     "note": "Space is the lightweight spacer — no alignment gymnastics, just a consistent gap. Keep sizes on the named scale so inline spacing matches across surfaces. It is layout, never decoration: it paints no background.",
     "dsv3": "COVERED — DS V3 has no dedicated Space component (search_design_system on MwjvUjVI0HnfwD9EwPXRAy returns none); spec derived from the DS spacing scale (8/16/24) + AntD Space matrix (direction/size/align/wrap/split — inline gap, small default, vertical stacking, cross-axis align, row wrap, and a divider between items). A deliberate, documented layout extension; the visual tokens it binds are inherited text colour and --aha-split for the divider rule."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-space.js: a flex layout host with a <slot>; no tabindex, no key handler, no native control, no delegatesFocus",
+      "note": "a layout container: slotted buttons, links and inputs keep their own keys and tab order, and Space adds none"
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./aha-space", "registers": "aha-space", "exportsNamed": ["AhaSpace", "defineAhaSpace"] },
   "snippets": [

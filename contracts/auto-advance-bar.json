@@ -183,6 +183,13 @@
     ],
     "note": "Call start() at the reveal; move on at aha-advance, the one event the page needs. The banner is the host's, outside the iframe: give the bar placement=\"bottom\" and an offset that brings its bottom edge to the banner's top edge (offset 0 when the page has stretched its own height to the banner top, as Pick Answer does; the banner height, about 95px, when the iframe runs under the banner). The bar owns the accessible wait: do not add another live timing line. With the optional <aha-pause-hint hold-anywhere>, start both with the same endsAt and forward aha-pause to bar.pause() and aha-resume to bar.resume({ endsAt: event.detail.endsAt }); move on at the bar's aha-advance and ignore the hint's aha-timeout. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Keep the default ink fill unless the design asks for the accent: fill=\"accent\" falls under 3:1 on mid-tone coloured decks."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-auto-advance-bar.js: a 4px bar (pointer-events none) with an aria-hidden fill and a visually hidden role=\"status\" live line; no tabindex, native control or key handler",
+      "note": "A timer bar, driven by start(), pause(), resume() and reset(), never by keys. Screen readers hear the next-question line through the status region."
+    }
+  },
   "surfaces": [
     "audience"
   ],

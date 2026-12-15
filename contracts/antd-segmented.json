@@ -82,6 +82,26 @@
   "note": "Prefer <aha-segmented> for new UI. This theme only stops existing antd segmented controls from drifting (white track, 28px items).",
   "dsv3": "COVERED by the leaf: <aha-segmented> is the DS component. This contract only maps antd's Segmented onto the same look so apps that still render it do not drift; measured against the aha-segmented values."
  },
+ "a11y": {
+  "keyboard": {
+    "focusable": true,
+    "keys": [
+      {"keys": ["ArrowLeft", "ArrowUp"], "action": "selects the previous enabled option and fires onChange, wrapping from the first to the last", "when": "AntD 6 (React)"},
+      {"keys": ["ArrowRight", "ArrowDown"], "action": "selects the next enabled option and fires onChange, wrapping from the last to the first", "when": "AntD 6 (React)"},
+      {"keys": ["Space"], "action": "selects the focused option (native radio)"},
+      {"keys": ["Tab", "Shift+Tab"], "action": "moves focus in and out of the control"}
+    ],
+    "focus": {
+      "tab": "React: the root (role=\"radiogroup\") has tabIndex 0 and the options are native radio inputs sharing one generated name, so the browser also gives the checked radio a tab stop. Vue: no root tabindex; each option is an unnamed native radio, so each option is its own tab stop",
+      "disabled": "a disabled control drops the root tabindex and disables every radio; a disabled option is skipped by the arrow keys and cannot be focused"
+    },
+    "notSupported": [
+      {"keys": ["Home", "End"], "note": "do not jump to the first or last option"},
+      {"keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"], "note": "Vue (ant-design-vue 4): no key handler and no shared radio name, so arrows do not move between options; Tab to each option and press Space"}
+    ],
+    "basis": "AntD 6.7.4 @rc-component/segmented/es/index.js: handleKeyDown on each radio input maps ArrowLeft/Up and ArrowRight/Down to onOffset (skips disabled, wraps); root div role=radiogroup tabIndex 0 unless disabled; antd/es/segmented/index.js passes name = useId(); ant-design-vue 4 es/segmented/src/segmented.js: native <input type=radio> per item, no onKeyDown, no name"
+  }
+ },
  "surfaces": [
   "editor",
   "dashboard",

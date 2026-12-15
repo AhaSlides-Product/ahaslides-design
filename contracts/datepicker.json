@@ -39,6 +39,38 @@
     "note": "Pre-fill a sensible default (today, or the current period) rather than empty. Constrain impossible dates with disabledDate instead of validating after the fact. Dates use Day.js.",
     "dsv3": "COVERED — antd v6 DatePicker themed by the shared datepickerTheme (ant-design-vue v4 for Vue), matrix: picker (date/week/month/quarter/year) · RangePicker (range) · size (small/middle/large) · status (error/warning) · disabled · showTime · allowClear · presets. The preview playground exposes Picker · Size · Status · Range · Disabled as live React controls (plus a showTime example); verified via Figma search_design_system against the DS V3 Date-Picker component set (componentKey ef5053a5…, fileKey MwjvUjVI0HnfwD9EwPXRAy)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Characters"], "action": "types digits into the focused date part of the field (day, month, year, hour and so on); the field is a masked text input", "when": "React (AntD 6)"},
+        {"keys": ["ArrowLeft", "ArrowRight"], "action": "moves to the previous or next date part in the field", "when": "React (AntD 6)"},
+        {"keys": ["ArrowUp", "ArrowDown"], "action": "raises or lowers the focused date part by one, wrapping at its range", "when": "React (AntD 6)"},
+        {"keys": ["Backspace", "Delete"], "action": "clears the focused date part", "when": "React (AntD 6)"},
+        {"keys": ["Enter"], "action": "opens the panel when closed; when open and the typed text is a valid date, confirms it, fires onChange and closes the panel"},
+        {"keys": ["Escape"], "action": "closes the panel and drops what was typed"},
+        {"keys": ["Tab"], "action": "confirms the typed value and moves focus on", "when": "React (AntD 6)"},
+        {"keys": ["Tab"], "action": "switches from typing to panel navigation, focus stays on the input", "when": "Vue (ant-design-vue 4), panel open"},
+        {"keys": ["ArrowLeft", "ArrowRight"], "action": "moves the selected date by one day", "when": "Vue (ant-design-vue 4), panel navigation after Tab"},
+        {"keys": ["ArrowUp", "ArrowDown"], "action": "moves the selected date by one week", "when": "Vue (ant-design-vue 4), panel navigation after Tab"},
+        {"keys": ["PageUp", "PageDown"], "action": "moves the selected date by one month", "when": "Vue (ant-design-vue 4), panel navigation after Tab"},
+        {"keys": ["Ctrl+ArrowLeft", "Ctrl+ArrowRight"], "action": "moves the selected date by one year", "when": "Vue (ant-design-vue 4), panel navigation after Tab"},
+        {"keys": ["Enter", "Space"], "action": "clears the value", "when": "the clear button (a native button) has focus and allowClear is on"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the text input (plus the clear button when it shows); the calendar panel is not a tab stop (its container and header buttons have tabindex -1)",
+        "open": "React: the panel opens when the input gets focus. Focus stays on the input; the calendar is never focused",
+        "close": "focus stays on the input",
+        "disabled": "the input is disabled, so it leaves the tab order and the panel does not open"
+      },
+      "notSupported": [
+        {"keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown"], "note": "React (AntD 6): the calendar grid cannot be moved through from the keyboard; its date cells are click-only and have no tabindex, so use the typed field instead"},
+        {"keys": ["Tab", "Enter"], "note": "React (AntD 6): the panel header buttons (previous, next, month, year) have tabindex -1 and cannot be reached, so a keyboard user cannot switch the panel mode; type the date instead"},
+        {"keys": ["Home", "End"], "note": "do not move through the calendar"}
+      ],
+      "basis": "AntD 6.7.4 @rc-component/picker/es/PickerInput/Selector/Input.mjs onFormatKeyDown (Backspace, Delete, Arrow keys, digits, Enter submit); SinglePicker.mjs onSelectorKeyDown (Tab confirms, Escape cancels) and onSelectorFocus opens; Selector/hooks/useInputProps.mjs (Escape closes, Enter opens); PickerPanel date cells are td with onClick only, header buttons tabIndex -1, Popup container tabIndex -1; Selector/ClearIcon.mjs native button; ant-design-vue 4 vc-picker/hooks/usePickerInput.js (Enter, Tab, Esc, forwards other keys to the panel when not typing), utils/uiUtil.js createKeydownHandler, panels/DatePanel/index.js (day, week, month, year steps)"
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings"],
   "reuse": { "entry": "./datepicker-theme", "exportsNamed": ["datepickerTheme"] },
   "snippets": [

@@ -68,6 +68,40 @@
     "note": "A dropdown holds actions or navigation; use Select for a form field. Set `value` when it acts as a short single-choice picker outside a form (a role picker with descriptions): do not hand-roll it from Menu inside a Popover. When only one list in an action menu is a choice (a Visibility submenu under Share), set `selected` on that list's rows instead of `value`, so the actions around it stay plain rows and the app moves the mark by re-setting `items` after `select`. Keep the item list short; the panel closes on outside-click and Escape. Give each action a leading icon, rule off a destructive action with a divider and mark it danger. Reach for a submenu-parent (children[]) only when a group of related actions would otherwise crowd the top level — one level of flyout is plenty; deeper nesting is a menu smell. The overlay reuses the shared Menu item vocabulary rather than reinventing the row styling. A plan-gated action stays in the list as a `locked` row, never hidden or disabled: it opens the shared Paywall popover in place, so do not hand-roll a Popover on the row. A setting that changes how the action runs (Full screen beside Present) is a `{type:'switch'}` row, never a leaf with an \"On\" / \"Off\" description: it flips in place and keeps the menu open. Mark an early feature with `badge:\"Beta\"` (or \"New\"), never a \"(Beta)\" suffix in the label; when the badge text is translated, pass `badgeKind` too.",
     "dsv3": "COVERED — enumerated from the DS V3 Dropdown-Menu + Components/Dropdown/Menu-Item + Dropdown/Menu-Item-Group component sets: the overlay is a Menu of items carrying leading icons, dividers, group titles, disabled + danger rows — the same item family as Menu — plus submenu-parents whose children[] open an adjacent flyout (the DS V3 Menu-Item nested/expandable variant, here as a floating flyout with a trailing system-caret-right and aria-haspopup). Reference contract measured keys (dropdown|menu radius 8, dropdown|item height 40 with hover/focus states) plus the token layer: white trigger, border #E3E3E3, border-hover, bg-elevated panel, color-error danger, text-tertiary group title, radius-default 8; the flyout reuses the same elevated-panel + item tokens, and the open submenu-parent takes the brand-tinted bg-accent / color-primary highlight. Placement (bottomLeft/bottomRight/topLeft/topRight) + click/hover trigger from AntD Dropdown conventions; the flyout does edge-collision flip like AntD's rc-menu submenu. Motion bound to the shared motion tokens on persistent panels (root + each flyout); every glyph from the DS icon library."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space", "ArrowDown"], "action": "opens the menu and moves focus to the selected item, else the first enabled item", "when": "focus on the trigger (the built-in button or a slot=\"trigger\" element); does nothing while loading"},
+        {"keys": ["ArrowDown", "ArrowUp"], "action": "moves to the next or previous enabled item, wrapping at the ends", "when": "focus on an item"},
+        {"keys": ["Home", "End"], "action": "moves to the first or last enabled item of the current panel", "when": "focus on an item"},
+        {"keys": ["Enter", "Space"], "action": "activates the item: fires select, closes the menu and returns focus to the trigger", "when": "focus on a plain item"},
+        {"keys": ["Enter", "Space"], "action": "toggles a switch row and fires change; the menu stays open", "when": "focus on a switch item"},
+        {"keys": ["Enter", "Space"], "action": "opens or closes the upgrade popover beside a locked row", "when": "focus on a locked item"},
+        {"keys": ["Enter", "Space", "ArrowRight"], "action": "opens the flyout and focuses its first enabled item", "when": "focus on an item with children"},
+        {"keys": ["ArrowLeft"], "action": "closes the flyout and returns focus to its parent item", "when": "focus inside a flyout"},
+        {"keys": ["Escape"], "action": "closes the open upgrade popover and returns focus to its row", "when": "an upgrade popover is open"},
+        {"keys": ["Escape"], "action": "closes the flyout and returns focus to its parent item", "when": "focus inside a flyout"},
+        {"keys": ["Escape"], "action": "closes the menu and returns focus to the trigger", "when": "menu open"},
+        {"keys": ["Tab"], "action": "from the trigger moves into the first enabled item; from an item moves to the next, and after the last closes the menu and returns focus to the trigger", "when": "menu open"},
+        {"keys": ["Shift+Tab"], "action": "from the trigger closes the menu; from the first item returns focus to the trigger with the menu still open", "when": "menu open"}
+      ],
+      "focus": {
+        "tab": "the trigger is one tab stop; menu items are tabindex -1 except the one roving item (tabindex 0), so the open menu is one more stop reached by Tab or arrows; all items reset to -1 when the menu closes",
+        "open": "from the keyboard, the selected enabled item, else the first enabled item; a mouse click on the trigger moves focus only when an item is selected",
+        "close": "the trigger, after Escape, choosing an item or tabbing past the last item",
+        "disabled": "disabled items are native disabled buttons and are skipped by the arrows and Tab; while loading the trigger stays focusable but will not open"
+      },
+      "notSupported": [
+        {"keys": ["ArrowUp"], "note": "does not open the menu from the trigger (only Enter, Space and ArrowDown do) and does not focus the last item"},
+        {"keys": ["Characters"], "note": "no type-ahead: typing a letter does not jump to a matching item"},
+        {"keys": ["Home", "End"], "note": "do nothing on the trigger"},
+        {"keys": ["Tab"], "note": "Tab inside a flyout closes the whole menu and returns focus to the trigger"}
+      ],
+      "basis": "lib/aha-dropdown.js: _onKey keydown on the host (Escape, Tab via _onTab, trigger Enter/Space/ArrowDown, item ArrowUp/ArrowDown/Home/End/ArrowLeft/ArrowRight/Enter/Space); _roveTo sets tabIndex; _setOpen resets tabIndex -1 on close; _activate; trigger is a native <button class=\"trigger\"> or the slotted element; items are native <button role=menuitem|menuitemcheckbox|menuitemradio>; disabled rows use the disabled attribute",
+      "note": "With trigger=\"hover\" the menu also opens and closes on pointer enter and leave; the keyboard behaviour is the same."
+    }
+  },
   "surfaces": ["editor", "dashboard", "admin", "settings"],
   "reuse": { "entry": "./aha-dropdown", "registers": "aha-dropdown", "exportsNamed": ["AhaDropdown", "defineAhaDropdown"] },
   "snippets": [

@@ -128,7 +128,18 @@
   ],
   "a11y": {
     "role": "native <button> with an aria-label (default \"Play\"); the glyph is decorative",
-    "keyboard": "Tab to focus, Enter or Space to activate, deck focus ring on :focus-visible",
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "activates the button (fires click)"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the inner native <button>; the host has no delegatesFocus, but host.focus() forwards to it",
+        "disabled": "the inner button gets the disabled attribute, so it leaves the tab order and ignores keys; a capture-phase click listener on the host also stops clicks while disabled"
+      },
+      "notSupported": [],
+      "basis": "lib/aha-canvas-play.js: shadow content is <button class=\"box\" type=\"button\">; focus(options) forwards to it; _sync toggles its disabled attribute; no keydown handler or tabindex"
+    },
     "note": "`label`, `size` and `disabled` re-sync on change (observed attributes)."
   }
 }

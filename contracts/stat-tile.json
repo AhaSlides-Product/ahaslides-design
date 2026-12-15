@@ -167,6 +167,12 @@
     ],
     "note": "Name the metric in sentence case and always say what the change is compared with in the caption. Direction is shape, not hue: never tint a tile, the value or the change green or red. Leave the tile white with its soft grey bar on an app screen; use look=\"accent\" only for the one highlighted panel (colour rule 3.7), or on every tile of a report, image or read-only report page (colour rule 3.11). Keep a row to 6 tiles at most."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-stat-tile.js: a <div role=\"group\"> of text, a value and a change line; no tabindex, no key handler, no native control"
+    }
+  },
   "surfaces": [
     "dashboard",
     "report",

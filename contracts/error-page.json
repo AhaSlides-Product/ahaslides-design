@@ -1,4 +1,5 @@
 {
+  "environment": ["product", "audience"],
   "name": "Error page",
   "slug": "error-page",
   "group": "Feedback",
@@ -96,6 +97,23 @@
     ],
     "note": "An error page names what failed, gives a cause and offers a next step — never a bare \"Oops!\" or \"Something went wrong\". Keep failure and emptiness distinct: no data is an Empty state, not an error. Replaces the aha-design plugin's aha-design-shared-components registry entry (SHARED-06); the copy follows the ux-writing guideline.",
     "dsv3": "Composed from the DS V3 Result (status glyphs 404 / 403 / 500) and Button; no separate DS V3 frame."
+  },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "presses the action button and fires action with the error code", "when": "the action button is shown (action-label is set, or the code is 500, offline or the generic fallback)"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the action button (an <aha-button> inside <aha-result>); no stop at all when the button is hidden (404 and 403 by default, or action-label=\"\")",
+        "disabled": "no disabled state; a hidden button leaves the tab order"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "nothing to dismiss; the page does not close or navigate"}
+      ],
+      "basis": "lib/aha-error-page.js: the only control is <aha-button class=\"action\" slot=\"extra\"> (lib/aha-button.js, inner native <button>, Enter and Space click), hidden with the hidden attribute when the label is empty; the click listener dispatches action; no keydown handler or tabindex of its own; host has role=\"alert\"",
+      "note": "The page itself is not focusable, so focus does not move to it when it appears; the alert role makes screen readers announce it."
+    }
   },
   "surfaces": [
     "editor",

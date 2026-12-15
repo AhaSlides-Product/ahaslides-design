@@ -1,4 +1,5 @@
 {
+  "environment": ["product", "audience"],
   "name": "Live region",
   "slug": "live-region",
   "group": "Feedback",
@@ -84,6 +85,13 @@
     ],
     "note": "Never an ad-hoc <div aria-live> rendered only while there is a message — it unmounts empty and misses the announcement. Assertive interrupts the user: use it for time-critical news, polite for the rest. Replaces the aha-design plugin's aha-design-shared-components registry entry (SHARED-03).",
     "dsv3": "No DS V3 frame — a non-visual a11y primitive. The optional visible line uses the token layer (text-secondary, 14/22)."
+  },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-live-region.js: a <span> in a slot with aria-live and aria-atomic set on the host; no tabindex, key handler or native control",
+      "note": "It is a screen-reader announcement region, never a control, so no keys apply; it is visually hidden unless visible is set."
+    }
   },
   "surfaces": [
     "editor",

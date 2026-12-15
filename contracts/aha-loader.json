@@ -129,6 +129,12 @@
     "note": "One Loader per transition, filling the whole surface. It is decorative brand motion, not a progress bar — don't pair it with a percentage. Keep the `label` a short present-tense phrase naming the destination (\"Opening the editor…\"). Size it with --aha-loader-size, never by scaling the element. Do not swap the loader out before `await loader.cycleDone`, so the splash always plays through once.",
     "dsv3": "COVERED — the default look is the animated AhaSlides splash (design: Trang, logo animation option 1 v5, final pick: bloom, flower close, gathering ring of dots, no circle). The previous look, ported from the product Loader (stpancras-storybook UI/AhaLoader: five icon-cards, 7.5s soft-flow, 1.5s stagger), stays as variant=\"tiles\". a11y: host role=status + aria-live=polite + aria-label from `label`; reduced motion shows the still logo."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-loader.js and lib/aha-loader-core.js: an animated loading screen of aria-hidden SVG and layers; no tabindex, no key handler, no native control, no delegatesFocus"
+    }
+  },
   "surfaces": [
     "editor",
     "dashboard",

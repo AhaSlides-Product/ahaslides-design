@@ -41,6 +41,20 @@
     "note": "Never mix switches and checkboxes in one group. The label names what the setting controls as a noun phrase; the switch communicates the action — don't prefix the label with Enable/Turn on. Reach for `loading` on an async setting that may fail, `size=small` in a dense list, and checked/unchecked children only when the on/off meaning isn't obvious from context.",
     "dsv3": "COVERED — enumerated from the DS V3 Switch component-set + AntD matrix: size (default | small), disabled, loading (spinner in the knob), and checkedChildren/unCheckedChildren (text or icon inside the track). The default-size look is matched to the measured DS V3 `toggle` cell: track 44×22, radius pill, 1px #D4D4D4 border, off #F7F7F7 (gray-20), on #E70E68, disabled 40% opacity (small = 28×16 knob-12, from the AntD scale). All bound to canonical gray/primary/text-tertiary tokens; the knob slide + track fill + spinner animate on persistent nodes via the shared motion tokens (checked/loading toggle a host attr, never a rebuild — the Switch-click trap)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Space", "Enter"], "action": "toggles on or off and fires change"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the track (role=\"switch\"); host.focus() delegates to it",
+        "disabled": "tabindex -1, so it leaves the tab order; while loading it stays in the tab order but Space and Enter do nothing"
+      },
+      "notSupported": [],
+      "basis": "lib/aha-switch.js: the track's keydown handles ' ' and 'Enter'; tabIndex = disabled ? -1 : 0; toggle() returns early while disabled or loading"
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./aha-switch", "registers": "aha-switch", "exportsNamed": ["AhaSwitch", "defineAhaSwitch"] },
   "snippets": [

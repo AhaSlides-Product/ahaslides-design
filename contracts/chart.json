@@ -392,6 +392,38 @@
     "note": "Never hand-roll result bars with divs or pull a chart engine into the slide canvas: the look, the empty/overflow states and the accessibility layer live here once. Pick Answer follows the mockup by default (correct mark filled with --aha-answer-correct in both palettes, the rest neutral, plus the green tick disc on the label); set correct-style=\"indicator\" where the canvas guide's Job 1 / Job 2 split applies (palette-coloured marks, ✓ only). The --aha-viz-* values are lifted from the PRO38-69 mockup and are expected to be refined by a token owner; change the tokens, never the element. Start from the chart type's default snippet (`typeDefaults`, one per type) and only ADD attributes or options — never strip or override its data shape: the default is the minimal markup that already has the full intended behaviour (entrance animation, live-update motion, tooltip, legend, empty state, text summary, hidden data table and live-region announcement) with no opt-in attribute. A few things are opt-in only and must be set explicitly: ranking (sort=\"desc\"), Pick Answer (correct), pagination (page-size), highlight-top, log-scale, bell grid / % axis / mean line / step labels, radar data table / scale ticks / hollow centre, word cloud counts / diacritic folding / shapes / rotation / masks, and an editable mind map.",
     "dsv3": "New in the DS (PRO38-69) — the visual source is the \"AhaSlides Chart Slides\" mockup; a signed-off exception to the @ant-design/plots rule for result charts."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "turns that series on or off (aria-pressed); the last visible series cannot be hidden", "when": "radar with more than one series: focus is on a legend button"},
+        {"keys": ["Enter", "Space"], "action": "goes to the previous or next page of rows; focus moves to the other pager button if this one becomes disabled", "when": "bar chart with page-size and more than one page: focus is on a pager button"},
+        {"keys": ["Enter", "Space"], "action": "highlights that axis", "when": "radar: focus is on an axis label button (focusing it already highlights it)"},
+        {"keys": ["Delete", "Backspace", "Enter"], "action": "hides the word (fires wordcloud-hide); focus moves to the next-ranked word, or the cloud itself if none", "when": "word cloud with removable on (the default): focus is on a word"},
+        {"keys": ["Ctrl+Z", "Meta+Z"], "action": "restores the most recently hidden word", "when": "word cloud with removable on, a word is hidden, and focus is inside the chart"},
+        {"keys": ["Enter", "Space"], "action": "restores the last hidden word, or all hidden words", "when": "word cloud: focus is on an Undo or Restore all button"},
+        {"keys": ["Enter", "F2"], "action": "renames the idea (an input opens with the text selected)", "when": "mind map with editable on: focus is on an idea node itself"},
+        {"keys": ["Plus", "Insert"], "action": "starts adding a child idea (an input opens); only when the node can take more children", "when": "mind map with editable on: focus is on an idea node itself"},
+        {"keys": ["Enter"], "action": "saves the new or renamed text and fires mindmap-change", "when": "mind map: focus is in the idea input"},
+        {"keys": ["Escape"], "action": "cancels the add or rename and returns focus to the node (or its add button)", "when": "mind map: focus is in the idea input"},
+        {"keys": ["Enter", "Space"], "action": "collapses or expands the branch, starts a new idea, or shows more ideas", "when": "mind map: focus is on a node's toggle, add (editable only) or more button"}
+      ],
+      "focus": {
+        "tab": "the chart host is not a tab stop (role=\"figure\"); only the inner controls are, in DOM order: legend buttons (radar, several series), axis label buttons (radar), quadrant points, pager buttons (bar), word cloud words (when removable) then Undo and Restore all, mind map nodes with their toggle, add and more buttons. Bars, columns, stacked, donut, radial, tree map, bell, line, NPS and the plain chart canvas have no tab stops. Focusing a quadrant point, axis label or legend button shows its tooltip and highlights that category; activating a quadrant point does nothing more",
+        "open": "mind map: starting an add or rename moves focus to the new input",
+        "close": "mind map: saving a rename returns focus to the node; saving an add focuses the new node; cancelling an add returns to the parent's add button. Word cloud: hiding a word moves focus to the next word",
+        "disabled": "no disabled prop; a mind map add button is disabled (out of the tab order) once the depth or branch limit is reached, and the pager buttons are disabled at the ends"
+      },
+      "notSupported": [
+        {"keys": ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"], "note": "no arrow-key navigation between bars, columns, slices, points, words or nodes; use Tab (there is no roving tabindex)"},
+        {"keys": ["Escape"], "note": "does not dismiss the tooltip or an undo; only the mind map input handles it"},
+        {"keys": ["Enter", "Space"], "note": "nothing is activated on bars, columns, donut slices, tree map cells or line points; they are not focusable. The data is also in a visually hidden table and a live-region summary"},
+        {"keys": ["Delete", "Backspace"], "note": "hide only works on a word cloud word; they do not remove mind map nodes"}
+      ],
+      "basis": "lib/aha-chart.js: host sets role=\"figure\" with no tabindex; native <button> in _setLegend (radar), syncPager (BarRenderer), RadarRenderer axis labels, QuadrantRenderer q-point, WordcloudRenderer undo and restore-all, MindmapRenderer toggle, add and more; word nodes get tabIndex 0 when options.removable and a keydown for Delete, Backspace and Enter; chart._root keydown handles Ctrl or Meta+Z; mind map node tabIndex 0 with keydown Enter and F2 (editable), + and Insert (add), idea inputs handle Enter and Escape; the root focusin handler shows the tooltip and highlight",
+      "note": "Mind map nodes are tab stops even when editable is off, but then have no keys of their own. The mind map and word cloud sections apply only to those chart types."
+    }
+  },
   "surfaces": [
     "dashboard",
     "audience",

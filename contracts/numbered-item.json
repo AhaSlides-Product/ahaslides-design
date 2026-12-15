@@ -39,6 +39,24 @@
     "note": "This is the ONE exception to \"never a container around settings\" (SETTINGS-15): it wraps a repeatable composite item, not plain settings. A composite item must keep the contained grey card — dropping the fill (a hand-rolled header over a fill-less body) is a build mistake (SETTINGS-43). The chip is muted grey, never a purple badge, and is never restyled or replaced (no custom badge standing in for it, no ::part(chip) override): the settings number never mirrors the canvas marker.",
     "dsv3": "COVERED — the settings-lab NumberedItem control mapped into the DS. The grey card, muted chip and Question-list corner delete are the settings-specific composite-item wrapper (SETTINGS-43), reusing DS V3 secondary-fill + tertiary-button tokens."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "collapses or expands the body and fires toggle", "when": "collapsible is set and focus is on the header"},
+        {"keys": ["Enter", "Space"], "action": "presses the delete button and fires delete", "when": "deletable is set, candelete is not \"false\", and focus is on the delete button"}
+      ],
+      "focus": {
+        "tab": "static by default; with collapsible the header (role=\"button\", tabindex 0) is one tab stop; with deletable the delete button is another, after the body's own controls; slotted fields keep their own tab stops",
+        "disabled": "there is no disabled prop; candelete=\"false\" disables the delete button so it leaves the tab order, and without deletable it is hidden"
+      },
+      "notSupported": [
+        {"keys": ["Delete", "Backspace"], "note": "do not delete the item; use the delete button"}
+      ],
+      "basis": "lib/aha-numbered-item.js: _sync() sets role=button, tabindex 0 and aria-expanded on the head only when collapsible; the head keydown handles Enter and ' ' when the event target is the head; delete is an <aha-button> (native button) inside <aha-tooltip>, disabled when candelete is \"false\" and hidden unless deletable is set",
+      "note": "The delete button shows when the card is hovered or has focus inside."
+    }
+  },
   "surfaces": ["editor", "settings"],
   "reuse": { "entry": "./aha-numbered-item", "registers": "aha-numbered-item", "exportsNamed": ["AhaNumberedItem", "defineAhaNumberedItem"] },
   "snippets": [

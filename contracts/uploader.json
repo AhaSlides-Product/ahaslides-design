@@ -46,6 +46,27 @@
     "note": "State the accepted formats and size limit in `description` (inside the zone, e.g. \"PNG, JPEG, GIF or SVG, up to 15 MB\"), never as a separate line under the zone, and set `accept` to match. Drive `items[].status` from your upload lifecycle (uploading → done/error) and update `percent` as bytes land. Show the error reason near the failed row. Use `picture-card` for images, `text` for documents. Offer both click and drag — both are wired here.",
     "dsv3": "COVERED — enumerated from the DS V3 Upload component-set taxonomy: *Upload* / Drag and drop (the drop zone), *Upload* / Upload List Item (text rows, states loading/success/error), Upload List Item / Picture (picture-card tiles + add-box). Token layer: dashed border-strong zone on white → color-primary border + bg-accent tint on hover/drag (persistent zone); rows on 1px border #E3E3E3 radius 8; error = color-error on bg-negative; done = color-success check; uploading = color-primary progress fill on a split track (width animates via motion-slow). Motion bound to the shared motion tokens on persistent nodes."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "opens the file picker", "when": "focus is on the drop zone (or the picture-card add box) and upload is allowed"},
+        {"keys": ["Enter", "Space"], "action": "fires `remove` for that file", "when": "focus is on a file's remove button (an icon-only <aha-button>, a native button)"}
+      ],
+      "focus": {
+        "tab": "the drop zone (role=\"button\", tabindex 0) or the picture-card add box is one tab stop, then one remove button per file in list order; the hidden file input is display:none and never focused",
+        "open": "the browser's file dialog opens; the zone keeps focus in the page",
+        "disabled": "with `disabled` or once maxcount is reached the zone loses role and tabindex (text mode, shown as aria-disabled with the limit label) or the add box is removed (picture-card), so the picker has no tab stop; the remove buttons stay focusable and active"
+      },
+      "notSupported": [
+        {"keys": ["Delete", "Backspace"], "note": "do not remove a file; use each file's remove button"},
+        {"keys": ["Escape"], "note": "does not cancel an upload; there is no cancel control"},
+        {"keys": ["ArrowUp", "ArrowDown"], "note": "do not move between files; every remove button is its own tab stop"},
+        {"keys": ["Characters"], "note": "there is no keyboard route to drop files; the picker (Enter or Space on the zone) is the keyboard route"}
+      ],
+      "basis": "lib/aha-uploader.js _render and _wire: zone and .add are role=\"button\" tabindex=\"0\" with a keydown handling Enter and ' ' (preventDefault, then input.click()); the zone is rendered without tabindex when disabled or full; remove buttons are <aha-button> (lib/aha-button.js delegatesFocus over a native <button>)"
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings"],
   "reuse": { "entry": "./aha-uploader", "registers": "aha-uploader", "exportsNamed": ["AhaUploader", "defineAhaUploader"] },
   "snippets": [

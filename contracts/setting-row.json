@@ -45,6 +45,23 @@
     ],
     "note": "Name the setting with a noun phrase in sentence case (\"Progress bar\", \"Speaker notes\") — never a question and never Title Case. Put guidance in `help` (the \"?\" tooltip), not a standing line. Choose `inline` for a toggle/checkbox/short input; switch to `stack` the moment the control needs real width (a textarea, a wide select). A New or Beta tag goes in the `badge` slot, on the label side after the \"?\" or the crown, never next to the control. Never hand-place an icon before the label — functional icons belong inside the control (SETTINGS-40)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Escape"], "action": "dismisses the \"?\" help bubble while it is shown", "when": "focus is on the \"?\" button"},
+        {"keys": ["Enter", "Space"], "action": "opens or closes the plan upgrade popover", "when": "locked is set and focus is on the crown button"},
+        {"keys": ["Escape"], "action": "closes the upgrade popover and returns focus to the crown", "when": "the popover is open"}
+      ],
+      "focus": {
+        "tab": "the row is static (no tabindex). A \"?\" button is a tab stop only when help is set; a crown button replaces it when locked is set; the control slot keeps its own tab stops. Order: \"?\" or crown, then the control",
+        "disabled": "sets aria-disabled and dims the label only; a slotted control is not disabled unless it is itself. locked disables the slotted controls (they leave the tab order), so the crown is the keyboard path"
+      },
+      "notSupported": [],
+      "basis": "lib/aha-setting-row.js: no key handler or tabindex; _syncLockedControls sets disabled on slotted controls when locked; lib/aha-tooltip.js: help <button tabindex=0>, Escape dismisses; lib/aha-paywall.js: the crown is <button class=mark>, anchor click toggles the popover, window capture keydown closes it on Escape and restores focus",
+      "note": "Slotted controls keep their own keys. With required, aria-required is set on slotted controls."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./aha-setting-row", "registers": "aha-setting-row", "exportsNamed": ["AhaSettingRow", "defineAhaSettingRow"] },
   "snippets": [

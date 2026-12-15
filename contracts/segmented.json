@@ -41,6 +41,27 @@
     "note": "Keep labels to one word where possible and the option count small (2–4). Icon-only options MUST carry an aria-label. It is a single-select control — for a magnitude use Rate or a Slider.",
     "dsv3": "COVERED — enumerated from the DS V3 Segmented component-set taxonomy: Segmented-Group (the control), Segmented-Item (label · leading icon + label · icon-only, plus selected/disabled states), Form-Item/Segmented-radio. The family carries three sizes (small · medium · large), a block full-width mode, per-option and whole-control disabled, and icon-only items. Token layer: track gray-20, thumb bg-container white with a soft shadow, selected label text-default; radius from the 4/6/8/12 scale by size. The thumb is a persistent node moved by transform via the shared motion tokens — no subtree rebuild on select."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowRight", "ArrowDown"], "action": "selects and focuses the next enabled option (wraps) and fires change"},
+        {"keys": ["ArrowLeft", "ArrowUp"], "action": "selects and focuses the previous enabled option (wraps) and fires change"},
+        {"keys": ["Home"], "action": "selects and focuses the first enabled option and fires change"},
+        {"keys": ["End"], "action": "selects and focuses the last enabled option and fires change"},
+        {"keys": ["Enter", "Space"], "action": "selects the focused option and fires change", "when": "native button click"}
+      ],
+      "focus": {
+        "tab": "roving tabindex: one tab stop, the selected segment (a native <button role=tab> in a role=tablist track); arrow keys move selection and focus together (automatic activation)",
+        "disabled": "a disabled option is skipped by the arrows and is not focusable; with the whole control disabled every segment button is disabled and there is no tab stop. If the selected option is disabled, no segment is tabbable"
+      },
+      "notSupported": [
+        {"keys": ["PageUp", "PageDown"], "note": "do not change the selection"}
+      ],
+      "basis": "lib/aha-segmented.js: track keydown (_onKey) handles Arrow keys, Home and End over _enabledIndexes; _select sets tabIndex 0 on the selected enabled segment and focuses it; segments are native <button type=button>; seg.disabled mirrors disabled",
+      "note": "The shortcut chip is display only: it binds no key, the host app handles that keydown."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "presenter"],
   "reuse": { "entry": "./aha-segmented", "registers": "aha-segmented", "exportsNamed": ["AhaSegmented", "defineAhaSegmented"] },
   "snippets": [
