@@ -134,3 +134,38 @@ test('on a touch device the chip shows only on the picked tile', { skip }, async
   assert.equal(result.other, '0', 'unpicked tile keeps the chip hidden');
   assert.equal(result.picked, result.touch ? '1' : '0', 'picked tile shows the chip on touch only');
 });
+
+const markPlace = String.raw`(async () => {
+  const source = document.getElementById('revealed');
+  const centre = (element) => { const r = element.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const out = [];
+  for (const attributes of [{}, { 'result-position': 'end' }, { 'control-at-reveal': 'keep' }, { 'selection-mode': 'multiple' }, { 'option-labels': 'alphabet' }, { dir: 'rtl', 'option-labels': 'alphabet' }]) {
+    const list = document.createElement('aha-answer-list');
+    for (const [name, value] of Object.entries({ columns: 'tiles', ...attributes })) list.setAttribute(name, value);
+    list.options = source.options;
+    source.parentElement.append(list);
+    await new Promise((done) => setTimeout(done, 100));
+    const rows = [...list.shadowRoot.querySelectorAll('aha-answer-option')].map((option) => option.shadowRoot.querySelector('.row'));
+    const read = (row, part) => { const origin = row.getBoundingClientRect(); const [x, y] = centre(row.querySelector(part)); return [x - origin.left, y - origin.top]; };
+    const labelStart = (row) => row.querySelector('.label').getBoundingClientRect().left - row.getBoundingClientRect().left;
+    const open = rows.map((row) => ({ at: read(row, '.control'), label: labelStart(row) }));
+    list.setAttribute('revealed', '');
+    await new Promise((done) => setTimeout(done, 300));
+    const name = JSON.stringify(attributes);
+    rows.forEach((row, index) => out.push({ name: name + ' option ' + index, open: open[index], revealed: { at: read(row, '.verdict'), label: labelStart(row) },
+      markShown: getComputedStyle(row.querySelector('.verdict')).visibility === 'visible' && row.querySelector('.verdict').offsetWidth > 0, controlGone: getComputedStyle(row.querySelector('.control')).display === 'none' }));
+    list.remove();
+  }
+  return out;
+})()`;
+
+test('at the reveal the tick or cross takes the exact place of the control in every tile setup, and the label stays put', { skip }, async () => {
+  const tiles = await evaluateInPage(fixture, markPlace, ready);
+  assert.equal(tiles.length, 24);
+  for (const tile of tiles) {
+    assert.ok(tile.markShown, tile.name + ' mark shown');
+    assert.ok(tile.controlGone, tile.name + ' control gone');
+    for (const axis of [0, 1]) assert.ok(Math.abs(tile.revealed.at[axis] - tile.open.at[axis]) < 0.6, tile.name + ' mark at ' + tile.revealed.at + ', control was at ' + tile.open.at);
+    assert.ok(Math.abs(tile.revealed.label - tile.open.label) < 0.6, tile.name + ' label moved');
+  }
+});
