@@ -44,6 +44,34 @@
     "note": "Pre-select the recommended default rather than leaving it empty. Keep option labels short and sentence case; for long lists keep showSearch on. For a short, known set (or a select inside a shadow-DOM surface like a settings row) reach for the leaf Select field (slug `select-field`, <aha-select>) instead; it also has opt-in show-search, allow-clear, option descriptions, popup-width, server search (filter=\"off\" with loading) and free-entry tags (mode=\"tags\"). This composite is for several values picked from a list, option groups and virtualised lists.",
     "dsv3": "COVERED — antd v6 Select themed by selectTheme; matrix: size (small 24 / default 40 / large 48) × status (—/error #1A1A1A/warning #1A1A1A) × mode (single/multiple/tags) × allowClear · disabled · loading, plus showSearch and placeholder. Verified via Figma search_design_system against the DS V3 Select set (Select, Form-Item/Select, Form-Item/Select-Multiple, Input-Addon/Select-Single) on fileKey MwjvUjVI0HnfwD9EwPXRAy. Not yet exposed: prefix/suffix adornments and option groups (optGroup) — real follow-up."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space", "ArrowDown", "Characters"], "action": "opens the list", "when": "the list is closed; Space and Characters type into the search box when showSearch is on"},
+        {"keys": ["ArrowDown", "ArrowUp"], "action": "moves the highlight to the next or previous enabled option, skipping group headers and wrapping at the ends", "when": "the list is open"},
+        {"keys": ["Enter"], "action": "selects the highlighted option; a single select then closes, multiple and tags stay open", "when": "the list is open"},
+        {"keys": ["Tab"], "action": "selects the highlighted option; focus stays in the field", "when": "the list is open (React only)"},
+        {"keys": ["Escape"], "action": "closes the list without selecting and stops the event reaching a parent modal", "when": "the list is open"},
+        {"keys": ["Characters"], "action": "filters the options", "when": "showSearch is on, or mode is tags or combobox"},
+        {"keys": ["Backspace"], "action": "removes the last selected tag that is not disabled", "when": "mode is multiple or tags and the search box is empty"},
+        {"keys": ["Enter", "Space"], "action": "clears the value", "when": "focus is on the clear button (allowClear and a value present)"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the inner combobox input (read-only unless showSearch); a visible clear button is a second tab stop in React",
+        "open": "focus stays on the input; the highlight is exposed with aria-activedescendant and options are never focused",
+        "close": "focus stays on the input",
+        "disabled": "the input is disabled, so it leaves the tab order and cannot open; the clear button is not rendered"
+      },
+      "notSupported": [
+        {"keys": ["Home", "End", "PageUp", "PageDown"], "note": "do not jump the highlight to the first or last option"},
+        {"keys": ["Space"], "note": "does not select the highlighted option; use Enter"},
+        {"keys": ["Characters"], "note": "without showSearch typing does not jump to a matching option, it only opens the list"},
+        {"keys": ["Tab"], "note": "ant-design-vue 4 does not select the highlighted option on Tab; only Enter does"}
+      ],
+      "basis": "AntD 6.7.4 @rc-component/select: SelectInput/index.js onInternalInputKeyDown + utils/keyUtil.js isValidateOpenKey (open on any key except Escape, Shift, Backspace, Tab, ArrowUp/Left/Right, F-keys, Ctrl/Alt/Meta combos); BaseSelect/index.js onInternalKeyDown (Enter/Space open, Backspace removal); OptionList.js onKeyDown (ArrowUp/Down with wrap and disabled skip, Tab/Enter select, Escape close); SelectInput/Content readOnly = !showSearch; clear is a native <button>. ant-design-vue 4 vc-select BaseSelect.js + OptionList.js: same Enter, arrows and Escape, no Tab case in OptionList"
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings"],
   "reuse": { "entry": "./select-theme", "exportsNamed": ["selectTheme", "selectCaretCss"] },
   "snippets": [

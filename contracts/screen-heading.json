@@ -39,6 +39,22 @@
     "note": "One primary action on the right at most; the rest secondary. Use a plain `title` for a top-level page (optionally with a `highlight` name), and a `breadcrumb` trail for a sub-page — both render the page heading via the reused <aha-breadcrumb size=\"page-title\">, never a hand-rolled <h1>. Keep the title a short sentence-case phrase.",
     "dsv3": "COVERED — DS V3 Screen heading (fileKey P764iQ6y4ZwW7W3f7FLZyW, node 2237:55733; Desktop / Tablet / Phone device variants). The Desktop symbol = a Breadcrumb instance + a (hidden) description line + a Button Group. Bindings from get_variable_defs: title Heading4 24 / weight 600 / line-height 1.3 / #1A1A1A (text-default), brand-accent name #E70E68 (color-primary), gaps 8 (GapM) and 16 (GapL), icon 16. REUSE: the title IS the shipped <aha-breadcrumb size=\"page-title\"> (a Breadcrumb instance in Figma too — the page heading, single-crumb or trailed); the actions are slotted <aha-button>s from the DS button. The only local <h1> is the accent-name greeting the breadcrumb can't render — no second breadcrumb, no hand-rolled title, no hand-rolled button."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter"], "action": "fires navigate with the crumb's index and href on the focused ancestor crumb link (the native navigation is cancelled)", "when": "breadcrumb is set and an earlier crumb has an href"}
+      ],
+      "focus": {
+        "tab": "the heading text is static. With breadcrumb, each ancestor crumb that has an href is a tab stop (an <a> inside <aha-breadcrumb>); the last crumb and href-less crumbs are not. Controls in the actions slot keep their own tab stops"
+      },
+      "notSupported": [
+        {"keys": ["Space"], "note": "does not follow a crumb link (native link behaviour)"}
+      ],
+      "basis": "lib/aha-screen-heading.js: renders <aha-breadcrumb size=page-title> or an <h1> and a named actions slot, with no key handler or tabindex; lib/aha-breadcrumb.js: ancestor crumbs with href render <a href> whose click handler calls preventDefault and dispatches navigate; the current crumb is a non-link",
+      "note": "Without breadcrumb (or with a single title) nothing in the heading is focusable. Slotted action buttons keep their own keys."
+    }
+  },
   "surfaces": ["dashboard", "editor", "admin", "settings"],
   "reuse": { "entry": "./aha-screen-heading", "registers": "aha-screen-heading", "exportsNamed": ["AhaScreenHeading", "defineAhaScreenHeading"] },
   "snippets": [

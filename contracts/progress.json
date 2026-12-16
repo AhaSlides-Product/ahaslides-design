@@ -33,6 +33,16 @@
     { "name": "ink", "type": "colour", "default": "—", "desc": "The deck ink (xprops.slide.textColour) for this element only, and only with palette=\"deck\" (ignored without it); normally inherited from applyDeck()" },
     { "name": "accent", "type": "colour", "default": "—", "desc": "The deck accent (presentationColorPalette[0]) for this element only, and only with palette=\"deck\" (ignored without it); normally inherited from applyDeck()" }
   ],
+  "notAllowed": [
+    {
+      "combination": "ink or accent without palette=\"deck\"",
+      "why": "ink and accent apply only with palette=\"deck\" and are ignored without it.",
+      "source": [
+        "props.ink",
+        "props.accent"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       { "what": "Progress", "when": "a determinate task with a known percentage (upload, steps, a timer)" },
@@ -41,6 +51,13 @@
     ],
     "note": "Use Progress only when you can measure completion. A line for inline flow, steps for a discrete multi-stage task, a circle for a compact score dial. Let the fill colour carry success/exception, not a separate label. For an indeterminate wait use Spin.",
     "dsv3": "COVERED — enumerated from the DS V3 Progress component-set taxonomy: Progress line (Bare · Status Success/Exception), Progress-Line-Mini (small size · Success/Exception), Progress-Circle + Progress-Circle-Mini (Status Normal/Success/Exception), Progress-Step (Default/Small). i.e. the family carries type (line · circle), size (default · Mini/small), steps, and status (normal/success/exception; antd adds active/warning). No measured px cell exists; sizes/colours derived from the token layer (fill color-primary + status color-success/warning/error, track gray-30, radius-pill) and antd Progress conventions (8px line, trailing percent). A deliberate, documented extension."
+  },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-progress.js: the host is role=progressbar and draws a line or ring in shadow DOM; no native control, tabindex or key handler",
+      "note": "A read-only status indicator: it takes no focus and no keys."
+    }
   },
   "surfaces": ["editor", "dashboard", "audience"],
   "reuse": { "entry": "./aha-progress", "registers": "aha-progress", "exportsNamed": ["AhaProgress", "defineAhaProgress"] },

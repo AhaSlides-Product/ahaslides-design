@@ -40,6 +40,13 @@
     "note": "Match the skeleton to the real content's shape and size so nothing shifts when it resolves. Use it for the first load of a region; don't stack many pulsing blocks for a sub-second wait — a Spin is calmer.",
     "dsv3": "COVERED — enumerated from the DS V3 Skeleton component-set (Design System V3 / 'Sceleton', fileKey MwjvUjVI0HnfwD9EwPXRAy) + antd Skeleton building blocks: paragraph (N rows, last shorter), title, avatar (round bust), button, input, and image (framed picture placeholder), plus an `active` shimmer and `round` corners. The common composite is avatar + title + paragraph (a list item). Token layer: fill gray-30, image glyph gray-50, radius-xs default / radius-default for controls / radius-pill for avatar + round. Shimmer is an opacity pulse, NOT a gradient, to honour the no-gradient-on-fills rule."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-skeleton.js: renders aria-hidden blocks only; no native control, tabindex or key handler",
+      "note": "A loading placeholder; nothing to focus or press. Replace it with the real content when loading ends."
+    }
+  },
   "surfaces": ["editor", "dashboard", "audience"],
   "reuse": { "entry": "./aha-skeleton", "registers": "aha-skeleton", "exportsNamed": ["AhaSkeleton", "defineAhaSkeleton"] },
   "snippets": [

@@ -41,6 +41,13 @@
     "note": "Labels are sentence case nouns — 'Billing cycle', not 'BILLING CYCLE'. Keep to the facts that matter; a long grid reads like a form nobody can fill in.",
     "dsv3": "COVERED — DS V3's measured set has no Descriptions cell (confirmed via Figma search on fileKey MwjvUjVI0HnfwD9EwPXRAy — no Descriptions/Detail component-set); the variant matrix (column · bordered vs plain · size default/small/large · layout horizontal/vertical · per-item span) is enumerated from antd Descriptions conventions, bound to the token layer (radius-default, border, split, bg-container-secondary, text-default/secondary). A deliberate, documented extension — not a measured match."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-descriptions.js renders a read-only grid of <div> cells; no tabindex, key handler or native control of its own",
+      "note": "Light-DOM children are copied into the shadow grid as markup (innerHTML), and the items JSON is rendered as escaped text, so the component adds no keys; any link or control you put in a value keeps its own native keys."
+    }
+  },
   "surfaces": ["dashboard", "settings"],
   "reuse": { "entry": "./aha-descriptions", "registers": "aha-descriptions", "exportsNamed": ["AhaDescriptions", "defineAhaDescriptions"] },
   "snippets": [

@@ -128,6 +128,15 @@
       "desc": "Points variant: pins the bar at this share of full instead of draining off ends-at / total-ms (the host drives it). Read the points left from the element's value property (an integer, min to max)"
     }
   ],
+  "notAllowed": [
+    {
+      "combination": "urgent-below-ms with the points variant",
+      "why": "The points variant keeps the deck accent down to min and ignores it.",
+      "source": [
+        "props.urgent-below-ms"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       {
@@ -144,6 +153,12 @@
       }
     ],
     "note": "Never write a static time (\"30 seconds\") anywhere in the copy. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
+  },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-countdown.js: display-only role=\"timer\" (or role=\"progressbar\" with variant=\"points\") built from spans and a bar; no native control, tabindex, key handler or delegatesFocus"
+    }
   },
   "surfaces": [
     "audience"

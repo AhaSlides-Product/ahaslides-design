@@ -148,6 +148,30 @@
     "note": "Width only, in percent of the column, never a free aspect-ratio drag and never an upscale past the image's natural size. Commit on release, not on every pointer move. The frame emits intents; the host owns the lightbox, the delete and the undo history.",
     "dsv3": "NEW — the aha-survey classic editor's hand-made CanvasImageEditor (select, four corner handles, hover mask with Preview and Delete) mapped into the DS on existing tokens. Two values moved to the nearest token: mask 45% ink → ink-a50 (50%), handle halo white 60% → white-a50 (50%). The crop and focal-point editor is not part of it."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "selects the frame, or deselects it when already selected (fires select-change)", "when": "focus is on the frame itself, not disabled"},
+        {"keys": ["Escape"], "action": "deselects the frame and returns focus to it", "when": "while selected"},
+        {"keys": ["ArrowRight", "ArrowUp"], "action": "widens the image by one step (default 5%) and fires width-change", "when": "focus is on a resize handle"},
+        {"keys": ["ArrowLeft", "ArrowDown"], "action": "narrows the image by one step (default 5%) and fires width-change", "when": "focus is on a resize handle"},
+        {"keys": ["Home"], "action": "sets the narrowest allowed width", "when": "focus is on a resize handle"},
+        {"keys": ["End"], "action": "sets the widest allowed width", "when": "focus is on a resize handle"},
+        {"keys": ["Enter", "Space"], "action": "presses the Preview or Delete button, firing preview or delete", "when": "focus is on one of those buttons"}
+      ],
+      "focus": {
+        "tab": "the frame (role=\"group\", tabindex 0) is one tab stop, then the Preview and Delete buttons (or the slotted actions), then the four corner handles (role=\"slider\"), which only take focus while the frame is selected",
+        "disabled": "the frame gets tabindex -1 and Enter, Space and the handles stop working; the Preview and Delete buttons are not disabled, stay in the tab order and still fire preview and delete"
+      },
+      "notSupported": [
+        {"keys": ["Delete", "Backspace"], "note": "do not delete the image; use the Delete button"},
+        {"keys": ["PageUp", "PageDown"], "note": "do not change the width on a handle, though a slider would usually take them"}
+      ],
+      "basis": "lib/aha-image-resize-frame.js: _onFrameKeyDown handles Escape and Enter/' ' (only when the event target is the frame); _onHandleKeyDown handles the four arrows, Home, End; _sync() sets frame.tabIndex = disabled ? -1 : 0; handles have tabindex 0 but visibility:hidden unless :host([selected]:not([disabled])); Preview and Delete are <aha-button> with no disabled handling",
+      "note": "Slotted actions (slot=\"actions\") keep their own keys."
+    }
+  },
   "surfaces": [
     "editor"
   ],

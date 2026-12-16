@@ -38,6 +38,26 @@
     "note": "Label every field with a noun phrase above the control (vertical layout reads best on narrow surfaces). Validate on blur and on submit; show the error below the field with how to fix it. One primary submit per form.",
     "dsv3": "COVERED — antd v6 Form + ant-design-vue v4, one shared formTheme. Matrix: layout {vertical, horizontal, inline} × size {small 24, default 40, large 48} × disabled {off, on}, plus requiredMark and per-Form.Item validation states {error, warning, success} with help text below the field. Verified via Figma search_design_system against the DS V3 Form set (system-form + the Form-Item/* component sets: Input, Textarea, Select, Select-Multiple, Input number, Date-Picker, Checkbox, Radio, Segmented-radio, Switcher — all sized small/default/large with rest/focus/disabled/error states). Sizes cross-checked against the measured contract (inp|sm/md/lg = 24/40/48px, radius 8, error border). The playground exposes layout · size · disabled with a live errored field."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter"], "action": "submits the form: validates every field, then fires onFinish, or onFinishFailed when a field is invalid", "when": "focus is in a text input of a native <form> that has a submit button (htmlType=\"submit\"), or in its only text input; Vue needs the model prop for validation"},
+        {"keys": ["Enter", "Space"], "action": "activates a submit or reset button (native button)", "when": "focus is on that button"},
+        {"keys": ["Tab", "Shift+Tab"], "action": "moves through the fields in DOM order", "when": "each field's own tab stop"}
+      ],
+      "focus": {
+        "tab": "the form adds no tab stop; it renders a native <form> and each control inside keeps its own tab stop and keys, in DOM order",
+        "disabled": "disabled disables every control inside (it is passed down through the disabled context), so none of them is focusable or submits on Enter"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "does not reset or clear the form"},
+        {"keys": ["Tab"], "note": "a failed submit does not move focus to the first invalid field unless scrollToFirstError={{ focus: true }} is set (React) or the form is scrolled with scrollToField (Vue)"}
+      ],
+      "basis": "AntD 6.7.4 @rc-component/form/es/Form.js renders component 'form' with onSubmit calling preventDefault and submit(); antd/es/form/Form.js onInternalFinishFailed scrolls only when scrollToFirstError is set, and antd/es/form/hooks/useForm.js scrollToField focuses only with focus: true; no key handler in the form; ant-design-vue 4 es/form/Form.js native <form> onSubmit validates only when props.model is set, handleFinishFailed scrolls only with scrollToFirstError; Enter submission is the browser's own implicit submission",
+      "note": "Keys inside each field come from that field's own contract (input, input-number, datepicker, autocomplete and so on)."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings"],
   "reuse": { "entry": "./form-theme", "exportsNamed": ["formTheme"] },
   "snippets": [

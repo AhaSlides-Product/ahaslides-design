@@ -126,6 +126,29 @@
   "note": "Reserve Popconfirm for low-risk, reversible actions — anchor it to the trigger and keep the question to one line. A destructive or irreversible action (delete account, publish) needs a Modal (see the overlays pattern), never a popover.",
   "dsv3": "COVERED — antd v6 Popconfirm themed by the shared popconfirmTheme; matrix: Placement (top · bottom · left · right) × Destructive (on → Cancel primary #E70E68 + default confirm (white, #E3E3E3 border) via destructiveConfirm / off → primary confirm #E70E68 + #E3E3E3-border Cancel), over a radius-8 white popover with 28px DS-small action buttons. Verified via Figma search_design_system on the DS V3 file (MwjvUjVI0HnfwD9EwPXRAy): DS V3 ships no measured Popconfirm cell (nearest is the 'Delete confirmation' Dialog), so this is a deliberate, documented token mapping onto antd's Popconfirm rather than a re-implementation."
  },
+ "a11y": {
+  "keyboard": {
+    "focusable": true,
+    "keys": [
+      {"keys": ["Enter", "Space"], "action": "opens the popover", "when": "focus is on a native button used as the trigger (the default trigger is click)"},
+      {"keys": ["Enter", "Space"], "action": "activates the focused Cancel or confirm button"},
+      {"keys": ["Escape"], "action": "closes the popover without confirming", "when": "React: it is the topmost popup, from anywhere; Vue: only while focus is on the trigger"},
+      {"keys": ["Tab", "Shift+Tab"], "action": "moves between the buttons in the popover", "when": "focus is already inside it"}
+    ],
+    "focus": {
+      "tab": "the trigger keeps its own tab stop; the popover is rendered in a portal at the end of the page, so Tab from the trigger does not land in it",
+      "open": "focus does not move; nothing in the popover is focused unless okButtonProps.autoFocus is set",
+      "close": "focus is not moved; it stays on whatever had it (the trigger when closed by Escape)",
+      "disabled": "disabled stops the popover from opening; the trigger's own disabled state is the child's"
+    },
+    "notSupported": [
+      {"keys": ["Tab"], "note": "no focus trap and no automatic focus into the popover, so a keyboard user has to be sent into it by setting okButtonProps.autoFocus or moving focus themselves"},
+      {"keys": ["Enter"], "note": "does not confirm from outside the confirm button"}
+    ],
+    "basis": "AntD 6.7.4 antd/lib/popconfirm/index.js and PurePanel.js: Cancel is antd Button and confirm is _util/ActionButton (native <button>, autoFocus focuses it); no key handler or focus trap in popconfirm; Escape comes from @rc-component/trigger index.js onEsc (top of the @rc-component/portal Esc stack, window keydown). ant-design-vue 4 popconfirm/index.js onKeyDown (ESC) is attached to the trigger child only",
+    "note": "The trigger is whatever child you wrap, so it must be a real button or link to be reachable."
+  }
+ },
  "surfaces": [
   "editor",
   "dashboard",

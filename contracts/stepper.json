@@ -125,7 +125,21 @@
   },
   "a11y": {
     "role": "an ordered list (<ol>) with an accessible name; the current item carries aria-current=\"step\"; finished items add a visually hidden \"Completed\" suffix",
-    "keyboard": "static by default (nothing to focus). With `navigable`, each stage is a native <button> in tab order — Enter / Space activates; no roving role is declared",
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "jumps to that stage: sets current and fires change with its index", "when": "navigable is set and focus is on a stage button"}
+      ],
+      "focus": {
+        "tab": "static by default, nothing to focus; with navigable every stage is its own native <button> and tab stop (no roving, no arrow keys)"
+      },
+      "notSupported": [
+        {"keys": ["ArrowLeft", "ArrowRight"], "note": "do not move between stages; Tab and Shift+Tab do"},
+        {"keys": ["Home", "End"], "note": "do not jump to the first or last stage"}
+      ],
+      "basis": "lib/aha-stepper.js: _render uses <button class=\"hit\" type=\"button\"> per stage when navigable, <span> otherwise; one click listener on the list; no keydown handler, no tabindex",
+      "note": "the current stage is also a button when navigable, and activating it fires change again"
+    },
     "note": "Markers are aria-hidden; the label text is the accessible name of each stage, so the step number is not read twice."
   },
   "surfaces": [

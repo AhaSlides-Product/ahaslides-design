@@ -33,6 +33,20 @@
     ],
     "note": "Reach for a group whenever you place more than one setting in a panel — it removes the temptation to eyeball gaps or draw a divider. Title it with a noun phrase, and only over a real group of two or more settings (never over a single field or a single list); keep controls out of the header; put guidance in the \"?\" help, not a standing line. Never wrap plain settings in a card or separate them with a line — hierarchy is spacing. Reserve tone=\"danger\" for a genuine danger zone (delete / reset), and put the destructive styling on the CTA button inside it."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Escape"], "action": "dismisses the \"?\" help bubble while it is shown", "when": "focus is on the \"?\" button"}
+      ],
+      "focus": {
+        "tab": "the group (role=group) and its label are static. When help is set a muted \"?\" button joins the tab order and shows the help bubble on focus; with no help it is hidden. Rows and controls in the default slot, and the action slot, keep their own tab stops"
+      },
+      "notSupported": [],
+      "basis": "lib/aha-setting-group.js: role=group, a header with <aha-tooltip help> (hidden unless help is set) and two slots; no key handler or tabindex; lib/aha-tooltip.js: help trigger is <button tabindex=0>, Escape dismisses the bubble",
+      "note": "The group moves no focus and has no arrow-key navigation between rows."
+    }
+  },
   "surfaces": ["editor", "settings", "dashboard"],
   "reuse": { "entry": "./aha-setting-group", "registers": "aha-setting-group", "exportsNamed": ["AhaSettingGroup", "defineAhaSettingGroup"] },
   "snippets": [

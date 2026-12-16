@@ -39,6 +39,12 @@
     "note": "Caption names the metric in sentence case — 'Active players', not 'ACTIVE PLAYERS'. Use trend only when up/down carries meaning; the element pairs the tint with a trend arrow glyph so colour is never the sole signal. Reach for prefix-icon/suffix-icon (a currency mark, a %) over a decorative image; set precision for money/rates so the figure reads consistently.",
     "dsv3": "COVERED — DS V3 ships a real Statistic component set (key 6f817785…, 'Display statistic number') plus Components/Trend + Trend Group (the coloured up/down indicator). Element enumerated against that taxonomy: title (label) + big value + precision + prefix/suffix (text or icon) + trend colour with a matching Trend glyph + loading. Trend bound to --aha-color-success / --aha-color-error; value 24/32 SemiBold per antd Statistic. Node-id/screenshot navigation is seat-gated, so the matrix is read from the component-set taxonomy, not a pixel match."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-statistic.js: shadow DOM of divs and spans (label, value, affixes, skeleton); no tabindex, no key handler, no native control"
+    }
+  },
   "surfaces": ["dashboard", "audience"],
   "reuse": { "entry": "./aha-statistic", "registers": "aha-statistic", "exportsNamed": ["AhaStatistic", "defineAhaStatistic"] },
   "snippets": [

@@ -68,6 +68,26 @@
   "note": "Prefer <aha-tag> for new UI. This theme only stops existing antd tags from drifting (12/400 on #F5F5F5, 22px tall).",
   "dsv3": "COVERED by the leaf: <aha-tag> is the DS component. This contract only maps antd's Tag onto the same look so apps that still render it do not drift; measured against the aha-tag values."
  },
+ "a11y": {
+  "keyboard": {
+    "focusable": true,
+    "keys": [
+      {"keys": ["Enter", "Space"], "action": "closes the tag (fires onClose, hides it unless onClose prevents default)", "when": "React, closable: focus is on the close icon"},
+      {"keys": ["Enter"], "action": "follows the link (native anchor)", "when": "the tag has href"},
+      {"keys": ["Space"], "action": "toggles the checked state and fires onChange", "when": "React, Tag.CheckableTag"}
+    ],
+    "focus": {
+      "tab": "a plain tag is not in the tab order. Closable (React): the close icon is its own tab stop (role=\"button\", tabIndex 0). With href: the anchor is a tab stop. CheckableTag (React): the tag is one tab stop (role=\"checkbox\", tabIndex 0)",
+      "disabled": "React: the close icon and CheckableTag get tabIndex -1 and ignore keys; a disabled link tag drops its href"
+    },
+    "notSupported": [
+      {"keys": ["Enter"], "note": "does not toggle a CheckableTag (React): only Space does"},
+      {"keys": ["Enter", "Space", "Delete", "Backspace"], "note": "Vue (ant-design-vue 4): the close icon only handles clicks and has no tabindex, so a closable tag cannot be closed from the keyboard; CheckableTag has a click handler only"}
+    ],
+    "basis": "AntD 6.7.4 antd/es/tag/index.js: closeIconRender wraps the icon in role=button tabIndex 0 with handleCloseKeyDown on Enter and ' '; TagWrapper is <a> when href; antd/es/tag/CheckableTag.js: role=checkbox tabIndex 0, handleKeyDown on ' ' only; ant-design-vue 4 es/tag/index.js and CheckableTag.js: onClick only, no key handler or tabindex",
+    "note": "The DS theme only restyles the tag; it adds no key handling."
+  }
+ },
  "surfaces": [
   "editor",
   "dashboard",

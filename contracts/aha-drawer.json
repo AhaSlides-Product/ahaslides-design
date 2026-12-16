@@ -201,6 +201,27 @@
     ],
     "note": "Give it a heading and keep the primary action in the footer slot. Never hand-draw a drawer or a sheet with a fixed div: the trap, the scroll lock and the focus return come with the element. It is not a modal for audience phones; use <aha-audience-modal> there."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Escape"], "action": "asks to close: emits the cancelable `close` event with source \"escape\", then closes unless it is cancelled", "when": "open and the topmost layer; ignored while a select, dropdown, menu or popover inside it is open, or when the key comes from another aria-modal dialog; works with `static` too"},
+        {"keys": ["Tab"], "action": "moves to the next stop (header controls, then the scrolling body, then slotted content and footer) and wraps from the last stop to the first", "when": "open, not `inline`"},
+        {"keys": ["Shift+Tab"], "action": "moves to the previous stop and wraps from the first stop to the last", "when": "open, not `inline`"},
+        {"keys": ["Enter", "Space"], "action": "closes the drawer (source \"close-button\")", "when": "focus on the close ✕ button (a native button inside <aha-button>)"}
+      ],
+      "focus": {
+        "tab": "while open, Tab is trapped: the close ✕, header slots, the scrolling body (tabindex 0, role=\"region\") and any focusable slotted content or footer; with `inline` there is no trap and nothing is moved",
+        "open": "the panel (role=\"dialog\", tabindex -1) takes focus, retried for up to four frames while the layer is still hidden",
+        "close": "returns to the element that had focus when it opened, if it is still in the page and the drawer was the topmost layer",
+        "disabled": "no disabled state; a closed drawer is visibility:hidden, so nothing inside it can be reached"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "does not close an `inline` drawer, which has no key handling at all"}
+      ],
+      "basis": "lib/aha-drawer.js: document keydown (capture) _onKey handles Escape and Tab only; _engage records deepActiveElement as the opener and calls _focusPanel; _release restores it; panel has role=\"dialog\" aria-modal tabindex=\"-1\", body tabindex=\"0\"; the ✕ is an <aha-button> (lib/aha-button.js, native <button>); `inline` returns before _engage"
+    }
+  },
   "surfaces": [
     "editor",
     "dashboard",

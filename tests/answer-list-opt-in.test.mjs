@@ -60,6 +60,13 @@ test('option-colours="palette" cycles a colour index over palette-size or the de
   assert.deepEqual(late, ['1', '2', '1'], 'a deck palette applied after the list renders still cycles');
 });
 
+test('columns="tiles" draws no palette strip and keeps even padding on a tile; the Other row keeps its strip', { skip }, async () => {
+  const result = await run('columns="tiles" option-colours="palette" palette-size="2"', `
+    return rows.map((r) => { const row = r.shadowRoot.querySelector('.row'); const style = getComputedStyle(row);
+      return [getComputedStyle(row.querySelector('.strip')).display, style.paddingInlineStart === style.paddingInlineEnd]; });`);
+  assert.deepEqual(result, [['none', true], ['none', true], ['block', false]]);
+});
+
 test('result-position="end" puts the mark after the text without moving the text or the row height at the reveal', { skip }, async () => {
   const result = await run('result-position="end" answered value="a"', `
     const row = rows[0];

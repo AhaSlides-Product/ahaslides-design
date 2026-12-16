@@ -42,6 +42,26 @@
     "note": "Show pagination only when there is more than one page. Keep page cells on the 32px square + radius-8 scale (or the 24px small scale for dense tables), and reserve the brand fill for the current page. The first/last ellipsis keeps long ranges compact; reach for simple mode when width is tight.",
     "dsv3": "COVERED — enumerated from the DS V3 Pagination component-set taxonomy: Pagination (the control) + Pagination / Page (the cell, carrying size + state variants) + a prev/next arrow. The family is size (default · small), the page window with ellipses for elided ranges, a current (brand-filled) page, a simple mode (prev · n / total · next), and a whole-control disabled. No measured Pagination cell ships in the reference set, so px/rgb are derived from the token layer (white rest, border #E3E3E3, border-hover #E70E68, color-primary #E70E68 current fill, text-inverse label, radius-default 8 / radius-sm 6 small, text-tertiary ellipsis) + AntD Pagination conventions. Motion + arrow glyphs bound to the shared motion tokens and the DS icon library."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "goes to that page and fires change", "when": "focus is on a numbered page button"},
+        {"keys": ["Enter", "Space"], "action": "goes one page back or forward and fires change", "when": "focus is on the previous or next button"}
+      ],
+      "focus": {
+        "tab": "every enabled button is its own tab stop, in order: previous, each page number, next; there is no roving tabindex and the ellipses are not focusable; in simple mode only previous and next are tab stops",
+        "disabled": "with disabled, every button is natively disabled, so none is a tab stop and no key does anything; at the first or last page the previous or next button is disabled the same way"
+      },
+      "notSupported": [
+        {"keys": ["ArrowLeft", "ArrowRight"], "note": "do not move between pages or buttons"},
+        {"keys": ["Home", "End"], "note": "do not jump to the first or last page"},
+        {"keys": ["PageUp", "PageDown"], "note": "do not change page"}
+      ],
+      "basis": "lib/aha-pagination.js: _render() builds native <button> elements with a click listener and no keydown handler or tabindex; disabled is written as the native disabled attribute",
+      "note": "The page buttons are rebuilt on every change, so after a page is picked focus is lost from the pressed button and returns to the page; the host should move focus if it needs to keep it."
+    }
+  },
   "surfaces": ["dashboard", "admin", "editor"],
   "reuse": { "entry": "./aha-pagination", "registers": "aha-pagination", "exportsNamed": ["AhaPagination", "defineAhaPagination"] },
   "snippets": [

@@ -179,7 +179,33 @@
   ],
   "a11y": {
     "role": "the inner <input> is role=\"combobox\" with aria-haspopup=\"listbox\", aria-expanded and aria-controls naming both columns; each column is a role=\"listbox\" named by hour-label or minute-label, each row a role=\"option\" named with its column (Hour 09), aria-selected on the value; the field points at the keyboard row with aria-activedescendant",
-    "keyboard": "ArrowDown opens; open: ArrowUp / ArrowDown move a row and wrap round the clock, ArrowLeft / ArrowRight change column, Home / End the first or last row, PageUp / PageDown five rows, Enter commits both columns (or a typed time) and closes, Escape closes and restores the text, Alt+ArrowUp closes, Tab closes. While typing, ArrowLeft, ArrowRight, Home and End move the text caret. Closed: Enter commits the typed time and Escape restores the text. The columns and the clear button are tabindex=-1, so the control is one tab stop",
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Characters"], "action": "types a time into the field; it is read as HH:mm on commit", "when": "any time"},
+        {"keys": ["ArrowDown"], "action": "opens the hour and minute columns", "when": "closed"},
+        {"keys": ["Enter"], "action": "commits the typed time", "when": "closed"},
+        {"keys": ["Escape"], "action": "restores the text to the current value", "when": "closed"},
+        {"keys": ["ArrowUp", "ArrowDown"], "action": "moves the highlighted row in the active column, wrapping round the clock", "when": "open"},
+        {"keys": ["ArrowLeft", "ArrowRight"], "action": "switches to the hour or minute column", "when": "open, and the text has not been edited (otherwise they move the caret)"},
+        {"keys": ["Home", "End"], "action": "jumps to the first or last row of the active column", "when": "open, text not edited, no modifier (otherwise they move the caret)"},
+        {"keys": ["PageUp", "PageDown"], "action": "moves five rows up or down, stopping at the ends", "when": "open"},
+        {"keys": ["Enter"], "action": "commits the highlighted time (or the typed text if it was edited) and closes", "when": "open"},
+        {"keys": ["Escape"], "action": "closes and restores the text to the current value", "when": "open"},
+        {"keys": ["Alt+ArrowUp"], "action": "closes without committing", "when": "open"},
+        {"keys": ["Tab", "Shift+Tab"], "action": "closes the columns, commits a typed time and moves focus on", "when": "open"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the inner <input role=\"combobox\"> (host.focus() delegates to it); the columns and the clear button are tabindex -1 and stay out of the tab order",
+        "open": "focus stays in the input; the highlighted row is announced through aria-activedescendant",
+        "close": "focus stays in the input, except Tab, which moves on",
+        "disabled": "the inner input is disabled, so it leaves the tab order and no key does anything"
+      },
+      "notSupported": [
+        {"keys": ["Enter", "Space"], "note": "the clear button is not reachable by keyboard; empty the text and press Enter or leave the field to clear (with allow-clear)"}
+      ],
+      "basis": "lib/aha-timepicker.js (registered as aha-timepicker, the contract's reuse.entry): shadow root with delegatesFocus; input keydown -> _key() handles ArrowDown, Enter, Escape closed and ArrowUp/Down/Left/Right, Home, End, PageUp, PageDown, Enter, Escape, Alt+ArrowUp, Tab open; blur closes and commits text (_commitText); columns role=listbox tabindex=-1, clear button tabindex=-1; _key returns early when disabled; input.disabled set in _sync"
+    },
     "note": "Escape while the columns are open does not reach a surrounding modal. A click or tap outside closes them, and the keyboard ring shows only after a key, so a tap leaves nothing behind."
   },
   "opinion": {

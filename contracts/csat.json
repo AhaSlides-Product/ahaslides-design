@@ -57,6 +57,32 @@
     "note": "Use the shared control — never build a bespoke rating. Always pass a stable `source` per placement so segmentation stays typo-proof. Keep it to the binary thumbs (plus the optional Feedback button); show the “Thank you for your feedback!” toast from the `feedback` event with the shared toast hook; free-text is asked for ONLY after a thumbs-down (the built-in feedback popover), and never block rendering on tracking. Several aha-csat on one page are fine: opening one's feedback popover and then clicking a thumb or the Feedback button of another closes the first.",
     "dsv3": "COVERED — this is the reusable component form of the feedback pattern's CSAT rule (parts/feedback.guide.md): a binary thumbs widget with a required source token, and the 'ask for free-text only after a thumbs-down' follow-up realised by reusing <aha-popover> + <aha-counted-textarea> + <aha-button>. The dedicated `feedback` event maps to the pattern's distinct CSAT_FEEDBACK_SUBMITTED analytics event (separate from CSAT_RATED). Colours + motion map to the token layer. A deliberate, documented AhaSlides surface."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "on Good or Not good: rates, or clears the rating if it is already chosen, and fires rate"},
+        {"keys": ["Enter", "Space"], "action": "on Not good (and Good with feedback-on=\"any\") opens the feedback panel and moves focus to its text field", "when": "the rating was not already chosen and feedback has not been sent for it"},
+        {"keys": ["Enter", "Space"], "action": "on the Feedback button (feedback-button): opens the panel and focuses the text field; with feedback-display=\"inline\" and the panel already open it just focuses the field", "when": "feedback-button is set"},
+        {"keys": ["Enter", "Space"], "action": "on Send: fires feedback with the typed text and closes the panel", "when": "Send is enabled, so the text field is not empty"},
+        {"keys": ["Enter", "Space"], "action": "on the panel's Close button: closes the panel and returns focus to the button that opened it", "when": "popover display"},
+        {"keys": ["Escape"], "action": "closes the open feedback panel and returns focus to the button that opened it; the rating is kept", "when": "the panel is open"},
+        {"keys": ["Characters"], "action": "typed into the feedback text field; Enter there adds a new line", "when": "the field has focus"},
+        {"keys": ["Tab", "Shift+Tab"], "action": "moves between the thumbs, the Feedback button, then into the open panel's Close button, field and Send"}
+      ],
+      "focus": {
+        "tab": "each thumb and the Feedback button is its own tab stop (an inner native <button> of <aha-button>); the wrapper around them is tabindex -1; an open panel sits after them in tab order with no focus trap",
+        "open": "the feedback text field, focused after about 200 ms in popover display and straight away in inline display",
+        "close": "the button that opened the panel (Good, Not good or Feedback); Escape, Close and Send all return there"
+      },
+      "notSupported": [
+        {"keys": ["ArrowLeft", "ArrowRight"], "note": "do not move between the thumbs; each is a separate tab stop, not a roving group"},
+        {"keys": ["Escape"], "note": "does nothing when the feedback panel is closed"}
+      ],
+      "basis": "lib/aha-csat.js: thumbs, Feedback, Close and Send are <aha-button> (lib/aha-button.js, delegatesFocus, inner native <button>, so Enter and Space click); click handlers call _toggleRating / _submitFeedback / _closePopover; inline Escape from a keydown listener on the panel; popover Escape from lib/aha-popover.js document keydown (click trigger) plus _focusOpener; field is <aha-counted-textarea> (native <textarea>); _focusTextarea on open",
+      "note": "Disabled is not a prop of csat; Send is natively disabled until the field has text, so it leaves the tab order. The thumbs carry aria-pressed."
+    }
+  },
   "surfaces": ["editor", "dashboard", "audience"],
   "reuse": { "entry": "./aha-csat", "registers": "aha-csat", "exportsNamed": ["AhaCsat", "defineAhaCsat"] },
   "snippets": [

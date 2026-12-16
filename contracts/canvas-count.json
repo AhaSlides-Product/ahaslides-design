@@ -110,6 +110,16 @@
       "desc": "Accessible name of the group; pass a translated string in the product"
     }
   ],
+  "notAllowed": [
+    {
+      "combination": "size=\"sm\" on the presenter canvas",
+      "why": "sm is the audience and self-paced phone step; presenter canvases never use it.",
+      "instead": "the 40px default",
+      "source": [
+        "props.size"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       {
@@ -133,7 +143,10 @@
   },
   "a11y": {
     "role": "role=\"group\" with an accessible name that states the whole count; the visual parts are aria-hidden so each number is read once",
-    "keyboard": "static (nothing to focus)",
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-canvas-count.js: a role=\"group\" box built from spans and aria-hidden marks; no native control, tabindex, key handler or delegatesFocus"
+    },
     "note": "`label` re-syncs on every change (observed attribute)."
   },
   "surfaces": [

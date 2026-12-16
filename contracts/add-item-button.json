@@ -95,6 +95,20 @@
     "note": "Place it directly under the list it grows, full-width so it reads as part of the stack. Label it with the item noun — 'Add option', 'Add question' — not a bare 'Add' when the context needs it. Disable (don't hide) it at the max count so the ceiling stays discoverable; pair with a tooltip or helper line explaining the limit.",
     "dsv3": "COVERED — the settings option-list 'Add' row: the DS secondary Button at full width under OptionRow / QuestionList lists, matching the settings lab's Add question button (36 high, 1px #E3E3E3, 14/600)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "fires the composed `add` event"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the native <button> inside the inner <aha-button> (delegatesFocus)",
+        "disabled": "the inner button gets the disabled attribute, so it leaves the tab order and Enter and Space do nothing; a click is also swallowed and `add` is not fired"
+      },
+      "notSupported": [],
+      "basis": "lib/aha-add-item-button.js: renders <aha-button variant=\"secondary\" block> and listens for click only; lib/aha-button.js: attachShadow delegatesFocus:true, inner native <button>, disabled toggled by _update; native button activates on Enter and Space"
+    }
+  },
   "surfaces": [
     "editor",
     "settings",

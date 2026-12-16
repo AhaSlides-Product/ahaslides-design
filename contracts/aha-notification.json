@@ -146,6 +146,25 @@
     ],
     "note": "One action at most, and never the only way to do it: the card leaves on its own. Title in sentence case, no full stop; the description is a full sentence."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Escape"], "action": "closes the card (emits the cancelable `close` with source \"escape\") and returns focus to where it was before it entered the toaster", "when": "focus is inside the notification"},
+        {"keys": ["Enter", "Space"], "action": "closes the card (source \"close-button\")", "when": "focus on the ✕ (a native button inside <aha-button>)"},
+        {"keys": ["Enter", "Space"], "action": "runs the action and closes the card (source \"action\") unless the click is cancelled", "when": "focus on a `slot=\"action\"` control that is a native button (an <aha-button>)"},
+        {"keys": ["Enter"], "action": "runs the action and closes the card (source \"action\") unless the click is cancelled", "when": "focus on a `slot=\"action\"` native link (<a href>); Space does not, as a link turns only Enter into a click"}
+      ],
+      "focus": {
+        "tab": "the ✕ is always a tab stop, followed by any slotted action control; focus is never moved to a new notification, it is announced through a live region instead",
+        "close": "when the closing card held focus, focus goes back to the element that had it before focus entered the toaster; if none is known the focus is blurred",
+        "disabled": "no disabled state"
+      },
+      "notSupported": [],
+      "basis": "lib/aha-notification.js: AhaNotification extends AhaNoticeBase (lib/aha-toast.js), whose keydown handles Escape (_isDismissible is always true); the ✕ is an always-visible <aha-button> (lib/aha-button.js, native <button>); a click in slot=\"action\" closes with source \"action\"; AhaToaster.returnFocus restores focus",
+      "note": "A card in a toaster pauses its timer while hovered or holding focus. Slotted action controls keep their own keys. There is no shortcut to jump into the toaster; a keyboard user reaches a notice only by tabbing to its controls."
+    }
+  },
   "surfaces": [
     "editor",
     "dashboard",

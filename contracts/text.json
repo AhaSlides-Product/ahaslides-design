@@ -86,7 +86,11 @@
   ],
   "a11y": {
     "role": "none for body text (slotted text stays in the light DOM); `level` adds role=\"heading\" with aria-level unless the author set a role",
-    "keyboard": "not focusable; static text",
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-text.js: no tabindex, no key handler, no native control; `level` only sets role=\"heading\" and aria-level",
+      "note": "Static text. A heading is announced by screen readers but is not a tab stop; any link or control slotted into it keeps its own keys."
+    },
     "note": "`level`, `ellipsis`, `lines` and `title` re-sync on change (observed attributes). Contrast on white: default 17.4:1 and secondary 8.9:1 pass AA at every size; tertiary is 3.45:1, so it passes only as large text (24px, or 19px semibold) and is otherwise for non-essential metadata; disabled (2.05:1) is exempt as inactive text. Body copy is default or secondary."
   },
   "conformance": {

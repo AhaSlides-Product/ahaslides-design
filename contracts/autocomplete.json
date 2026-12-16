@@ -41,6 +41,32 @@
     "note": "Filter suggestions on the query, don't dump the whole list. AutoComplete allows values outside the options — if the value must be from the set, use Select instead.",
     "dsv3": "COVERED — antd v6 AutoComplete (Select internals) themed by the shared autocompleteTheme. Matrix: size (small 24 · default 40 · large 48) × status (none · error · warning) × disabled / allowClear, plus flat vs grouped ({ label, options }) suggestions, live filtering, and custom option render. DS V3 ships no standalone AutoComplete component — it inherits the Input/Select primitive set (size × rest/focus/disabled/error), so the matrix mirrors that set; verified via Figma search_design_system against the DS V3 Input/Select set (fileKey MwjvUjVI0HnfwD9EwPXRAy). The interactive preview drives Size · Status · State (Clearable/Disabled/Plain) with a live grouped filter."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Characters"], "action": "types into the field and opens the suggestion list; onSearch fires with the text"},
+        {"keys": ["ArrowDown"], "action": "opens the list when closed; moves the highlight to the next enabled option when open"},
+        {"keys": ["ArrowUp"], "action": "moves the highlight to the previous enabled option", "when": "the list is open"},
+        {"keys": ["Enter"], "action": "picks the highlighted option (fires onSelect, fills the field) and closes the list; with nothing highlighted it closes the list and keeps the typed text", "when": "the list is open"},
+        {"keys": ["Tab"], "action": "picks the highlighted option and keeps focus in the field", "when": "React (AntD 6), the list is open and an option is highlighted"},
+        {"keys": ["Escape"], "action": "closes the list", "when": "the list is open"},
+        {"keys": ["Enter", "Space"], "action": "activates the clear button", "when": "React (AntD 6), allowClear: the clear button is a native button and takes focus"}
+      ],
+      "focus": {
+        "tab": "the text input is a tab stop (React: the clear button, when shown, is a second one); focus stays in the input while the list is open and the highlighted option is tracked with aria-activedescendant",
+        "open": "stays on the input; the list opens on typing or ArrowDown",
+        "close": "stays on the input",
+        "disabled": "the input is disabled, so it leaves the tab order and the list cannot open"
+      },
+      "notSupported": [
+        {"keys": ["Home", "End", "PageUp", "PageDown"], "note": "do not move the highlight in the list; they move the text caret in the input"},
+        {"keys": ["Tab"], "note": "Vue (ant-design-vue 4): does not pick the highlighted option"},
+        {"keys": ["ArrowUp", "ArrowDown"], "note": "React (AntD 6): no option is highlighted when the list opens (defaultActiveFirstOption is false for AutoComplete), so Enter right after typing does not pick the first suggestion; Vue highlights the first option by default"}
+      ],
+      "basis": "AntD 6.7.4 antd/es/auto-complete/AutoComplete.js (Select in combobox mode); @rc-component/select/es/BaseSelect/index.js onInternalKeyDown; OptionList.js onKeyDown (UP/DOWN/N/P, TAB/ENTER, ESC); SelectInput/index.js isValidateOpenKey opens on typing and ArrowDown; Select.js defaultActiveFirstOption = mode !== 'combobox'; ant-design-vue 4 vc-select/OptionList.js onKeydown (UP/DOWN, ENTER, ESC, no TAB) and auto-complete/index.js defaultActiveFirstOption true"
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings"],
   "reuse": { "entry": "./autocomplete-theme", "exportsNamed": ["autocompleteTheme"] },
   "snippets": [

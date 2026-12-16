@@ -79,6 +79,13 @@
     ],
     "note": "Prefer a name the participant typed over the raw host login where one exists. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-identity-strip.js renders two <p> lines (eyebrow, identity); no tabindex, key handler or native control of its own, and its base class audience-deck.js adds none",
+      "note": "Read-only text showing who is submitting; nothing to focus or press."
+    }
+  },
   "surfaces": [
     "audience"
   ],

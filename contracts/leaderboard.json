@@ -247,6 +247,22 @@
       "desc": "Deck ink and accent for this element only; normally inherited from applyCanvasDeck or applyDeck"
     }
   ],
+  "notAllowed": [
+    {
+      "combination": "me on the canvas",
+      "why": "me is phone only and ignored on the canvas.",
+      "source": [
+        "props.me"
+      ]
+    },
+    {
+      "combination": "winner with size=\"phone\"",
+      "why": "The winner banner is canvas only and shows nothing on size=\"phone\".",
+      "source": [
+        "props.winner"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       {
@@ -359,7 +375,24 @@
   ],
   "a11y": {
     "role": "an ordered list named by `label`; each row reads rank, name, score with its unit and gain, and, on the phone, \"(you)\" after the name; a highlighted row carries aria-current=\"true\"; the clipped copy of the name is aria-hidden",
-    "keyboard": "the list is not interactive; while the winner shows on the canvas, its close button is in the tab order and Esc closes it",
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Escape"], "action": "dismisses the winner banner and fires winner-close", "when": "the winner banner is showing; works wherever focus is on the page, unless another handler already prevented the key"},
+        {"keys": ["Enter", "Space"], "action": "dismisses the winner banner and fires winner-close", "when": "the winner banner is showing and focus is on its close button"}
+      ],
+      "focus": {
+        "tab": "the rows are not interactive and take no focus; while the winner banner shows, its close button is one tab stop",
+        "open": "focus is not moved when the winner banner appears; it is announced through the live region instead",
+        "close": "focus is not moved when the banner closes",
+        "disabled": "there is no disabled prop"
+      },
+      "notSupported": [
+        {"keys": ["Tab", "Shift+Tab"], "note": "focus is not trapped in the winner banner, and it is not sent to the close button when the banner opens"},
+        {"keys": ["ArrowUp", "ArrowDown"], "note": "the list rows are not a focusable list"}
+      ],
+      "basis": "lib/aha-leaderboard.js: a document keydown listener (added when the winner shows, removed when it hides) calls _dismissWinner() on Escape; the close control is an <aha-button> (native button inside) with a click handler; no tabindex or focus() call on the rows or banner"
+    },
     "note": "A polite live region announces the participant's own new rank, and the winner (`winner-label`) when it shows. The confetti is aria-hidden. Motion is off under prefers-reduced-motion."
   }
 }

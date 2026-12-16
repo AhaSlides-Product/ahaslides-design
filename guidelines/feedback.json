@@ -111,63 +111,83 @@
       "rule": "Use a toast only for a transient, non-actionable confirmation. Render it as a small fixed pill at the viewport bottom-right that rises from below so it never shifts surrounding layout, and auto-dismiss after ~3s, clearing the timer on unmount.",
       "ref": [
         "FEEDBACK-01"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "toast-role-and-portal",
       "rule": "A toast carries role=\"status\" so it is announced without stealing focus, and is portalled via createPortal(node, document.body) to escape any transformed/filtered/overflow ancestor that would clip a position:fixed element.",
       "ref": [
         "FEEDBACK-02"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "standard-vs-bespoke-toast",
       "rule": "For ordinary app-level success/info toasts, prefer AntD's message/notification APIs; reserve the bespoke fixed pill for when you need the specific bottom-right placement and custom content.",
       "ref": [
         "FEEDBACK-03"
-      ]
+      ],
+      "level": "should",
+      "checkedBy": "manual"
     },
     {
       "id": "alert-is-ds-v3",
       "rule": "Build the DS V3 AhaAlert wrapper per references/alert.md — DS surface tokens per type (a grey-25 surface with no border and icon-default on info, success, warning and error alike; branding sits on pale pink, also with no border) plus size (regular: 10/14 padding, 8px radius, 14px text; small: 6/10 padding, 8px radius, 12px text). Never ship a bare AntD <Alert>: it cannot express the branding type, the regular/small sizes, the DS surface tokens, or the DS system glyphs.",
       "ref": [
         "FEEDBACK-08"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "alert-five-types-glyph",
       "rule": "Support five types — success, error, info, warning, branding — each with its DS bg-surface/icon token (no border) AND a distinct system glyph (check-circle / x-circle / info-circle / warning-triangle / lightbulb); colour is never the only signal.",
       "ref": [
         "FEEDBACK-09"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "alert-font-weight",
       "rule": "Alert text uses only Plus Jakarta Sans 400 (message and inline link) and 600 (title) — no 300/500/700; snap any other supplied weight to the nearest (title → 600, body → 400).",
       "ref": [
         "FEEDBACK-10"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:off-scale-weight"]
     },
     {
       "id": "alert-inline-link",
       "rule": "A link in an Alert or info box message is an inline text link in the one standard style: a plain <a href> written in the sentence, inheriting the message size, weight 400 and line height, with no padding or height, the DS text-link exactly as on white (--aha-text-link Darker Pink #DB005B, no underline at rest, underline and --aha-text-link-hover on hover and focus, the Button focus ring). On the alert grey that is 4.55:1 and on the branding fill 4.65:1, so these links pass AA (colour rule 6.7, accepted in DESY-281, darkened in DESY-456). Never an <aha-button> (any variant) inside the message sentence: it renders as a button, grows the line and breaks the line spacing. An in-app action that opens something is the same <a href=\"#id\"> with the click default prevented. A button that is a separate action goes in the trailing action slot.",
       "ref": [
         "FEEDBACK-10"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:alert-button-link"]
     },
     {
       "id": "alert-sentence-case",
       "rule": "The Alert title/heading is sentence case — capitalize the first letter only (plus proper nouns); never Title Case, never ALL CAPS.",
       "ref": [
         "FEEDBACK-11"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "alert-token-role-based",
       "rule": "The Alert spec is token/role based so it applies unchanged to AntD, Vue, or plain CSS — wire the DS --p-color-* tokens onto whatever token layer the target app uses (e.g. the app's --aha-* / AntD theme tokens).",
       "ref": [
         "FEEDBACK-08"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "alert-vs-toast",
@@ -175,70 +195,90 @@
       "ref": [
         "FEEDBACK-08",
         "FEEDBACK-01"
-      ]
+      ],
+      "level": "should",
+      "checkedBy": "manual"
     },
     {
       "id": "one-dismiss-button",
       "rule": "Every dismiss ✕ on an Alert, Info box, Background task, Toast, Notification, Modal or Drawer is the shared ✕ (tertiary icon-only <aha-button>, size xs): 20 × 20 drawn with an invisible 32 × 32 hit area (radius 6) with the 16px system-x glyph in #8A8A8A (--aha-icon-muted) that turns #1A1A1A (--aha-text-default) on a #F7F7F7 hover fill (--aha-bg-hover). It is top-pinned to the first line of text, its centre 2.5px above that line's centre, so it stays put when the text wraps, and sits 2px into the container's end padding (in the Info box: 15px from the right, 11px from the top). Alert `closable`, Info box `dismissible` and Background task render it already; a sticky Toast takes it through dismissibleToast, a Notification through dismissibleTitle with `closable: false`, and Modal and Drawer through dismissibleModalTitle / dismissibleDrawerTitle with `closable={false}`. Every other ✕ in the design system (CSAT follow-up, Uploader remove, Input clear, Image preview close, Tag remove) follows the same glyph, colour, hover and square shape. Never hand-roll a ✕, never use a tertiary or 28 × 28 button for it, never a circular ✕ (no disc, no 50% or pill radius, no system-x-circle as a control; over a photo it is the white 20 × 20 square), and never show antd's own message or notification close.",
       "ref": [
         "C6"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "inline-result-semantics",
       "rule": "Inline post-action (correct/incorrect) feedback uses role=\"status\" with aria-live=\"polite\" (informational, not urgent).",
       "ref": [
         "FEEDBACK-04"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "inline-result-tokens",
       "rule": "Colour an inline correct or incorrect result with the answer tokens (colour rule 11.3): border var(--aha-answer-correct) / var(--aha-answer-wrong) over the 5% tint var(--aha-answer-correct-tint-5) / var(--aha-answer-wrong-tint-5). The text stays the default ink (11.2), and the correct or incorrect label and mark carry the meaning; never hardcode hex.",
       "ref": [
         "FEEDBACK-04"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "inline-result-content",
       "rule": "Lead the inline result with a strong correct/incorrect label; show the correct answer and any explanation below when incorrect.",
       "ref": [
         "FEEDBACK-04"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "inline-result-hooks",
       "rule": "Expose stable data-* hooks (data-correct, data-element-id) on the inline result for testing.",
       "ref": [
         "FEEDBACK-04"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "csat-shared-widget",
       "rule": "Use the shared Csat widget — a binary thumbs rating with an optional follow-up on thumbs-down. Do not build a bespoke rating control.",
       "ref": [
         "FEEDBACK-05"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "csat-source-token",
       "rule": "Pass a required source token from the closed CsatSource union (one per placement) so Mixpanel sees stable, typo-proof segmentation; add a union member when adding a placement.",
       "ref": [
         "FEEDBACK-05"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "csat-best-effort-analytics",
       "rule": "CSAT emits CSAT_SHOWN (once per mount), CSAT_RATED, and CSAT_FEEDBACK_SUBMITTED; tracking is best-effort — a throwing/uninitialised track() must never break rendering or block the thank-you toast.",
       "ref": [
         "FEEDBACK-06"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "not-a-toast",
       "rule": "Do NOT put these in a toast: an actionable error (inline Alert in context or an overlay Alert), a field validation error (FieldErrorDisplay / a11y FieldError, shared-components), a destructive confirmation (a modal, the `overlays` guide), or a full-page failure (ErrorPage, shared-components). A toast that auto-dismisses must never be the only place a required message lives.",
       "ref": [
         "FEEDBACK-07"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "manual"
     }
   ],
   "reuse": null,

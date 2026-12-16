@@ -70,7 +70,8 @@ hands you** so they look native to AhaSlides.
 ## Shape — mobile-first, single column, height-by-content
 
 - **One vertical column.** Question on top, answer area beneath, feedback after. No
-  side-by-side panels. **No horizontal scroll at any width** — fit the narrowest phone (~320px).
+  side-by-side panels. The picture answer grid (`<aha-answer-list columns="tiles">`) counts as
+  one control in the column, so its tiles may sit two across on a phone. **No horizontal scroll at any width** — fit the narrowest phone (~320px).
 - **Fluid width.** Host enforces a max-width (~710–840px framed); be fluid up to the cap,
   don't set or fight it.
 - **Height by content.** Report via `onHeightChange(h)` on every size change so the host

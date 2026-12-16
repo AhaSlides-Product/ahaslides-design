@@ -102,7 +102,11 @@
   },
   "a11y": {
     "role": "The row is static text; the leading mark is role=\"img\" named \"Correct\" or \"Incorrect\" (or `mark-label`), so a screen reader hears the verdict before the answer",
-    "keyboard": "static (nothing to focus)",
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-answer-result.js: shadow DOM is a div row, an <aha-answer-mark role=\"img\"> (lib/aha-answer-mark.js) and text spans; no tabindex, native control or key handler",
+      "note": "A static result row. A slotted control keeps its own keys."
+    },
     "note": "`result`, `label` and `mark-label` are observed. Verdict is carried by the mark's shape and name, not by colour alone."
   },
   "surfaces": [

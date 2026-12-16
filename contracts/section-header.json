@@ -32,6 +32,20 @@
     ],
     "note": "Name the group with a short noun phrase in sentence case (\"Audience\", \"Interaction\") — never a full sentence and never Title Case. Add `help` only when the group needs a word of guidance; keep the label itself terse. Use the `action` slot only for plain text such as a count of items. Never put a toggle, switch, input, select or button in the header: a control is a settings item (label left, control right). A group title is for a real group of two or more settings, never over a single field or a single list."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Escape"], "action": "dismisses the \"?\" help bubble while it is shown", "when": "focus is on the \"?\" button"}
+      ],
+      "focus": {
+        "tab": "the heading is static text. When help is set a muted \"?\" button (the <aha-tooltip help> built-in button, tabindex 0) joins the tab order and shows the help bubble on focus; with no help it is display:none and not focusable. The action slot is for plain text, not controls"
+      },
+      "notSupported": [],
+      "basis": "lib/aha-section-header.js: <h3 role=heading> plus <aha-tooltip help> and a slot, no key handler; lib/aha-tooltip.js: the help trigger is <button tabindex=0>, shown on focus, and a capture keydown listener marks Escape as dismissed",
+      "note": "Enter and Space on the \"?\" button do nothing extra: the bubble follows focus and hover."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./aha-section-header", "registers": "aha-section-header", "exportsNamed": ["AhaSectionHeader", "defineAhaSectionHeader"] },
   "snippets": [

@@ -123,6 +123,28 @@
     ],
     "note": "Replaces a hand-built table of radio buttons, which scrolls sideways on a phone and loses the deck ink, the frosted surface and the submission lock. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowDown", "ArrowRight"], "action": "moves focus to the next answer in the same row (wraps from the last to the first) and, in single mode, picks it", "when": "focus is on an answer; ArrowRight and ArrowLeft swap in right-to-left text"},
+        {"keys": ["ArrowUp", "ArrowLeft"], "action": "moves focus to the previous answer in the same row (wraps) and, in single mode, picks it", "when": "focus is on an answer"},
+        {"keys": ["Home"], "action": "moves focus to the first answer in the row and, in single mode, picks it", "when": "focus is on an answer"},
+        {"keys": ["End"], "action": "moves focus to the last answer in the row and, in single mode, picks it", "when": "focus is on an answer"},
+        {"keys": ["Enter", "Space"], "action": "picks the focused answer; in multiple mode it toggles it; fires change", "when": "focus is on an answer"},
+        {"keys": ["Tab", "Shift+Tab"], "action": "moves to the next or previous row, since each row is one tab stop"}
+      ],
+      "focus": {
+        "tab": "one tab stop per row (roving tabindex): the picked answer, else the first answer; arrows move within the row and Tab moves between rows",
+        "disabled": "with disabled or a locked lock-key every answer is non-interactive and tabindex -1, so the matrix leaves the tab order and takes no keys"
+      },
+      "notSupported": [
+        {"keys": ["ArrowUp", "ArrowDown"], "note": "do not move between rows; they step through the answers of the current row"},
+        {"keys": ["Escape"], "note": "does not clear the pick"}
+      ],
+      "basis": "lib/aha-matrix.js builds <aha-answer-option roving> per column and turns its pick event into change; lib/aha-answer-option.js: _onKey handles Enter, ' ', arrows (KEY_STEP, mirrored in rtl) and Home/End when roving, wrapping with modulo, picking on move only when selection-mode is single; syncRovingTabStops() sets tabIndex 0 on one interactive answer per row; answered (set by the matrix when disabled or locked) makes state.interactive false"
+    }
+  },
   "surfaces": [
     "audience"
   ],

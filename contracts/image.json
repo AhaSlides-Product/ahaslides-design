@@ -40,6 +40,28 @@
     "note": "Always set alt for accessibility. Keep the mask label short — 'Preview', 'View' — it is an invitation, not a caption.",
     "dsv3": "COVERED — enumerated against the DS V3 Image component-set (fileKey MwjvUjVI0HnfwD9EwPXRAy): it is width-driven with auto aspect ratio, fillable with a custom image OR a placeholder image style, and pairs with the Skeleton component for loading. That maps to antd's Image matrix — preview toggle, loading placeholder, broken-src fallback, width/height, shape/radius — all now supported. DS V3's measured cell set carries no per-state px for Image, so the styling derives from the token layer (radius scale, bg-container-secondary, bg-overlay, text-inverse, text-tertiary, icon-muted) + antd conventions. A deliberate, documented extension — not a measured match."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "opens the full-screen preview", "when": "preview is not \"false\" and the image has loaded; does nothing when src is empty or the image failed to load"},
+        {"keys": ["Escape"], "action": "closes the preview", "when": "while the preview is open"},
+        {"keys": ["Enter", "Space"], "action": "closes the preview (the close button is a native button)", "when": "while the preview is open, on the close button"},
+        {"keys": ["Tab", "Shift+Tab"], "action": "keeps focus on the close button, so focus never leaves the preview", "when": "while the preview is open"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the frame (role=\"button\", tabindex 0); with preview=\"false\" the frame has no tabindex and nothing is focusable",
+        "open": "the preview's close button",
+        "close": "back to the frame",
+        "disabled": "there is no disabled prop; preview=\"false\" removes the frame from the tab order"
+      },
+      "notSupported": [
+        {"keys": ["ArrowLeft", "ArrowRight"], "note": "the preview is one image, so there is nothing to step through"}
+      ],
+      "basis": "lib/aha-image.js: render() sets role=button tabindex=0 on the frame unless preview is \"false\"; the frame's keydown handles Enter and ' '; _open() focuses .pv-close and adds a capture keydown on document handling Escape and Tab; _close() refocuses the frame; the close button is a native <button>",
+      "note": "The page behind is not made inert; the Tab handler only pins focus to the close button."
+    }
+  },
   "surfaces": ["editor", "dashboard", "audience"],
   "reuse": { "entry": "./aha-image", "registers": "aha-image", "exportsNamed": ["AhaImage", "defineAhaImage"] },
   "snippets": [

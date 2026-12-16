@@ -98,6 +98,13 @@
     "note": "Never hand-roll a red <span> under an input: it has no id to describe the field, no alert semantics and drifts off the token. Say what is wrong and how to fix it (\"Enter an email address, like name@example.com\"), not just \"Invalid\". Colour is never the only signal — the text is the error. Replaces the aha-design plugin's aha-design-shared-components registry entry (SHARED-01, SHARED-02).",
     "dsv3": "Derived — the DS V3 Form item carries the error explain under the control; size and colour come from the token layer (text-negative, 14/22) matching antd Form's explain line. No separate DS V3 frame."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-field-error.js renders an <aha-icon> and a <slot> of text; no tabindex, key handler or native control",
+      "note": "Static message text that fields point at with aria-describedby; it is announced, not focused. The respondent variant uses role=\"alert\" so it is read out when it appears."
+    }
+  },
   "surfaces": [
     "editor",
     "dashboard",

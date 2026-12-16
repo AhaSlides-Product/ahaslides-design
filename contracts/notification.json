@@ -36,6 +36,26 @@
     "note": "Give it a short title and a one-sentence description. Put at most one action in it; anything more belongs in a Modal or the page itself.",
     "dsv3": "COVERED — antd v6 notification.useNotification() themed by the shared notificationTheme (white card · 384 wide · radius 8), matrix: type {success · info · warning · error} × placement {topLeft · topRight · bottomLeft · bottomRight}, plus duration (0 = sticky) and an optional action btn. The DS forbids the static notification.open()/message() call — only the hook's contextHolder card consumes the ConfigProvider theme; every snippet (HTML/React/Vue) uses the hook. Verified via Figma search_design_system on the DS V3 set (fileKey MwjvUjVI0HnfwD9EwPXRAy): V3 ships no dedicated Notification component set (only Badge lives in V3; Notification remains in v2/Beta), so the DS V3 look is themed antd v6 against the V3 tokens (colorPrimary #E70E68, colorError #1A1A1A, borderRadius 8)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "dismisses the notification", "when": "focus is on the DS close button (dismissibleTitle)"},
+        {"keys": ["Enter", "Space"], "action": "runs the action", "when": "focus is on an action button passed as actions (Vue: btn) that renders a native button"}
+      ],
+      "focus": {
+        "tab": "the notification never takes focus when it appears; its dismiss button and any action buttons are ordinary tab stops, in DOM order inside the notification stack",
+        "open": "focus stays where it was; the notice is announced with role=alert",
+        "close": "focus is not moved when a notice closes"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "does not dismiss a notification"},
+        {"keys": ["Tab"], "note": "focusing a notification does not pause its auto-close timer; only mouse hover does"}
+      ],
+      "basis": "AntD 6.7.4 @rc-component/notification Notification.js: role='alert' (default), onMouseEnter/onMouseLeave only, no key handler, no focus() call; antd's own close is a native <button> (not used: DS passes closable: false). DS dismiss is lib/close-button-row.js, an <aha-button variant=tertiary icon-only> whose shadow root delegates focus to a native <button>. ant-design-vue 4 vc-notification/Notice.js close is <a tabindex=0 onClick> with no key handler, so Enter would not dismiss it",
+      "note": "Use the DS dismissible title in both frameworks so the close control is a real button."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings"],
   "reuse": { "entry": "./notification-theme", "exportsNamed": ["notificationTheme", "dismissibleTitle"] },
   "snippets": [

@@ -133,6 +133,8 @@
       "ref": [
         "W1"
       ],
+      "level": "must",
+      "checkedBy": "manual",
       "source": [
         "marketing/*.json — the Websites tab"
       ]
@@ -142,6 +144,9 @@
       "ref": [
         "W2"
       ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:section-gap", "screen-lint:section-spacing-override"],
       "source": [
         "tokens.canonical.json — `sectionSpace`, emitted as `--aha-section-space-block`, `-header`, `-group` and `-item`",
         "tokens.canonical.json — `webFrame.gutter`, emitted as `--aha-web-gutter` (32 px, 24 px when the nearest container is 767 px or narrower, 16 px at 479 px)",
@@ -154,6 +159,8 @@
       "ref": [
         "W2"
       ],
+      "level": "must",
+      "checkedBy": "manual",
       "source": [
         "marketing/hero.json — `__actions`, `__form`, the hero `__text` and the Page header `__body` gap",
         "marketing/footer-banner.json — `__text` margin",
@@ -166,6 +173,9 @@
       "ref": [
         "W3"
       ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:content-width-uncapped", "screen-lint:frame-off-gutter"],
       "source": [
         "marketing/features.json",
         "marketing/testimonials.json",
@@ -179,6 +189,9 @@
       "ref": [
         "W4"
       ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:missing-h1", "screen-lint:multiple-h1"],
       "source": [
         "marketing/hero.json — the h1 and the primary + ghost pair",
         "marketing/footer-banner.json",
@@ -190,6 +203,9 @@
       "ref": [
         "W5"
       ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:hero-not-brand", "screen-lint:band-order"],
       "source": [
         "brand/colour-rules.json 3.2, 3.3, 3.4, 3.5, 3.8, 3.10",
         "marketing/features.json — the section ships a white band; a pale pink band is the `aha-features--accent` class, never an inline `background: var(--aha-bg-accent)` style",
@@ -201,6 +217,9 @@
       "ref": [
         "W6"
       ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:img-no-alt", "screen-lint:img-empty-alt"],
       "source": [
         "marketing-assets/image-placeholder.svg",
         "marketing/features.json and marketing/cards.json — the Vivid Pink image frame",
@@ -215,6 +234,9 @@
       "ref": [
         "W15"
       ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:card-link-same-tab"],
       "source": [
         "marketing/cards.json",
         "marketing/testimonials.json",
@@ -226,6 +248,9 @@
       "ref": [
         "W7"
       ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:brand-not-lockup", "screen-lint:missing-navigation"],
       "source": [
         "marketing/navigation.json",
         "guidelines/app-shell.json C1"
@@ -236,6 +261,9 @@
       "ref": [
         "W8"
       ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:overflow"],
       "source": [
         "the sections' 991, 767 and 479 px container rules",
         "--aha-control-height-button-xl",
@@ -248,6 +276,9 @@
       "ref": [
         "W9"
       ],
+      "level": "must",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:motion-script-copy", "screen-lint:motion-own-script", "screen-lint:motion-library"],
       "source": [
         "lib/marketing-motion.js — reveal, stagger, photo fade-in and count-up",
         "every section's prefers-reduced-motion block",
@@ -264,6 +295,8 @@
       "ref": [
         "W10"
       ],
+      "level": "must",
+      "checkedBy": "manual",
       "source": [
         "marketing/cards.json — the image-led grid and the transparent cards band",
         "marketing/features.json — `.aha-features .aha-marketing-cards__grid` drops the grid's padding and cap"
@@ -274,6 +307,8 @@
       "ref": [
         "W11"
       ],
+      "level": "must",
+      "checkedBy": "manual",
       "source": [
         "marketing/cards.json — the balanced Cards grid",
         "marketing/features.json — the balanced Features icon grid",
@@ -285,6 +320,8 @@
       "ref": [
         "W12"
       ],
+      "level": "must-not",
+      "checkedBy": "manual",
       "source": [
         "marketing/cards.json — the Steps row (`aha-marketing-cards__grid--row`)",
         "marketing/features.json — the alternating, icon grid and Tabs layouts"
@@ -295,6 +332,8 @@
       "ref": [
         "W13"
       ],
+      "level": "must",
+      "checkedBy": "manual",
       "source": [
         "marketing/testimonials.json — the three layouts",
         "marketing/faq.json — the FAQ section"
@@ -305,6 +344,8 @@
       "ref": [
         "W14"
       ],
+      "level": "must",
+      "checkedBy": "manual",
       "source": [
         "marketing/cards.json, features.json, numbers.json, pricing.json, testimonials.json, faq.json, footer-banner.json, hero.json — the shared type tokens",
         "tokens.canonical.json — size, weight and lineHeight"
@@ -315,6 +356,8 @@
       "ref": [
         "W17"
       ],
+      "level": "must",
+      "checkedBy": "manual",
       "source": [
         "marketing/features.json — header--center",
         "marketing/numbers.json, pricing.json, testimonials.json — header--center",
@@ -326,6 +369,8 @@
       "ref": [
         "W18"
       ],
+      "level": "must",
+      "checkedBy": "manual",
       "source": [
         "marketing/features.json, numbers.json, testimonials.json, faq.json — the __cta rows",
         "marketing/footer-banner.json",
@@ -337,11 +382,13 @@
       "ref": [
         "W19"
       ],
+      "level": "must",
+      "checkedBy": "manual",
       "source": [
         "marketing/testimonials.json — person, person-text, quote and the quote-cards subgrid"
       ]
     },
-    { "rule": "Draw every button with `<aha-button>`: the Navigation Log in (secondary) and Sign up (primary), the Join button and every header, section and footer banner call to action, with `href` for a link and `type=\"submit\"` in a form, as the sections ship them. Never restyle, re-colour or re-hover a DS component: the page's own CSS sets only layout on `<aha-button>` (margin, flex, width, order, align-self), never a colour, fill, border, shadow, height or state rule, `::part` or `--aha-button-*` token. A button look the DS lacks is a gap to raise, not CSS to write. `screen-lint` hard-fails it as `hand-rolled-button`.", "ref": ["W16"], "source": ["contracts/button.json — href and type", "marketing/navigation.json", "lib/screen-lint-button.js"] }
+    { "rule": "Draw every button with `<aha-button>`: the Navigation Log in (secondary) and Sign up (primary), the Join button and every header, section and footer banner call to action, with `href` for a link and `type=\"submit\"` in a form, as the sections ship them. Never restyle, re-colour or re-hover a DS component: the page's own CSS sets only layout on `<aha-button>` (margin, flex, width, order, align-self), never a colour, fill, border, shadow, height or state rule, `::part` or `--aha-button-*` token. A button look the DS lacks is a gap to raise, not CSS to write. `screen-lint` hard-fails it as `hand-rolled-button`.", "ref": ["W16"], "level": "must", "checkedBy": "automated", "checks": ["screen-lint:hand-rolled-button"], "source": ["contracts/button.json — href and type", "marketing/navigation.json", "lib/screen-lint-button.js"] }
   ],
   "reuse": null,
   "reuseNote": "Doc-only pattern: the DS ships the sections, not a page wrapper. A page is the sections' HTML in order on one page that links lib/tokens.css and lib/marketing.css once (or the sections' snippets pasted with their CSS, the Webflow route); this pattern is the conventions plus the binary criteria (anti-slop/criteria.json, surfaces.website) a builder self-judges against.",

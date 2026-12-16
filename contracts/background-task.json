@@ -179,6 +179,23 @@
     "note": "One card per task, updated in place. The card has no timers: the consumer dismisses a successful card only after the rating is answered or the ✕ is pressed and leaves canceled / offline / error until the user acts. Cancel with slides already created asks for confirmation in the footer (\"Keep waiting\" primary, \"Cancel import\" secondary, small, right-aligned); offline offers \"Try again\" and \"Cancel import\". Copy is the consumer's: the presenter's Import uses \"Import cancelled\", \"Connection lost\" and \"Import failed\" and is the reference implementation; an export or upload reuses the same shape with its own verbs. Failed: the leading task icon stays, the heading stays neutral (no red border), one short reason line that names the object (\"Couldn’t import your file.\") and a secondary \"Try again\" button in the footer that reruns the same process in the same card. Finished: the rating spans the card under a divider, and the card stays until it is rated or dismissed.",
     "dsv3": "Reference implementation mirrors the presenter's ImportProgressNotification.vue and ImportCompletionCSAT.vue (stpancras-presenter-app PR #5833); the presenter's FileTypeIcon.vue still shows brand logos and is a consumer to update. Shadow is the DS Elevate/Overlays effect style. Rating is the DS <aha-csat>. No dedicated Figma component."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "dismisses the card: fires dismiss", "when": "focus is on the Dismiss button, which shows only in the success, canceled and error states"}
+      ],
+      "focus": {
+        "tab": "the card itself is not a tab stop. The Dismiss button (an <aha-button> with a native inner <button>) is one stop in the terminal states; slotted `link`, `action` and `footer` controls, and the default rating (<aha-csat>) on success, are further stops that keep their own keys",
+        "disabled": "no `disabled` prop; the Dismiss button is hidden (display none), so not focusable, while the task is in progress or offline"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "does not dismiss or cancel the card; use the Dismiss button or the slotted Cancel"}
+      ],
+      "basis": "lib/aha-background-task.js: shadow card is role=\"status\" aria-live=\"polite\" with an <aha-button class=\"close\"> (lib/aha-button.js, inner native <button>), hidden unless state is terminal; its click dispatches dismiss; slots action, link, footer and the default <aha-csat feedback-button>; no keydown handler or tabindex",
+      "note": "<aha-background-task-stack> is a layout column with no keys of its own. Slotted controls keep their own keys."
+    }
+  },
   "surfaces": [
     "editor",
     "dashboard"

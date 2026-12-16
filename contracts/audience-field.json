@@ -94,6 +94,13 @@
     ],
     "note": "A placeholder is not a label: it vanishes as the participant types. Only a field that is the whole screen, directly under its question, may go bare, and then it still needs an aria-label. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-audience-field.js: a label span and a <slot>; no tabindex, key handler or native control. A click on the label calls focus() on the slotted control, and the `autofocus` attribute or focus(options) does the same",
+      "note": "A labelled wrapper, not a control: the slotted field keeps its own keys and its own tab stop. Clicking the label, calling focus(options) or setting `autofocus` moves focus to that slotted control. `lock-key` disables it after a submission."
+    }
+  },
   "surfaces": [
     "audience"
   ],

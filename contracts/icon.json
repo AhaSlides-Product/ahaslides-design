@@ -32,6 +32,13 @@
     ],
     "note": "Call by name from the registry — never inline an <svg>, never pull a second icon set (Lucide/Heroicons/FontAwesome/@ant-design/icons). Off-grid sizes (no 20px) aren't supported. Icon-only buttons need an aria-label (and a tooltip when the meaning isn't obvious). Search the library by meaning first (npm run icon-search <words>, or the Icon library search: \"help\" finds system-question, \"delete\" finds system-trash). Draw a glyph only when nothing fits, and then add the SVG under icons/svg with at least 3 meaning words in icons/meaning.json, re-run build-icons.mjs, and put an Icon search: line in the pull request naming what you searched and why each close match did not fit; the standards gate fails a new glyph that looks nearly identical to an existing one; the runtime applies the size\u2019s stroke (12px 1px, 16px 1.5px, 24px 2px, 32px 2.5px, 40px 3px, 48px 3.5px, 64px 4px) to every stroked element whatever the SVG carries, so do not set stroke-width in the SVG to match."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/icons.js draws an inline <svg> in the shadow root (aria-hidden, or role=\"img\" with a label); no tabindex, key handler or native control",
+      "note": "A graphic only. To make an icon actionable, put it inside a button or link, which supplies the keys and the accessible name."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./icons", "registers": "aha-icon", "exportsNamed": ["icons", "ICON_NAMES", "defineAhaIcon", "AhaIcon"] },
   "snippets": [

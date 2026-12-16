@@ -40,6 +40,31 @@
     "note": "Keep labels to one or two words, sentence case. Order tabs by expected use, most common first, and don't hide critical content behind a rarely-picked tab. Use line/primary for in-page view switching; reach for card when the bar sits on a tinted surface and needs a filled active chip.",
     "dsv3": "COVERED — enumerated from the DS V3 reference contract, which carries two type families: `tabs|…` (the filled CARD look — active in a bg-accent segment, radius-sm 6, no rule) and `tabsPrimary|…` (the underline LINE look — active color-primary #E70E68 text + 2px color-primary underline, inactive-hover lifting to color-primary), each with active / inactive / inactive|hover. Mapped to `type` = line (default underline) · primary (Bold 700 underline) · card (bg-accent segment). All three sizes (default / small / large) and per-tab leading icon + disabled supported. `tab-position` = top (default) · left adds the vertical left-rail orientation: the bar's bottom rule becomes a right-edge rule and the 2px color-primary underline rotates to a 2px color-primary side border on the active edge (card keeps its segment), roving nav flipping to up/down — same tokens, same persistent-node animation. Token layer: border #E3E3E3, text-secondary inactive, color-primary active, bg-accent card fill, text-disabled disabled, radius-sm card. Colour, underline/side-border and segment animate on persistent nodes via the shared motion tokens — no subtree rebuild on switch."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowRight"], "action": "moves focus to the next enabled tab, wrapping from last to first, and selects it (fires change)", "when": "horizontal bar, the default"},
+        {"keys": ["ArrowLeft"], "action": "moves focus to the previous enabled tab, wrapping from first to last, and selects it (fires change)", "when": "horizontal bar, the default"},
+        {"keys": ["ArrowDown"], "action": "moves focus to the next enabled tab, wrapping, and selects it (fires change)", "when": "tab-position=\"left\""},
+        {"keys": ["ArrowUp"], "action": "moves focus to the previous enabled tab, wrapping, and selects it (fires change)", "when": "tab-position=\"left\""},
+        {"keys": ["Home"], "action": "focuses and selects the first enabled tab", "when": "either orientation"},
+        {"keys": ["End"], "action": "focuses and selects the last enabled tab", "when": "either orientation"},
+        {"keys": ["Enter", "Space"], "action": "selects the focused tab (native button click) and fires change"}
+      ],
+      "focus": {
+        "tab": "roving: the tab bar is one tab stop (the selected tab has tabindex 0, the rest -1); in slotted-panel mode the visible panel (tabindex 0) is the next tab stop",
+        "disabled": "a disabled tab is a native disabled button: not focusable, skipped by the arrow keys, Home and End, and a click does nothing"
+      },
+      "notSupported": [
+        {"keys": ["ArrowUp", "ArrowDown"], "note": "do nothing in a horizontal bar"},
+        {"keys": ["ArrowLeft", "ArrowRight"], "note": "do nothing in a left rail; they are also not mirrored in right-to-left layouts"},
+        {"keys": ["Delete"], "note": "tabs cannot be closed"}
+      ],
+      "basis": "lib/aha-tabs.js: keydown on .bar (_onKey) handles the arrow pair for the orientation, Home, End; _step skips disabled tabs and wraps; _select sets tabIndex 0 on the selected tab and focuses it; tabs are <button role=\"tab\">; slotted panels get role=tabpanel and tabindex 0",
+      "note": "selection follows focus: arrow keys select as well as move focus, there is no focus-only mode"
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings"],
   "reuse": { "entry": "./aha-tabs", "registers": "aha-tabs", "exportsNamed": ["AhaTabs", "defineAhaTabs"] },
   "snippets": [

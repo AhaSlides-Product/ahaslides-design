@@ -25,9 +25,41 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1199.0 — 2026-12-13
+## 0.1206.0 — 2026-12-16
 ### Added
 - Blog article website section family (`marketing/article.json`): post header, article body that styles plain CMS HTML (headings, lists, quote, figure, code, table, callout), the `aha-text-link` class with the Button text-link values, a table of contents that sticks on desktop and folds into a button on a phone, a share row with brand icons and Copy link, and the Article page layout that ties them together at a 720px measure; category and post tags use `aha-tag` link mode (#684)
+
+## 0.1205.3 — 2026-12-15
+### Fixed
+- Audience criterion C3 (one column on a phone) now passes the design system's picture answer grid, `<aha-answer-list columns="tiles">`, whose tiles sit two across on a phone. It is one control in the column, not side-by-side panels. A hand-built two-column grid of answers still fails. The audience guideline and guide say the same. (#851)
+
+## 0.1205.2 — 2026-12-15
+### Fixed
+- `<aha-answer-list columns="tiles">` and `<aha-answer-option tile>`: a picture that fails to load now shows the same placeholder picture icon as an option with no picture, instead of an empty grey box, and drops its expand button. A new `image` value is tried again, and a picture that loads later comes back. The placeholder now also stays behind a count or the reveal result, larger and fainter, instead of leaving a plain grey panel. Rows outside tiles are unchanged. (#850)
+
+## 0.1205.1 — 2026-12-15
+### Fixed
+- `<aha-answer-list columns="tiles">` and `<aha-answer-option tile>`: an option with no picture now shows a placeholder picture icon on its 4:3 panel, so the panel no longer looks like an empty grey box. The icon is decorative and steps aside when a count or the reveal result sits in the middle of the panel. Nothing to change in consumer code; rows outside tiles are unchanged. (#849)
+
+## 0.1205.0 — 2026-12-15
+### Added
+- `<aha-answer-list columns="tiles">`: a picture grid for the audience phone. Tiles are at least 140px wide (two across from 288px), each with its picture on top at 4:3 (whole picture shown), the control and the whole label under it with no line limit, and the expand button as a corner chip that is hidden until the tile is hovered, keyboard focused, or (on touch devices) picked, so a tap on the picture picks the option and reveals the chip; it stays in the tab order and the accessibility tree, fades in over 200ms and does not move under reduced motion. Tiles side by side are always the same height, with the pictures level. An option with no picture keeps an empty grey picture panel so the row lines up. At the reveal the picture darkens and the tick or cross sits in its middle with the count under it, as in the classic audience app; the radio, checkbox or letter chip stays, disabled, so the label never moves, and `result-position` and `control-at-reveal` have no effect in tiles. Before the reveal a count sits in the middle of the picture in a dark pill. Tiles draw no colour strip, so `option-colours` has no effect on them; list rows keep it. New `tile` attribute on `<aha-answer-option>`, which the list sets. `stack` and `grid` are unchanged; Other and expandable rows are not supported in tiles (#845)
+- `<aha-answer-list option-labels>`: while the letter or number chips show, pressing that key on a keyboard picks the row, as a tap does. On by default wherever `option-labels` is set; `letter-keys="off"` turns it off. It is ignored with a modifier key, while typing in a field, under an open dialog and once the question is answered; a page with several lettered lists needs focus in the list. Each row announces its key with `aria-keyshortcuts` (#845)
+
+## 0.1204.0 — 2026-12-15
+### Added
+- Every component names its keys: `a11y.keyboard` in each contract lists the keys that work and what each does, where focus goes (tab order, on open, on close, when disabled), the keys that do not work yet, and the code it was read from. It renders as a Keyboard section on each component page, in `<slug>.md`, `llms-full.txt` and `<slug>.llms.txt`, and as `a11y` in `<slug>.agent.json`. `standards.mjs` fails a contract without it, and one that claims nothing to focus while its `lib/` source has a control, `tabindex` or key handler (#847).
+
+## 0.1203.0 — 2026-12-15
+### Added
+- Every guideline rule states how strong it is: `level` (must, must-not, should, should-not) and `checkedBy` (automated or manual), with `checks` naming the gate check for the 28 automated rules. Guideline pages, `.md` files and `agent.json` feeds show it as a label, e.g. **[MUST · manual]**; `standards.mjs` fails a rule with no level or a `checks` id that no gate has (#848)
+- `notAllowed` on component contracts: the prop combinations and uses a component does not support, each citing the prop description or gate check that already says so. 21 components carry 36 entries; they show as a "Not allowed" table on the component page, on the Settings page and its `.md`, in the component's `.md` and `.llms.txt`, and in its `agent.json` (#848)
+- `custom-elements.json`, a Custom Elements Manifest 2.x for every `<aha-*>` element (attributes with type, default and description, events, slots, methods, CSS properties and parts), set as `customElements` in `package.json` and served on the docs site (#848)
+- `tokens.dtcg.json`, every token in the W3C Design Tokens Format (`$value`, `$type`, aliases kept), exported as `@ahaslides-product/design/tokens.dtcg.json` and served on the docs site; `llms.txt` lists both files (#848)
+
+## 0.1201.0 — 2026-12-14
+### Removed
+- Breaking: `<aha-loader logo-only>` is gone (the logo alone, with no dot ring), with its examples and playground control; an element that still carries `logo-only` shows the default splash. No app rendered it (#846).
 
 ## 0.1198.3 — 2026-12-11
 ### Fixed
