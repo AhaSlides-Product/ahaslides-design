@@ -182,6 +182,13 @@
     ],
     "note": "The three texts ship in the DS, in 40 languages, with the page's own keys: paHoldClick (\"Click and hold to pause ({n}s)\"), paHoldTap (\"Tap and hold to pause ({n}s)\") and paHeld (\"Paused. Release to continue\"). Set lang on the page or locale on the element; click-label, tap-label and paused-label override one text. Mount it from the question phase on, so its row is reserved before the result shows; the gap above and below it is --aha-pause-hint-gap, so do not add a column gap on top. With hold-anywhere the page should also set user-select: none and -webkit-touch-callout: none on its root while the hint runs, so a long press does not select text or open the callout; the element never prevents a touch, so a scroll still works and cancels the hold. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-pause-hint.js: the line and its status span are plain text with no native control or tabindex; the only key code is a window keydown and keyup listener, active with hold-anywhere, that watches Space",
+      "note": "It has no tab stop. With hold-anywhere, holding Space (no Shift, Ctrl, Alt or Meta) while the countdown runs and focus is not on a control, link, input or other tab stop pauses it; releasing Space resumes with the time left, and the keydown is prevented so the page does not scroll. Holding Space while focus is on a button, link, input, [role] control or element with tabindex does not pause: that control keeps its own key. Without hold-anywhere there is no key handling and only pause() and resume() pause it. This is the only way to pause without a pointer."
+    }
+  },
   "surfaces": [
     "audience"
   ],

@@ -49,6 +49,25 @@
     "note": "Keep the like heart in the icon ink at rest (colour rule 6.9); liked is shown by the filled glyph. The More button is an icon-only <aha-button> with aria-haspopup=\"menu\": open the host's own menu from aha-post-action, never a theme-built dots button. Names are 600 and usernames 400, never Bold 700.",
     "dsv3": "EXTENSION — DS V3 has no forum post card. Built from the List and Topic row conventions (40px avatar, name and meta, tertiary time) at reading density, reusing <aha-avatar>, <aha-tag>, <aha-button variant=\"text\"> and registry icons, all on --aha-* tokens."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "fires aha-post-action with detail.action like, reply, share or more; the host does the work", "when": "focus is on one of the action buttons"},
+        {"keys": ["Enter"], "action": "follows the link", "when": "focus is on the author name (author-href set) or the time (href set)"}
+      ],
+      "focus": {
+        "tab": "no tab stop on the post itself; in order: the author link (author-href), the time link (href), then the Like, Reply, Share and More buttons that are shown (actions attribute); the avatar and text parts are not focusable; links in the slotted body keep their own tab stops",
+        "disabled": "a button with disabled set is natively disabled, takes no focus and fires nothing"
+      },
+      "notSupported": [
+        {"keys": ["ArrowDown"], "note": "More has aria-haspopup=menu but no key opens a menu; the host must open one on aha-post-action more"},
+        {"keys": ["ArrowLeft", "ArrowRight"], "note": "do not move between the action buttons; each is its own tab stop"}
+      ],
+      "basis": "lib/aha-post.js: _build() makes aha-button actions (native button in a delegatesFocus shadow root) with one click listener on .aha-post__actions, and <a> name and time that are links only when their href is set; no keydown handler or tabindex",
+      "note": "Slotted post body content keeps its own keys."
+    }
+  },
   "surfaces": ["dashboard", "web"],
   "reuse": { "entry": "./aha-post", "registers": "aha-post", "exportsNamed": ["AhaPost", "defineAhaPost"] },
   "snippets": [

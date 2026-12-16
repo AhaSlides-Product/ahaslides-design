@@ -1,4 +1,5 @@
 {
+  "environment": ["product"],
   "name": "Status icon",
   "slug": "status-icon",
   "group": "General",
@@ -75,6 +76,12 @@
       }
     ],
     "note": "Pair it with the item title or a visible label where the state matters; in-progress has its own glyph, but not-started and completed share the check-circle and differ by colour, so the accessible name and nearby text carry the state. Not-started uses the check-circle glyph in grey: the registry has no plain circle glyph, so a hollow circle needs a DS icon first."
+  },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-status-icon.js: one <aha-icon> glyph named by status and label; no tabindex, no key handler, no native control"
+    }
   },
   "surfaces": [
     "editor",

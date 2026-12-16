@@ -133,7 +133,27 @@
   },
   "a11y": {
     "role": "<nav> named by `label`, containing an ordered list of buttons; the current button has aria-current=\"page\"",
-    "keyboard": "roving tabindex: one tab stop; arrows, Home and End move focus; Enter, Space or click picks",
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowRight", "ArrowDown"], "action": "moves focus to the next question number, stopping at the last"},
+        {"keys": ["ArrowLeft", "ArrowUp"], "action": "moves focus to the previous question number, stopping at the first"},
+        {"keys": ["Home"], "action": "moves focus to the first question number"},
+        {"keys": ["End"], "action": "moves focus to the last question number"},
+        {"keys": ["Enter", "Space"], "action": "picks the focused question, sets current and fires change", "when": "focus is on a question button"},
+        {"keys": ["Enter", "Space"], "action": "scrolls the list back or forward", "when": "focus is on a scroll button, which shows only when the list overflows and is not set wrap"}
+      ],
+      "focus": {
+        "tab": "roving tabindex: one tab stop in the list, the current question (the others are tabindex -1); arrow keys move the stop to the focused number; when the list overflows the Scroll back and Scroll forward buttons are extra tab stops, unless disabled at an end",
+        "disabled": "no disabled state; the scroll buttons are disabled at the start and end of the strip"
+      },
+      "notSupported": [
+        {"keys": ["ArrowLeft", "ArrowRight", "Home", "End"], "note": "move focus only, they do not pick the question; Enter or Space picks, and focus does not wrap from the last to the first"},
+        {"keys": ["PageUp", "PageDown"], "note": "do not move or scroll the list"}
+      ],
+      "basis": "lib/aha-question-nav.js: keydown on .list in _onKey() handles Arrow keys, Home and End and sets tabIndex on the items; each .item is a native <button> whose click calls _pick(); scroll buttons are native buttons; _syncCurrent() resets the stop to the current item",
+      "note": "Replaces the earlier prose; the arrow keys do not wrap."
+    },
     "note": "`current`, `count`, `results` and the label attributes are observed, so aria follows the attributes. Each button is named \"Question 3\" or \"Question 3, correct\"."
   },
   "surfaces": [

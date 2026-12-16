@@ -39,6 +39,13 @@
     "note": "Reach for `min` (auto-fit) or `responsive` before hand-writing breakpoints — the grid reflows itself. Use `gap=\"h v\"` when rows need tighter spacing than columns. Keep gutters on the named scale so spacing matches the rest of the surface. Grid is layout, never decoration: it paints no background.",
     "dsv3": "COVERED — DS V3 ships no measured Grid/Row-Col component set (the Figma \"Grid\" hits are icon glyphs, not a layout primitive), so the matrix is derived from the AntD 24-col Row/Col reference over a CSS grid + the DS spacing scale: fixed `columns` tracks, `min` auto-fit, a `responsive` collapse (columns fold as the container narrows), a `gutter` that takes one value or `[h,v]` (column-gap / row-gap), and `justify`/`align` of the tracks. A deliberate, documented layout extension; the only visual token it binds is inherited text colour. No interactive state → no motion (correctly gated as a container)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-grid.js is a layout container: shadow root holds a <slot>; no tabindex, key handler or native control",
+      "note": "Slotted controls keep their own keys and tab order; it is not an ARIA grid, so arrow keys do not move between cells."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./aha-grid", "registers": "aha-grid", "exportsNamed": ["AhaGrid", "defineAhaGrid"] },
   "snippets": [

@@ -47,6 +47,23 @@
     "note": "Pass the excerpt as plain text: the row never renders markup, so BBCode left in it shows as raw text. Keep the title the only link besides the category tag; the row itself is not a link. In Discourse use the class layer on Discourse's own markup (see the Discourse tab) so keyboard navigation, click tracking and unread state keep working.",
     "dsv3": "EXTENSION — DS V3 has no forum topic row. Built from the List row conventions (avatar, title and description meta, row dividers, hover bg-hover) at forum density: a 40px avatar, 16px title, a two-line excerpt and a meta row, all on --aha-* tokens, reusing <aha-avatar>, <aha-tag> and registry icons."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter"], "action": "follows the title link to `href`", "when": "href is set"},
+        {"keys": ["Enter"], "action": "follows the category link to `category-href`", "when": "category and category-href are set"}
+      ],
+      "focus": {
+        "tab": "up to two tab stops, in reading order: the title link, then the category tag link; each exists only when its href is set; the row, avatar, counts and time are not focusable",
+        "disabled": "no disabled state"
+      },
+      "notSupported": [
+        {"keys": ["Enter", "Space"], "note": "the row itself is not clickable; only the title and category links respond"}
+      ],
+      "basis": "lib/aha-topic-row.js: title is <a part=\"title\"> whose href is set only from `href` (an <a> without href is not focusable); category is <aha-tag> with href, which lib/aha-tag.js renders as a real <a part=\"chip\"> when href is set and the tag is not checkable or closable; avatar is aria-hidden; no tabindex or key handler"
+    }
+  },
   "surfaces": ["dashboard", "web"],
   "reuse": { "entry": "./aha-topic-row", "registers": "aha-topic-row", "exportsNamed": ["AhaTopicRow", "defineAhaTopicRow"] },
   "snippets": [

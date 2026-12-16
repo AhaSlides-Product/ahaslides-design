@@ -37,6 +37,28 @@
     "note": "Pair a slider with a live value readout (or an InputNumber) when the exact number matters. Use marks and step to snap to meaningful positions rather than an arbitrary continuum.",
     "dsv3": "COVERED — antd v6 Slider themed by the shared sliderTheme; matrix: Type (single / range · two thumbs) × Marks (labelled ticks on/off, with step/dots) × Orientation (horizontal / vertical) × Disabled, plus min/max/step and tooltip formatting. The preview exposes Type · Marks · Orientation · Disabled as live React controls; the default render (single · no marks · horizontal · enabled) is the conformance measure target (brand #E70E68 track, gray-30 rail, 14px handle). Verified via Figma search_design_system against the DS V3 Slider set (Slider, Slider-Mark, Range-Slider, Slider-Icon, Handle, Marks, system-sliders-horizontal)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowRight", "ArrowUp"], "action": "raises the value by one step (or to the next mark when marks sit between steps)"},
+        {"keys": ["ArrowLeft", "ArrowDown"], "action": "lowers the value by one step (or to the previous mark)"},
+        {"keys": ["Home"], "action": "jumps to min"},
+        {"keys": ["End"], "action": "jumps to max"},
+        {"keys": ["PageUp"], "action": "raises the value by two steps"},
+        {"keys": ["PageDown"], "action": "lowers the value by two steps"}
+      ],
+      "focus": {
+        "tab": "one tab stop per handle (a range has two, in value order); the handle carries role=slider with aria-valuemin, aria-valuemax and aria-valuenow",
+        "disabled": "the handle gets no tabindex, so it leaves the tab order and ignores keys"
+      },
+      "notSupported": [
+        {"keys": ["Backspace", "Delete"], "note": "do not remove a thumb; only an editable range (not exposed by this contract) uses them"}
+      ],
+      "basis": "AntD 6.7.4 @rc-component/slider Handles/Handle.js onKeyDown (ArrowLeft/Right/Up/Down, Home, End, PageUp, PageDown; keyboard prop default true; tabIndex undefined when disabled; role=slider) and hooks/useOffset.js (unit steps snap to marks; PageUp/PageDown = offset 2); onChangeComplete fires on keyup. ant-design-vue 4 vc-slider src/utils.js getKeyboardValueMutator: same keys, PageUp/PageDown = step * 2, Handle.js tabindex 0 unless disabled",
+      "note": "In right-to-left layouts ArrowLeft raises and ArrowRight lowers (React). onChange fires as the value changes; onChangeComplete fires when the key is released (React)."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings"],
   "reuse": { "entry": "./slider-theme", "exportsNamed": ["sliderTheme"] },
   "snippets": [

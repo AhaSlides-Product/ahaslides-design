@@ -1,15 +1,6 @@
 {
  "$about": "Items that shipped before every item had to declare \"environment\". standards.mjs fails a new or changed item without one, and fails when this list grows or names an item that no longer needs it; shrink it with node standards.mjs --update-baseline.",
  "missing": [
-  "contract:audience-chip",
-  "contract:error-page",
-  "contract:instruction-line",
-  "contract:live-region",
-  "contract:qr-code",
-  "contract:status-icon",
-  "contract:steps",
-  "contract:swipe-card",
-  "contract:viewport-switch",
   "logo:ahaslides-logo",
   "logo:ahaslides-logo-black",
   "logo:ahaslides-logo-white",

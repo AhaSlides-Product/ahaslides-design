@@ -182,7 +182,27 @@
   ],
   "a11y": {
     "role": "the carousel is a named role=\"group\"; the active dot has aria-current=\"true\"; slides that are not showing are inert; a polite live region says the position after each move",
-    "keyboard": "on an arrow or a dot, ArrowLeft / ArrowRight step (they swap right to left) and Home / End jump to the first and last; the dots are one tab stop and focus follows the active dot. Keys pressed inside a slide stay with the slide. If a move takes focus off the slide it was in, focus lands on the carousel, so Tab carries on from the showing slide",
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowRight"], "action": "goes to the next slide (the previous one in right-to-left)", "when": "focus on a dot or an arrow button; wraps from the last slide only with `loop`"},
+        {"keys": ["ArrowLeft"], "action": "goes to the previous slide (the next one in right-to-left)", "when": "focus on a dot or an arrow button; wraps from the first slide only with `loop`"},
+        {"keys": ["Home"], "action": "goes to the first slide", "when": "focus on a dot or an arrow button"},
+        {"keys": ["End"], "action": "goes to the last slide", "when": "focus on a dot or an arrow button"},
+        {"keys": ["Enter", "Space"], "action": "goes to that slide", "when": "focus on a dot (native button)"},
+        {"keys": ["Enter", "Space"], "action": "goes to the previous or next slide", "when": "focus on an arrow button; shown only with `arrows`, disabled at either end unless `loop`"}
+      ],
+      "focus": {
+        "tab": "the dots are one tab stop (only the current dot has tabindex 0, the others -1); arrow buttons, when shown, are their own tab stops; the showing slide's own controls stay in the tab order, other slides are inert",
+        "disabled": "no disabled state on the carousel; a prev or next arrow is disabled at the ends without `loop`, and focus moves to the other arrow if the focused one becomes disabled"
+      },
+      "notSupported": [
+        {"keys": ["ArrowUp", "ArrowDown"], "note": "do nothing; only left and right step the slides"},
+        {"keys": ["PageUp", "PageDown"], "note": "do nothing"}
+      ],
+      "basis": "lib/aha-carousel.js: keydown on the carousel group (_key) handles ArrowLeft, ArrowRight, Home, End without modifiers and only for targets inside the shadow root, so keys pressed inside a slot stay with the slide; dots are native <button> with tabIndex = current ? 0 : -1 (_syncPosition); arrows are <aha-button> with disabled toggled; slides get inert; _holdFocus gives the group tabindex -1 and focuses it when a move takes focus off the slide it was in",
+      "note": "After a key move from a dot, focus follows to the new current dot; from an arrow button focus stays on the arrow. Home, End, ArrowLeft and ArrowRight with Shift, Alt, Ctrl or Meta held are ignored."
+    },
     "note": "Name the carousel with aria-label or aria-labelledby. Say what the slides are in the labels (\"Next image\", \"Go to image 2 of 5\", \"Image 2 of 5\")."
   },
   "opinion": {

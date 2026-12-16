@@ -146,6 +146,13 @@
     ],
     "note": "Label every field with a noun phrase. Write the required message as what to do (\"Enter a project name\") when the generic one is not clear enough. Help says what the field is for or the format it takes; it is not a second label."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-form-item.js: no tabindex, no key handler and no native control of its own; the label is a <span> with a click handler that calls focus(), which forwards to the wrapped control; only focusout and input/change listeners drive validation",
+      "note": "A wrapper, so it has no keys of its own: the slotted control keeps its own keys and its own tab stop. Tabbing out of a control that was edited runs validation (focusout). Clicking the label, or calling item.focus(), focuses the control. The error and help text are not focusable."
+    }
+  },
   "surfaces": [
     "dashboard",
     "settings",

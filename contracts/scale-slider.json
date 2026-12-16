@@ -124,6 +124,29 @@
     ],
     "note": "Pass `accent` from presentationColorPalette by the statement's position, so each row keeps the colour the canvas gives it. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowRight", "ArrowUp"], "action": "raises the value by one step and fires change"},
+        {"keys": ["ArrowLeft", "ArrowDown"], "action": "lowers the value by one step and fires change"},
+        {"keys": ["Home"], "action": "sets min and fires change"},
+        {"keys": ["End"], "action": "sets max and fires change"},
+        {"keys": ["PageUp", "PageDown"], "action": "moves the value by a larger native step and fires change"},
+        {"keys": ["Enter", "Space", "ArrowLeft", "ArrowDown", "Home", "PageDown"], "action": "also confirms the resting value as the answer, because a key that cannot move the thumb fires no input", "when": "unset is set and the key did not already move the thumb"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the native range input inside the shadow root; its aria-valuetext carries the readout",
+        "disabled": "input.disabled, so it leaves the tab order and takes no keys; lock-key sets disabled after a submission"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "does not revert or clear the value"},
+        {"keys": ["Delete", "Backspace"], "note": "do not reset an answered scale back to unset"}
+      ],
+      "basis": "lib/aha-scale-slider.js: native <input type=range> (arrows, Home, End, PageUp, PageDown are native); input listener commits and fires change; a keydown listener only calls confirmUnset for Enter, ' ', ArrowLeft, ArrowDown, Home, PageDown; disabled mirrors to input.disabled",
+      "note": "With commit-on-drag a key press commits at once (only a pointer press is held back until release). The exact PageUp and PageDown step size is the browser's native range behaviour."
+    }
+  },
   "surfaces": [
     "audience"
   ],

@@ -41,6 +41,25 @@
     "note": "The page title is NOT a plain <h1> — it is <aha-breadcrumb size=\"page-title\">, with just the current page as the only item (or the full ancestor path in front of it). A hand-rolled heading is the wrong answer: it drifts from the DS type scale and loses the built-in trail, aria-current, and navigate event. Keep breadcrumbs to the real ancestor path — don't pad them. The last item is the current page and is never a link. Labels are short nouns, sentence case.",
     "dsv3": "COVERED — DS V3 Breadcrumb component set (fileKey MwjvUjVI0HnfwD9EwPXRAy, node 61346:4893) with Components/Link + Components/Separator sub-parts and a Count × Size matrix (Size = Mini / Default / Page title, Count = 1…4+). Bindings from get_variable_defs: default = Body 14 (fontSizeDefault) / lh 1.5 / ls 0.2 (Paragraph); mini = 12 (fontSizeSM) / lh 1.5 / ls 0.3 (Subtext); page-title = SemiBold 600 across the trail at Heading6 18 / lh 1.3 / ls 0.2 (Subheadings), and standalone (Count=1) at Heading4 24 / lh 1.3 / ls 0 (Headlines). Colour token-derived: text-secondary link, text-default current (aria-current, and a real heading in page-title), color-primary hover, icon-muted separator, text-disabled disabled item. Matrix covered: three sizes, page-title heading (h1–h6 via heading-level, solo vs trailed), leading item icons, caret vs slash separator, maxItems middle-collapse (ellipsis toggle), disabled item. Motion + glyphs bound to the shared motion tokens and the DS icon library. (Default kept at 13/22, matching the shipped element and its conformance probe; the Figma Default cell is 14 — within a px of the same role.)"
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter"], "action": "follows a crumb link: emits the navigate event (index, href) instead of loading the page", "when": "focus is on an ancestor crumb"},
+        {"keys": ["Enter", "Space"], "action": "expands the hidden middle crumbs", "when": "focus is on the ellipsis button, shown when maxItems collapses the trail"}
+      ],
+      "focus": {
+        "tab": "each ancestor crumb (a link with an href) is its own tab stop in trail order, then the ellipsis button where it is shown; the current crumb and disabled crumbs are plain text and are skipped"
+      },
+      "notSupported": [
+        {"keys": ["Space"], "note": "does not follow a crumb link, as with any native link"},
+        {"keys": ["ArrowLeft", "ArrowRight"], "note": "do not move between crumbs; use Tab"},
+        {"keys": ["Escape"], "note": "nothing to close; the expanded trail cannot be collapsed again from the keyboard"}
+      ],
+      "basis": "lib/aha-breadcrumb.js: crumbs render as <a class=\"crumb\" href> with a click handler that calls preventDefault and dispatches navigate; the ellipsis is a native <button type=\"button\"> whose click sets _expanded and calls _render(); current and disabled crumbs render as <span>/<h1-h6>; no keydown handler, tabindex or focus() call in the file",
+      "note": "Expanding re-renders the whole shadow tree and the code does not restore focus, so focus is lost from the ellipsis button when it is activated."
+    }
+  },
   "surfaces": ["editor", "dashboard", "admin", "settings"],
   "reuse": { "entry": "./aha-breadcrumb", "registers": "aha-breadcrumb", "exportsNamed": ["AhaBreadcrumb", "defineAhaBreadcrumb"] },
   "snippets": [

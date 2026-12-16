@@ -60,6 +60,10 @@
     {
       "label": "Result at the end (result-position=\"end\")",
       "value": "opt-in: the 20px tick or cross sits after the text and anything that follows it (picture, count), on the trailing edge, vertically centred. Its slot is held empty from the open state and the pick control keeps its slot at the reveal, so the row height and the text position never move when the mark appears"
+    },
+    {
+      "label": "Picture tiles (columns=\"tiles\")",
+      "value": "opt-in: a grid of tiles at least 140 wide with the fixed 8px gap (two across from 288, more on wider screens). Each tile has padding 8: the picture on top at the full tile width, 4:3, the whole picture shown (contain) on the light grey panel (--aha-gray-25), radius 4; under it, 8 below, the 20px control (or letter chip) and the label. All the label shows (no line limit, no More). Tiles in one grid row are always the same height: they stretch to the taller one, the picture stays at the top so pictures line up, and the spare space falls under the shorter label. A picture-only option shows the picture and the control under it; an option with no picture, or one that fails to load, shows the 48px system-image-square placeholder (--aha-icon-muted, decorative) on the same 4:3 panel, so the row still lines up and the panel never looks broken; the placeholder stays behind a count or the reveal result, larger and fainter. The expand button is a 32px chip (radius 6, 50% black, 16 arrow) in the picture's top trailing corner, hidden by default (opacity 0, still in the tab order and the accessibility tree) and shown while the tile is hovered on a hover device, while it has keyboard focus, and on a touch device while the option is picked or cannot be picked (voting closed, results revealed); a tap on the hidden corner picks the option. It opens the picture in the bottom sheet without picking. Tiles draw no colour strip, so option-colours has no effect on them. Selected, locked, revealed, counts, letter chips, roving and right-to-left work as on rows; at the reveal a 60% black layer covers the picture and the 24px tick or cross sits in its middle with the white count under it, while the radio, checkbox or letter chip stays, disabled, so the label does not move; before the reveal a count sits in the middle of the picture in a dark pill; result-position and control-at-reveal have no effect in tiles; roving Arrow keys move in list order. Other and expandable rows are not supported in tiles and keep the list-row look"
     }
   ],
   "props": [
@@ -131,9 +135,9 @@
     },
     {
       "name": "columns",
-      "type": "stack | grid",
+      "type": "stack | grid | tiles",
       "default": "stack",
-      "desc": "grid lays image-heavy rows out in columns measured from the list's own width"
+      "desc": "grid lays image-heavy rows out in columns measured from the list's own width (240 minimum, so one column on a phone); tiles is the picture grid for phones: 140 minimum tiles with the picture on top at 4:3 and the whole label under it, side-by-side tiles always the same height. Other and expandable rows are not supported in tiles"
     },
     {
       "name": "group-label",
@@ -157,13 +161,19 @@
       "name": "option-labels",
       "type": "alphabet | number",
       "default": "—",
-      "desc": "Opt-in. A letter chip on every row in list order: A … Z, AA, AB … or 1, 2, 3 (answerOptionLabel(style, index), exported from the same module). Visual only"
+      "desc": "Opt-in. A letter chip on every row in list order: A … Z, AA, AB … or 1, 2, 3 (answerOptionLabel(style, index), exported from the same module). The chip is hidden from assistive technology; each row announces its key instead (see letter-keys)"
+    },
+    {
+      "name": "letter-keys",
+      "type": "on | off",
+      "default": "on",
+      "desc": "With option-labels, pressing a row's letter or number on a keyboard picks it like a tap, while the question is open (single characters only, so not AA or 10). Ignored with a modifier key, while typing in a field and under an open dialog; with several lettered lists on the page it needs focus in the list. off turns it off: offer people that choice, or use it where the host binds the same keys"
     },
     {
       "name": "option-colours",
       "type": "palette",
       "default": "—",
-      "desc": "palette gives each row a 6px leading strip in the next deck palette colour (row 1 colour 1, row 2 colour 2, …), cycling; held at 3:1 against the row surface and faded out at the reveal. Off by default"
+      "desc": "palette gives each row a 6px leading strip in the next deck palette colour (row 1 colour 1, row 2 colour 2, …), cycling; held at 3:1 against the row surface and faded out at the reveal. Off by default. No effect with columns=\"tiles\""
     },
     {
       "name": "palette-size",
@@ -181,13 +191,13 @@
       "name": "control-at-reveal",
       "type": "fade | keep",
       "default": "fade",
-      "desc": "keep forwards to every row so the disabled radio or checkbox stays visible at the reveal, a picked row still checked (mark at the start: control, mark, text; with result-position end the control keeps its slot and shows); the default removes it (start) or hides it (end)"
+      "desc": "keep forwards to every row so the disabled radio or checkbox stays visible at the reveal, a picked row still checked (mark at the start: control, mark, text; with result-position end the control keeps its slot and shows); the default removes it (start) or hides it (end). No effect with columns tiles"
     },
     {
       "name": "result-position",
       "type": "start | end",
       "default": "start",
-      "desc": "end puts the reveal tick or cross after the text on the trailing edge; the slot is reserved, so the row height and text position do not move when it appears"
+      "desc": "end puts the reveal tick or cross after the text on the trailing edge; the slot is reserved, so the row height and text position do not move when it appears. No effect with columns tiles, where the mark sits in the middle of the picture"
     },
     {
       "name": "options[].other / options[].otherValue",
@@ -240,6 +250,29 @@
       }
     ],
     "note": "Replaces a hand-built tappable answer row, which re-opens the submission lock, the deck ink, the frosted surface and the accent. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
+  },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "picks the focused answer (the list's `change` event carries the new value); in multiple-choice it toggles that answer", "when": "focus on an open answer row; nothing happens once the list is locked, answered, awaiting the reveal or revealed"},
+        {"keys": ["ArrowDown", "ArrowRight"], "action": "moves focus to the next open answer, wrapping; in single-choice it also picks it", "when": "focus on an answer row; in multiple-choice only focus moves"},
+        {"keys": ["ArrowUp", "ArrowLeft"], "action": "moves focus to the previous open answer, wrapping; in single-choice it also picks it", "when": "focus on an answer row; in multiple-choice only focus moves"},
+        {"keys": ["Home", "End"], "action": "moves focus to the first or last open answer; in single-choice it also picks it", "when": "`roving` is set"},
+        {"keys": ["Characters"], "action": "types into the Other row's text field, and emits `other-input` on every edit", "when": "an `other` option is the participant's pick"},
+        {"keys": ["Characters"], "action": "the letter or number on an answer's chip (A, B, C or 1, 2, 3) picks that answer like a tap; in multiple-choice it toggles it; focus moves to the answer only when it was already in the list", "when": "`option-labels` is set and `letter-keys` is not off, from anywhere on the page while the question is open; not with Ctrl, Alt or Meta, while typing in a field or under an open dialog; with several lettered lists on the page, only when focus is in the list"}
+      ],
+      "focus": {
+        "tab": "the list has no tab stop of its own (role radiogroup, or group in multiple-choice); each open answer is a tab stop, or with `roving` the whole list is one tab stop (last focused answer, else the picked one, else the first open)",
+        "disabled": "once the list is locked, answered, awaiting the reveal or revealed the rows are not interactive (tabindex -1, aria-disabled; after the reveal the list is a plain list with no tab stops)"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "does nothing; nothing here can be dismissed"},
+        {"keys": ["Home", "End"], "note": "do nothing without `roving`"},
+        {"keys": ["Characters"], "note": "a chip of two characters (AA, 10) has no key"}
+      ],
+      "basis": "lib/aha-answer-list.js: its one key handler is the document keydown for chip letters and numbers (_pickByLetter); it renders <aha-answer-option> rows, forwards `roving` and the quiz flags, and its pick listener ignores picks once locked; the keys are the rows' in lib/aha-answer-option.js (_onKey, syncRovingTabStops, other-input keydown)"
+    }
   },
   "surfaces": [
     "audience"

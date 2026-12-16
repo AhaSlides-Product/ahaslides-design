@@ -97,6 +97,13 @@
     ],
     "note": "Never type the word AhaSlides in a font beside The Splash: it is always the wordmark artwork. Never hand-set the lockup from the logo file and a text span, never add a divider between The Splash and the words, and never scale The Splash and the text separately: one size attribute drives both. Do not invent a product name; with no approved name, leave product empty."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-product-lockup.js: a span role=img named \"AhaSlides <product>\" holding images with empty alt, no native control, tabindex or key handler",
+      "note": "A brand mark with no keys of its own. When it is a link to the home page, wrap it in an <a href> as in the usage example; that anchor is the tab stop and takes Enter."
+    }
+  },
   "surfaces": [
     "dashboard",
     "editor",

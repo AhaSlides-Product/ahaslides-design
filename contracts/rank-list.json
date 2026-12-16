@@ -177,6 +177,27 @@
     ],
     "note": "The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "moves the row one place up or down and fires change; focus stays on the same direction button of the moved row (or the other button if that one is now disabled)", "when": "focus is on a row's move-up or move-down button"},
+        {"keys": ["Enter", "Space"], "action": "fires expand with source image", "when": "expandable is set, the row has a picture and focus is on the picture (role=button)"},
+        {"keys": ["Enter", "Space"], "action": "opens the picture in a larger sheet", "when": "the row has a picture, expandable is not set and focus is on its enlarge button"},
+        {"keys": ["Enter", "Space"], "action": "fires expand with source more", "when": "expandable is set and focus is on a row's More button"}
+      ],
+      "focus": {
+        "tab": "no roving: every row contributes its enabled move-up and move-down buttons to the tab order in document order, plus the More button, the expandable picture or the enlarge button where present; the row itself is not focusable",
+        "disabled": "disabled, or locked through lock-key: every move button is disabled (leaves the tab order); the More button, picture expand and enlarge button stay reachable. The first row's up and the last row's down buttons are always disabled"
+      },
+      "notSupported": [
+        {"keys": ["ArrowUp", "ArrowDown"], "note": "do not move a row; reordering by keyboard is only through the move buttons"},
+        {"keys": ["Space"], "note": "does not pick up a row for a keyboard drag; dragging is pointer only"}
+      ],
+      "basis": "lib/aha-rank-list.js: move buttons are native <button>s whose click calls _step (then .focus()); the list keydown handles Enter and ' ' only on .picture[role=button]; pointer drag via pointerdown/move/up; lib/expandable-option.js syncExpandPicture sets role=button and tabIndex 0; lib/picture-expand.js native enlarge <button>; More is an <aha-button>",
+      "note": "Every move is announced through a live region (moved-label)."
+    }
+  },
   "surfaces": [
     "audience"
   ],

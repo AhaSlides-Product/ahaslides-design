@@ -40,7 +40,21 @@
   },
   "a11y": {
     "role": "checkbox on the host; aria-checked reflects true / false / mixed (indeterminate)",
-    "keyboard": "host is focusable (tabindex 0, -1 when disabled); Space toggles",
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Space"], "action": "toggles checked, clears indeterminate and fires change"},
+        {"keys": ["Space"], "action": "opens the paywall instead of toggling", "when": "locked is set"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the host itself (role=\"checkbox\", tabindex 0); there is no inner input, and the \"?\" help and crown controls are taken out of the tab order",
+        "disabled": "tabindex -1, so it leaves the tab order, and the key handler returns early"
+      },
+      "notSupported": [
+        {"keys": ["Enter"], "note": "does not toggle, as with a native checkbox"}
+      ],
+      "basis": "lib/aha-checkbox.js: the host's keydown handles ' ' and 'Spacebar' only; _sync sets role=\"checkbox\" and tabIndex = disabled ? -1 : 0; lib/option-adornment.js consumeAdornmentKey sends Space to the paywall when locked and sets tabIndex -1 on the help and lock buttons"
+    },
     "note": "There is no native <input> in the shadow root: the host is the single focusable checkbox, so screen readers announce it once and axe finds no nested interactive control."
   },
   "surfaces": ["editor", "dashboard", "settings", "audience"],

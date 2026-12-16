@@ -57,6 +57,16 @@
     { "name": "input", "type": "CustomEvent<{value}>", "default": "—", "desc": "Composed event on each keystroke; read e.detail.value" },
     { "name": "clear", "type": "CustomEvent<{value}>", "default": "—", "desc": "Composed event when the ✕ clears the field" }
   ],
+  "notAllowed": [
+    {
+      "combination": "maxlength on <aha-input> in a settings panel",
+      "why": "<aha-input> has no character counter, so a cap invites a hand-made counter beside the field.",
+      "instead": "<aha-counted-input maxlength=\"…\">",
+      "source": [
+        "screen-lint:input-maxlength"
+      ]
+    }
+  ],
   "opinion": {
     "whenToUse": [
       { "what": "Input", "when": "short single-line free text — a name, a search term, a number" },
@@ -65,6 +75,24 @@
     ],
     "note": "Label the field with a noun phrase; use placeholder for an example, never as the label. Show the error status only after the user leaves the field, and pair it with a message that says how to fix it. Reach for a prefix icon to hint the field's job (a magnifier for search, an envelope for email), a suffix for a fixed unit or domain, clearable for search/filter fields, and password reveal for credentials.",
     "dsv3": "COVERED — enumerated from the DS V3 Input component-set taxonomy: Input (Size · Status), Components/Input-Affix (prefix/suffix), Input-Addon/Label + Input-Addon/Icon (addons), Password (reveal toggle). The DS V3 input cells measure 24/32/40 (radius 8); the shipped scale is small 32 (the Select small, --aha-control-height-root) · default 40 · large 48. Error border is the measured error stroke bound to `border-error` (#1A1A1A token; the measured cell reads #1A1A1A, reconciled to the DS error token). Rest border is bound to the `border` token (#E3E3E3): the measured cell reads #D4D4D4, but the reconciled token layer resolves the field border to the export brand gray #E3E3E3 (precedence EXPORT for brand colour), kept consistent across the whole field family (input/select/form/datepicker). Warning status + affixes/clear/reveal follow the same token layer; motion + focus ring on a persistent node."
+  },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Characters", "Backspace", "Delete", "ArrowLeft", "ArrowRight", "Home", "End"], "action": "type and edit the value like a native text field"},
+        {"keys": ["Enter"], "action": "submits the surrounding form (not when a modifier is held, during IME composition, or when the form's submit button is disabled or loading)", "when": "the field is inside a <form>"},
+        {"keys": ["Enter", "Space"], "action": "clears the value, fires input and clear, and returns focus to the field", "when": "clearable (or type=\"search\"), the field has a value, and focus is on the clear button"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the inner <input> (delegatesFocus, so host.focus() lands on it); the clear button is a second stop while it shows (a value is present and the field is not disabled or read-only); the password reveal button has tabindex -1",
+        "disabled": "the inner input is disabled, so it leaves the tab order and takes no keys; read-only stays focusable but cannot be edited"
+      },
+      "notSupported": [
+        {"keys": ["Enter", "Space"], "note": "the password reveal button cannot be used from the keyboard: it has tabindex -1 and reacts to mousedown only"}
+      ],
+      "basis": "lib/aha-input.js: shadow root has delegatesFocus: true around a native <input class=\"field\">; keydown on the field calls _submitOnEnter (Enter only); the clear <aha-button> is a native button with a click handler; the reveal <button> has tabindex=\"-1\" and only a mousedown listener; _sync() sets f.disabled and f.readOnly"
+    }
   },
   "surfaces": ["editor", "dashboard", "settings", "audience"],
   "reuse": { "entry": "./aha-input", "registers": "aha-input", "exportsNamed": ["AhaInput", "defineAhaInput"] },

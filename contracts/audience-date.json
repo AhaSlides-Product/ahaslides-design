@@ -156,6 +156,25 @@
     ],
     "note": "Replaces a native <input type=\"date\"> or three hand-built inputs, which re-open the field look, the numeric keypad, the date check and the submission lock. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Characters", "Backspace", "Delete"], "action": "type and edit the day, month and year; only digits are kept, and each change fires change", "when": "focus is in a date field"},
+        {"keys": ["Tab", "Shift+Tab"], "action": "moves between the three fields in the order set by `format` (DMY, MDY or YMD); leaving the group with a part-filled or impossible date shows the error"}
+      ],
+      "focus": {
+        "tab": "three tab stops, one per part: each <aha-counted-input> delegates focus to its inner <input>, in the order set by `format`",
+        "disabled": "disabled, or a locked `lock-key`, disables all three inputs, so they leave the tab order and take no keys"
+      },
+      "notSupported": [
+        {"keys": ["Backspace"], "note": "in an empty part does not move back to the previous part; only typing a full day, month or year moves forward"},
+        {"keys": ["ArrowUp", "ArrowDown"], "note": "do not step the value; each part is a plain text box with a numeric keypad hint (inputmode numeric)"}
+      ],
+      "basis": "lib/aha-audience-date.js: three <aha-counted-input inputmode=numeric> (lib/aha-counted-input.js: shadow <input>, delegatesFocus: true); _onInput strips non-digits and, once a part reaches its length (2, 2, 4), focuses the next part's inner input; no keydown handler; _sync toggles disabled on the fields",
+      "note": "Typing a full day or month moves focus on to the next part by itself."
+    }
+  },
   "surfaces": [
     "audience"
   ],

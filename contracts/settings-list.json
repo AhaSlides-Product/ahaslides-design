@@ -154,6 +154,25 @@
     "note": "Name each setting as a noun phrase (no leading verb — the control says on/off). Use a toggle for immediate effect, a checkbox for consent/saved-together — never mix in one group. Guidance lives in the \"?\" help tooltip after the label — never a standing description line (reserve the rare `consequence` line for a genuine must-see, e.g. an irreversible action). Hierarchy is spacing, never lines or boxes. Use `layout:'stack'` for wide controls (textarea / wide select). See the settings pattern for grouping, sub-settings and the danger zone.",
     "dsv3": "COVERED — this is the reusable component form of the settings pattern (parts/settings.guide.md): regular (400) label / control rows, spacing-only grouping (24 between siblings, 32 between groups), no dividers or boxes. Faithful to SettingRow: inline (label left / control right, gap 12) or stack (label above / control full-width) layout, and a single \"?\" help tooltip (system-question-mark, muted) for guidance rather than a standing description line. It composes existing DS controls via a slot or a schema, and carries the pattern's full row matrix: plain, with-help, stack, disabled (dimmed to text-disabled), and plan-gated (visible-but-locked → the shared Paywall crown, never hidden). A deliberate, documented AhaSlides surface."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Escape"], "action": "dismisses the \"?\" help bubble while it is shown", "when": "focus is on the \"?\" button"},
+        {"keys": ["Enter", "Space"], "action": "opens or closes the plan upgrade popover", "when": "a row is locked and focus is on its crown button"},
+        {"keys": ["Escape"], "action": "closes the upgrade popover and returns focus to the crown", "when": "the popover is open"}
+      ],
+      "focus": {
+        "tab": "the list and rows are static (no tabindex). Per row, a \"?\" button is a tab stop only when description is set; a crown button replaces it when locked; then the row's control keeps its own tab stops, in document order",
+        "disabled": "a disabled row sets aria-disabled and, in schema mode, disables its control, so it leaves the tab order. In slot form, <aha-settings-item disabled> only sets aria-disabled and dims the label; the slotted control must be disabled itself. locked disables the control; the crown is the keyboard path"
+      },
+      "notSupported": [
+        {"keys": ["ArrowUp", "ArrowDown"], "note": "do not move between rows; each control is reached with Tab"}
+      ],
+      "basis": "lib/aha-settings-list.js: no key handler or tabindex; schema rows build DS controls (makeControl) and the list relays their change and input events; _syncLockedControls disables controls when locked; lib/aha-tooltip.js: help <button tabindex=0>; lib/aha-paywall.js: crown <button>, Escape closes",
+      "note": "Control keys come from the DS control the row names (switch, input, select and so on). A visible_if row that is hidden is display:none and has no tab stop."
+    }
+  },
   "surfaces": [
     "editor",
     "settings",

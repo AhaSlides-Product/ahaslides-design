@@ -37,6 +37,26 @@
     "note": "The MAIN image field is this dropzone — NOT a hand-rolled \"Add image\"/\"Replace image\" button plus a separate \"Remove image\" danger button (SETTINGS-44). The loading state matches the empty card's height so the panel doesn't jump. It emits intents; the host owns the upload/crop modals.",
     "dsv3": "COVERED — the settings-lab ImageDropzone control mapped into the DS. The dashed card, overlay and states reuse DS V3 tokens; the full-width image-field shape + no-jump loading + intent events are the settings-specific behaviour (SETTINGS-44)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "fires add (the upload card is a native button; it does not open a file picker itself)", "when": "state=\"empty\""},
+        {"keys": ["Enter", "Space"], "action": "fires change, edit or delete", "when": "state=\"filled\", focus on the Change, Edit or Delete button"},
+        {"keys": ["Tab", "Shift+Tab"], "action": "moves between the Change, Edit and Delete buttons; the overlay appears while one has focus", "when": "state=\"filled\""}
+      ],
+      "focus": {
+        "tab": "empty: one tab stop, the upload card <button>; filled: three tab stops, Change then Edit then Delete; loading: the upload card is hidden, so there is no intended stop",
+        "disabled": "only the upload card is natively disabled (empty state); the Change, Edit and Delete buttons are not disabled by the disabled attribute"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "nothing to dismiss; there is no menu or popup"},
+        {"keys": ["Enter", "Space"], "note": "do nothing in state=\"loading\" because there is no focusable control then, apart from the hidden overlay buttons noted below"}
+      ],
+      "basis": "lib/aha-image-dropzone.js: native <button class=\"add\"> (display:none when filled or loading) and native overlay <button class=\"oa\"> Change / Edit / Delete; click handlers only (no keydown listener, no tabindex, no focus() call); overlay is opacity 0 with pointer-events none until state=filled and hover or focus-within; add.disabled mirrors the disabled attribute",
+      "note": "Read from the code and CSS, not tested in a browser. The overlay buttons are only made invisible (opacity 0), never display:none or inert, so in the empty and loading states they appear to remain invisible tab stops, and with disabled set in the filled state they still fire change, edit and delete."
+    }
+  },
   "surfaces": ["editor", "settings"],
   "reuse": { "entry": "./aha-image-dropzone", "registers": "aha-image-dropzone", "exportsNamed": ["AhaImageDropzone", "defineAhaImageDropzone"] },
   "snippets": [

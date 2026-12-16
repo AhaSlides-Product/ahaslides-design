@@ -125,49 +125,63 @@
    "rule": "Meet every registry need with its DS primitive — <aha-field-error>, <aha-live-region>, <aha-progressbar>, useIsMobile() / <aha-viewport-switch>, <aha-error-page>, <aha-empty>, <aha-skeleton>. A hand-rolled <div aria-live>, red <span>, width-% bar or bespoke error page fails even when it looks right.",
    "ref": [
     "C1"
-   ]
+   ],
+   "level": "must",
+   "checkedBy": "manual"
   },
   {
    "id": "field-error-per-context",
    "rule": "Pick the field-error variant by context: the default form variant (a11y FieldError) in forms, variant=\"respondent\" (FieldErrorDisplay: role=alert, assertive) in respondent element renderers.",
    "ref": [
     "C2"
-   ]
+   ],
+   "level": "must",
+   "checkedBy": "manual"
   },
   {
    "id": "field-error-wiring",
    "rule": "The input sets aria-invalid and aria-describedby pointing at the error's id. A DS <aha-input> does both — status=\"error\" + aria-describedby, which it forwards to its inner field.",
    "ref": [
     "C2"
-   ]
+   ],
+   "level": "must",
+   "checkedBy": "manual"
   },
   {
    "id": "shape-switch-hook",
    "rule": "Gate a render that changes SHAPE below 768px on useIsMobile() (or <aha-viewport-switch>) — never an ad-hoc useMediaQuery / window.innerWidth check.",
    "ref": [
     "C3"
-   ]
+   ],
+   "level": "must",
+   "checkedBy": "manual"
   },
   {
    "id": "styling-media-query",
    "rule": "Pure styling uses @media (max-width: 767.98px) directly — never the hook, and never 768px / 767px.",
    "ref": [
     "C3"
-   ]
+   ],
+   "level": "must",
+   "checkedBy": "manual"
   },
   {
    "id": "live-region-contract",
    "rule": "Keep one <aha-live-region> mounted (even empty) and announce through it — assertive + atomic, no role=alert, so nothing is missed or read twice.",
    "ref": [
     "C4"
-   ]
+   ],
+   "level": "must",
+   "checkedBy": "manual"
   },
   {
    "id": "progressbar-contract",
    "rule": "An announced progress bar is <aha-progressbar> with value/min/max and a label (plus value-text when the raw number is not what a person would say).",
    "ref": [
     "C4"
-   ]
+   ],
+   "level": "must",
+   "checkedBy": "manual"
   },
   {
    "id": "error-and-empty",
@@ -175,7 +189,9 @@
    "ref": [
     "C1",
     "C4"
-   ]
+   ],
+   "level": "must",
+   "checkedBy": "manual"
   },
   {
    "id": "skeleton-contract",
@@ -183,14 +199,18 @@
    "ref": [
     "C1",
     "C4"
-   ]
+   ],
+   "level": "must",
+   "checkedBy": "manual"
   },
   {
    "id": "text-and-colour",
    "rule": "Visible text uses <aha-text> (a section heading with `level`; the page title is <aha-breadcrumb size=\"page-title\">), not raw <span>/<p> or AntD Typography; state is never conveyed by colour alone — pair every status colour with text or an ARIA label.",
    "ref": [
     "C4"
-   ]
+   ],
+   "level": "must",
+   "checkedBy": "manual"
   }
  ],
  "reuse": null,

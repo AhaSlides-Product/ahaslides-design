@@ -39,6 +39,26 @@
     "note": "Only the active value's body is live — the others stay in the DOM (persistent) but hidden, so switching back restores their state. The mode control is the DS Radio-Button-Group (brand border + brand text on white); a solid brand-filled pill or a grey segmented track is NOT the mode-field look. A mode toggle for an action may keep a verb-led label ('Show results manually') per SETTINGS-01.",
     "dsv3": "COVERED — the settings-lab ModeField control mapped into the DS. The mode control IS the DS Radio-Button-Group (aha-radio variant=button); the label + inline-mode head row (with the optional \"?\" help tooltip), the field/section label weight, and the swap-in-place persistent body are the settings-specific shape."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowDown", "ArrowRight"], "action": "moves focus to the next enabled mode (wraps) and selects it, swapping the body and firing change", "when": "focus is on a mode button"},
+        {"keys": ["ArrowUp", "ArrowLeft"], "action": "moves focus to the previous enabled mode (wraps) and selects it", "when": "focus is on a mode button"},
+        {"keys": ["Space"], "action": "selects the focused mode", "when": "focus is on a mode button"},
+        {"keys": ["Escape"], "action": "closes the help tip", "when": "the help tip is showing"}
+      ],
+      "focus": {
+        "tab": "when help is set, the \"?\" help button is a tab stop before the modes; the modes are one tab stop (roving): the selected mode, else the first; the body's own controls follow in document order",
+        "disabled": "every mode radio is disabled, so the group takes no keys; the controls in a hidden mode body are disabled while it is hidden"
+      },
+      "notSupported": [
+        {"keys": ["Enter"], "note": "does not select a mode; only Space and the arrows do"}
+      ],
+      "basis": "lib/aha-mode-field.js builds <aha-radio variant=\"button\"> in a role=\"radiogroup\" and listens for their change; lib/aha-radio.js: _onKeydown handles arrows and Space, _move wraps and selects, _updateRoving sets tabindex; lib/aha-tooltip.js: the help <button> has tabindex 0 and an Escape handler",
+      "note": "Slotted mode bodies keep their own keys."
+    }
+  },
   "surfaces": ["editor", "settings"],
   "reuse": { "entry": "./aha-mode-field", "registers": "aha-mode-field", "exportsNamed": ["AhaModeField", "defineAhaModeField"] },
   "snippets": [

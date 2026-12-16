@@ -150,6 +150,27 @@
     "note": "Use the player for a file the user has already chosen, and give it the file name. Never show a native <audio controls>: it looks different in every browser and ignores the DS. Only one player plays at a time; pause the others on play.",
     "dsv3": "NEW — the DS had no audio player; consumers used the native <audio controls>."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "plays or pauses", "when": "focus is on the play button"},
+        {"keys": ["Enter", "Space"], "action": "mutes or unmutes", "when": "focus is on the mute button"},
+        {"keys": ["ArrowRight", "ArrowUp"], "action": "seeks forward 1 second (volume: up 1 point); ArrowRight and ArrowLeft swap in a right-to-left page", "when": "focus is on the seek or volume slider"},
+        {"keys": ["ArrowLeft", "ArrowDown"], "action": "seeks back 1 second (volume: down 1 point)", "when": "focus is on the seek or volume slider"},
+        {"keys": ["PageUp", "PageDown"], "action": "seeks forward or back by a tenth of the duration (volume: by 10 points)", "when": "focus is on the seek or volume slider"},
+        {"keys": ["Home", "End"], "action": "jumps to the start or the end (volume: to 0 or 100)", "when": "focus is on the seek or volume slider"}
+      ],
+      "focus": {
+        "tab": "four tab stops in order: play button, seek slider handle, mute button, volume slider handle; the sliders are role=\"slider\" with tabindex 0",
+        "disabled": "no `disabled` prop; without `src` the play button is disabled and the seek slider is disabled until a duration is known, so both leave the tab order; mute and volume stay"
+      },
+      "notSupported": [
+        {"keys": ["Space"], "note": "does not play or pause from the player as a whole; only the focused play button responds"}
+      ],
+      "basis": "lib/aha-audio-player.js: shadow <aha-button> play and mute (lib/aha-button.js: inner native <button>) and two <aha-slider>; lib/aha-slider.js _key handles Arrow keys, PageUp, PageDown, Home, End on the role=\"slider\" handle (tabIndex 0, -1 when disabled); _syncPlaying disables play with no src; _syncDuration disables seek with no src or duration; the hidden <audio> has no controls; no keydown handler on the player itself"
+    }
+  },
   "surfaces": [
     "editor",
     "dashboard"

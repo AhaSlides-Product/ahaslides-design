@@ -39,6 +39,36 @@
     ],
     "note": "White header (not antd grey #FAFAFA), single-arrow sort (not dual caret), DS <aha-icon> glyphs by name, tokenised colour. The look is theme-driven; call sites pass data + columns only."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter"], "action": "sorts by that column: ascending first, then descending, then off", "when": "focus is on a sortable header cell (a column with sorter)"},
+        {"keys": ["Enter", "Space"], "action": "toggles the row's detail panel or children", "when": "focus is on the expand chevron of useExpandableRows (a native button with aria-expanded)"},
+        {"keys": ["Enter", "Space"], "action": "ticks or unticks the row, or opens the select-all menu", "when": "rowSelection is set and focus is on a checkbox or on the select-all caret"},
+        {"keys": ["Enter", "Space"], "action": "opens the filter panel, a dialog that takes focus to its first control", "when": "DataTable column with filter; focus is on the filter trigger"},
+        {"keys": ["Escape"], "action": "closes the filter panel and returns focus to its trigger", "when": "focus is inside the DataTable filter panel"},
+        {"keys": ["ArrowLeft", "ArrowRight"], "action": "narrows or widens the column by 16px (minimum 80px)", "when": "DataTable resizable and focus is on the column's resize separator"},
+        {"keys": ["Alt+ArrowLeft", "Alt+ArrowRight"], "action": "moves the column one place left or right", "when": "DataTable reorderable and focus is on an unfrozen header cell"},
+        {"keys": ["Enter", "Space"], "action": "goes to that page", "when": "focus is on a pagination page number, or on previous, next or the jump-ahead buttons"},
+        {"keys": ["Enter"], "action": "jumps to the typed page", "when": "pagination quick jumper has focus"},
+        {"keys": ["ArrowUp", "ArrowDown"], "action": "raises or lowers the typed page by one", "when": "pagination quick jumper has focus"}
+      ],
+      "focus": {
+        "tab": "the table body is not a grid: every control inside is its own tab stop in DOM order (sortable header cells, selection checkboxes, expand chevrons, row links and buttons, pagination items)",
+        "open": "the DataTable filter panel focuses its first control when it opens",
+        "close": "the DataTable filter panel returns focus to its trigger on Escape"
+      },
+      "notSupported": [
+        {"keys": ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"], "note": "no arrow-key movement between cells or rows; the table is not an ARIA grid"},
+        {"keys": ["Space"], "note": "does not trigger a sort on a header cell; only Enter does"},
+        {"keys": ["Enter", "Space"], "note": "a clickable row (expandRowByClick) is a mouse-only toggle: the row is not focusable, so use its chevron"},
+        {"keys": ["Alt+ArrowLeft", "Alt+ArrowRight"], "note": "freezing a column is offered only in a right-click context menu; there is no dedicated key to freeze or unfreeze"},
+        {"keys": ["Space"], "note": "ant-design-vue 4: Space does not activate pagination items (Enter only), and the select-all caret has no key handler"}
+      ],
+      "basis": "AntD 6.7.4 antd/lib/table/hooks/useSorter.js (header cell tabIndex 0, onKeyDown on ENTER only), hooks/useSelection.js (select-all caret role=button, Enter/Space), @rc-component/pagination Pagination.js / Pager.js / isEnterOrSpaceKey.js (items tabIndex 0, Enter/Space; quick jumper keyup Enter/Up/Down); lib/table-expandable.js ExpandToggle (native <button type=button>, aria-expanded) and rowProps onClick (mouse only); lib/aha-data-table.js usePanel (focus first control, Escape), HeaderCell (Alt+Arrow move, separator ArrowLeft/Right, tabIndex 0), filterTrigger (native button, Enter/Space); ant-design-vue 4 table/hooks/useSorter.js (Enter on header, tabindex 0), vc-pagination/Pagination.js runIfEnter (Enter only), Pager.js tabindex 0, no handler found in table/hooks/useSelection.js"
+    }
+  },
   "surfaces": ["editor", "dashboard", "admin"],
   "reuse": { "entry": "./table-theme", "exportsNamed": ["tableTheme"] },
   "snippets": [

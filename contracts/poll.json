@@ -166,6 +166,29 @@
     "note": "The element never saves a vote: listen for `vote`, store it, then set `voted`, `counts` and `voters`. Keep options in authored order; do not sort by votes. In Discourse use the class layer so the plugin keeps casting and loading votes.",
     "dsv3": "EXTENSION — DS V3 has no poll block. Composed from <aha-radio>, <aha-checkbox>, <aha-button> and <aha-progressbar> on --aha-* tokens, with the List row spacing."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Space"], "action": "selects the focused radio option", "when": "selection-mode is single (aha-radio)"},
+        {"keys": ["ArrowDown", "ArrowRight"], "action": "moves focus to the next enabled option and selects it, wrapping at the end", "when": "selection-mode is single"},
+        {"keys": ["ArrowUp", "ArrowLeft"], "action": "moves focus to the previous enabled option and selects it, wrapping at the start", "when": "selection-mode is single"},
+        {"keys": ["Space"], "action": "toggles the focused checkbox option", "when": "selection-mode is multiple (aha-checkbox)"},
+        {"keys": ["Enter", "Space"], "action": "fires vote with the picked ids", "when": "focus is on the Vote button, which is enabled only once an option is picked"},
+        {"keys": ["Enter", "Space"], "action": "switches between the options and the results", "when": "focus is on the Show results, Hide results or Change vote button"}
+      ],
+      "focus": {
+        "tab": "single mode: one tab stop for the radio group (the checked radio, else the first enabled), then the Vote and results buttons; multiple mode: every checkbox is its own tab stop, then the buttons; the result bars are not focusable",
+        "disabled": "a closed poll disables every option and hides the Vote and results buttons, so nothing in it is a tab stop; Vote is disabled until an option is picked"
+      },
+      "notSupported": [
+        {"keys": ["Enter"], "note": "does not pick an option or cast the vote from an option; Space picks and the Vote button casts"},
+        {"keys": ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"], "note": "do not move between checkboxes in multiple mode; each checkbox is a separate Tab stop"}
+      ],
+      "basis": "lib/aha-poll.js builds aha-radio or aha-checkbox rows and aha-button actions and adds no key handler of its own; lib/aha-radio.js keydown handles arrows and ' ' with roving tabindex; lib/aha-checkbox.js keydown handles ' ' only (tabIndex 0, role=checkbox host); aha-button wraps a native button",
+      "note": "The Vote button does not submit on Enter from an option; the host listens for vote."
+    }
+  },
   "surfaces": [
     "dashboard",
     "web"

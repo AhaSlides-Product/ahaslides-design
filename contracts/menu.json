@@ -50,6 +50,36 @@
     "note": "One selection at a time — reserve the brand tint for the active row. Keep labels short and in sentence case. Group related rows under a title: the title and its top spacing separate the sections, so a side nav needs no divider between groups. Rule off a destructive action with a divider and mark it danger. In a context menu, give a row a `shortcut` only when that key really runs the action in the app: the chip shows the key, it binds nothing. A side nav inside a framed surface (a settings modal) takes `borderless` so it carries no second box. For a triggered overlay, put a Menu inside a Dropdown rather than reinventing the list. An app's own side nav is `mode=\"inline\" nav-rail`: sentence-case section headers, no dividers, one selected row, and a count or New marker in a row's `badge` slot. On a Discourse forum, where core renders the sidebar, load discourse-sidebar.css after tokens.css rather than rebuilding the rows.",
     "dsv3": "COVERED — enumerated from the DS V3 Menu component-set taxonomy: Menu / Submenu/Inline, Menu Item / Inline / Group Title, / Inline / Navigation Item, / Horizontal menu, / Sidebar menu / Highest level, / Vertical / Popover Menu — i.e. the family carries modes (horizontal · inline/sidebar · vertical popover), group titles, submenus, navigation items, disabled + danger rows. Token layer: white surface, border #E3E3E3, bg-accent selected fill, color-primary label, color-error danger, text-tertiary group title, radius-default 8. Motion bound to the shared motion tokens on persistent nodes."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowDown"], "action": "moves focus to the next enabled row, wrapping from the last to the first; does not select", "when": "mode is vertical (default)"},
+        {"keys": ["ArrowUp"], "action": "moves focus to the previous enabled row, wrapping; does not select", "when": "mode is vertical (default)"},
+        {"keys": ["ArrowRight"], "action": "moves focus to the next enabled row, wrapping", "when": "mode is horizontal"},
+        {"keys": ["ArrowLeft"], "action": "moves focus to the previous enabled row, wrapping", "when": "mode is horizontal"},
+        {"keys": ["Home"], "action": "moves focus to the first enabled visible row"},
+        {"keys": ["End"], "action": "moves focus to the last enabled visible row"},
+        {"keys": ["ArrowRight"], "action": "expands the submenu and keeps focus on the parent row", "when": "mode is vertical and focus is on a submenu parent"},
+        {"keys": ["ArrowLeft"], "action": "collapses the submenu and keeps focus on the parent row", "when": "mode is vertical and focus is on a submenu parent"},
+        {"keys": ["Enter", "Space"], "action": "selects the row, marks it checked and fires select; on a submenu parent it expands or collapses the submenu", "when": "focus is on a row"},
+        {"keys": ["Enter"], "action": "follows the link natively", "when": "the row has an href"},
+        {"keys": ["Space"], "action": "clicks the link row", "when": "the row has an href"}
+      ],
+      "focus": {
+        "tab": "one tab stop (roving tabindex): the selected row, else the first enabled row; other rows are tabindex -1; arrows move focus within it",
+        "disabled": "a disabled row is skipped by the arrows and Home/End and cannot be focused or activated; there is no component-level disabled prop"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "does not collapse an open submenu"},
+        {"keys": ["ArrowLeft"], "note": "on a row inside a submenu does not move focus back to the parent"},
+        {"keys": ["ArrowUp", "ArrowDown"], "note": "do nothing in horizontal mode"},
+        {"keys": ["ArrowRight", "ArrowLeft"], "note": "in horizontal mode move between rows instead of opening or closing a submenu; use Enter or Space"},
+        {"keys": ["Characters"], "note": "no type-ahead to jump to a row"}
+      ],
+      "basis": "lib/aha-menu.js: keydown on .menu runs _onKey (switch on e.key; the horizontal mode swaps which arrows are next and prev, so they match first); rows are <button> or <a href> with role menuitemradio or menuitem and tabindex -1; _roveTo sets tabIndex 0 on one row; _focusables() drops disabled rows and rows in a collapsed submenu; links use item.click() for Space and native Enter"
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings", "admin"],
   "reuse": { "entry": "./aha-menu", "registers": "aha-menu", "exportsNamed": ["AhaMenu", "defineAhaMenu"] },
   "snippets": [

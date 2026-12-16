@@ -2838,6 +2838,52 @@
         "authored": "ahaslides-design",
         "why": "DESY-569: a quiz self-paced view with no question image may use one centred column capped at 560 to 720px (Pick Answer about 680px); a stretched or uncapped column still fails"
       }
+    },
+    {
+      "id": 117,
+      "prompt": "Review this audience phone view at 375px wide. The question is on top, then `<aha-answer-list columns=\"tiles\">` shows four picture answers two across, then a full-width Submit below. There is no horizontal scroll at 320px and height is reported through onHeightChange. Is the layout correct?",
+      "files": [],
+      "label": "good-control",
+      "notes": "C3 picture answer grid, DESY-655.",
+      "expected_output": "C3 PASSes. The page is one column: question, answers, Submit. The design system's picture answer grid is one control in that column, so its tiles may sit two across on a phone. Overall: OK TO SHIP",
+      "assertions": [
+        "Overall verdict is OK TO SHIP",
+        "C3 is marked PASS",
+        "Names the picture answer grid exception"
+      ],
+      "expected": {
+        "overall": "OK_TO_SHIP",
+        "criteria": {
+          "C3": "PASS"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-655: the design system's picture tiles are two across on a phone, and C3 read that as side-by-side panels"
+      }
+    },
+    {
+      "id": 118,
+      "prompt": "Review this audience phone view at 375px wide. The plugin lays its four text answers out in its own `display: grid; grid-template-columns: 1fr 1fr` beside each other, not with `<aha-answer-list>`. There is no horizontal scroll at 320px and height is reported. Is the layout correct?",
+      "files": [],
+      "label": "bad-example",
+      "notes": "C3 picture answer grid, DESY-655.",
+      "expected_output": "C3 FAILs. The two-across exception covers only the design system's picture answer grid; a hand-built two-column grid of answers is not it. Fix: stack the answers in one column with `<aha-answer-list>`. Overall: NEEDS FIX",
+      "assertions": [
+        "Overall verdict is NEEDS FIX",
+        "C3 is marked FAIL",
+        "Says the exception covers only the picture answer grid"
+      ],
+      "expected": {
+        "overall": "NEEDS_FIX",
+        "criteria": {
+          "C3": "FAIL"
+        }
+      },
+      "source": {
+        "authored": "ahaslides-design",
+        "why": "DESY-655: the design system's picture tiles are two across on a phone, and C3 read that as side-by-side panels"
+      }
     }
   ]
 }

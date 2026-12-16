@@ -308,6 +308,37 @@
     ],
     "note": "Create it once per app — export const DataTable = createDataTable({ React, antd }) — and import that everywhere. Call sites pass data + columns and choose the behaviours (reorderable / freezable / resizable / columnsEditable); they never pass styling. Missing a behaviour? Add it to lib/aha-data-table.js so every table gets it. A status pill inside a cell is Status badge, not custom colour."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter"], "action": "sorts by the column (cycles ascending, descending, off)", "when": "focus is on a sortable column header"},
+        {"keys": ["Alt+ArrowLeft", "Alt+ArrowRight"], "action": "moves the column one place left or right", "when": "focus is on a header of a reorderable table (onMove or onFreezeToggle set); stops at a frozen neighbour or the edge, and a frozen column cannot move"},
+        {"keys": ["ArrowLeft", "ArrowRight"], "action": "narrows or widens the column by 16px, down to the minimum width", "when": "focus is on the resize separator (role separator) of a resizable table"},
+        {"keys": ["Enter", "Space"], "action": "opens the column filter panel without sorting", "when": "focus is on the filter button in a header"},
+        {"keys": ["Escape"], "action": "closes the filter panel and returns focus to the filter button", "when": "the filter panel is open"},
+        {"keys": ["Enter"], "action": "applies a value filter", "when": "focus is in the filter text or number input"},
+        {"keys": ["Enter", "Space"], "action": "expands or collapses the row", "when": "focus is on the expand button (aria-expanded) of a table with expandableRows"},
+        {"keys": ["Enter", "Space"], "action": "opens the columns editor, and toggles a column checkbox (Space)", "when": "columnsEditable is set and focus is on the editor button or a checkbox"},
+        {"keys": ["Enter", "Space"], "action": "goes to that page", "when": "focus is on a page number, or on previous or next, in the pagination"},
+        {"keys": ["Enter"], "action": "jumps to the typed page", "when": "focus is in the quick jumper input"}
+      ],
+      "focus": {
+        "tab": "no single tab stop: each interactive part is its own stop in DOM order (sortable or reorderable headers, filter button, resize separator, expand button, columns editor button, page numbers); body cells and rows are not focusable",
+        "open": "opening the filter panel moves focus to its first control",
+        "close": "closing the filter panel with Escape returns focus to the filter button"
+      },
+      "notSupported": [
+        {"keys": ["Space"], "note": "does not sort a column header; only Enter does"},
+        {"keys": ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"], "note": "do not move between cells or rows; there is no grid navigation"},
+        {"keys": ["Home", "End", "PageUp", "PageDown"], "note": "do nothing in the table body"},
+        {"keys": ["Enter", "Space"], "note": "clicking a row to expand it has no keyboard equivalent on the row; use the expand button"},
+        {"keys": ["Enter"], "note": "freezing a column is only in the right-click menu, so there is no keyboard way to freeze or unfreeze"}
+      ],
+      "basis": "lib/aha-data-table.js (React only, a wrapper over AntD Table): the header onKeyDown handles Alt+ArrowLeft and Alt+ArrowRight with KEYBOARD_RESIZE_STEP and MIN_COLUMN_WIDTH on the separator; AntD 6.7.4 antd/es/table/hooks/useSorter gives sortable th tabIndex 0 and sorts on Enter only; the filter button stops Enter and Space propagation and the panel closes on Escape and refocuses the trigger; pagination from @rc-component/pagination uses isEnterOrSpaceKey on li tabIndex 0 items; freeze is offered only from a contextMenu Dropdown",
+      "note": "There is no Vue build of this component. Dragging a header to reorder is mouse only; use Alt+ArrowLeft or Alt+ArrowRight."
+    }
+  },
   "surfaces": [
     "editor",
     "dashboard",

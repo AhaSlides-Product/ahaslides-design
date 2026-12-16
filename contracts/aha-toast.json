@@ -148,6 +148,25 @@
     ],
     "note": "Keep it to one short line in sentence case with no full stop. Never put the only way to do something in a toast: it leaves on its own. An error the user must act on is sticky (duration 0) or an inline Alert. A retryable error is type warning with a calm \"Try again\"; type error is for a failure trying again can't fix (ux-writing C5)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Escape"], "action": "closes the toast (emits the cancelable `close` with source \"escape\") and returns focus to where it was before it entered the toaster", "when": "focus is inside a toast that shows the ✕ (`closable`, or `duration` 0)"},
+        {"keys": ["Enter", "Space"], "action": "closes the toast (source \"close-button\")", "when": "focus on the ✕ (a native button inside <aha-button>)"}
+      ],
+      "focus": {
+        "tab": "a toast that shows the ✕ (`closable`, or `duration` 0) has one tab stop, the ✕; a timed toast without `closable` has none; focus is never moved to a new toast, it is announced through a live region instead",
+        "close": "when the closing toast held focus, focus goes back to the element that had it before focus entered the toaster; if none is known the focus is blurred",
+        "disabled": "no disabled state"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "does nothing on a timed toast without `closable`, which shows no ✕ and cannot take focus"}
+      ],
+      "basis": "lib/aha-toast.js: AhaNoticeBase keydown on the host handles Escape only when _isDismissible() (AhaToast: duration === 0 || closable); the ✕ is <aha-button> (lib/aha-button.js, native <button>); _leave calls toaster.returnFocus(), which uses the relatedTarget recorded on focusin; hovering or focusing the toaster pauses every timer",
+      "note": "Toast text is not focusable. A Node passed as content keeps its own keys. There is no shortcut to jump into the toaster; a keyboard user reaches a notice only by tabbing to its controls."
+    }
+  },
   "surfaces": [
     "editor",
     "dashboard",

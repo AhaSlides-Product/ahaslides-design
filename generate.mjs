@@ -32,9 +32,13 @@ import { ILLUSTRATION_TINTS } from './recolour-art.mjs';
 import { ALTERNATIVE_ENTRIES } from './loader-entries.mjs';
 import { loadEnvironmentTable, routeLines, withRouteHeader } from './environments.mjs';
 import { documentTitle, documentHead, withDocumentHead, uniqueTitleRegistry, FAVICON_FOLDER, ROOT_FAVICON_FILE } from './document-head.mjs';
+import { customElementsManifest, tokensDtcg, countDtcgTokens } from './machine-formats.mjs';
+import { notAllowedHtml, notAllowedMd, notAllowedLlmsLine } from './not-allowed.mjs';
+import { RULE_STRENGTH_CSS, RULE_STRENGTH_LEGEND, ruleStrengthHtml, ruleStrengthMd, ruleMdLine, ruleStrengthSummary } from './rule-strength.mjs';
 import { COLOUR_RULES_FILE, COLOUR_RULES_TEMPLATE_FILE, COLOUR_RULES_PAGE, BACKGROUND_LIBRARY_PAGE, loadColourRules, loadBackgrounds, renderColourRulesPage, splitFragment, renderColourRulesAgent, renderColourRulesMd, renderBackgroundLibrary, colourRulesIndexLines, answerSection, markupToHtml } from './colour-rules.mjs';
 import { SEARCH_RESULT_HOST_CSS } from './lib/search-result-css.js';
 import { VOICE_RULES_FILE, VOICE_RULES_TEMPLATE_FILE, VOICE_RULES_PAGE, loadVoiceRules, renderVoiceRulesPage, renderVoiceRulesAgent, renderVoiceRulesMd, voiceRulesIndexLines } from './voice-rules.mjs';
+import { keyboardHtml, keyboardMd, keyboardLlms } from './keyboard.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const ENVIRONMENTS = loadEnvironmentTable(root);
@@ -1290,6 +1294,7 @@ function renderChartsPage(c) {
   </div>` },
     { id: 'choosing-a-chart', title: 'Choosing a chart', html: `<h2 id="choosing-a-chart">Choosing a chart</h2>${c.opinion ? opinionBlock(c.opinion) + surfaceBlock(c.surfaces) : ''}` },
     { id: 'api', title: 'API', html: `<h2 id="api">API</h2>\n  ${propsTable(c.props)}` },
+    { id: 'keyboard', title: 'Keyboard', html: keyboardHtml(c, { esc, docTable, heading: '<h2 id="keyboard">Keyboard</h2>' }) },
     { id: 'install', title: 'Install and use', html: `<h2 id="install">Install and use</h2>${componentConsume(c, { heading: false })}<div class="demo">${codeWidget(c)}</div>` },
     { id: 'spec', title: 'Spec', html: `<h2 id="spec">Spec</h2>\n  <div class="spec-line">${specList(c.spec)}</div>` },
   ];
@@ -1329,6 +1334,8 @@ function mergedSections(host) {
   <h3 id="${esc(m.slug)}-when-to-use">${esc(m.name)}: when to use</h3>
   ${opinionBlock(m.opinion)}${surfaceBlock(m.surfaces)}
 
+  ${keyboardHtml(m, { esc, docTable, heading: `<h3 id="${esc(m.slug)}-keyboard">${esc(m.name)}: keyboard</h3>` })}
+
   <h3 id="${esc(m.slug)}-spec">${esc(m.name)} spec</h3>
   <div class="spec-line">${specList(m.spec)}</div>`).join('');
 }
@@ -1356,10 +1363,13 @@ function renderHtml(c) {
 
   <h2>API</h2>
   ${propsTable(c.props)}
+  ${notAllowedHtml(c, esc, mdInline)}
 
   ${componentConsume(c)}
 
   ${c.opinion ? `<h2>When to use</h2>${opinionBlock(c.opinion)}${surfaceBlock(c.surfaces)}` : ''}
+
+  ${keyboardHtml(c, { esc, docTable })}
 
   <h2>Spec</h2>
   <div class="spec-line">${specList(c.spec)}</div>${mergedSections(c)}`;
@@ -1414,10 +1424,10 @@ Tier: **${c.tier}**. Frameworks: ${frameworksLine(c)}.${surf}
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 ${props}
-
+${notAllowedMd(c)}
 ## Visual standard (measured)
 ${spec}
-${use}${typeDefaultsMd(c)}
+${use}${keyboardMd(c)}${typeDefaultsMd(c)}
 `;
 }
 function patternHubUrl(p) { return p.hub ? `${SITE}/${p.hub}/index.html` : `${SITE}/guidelines/${p.slug}/index.html`; }
@@ -1447,9 +1457,9 @@ function renderLlms(c) {
 ${c.summary}
 Tier: ${c.tier}. Frameworks: ${frameworksLine(c)}.
 ${hubLine}${htmlLead}${surf}Props:
-${props}
+${props}${notAllowedLlmsLine(c)}
 Tokens: ${(c.tokensUsed||[]).join(', ')}.
-${use}${typeDefaultsMd(c)}
+${use}${keyboardLlms(c)}${typeDefaultsMd(c)}
 `;
 }
 function renderAgent(c) {
@@ -1495,8 +1505,9 @@ function renderAgent(c) {
       ? `Emit the HTML snippet by default — ${htmlKind(c)}. Paste into an .html file and it renders with no build step.`
       : null,
     frameworks,
-    props: c.props || [], tokens: c.tokensUsed || [], spec: c.spec || [],
-    opinion: c.opinion || null, surfaces: c.surfaces || null, environment: c.environment || null, snippets,
+    props: c.props || [], ...((c.notAllowed || []).length ? { notAllowed: c.notAllowed } : {}), tokens: c.tokensUsed || [], spec: c.spec || [],
+    opinion: c.opinion || null, surfaces: c.surfaces || null, environment: c.environment || null,
+    a11y: c.a11y || null, snippets,
     ...((c.typeDefaults || []).length ? { typeDefaults: typeDefaultsMap(c) } : {}),
   }, null, 2) + '\n';
 }
@@ -1574,8 +1585,8 @@ function composedOfTable(items) {
 }
 function rulesTable(rules) {
   const rows = (rules || []).map(r =>
-    `<tr><td>${mdInline(r.rule)}</td><td>${(r.ref || []).map(x => `<span class="ref">${esc(x)}</span>`).join(' ')}</td></tr>`).join('');
-  return docTable('<th>Rule</th><th>Skill assertion</th>', rows);
+    `<tr><td>${ruleStrengthHtml(r, esc)}<br>${mdInline(r.rule)}</td><td>${(r.ref || []).map(x => `<span class="ref">${esc(x)}</span>`).join(' ')}</td></tr>`).join('');
+  return `<p class="body">${esc(RULE_STRENGTH_LEGEND)}</p>` + docTable('<th>Rule</th><th>Skill assertion</th>', rows);
 }
 function surfaceChoiceTable(rows) {
   if (!rows || !rows.length) return '';
@@ -2703,7 +2714,7 @@ function renderGuidelineHtml(p) {
   .skillref b{font-weight:var(--aha-weight-semibold);color:var(--aha-text-default);margin-right:6px}
   .pill.warn{background:var(--aha-text-default);color:var(--aha-white)}
   .note.warn{background:var(--aha-bg-container);border-color:var(--aha-text-default);color:var(--aha-text-default)}
-  .ref{font-family:Menlo,monospace;font-size:10.5px;color:var(--aha-text-tertiary);background:var(--aha-gray-20);border-radius:5px;padding:1px 6px;white-space:nowrap}
+  .ref{font-family:Menlo,monospace;font-size:10.5px;color:var(--aha-text-tertiary);background:var(--aha-gray-20);border-radius:5px;padding:1px 6px;white-space:nowrap}${RULE_STRENGTH_CSS}
   .pat-guide h2{font-size:17px;line-height:24px;margin:28px 0 10px}
   .pat-h3{font-size:14px;font-weight:600;margin:16px 0 6px}
   .pat-hr{border:none;border-top:1px solid var(--aha-split);margin:22px 0}
@@ -2714,7 +2725,7 @@ function renderGuidelineMd(p) {
   const skill = p.skillRef || {};
   const antiSlop = ANTISLOP?.surfaces?.[p.slug];
   const co = (p.composedOf || []).map(x => `- ${x.ref} (${x.as}) — ${x.use} [${x.status}]`).join('\n');
-  const rules = (p.rules || []).map(r => `- ${r.rule} (${(r.ref||[]).join(', ')})`).join('\n');
+  const rules = (p.rules || []).map(ruleMdLine).join('\n');
   const surf = (p.surfaceChoice || []).map(s => `- **${s.surface}** — ${s.useFor} (e.g. ${s.example})`).join('\n');
   const examplesMd = p.examples ? `## Examples\n${p.examples.map(ex => `\n### ${ex.title}\n${ex.summary}\n\n\`\`\`html\n${guidelineExampleCode(ex, p)}\n\`\`\`\n`).join('')}\n` : '';
   return `# ${p.name} — pattern
@@ -2733,6 +2744,8 @@ ${co}
 ${p.componentBacklog ? `\n> Backlog: ${p.componentBacklog}` : ''}
 
 ## Rules
+${RULE_STRENGTH_LEGEND}
+
 ${rules}
 
 ## Composition code
@@ -2757,7 +2770,7 @@ function renderGuidelinesLlms(patterns) {
   let s = `# AhaSlides Design System — patterns\n\n> Composition guides over existing components. Each pattern reuses the DS's components and documents the conventions for a use case; the narrative "why" lives in the linked aha-design skill.\n\n`;
   for (const p of patterns) {
     const missing = (p.composedOf || []).filter(x => x.status === 'missing').map(x => x.ref);
-    s += `## ${p.name} (guidelines/${p.slug}/${p.slug}.md)\n${p.summary}\nBased on: ${(p.skillRef||{}).build || '—'}. Surfaces: ${(p.surfaces||[]).join(', ')}.\nReuses: ${(p.composedOf||[]).map(x=>x.ref).join(', ')}.${missing.length?` Component backlog: ${missing.join(', ')}.`:''}\nRules: ${(p.rules||[]).length}. Ships code: ${p.reuse?'yes':'no (doc-only)'}.\n\n`;
+    s += `## ${p.name} (guidelines/${p.slug}/${p.slug}.md)\n${p.summary}\nBased on: ${(p.skillRef||{}).build || '—'}. Surfaces: ${(p.surfaces||[]).join(', ')}.\nReuses: ${(p.composedOf||[]).map(x=>x.ref).join(', ')}.${missing.length?` Component backlog: ${missing.join(', ')}.`:''}\nRules: ${(p.rules||[]).length} (${ruleStrengthSummary(p.rules)}). Ships code: ${p.reuse?'yes':'no (doc-only)'}.\n\n`;
   }
   return s;
 }
@@ -2899,6 +2912,7 @@ function renderSettingsHub() {
     </div>
     <h4>API</h4>
     ${propsTable(c.props)}
+    ${notAllowedHtml(c, esc, mdInline, { tag: 'h4', id: '' })}
     ${c.opinion ? `<h4>When to use</h4>${opinionBlock(c.opinion)}` : ''}
     ${c.spec && c.spec.length ? `<h4>Spec</h4><div class="spec-line">${specList(c.spec)}</div>` : ''}
     </section>`;
@@ -2936,7 +2950,7 @@ function renderSettingsHub() {
   const extraCss = `
   .badge.pattern{color:var(--aha-text-default);background:var(--aha-bg-container-secondary);border:1px solid var(--aha-border-default)}
   .pill.warn{background:var(--aha-text-default);color:var(--aha-white)}
-  .ref{font-family:Menlo,monospace;font-size:10.5px;color:var(--aha-text-tertiary);background:var(--aha-gray-20);border-radius:5px;padding:1px 6px;white-space:nowrap}
+  .ref{font-family:Menlo,monospace;font-size:10.5px;color:var(--aha-text-tertiary);background:var(--aha-gray-20);border-radius:5px;padding:1px 6px;white-space:nowrap}${RULE_STRENGTH_CSS}
 ${HUB_ANCHOR_CSS}
   .hub-body>h2{scroll-margin-top:84px}
   .grp-h{margin:36px 0 4px;border-bottom:1px solid var(--aha-split);padding-bottom:8px;scroll-margin-top:84px}
@@ -2950,13 +2964,13 @@ ${HUB_ANCHOR_CSS}
 /* Consolidated Settings page as a Markdown feed — the same self-contained content, flat, for agents. */
 function renderSettingsHubMd() {
   const guide = GUIDELINES.find(p => p.slug === 'settings');
-  const rules = guide ? (guide.rules || []).map(r => `- ${r.rule} (${(r.ref||[]).join(', ')})`).join('\n') : '';
+  const rules = guide ? (guide.rules || []).map(ruleMdLine).join('\n') : '';
   const co = guide ? (guide.composedOf || []).map(x => `- ${x.ref} (${x.as}) — ${x.use} [${x.status}]`).join('\n') : '';
   const surf = guide ? (guide.surfaceChoice || []).map(s => `- **${s.surface}** — ${s.useFor} (e.g. ${s.example})`).join('\n') : '';
   const propLines = (c) => (c.props || []).map(p => `  - \`${p.name}\` (${p.type}) — ${p.desc}`).join('\n');
   const ctrlMd = (c) => {
     const spec = (c.spec || []).map(s => `${s.label}: ${s.value}`).join(' · ');
-    return `### ${c.name}${c.element ? ` (<${c.element}>)` : ''}\n${c.summary}\n${spec ? `\nSpec: ${spec}\n` : ''}${(c.props||[]).length ? `\nProps:\n${propLines(c)}\n` : ''}`;
+    return `### ${c.name}${c.element ? ` (<${c.element}>)` : ''}\n${c.summary}\n${spec ? `\nSpec: ${spec}\n` : ''}${(c.props||[]).length ? `\nProps:\n${propLines(c)}\n` : ''}${notAllowedMd(c, '####')}`;
   };
   // Every component inline, grouped exactly as the on-page IA (Composition, then Controls).
   const groupsMd = SETTINGS_CATALOG.map(g => {
@@ -3226,7 +3240,8 @@ function consumeBlock() {
       <li><b>Index feed</b> — <a href="${SITE}/llms.txt"><code>${SITE}/llms.txt</code></a> — one entry per component; the entry point.</li>
       <li><b>Full docs</b> — <a href="${SITE}/llms-full.txt"><code>${SITE}/llms-full.txt</code></a> — every component concatenated.</li>
       <li><b>Visual language</b> — <a href="${SITE}/design.md"><code>${SITE}/design.md</code></a> · <b>Token layer</b> — <a href="${SITE}/variables.css"><code>${SITE}/variables.css</code></a></li>
-      <li><b>Per component</b> — <code>${SITE}/&lt;slug&gt;.agent.json</code> — machine feed: props, tokens, spec, opinion, install, both snippets.</li>
+      <li><b>Per component</b> — <code>${SITE}/&lt;slug&gt;.agent.json</code> — machine feed: props, not allowed, tokens, spec, opinion, install, both snippets.</li>
+      <li><b>Standard formats</b> — <a href="${SITE}/custom-elements.json"><code>custom-elements.json</code></a> (Custom Elements Manifest, every element’s attributes, events and slots) · <a href="${SITE}/tokens.dtcg.json"><code>tokens.dtcg.json</code></a> (W3C Design Tokens Format)</li>
     </ul>
   </section>`;
 }
@@ -3291,7 +3306,7 @@ function renderAntiSlop(store, guidelines) {
     md += `## Surface: ${key}${p ? ` (guidelines/${key}/${key}.md)` : ''}\n`;
     md += p ? `${p.summary}\n\n` : '\n';
     if (p && p.rules?.length) {
-      md += `Rules:\n${p.rules.map(r => `- ${r.rule}${r.ref?.length ? ` [${r.ref.join(', ')}]` : ''}`).join('\n')}\n\n`;
+      md += `Rules:\n${p.rules.map(r => `- ${ruleStrengthMd(r)}${r.rule}${r.ref?.length ? ` [${r.ref.join(', ')}]` : ''}`).join('\n')}\n\n`;
     }
     const targets = (s.targets || []).map(t => ({ ...t, url: antiSlopTargetUrl(t.source) }));
     if (targets.length) {
@@ -3993,6 +4008,7 @@ const indexLines = [
   `> Icons: search the icon library by meaning before drawing one ("help" → system-question, "delete" → system-trash): ${SITE}/icons.llms.txt "Find by meaning", npm run icon-search <words> (in an app: node node_modules/@ahaslides-product/design/icon-search.mjs <words>) or ${SITE}/icons/index.html?q=<words>. Never inline an <svg>; a new glyph that looks nearly identical to an existing one fails the build.`,
   `> Reports, as static images (charts, tables, number plates and KPI tiles rendered to PNG for Slack, email or an export) or as read-only report pages a report routine publishes: follow ${SITE}/guidelines/report-images/report-images.md (light grey zebra tables, <aha-stat-tile look="accent"> plates, colour rule 3.11); a report page head loads lib/tokens.css, lib/fonts.css (the Plus Jakarta Sans @font-face) and lib/all.js from https://assets-cdn-public.ahaslides.com/ahaslides-design/latest/lib/; in an image, take status and how-to glyphs as single-colour SVG from https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@${CDN_REF}/lib/static-icons/<ink>/<size>/<name>.svg (registry names; ink or white; 12, 16, 24, 32).`,
   `> Logos: every logo, AhaSlides or third-party brand, comes from the DS: the AhaSlides logo from the Logo library (${SITE}/foundations/logo.html), a third-party brand from the brand family of the Icon library (${SITE}/${BRANDS_HOME}) — never redrawn, inlined as a hand-made SVG, recoloured or swapped for a letter tile. A third-party brand logo in any interface, website headers and page rows included, is <aha-icon name="brand-<id>"> and follows the icon rules (sizes, stroke by size, currentColor ink), no tile or border around it, the name beside it; the brand's own file (${SITE}/logo/original/<id>.svg) only on a page listing other products (Marketplace: greyscale at rest, colour on hover and keyboard focus) and on a Sign in with Google, Microsoft or Apple button; colour rule 2.6.`,
+  `> Keyboard: every component's feed names its keys (${SITE}/<slug>.agent.json → a11y.keyboard; the Keyboard section of <slug>.llms.txt): the keys that work and what each does, where focus goes on open, close and when disabled, and the keys that do not work yet. Build against that list, and never promise a key it lists under not supported.`,
   `> Page title and favicon: every page, route, site and app sets its own document <title> as "<specific part> | AhaSlides" (brand last, one " | " separator; a named site ends "| AhaSlides <Site name>"; only the marketing home page is brand-first) and links the one favicon set, The Splash in ${SITE}/logo/favicon/, with /favicon.ico answering at the site root. Rules: ${SITE}/guidelines/page-title-favicon/page-title-favicon.md`,
   `> Product lockup: the top-left brand of EVERY AhaSlides site, microsite, docs site, careers, landing or pricing page and app header is <aha-product-lockup product="<name>"> (${SITE}/product-lockup/index.html; spec on ${SITE}/foundations/logo.html#product-lockup) — The Splash + AhaSlides + the product name as one mark, full above a 480px header and compact below; no product attribute when no name is approved. Never hand-set it from the logo file and a text span, and never type the word AhaSlides in a font: it is always the wordmark artwork.`,
   '>',
@@ -4016,7 +4032,9 @@ const indexLines = [
   `>   ${SITE}/course-theme/index.html  Foundations › Course theme — re-skin every <aha-*> component under a customer's course theme with applyCourseTheme(root, { primary, pageBg, surface, textBody, textHeading, accent, fontBody, fontHeading, radius }) from @ahaslides-product/design/course-theme; every state contrast-floored; machine feed ${SITE}/course-theme.agent.json`,
   `>   ${SITE}/deck-tokens/index.html  Foundations › Deck tokens — the one --aha-deck-* ladder the canvas and the audience phone share (@ahaslides-product/design/deck, written by applyDeck and applyCanvasDeck), plus the canvas container and modal tokens`,
   `>   ${SITE}/guidelines.llms.txt  composition patterns (settings, overlays, app shell…) — read before components`,
-  `>   ${SITE}/<slug>.agent.json per-component machine feed (props, tokens, spec, opinion, install, snippets)`,
+  `>   ${SITE}/<slug>.agent.json per-component machine feed (props, not allowed, tokens, spec, opinion, install, snippets)`,
+  `>   ${SITE}/custom-elements.json  Custom Elements Manifest 2.x for every <aha-*> element: attributes (type, default, description), events, slots, methods, CSS properties and parts; also in the package ("customElements" in package.json)`,
+  `>   ${SITE}/tokens.dtcg.json  every token in the W3C Design Tokens Format ($value, $type, aliases kept) for token tools; also in the package as ${PKGNAME}/tokens.dtcg.json`,
   '>',
   '> Claude Code agents: install the DS agent plugin (skill aha-design + hooks, versioned with each release):',
   '>   /plugin marketplace add AhaSlides-Product/ahaslides-design',
@@ -4057,9 +4075,22 @@ for (const c of contracts) {
 }
 if (libraryIndexLines.length) indexLines.push('', '## Canvas and Audience Library components', '', ...libraryIndexLines);
 writeFileSync(join(OUT, 'llms.txt'), indexLines.join('\n') + '\n');
+writeStandardFormats();
 // Full-context feed ends with the changelog, so an agent reading the whole thing knows what
 // changed per release (and which version these docs describe).
 writeFileSync(join(OUT, 'llms-full.txt'), fullDocs.join('\n---\n\n') + '\n---\n\n' + read(join(root, 'CHANGELOG.md')) + '\n');
+
+function writeStandardFormats() {
+  const manifest = customElementsManifest(contracts, PKG);
+  const dtcg = tokensDtcg(JSON.parse(read(join(root, 'tokens.canonical.json'))), { version: PKG.version });
+  for (const [file, data] of [['custom-elements.json', manifest], ['tokens.dtcg.json', dtcg]]) {
+    const text = JSON.stringify(data, null, 2) + '\n';
+    writeFileSync(join(root, file), text);
+    writeFileSync(join(OUT, file), text);
+  }
+  const skipped = dtcg.$extensions?.['io.ahaslides.design']?.notExported?.length || 0;
+  console.log(`  ✓ custom-elements.json (${manifest.modules.length} elements) · tokens.dtcg.json (${countDtcgTokens(dtcg)} tokens${skipped ? `, ${skipped} not expressible` : ''})`);
+}
 
 /* patterns — doc page + md + agent feed per pattern, plus the two index feeds */
 for (const p of GUIDELINES) {

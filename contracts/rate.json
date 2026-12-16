@@ -49,6 +49,29 @@
     "note": "Keep the scale small (5 is the norm). Pair with a short label — 'Rate this session' — and show the chosen value nearby for confirmation.",
     "dsv3": "COVERED — from the DS V3 `rate` component-set: count (default 5), value + hover preview, allow-half, disabled/read-only display, allow-clear, and a custom character (any DS icon by name). Filled star uses color-primary (#E70E68, Vivid Pink under the colour rules); empty uses gray-40 (#E3E3E3), the neutral border value. Half fill clips a persistent overlay glyph to 50%. Motion via the shared motion tokens on persistent nodes — no subtree rebuild on selection or hover."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["ArrowRight", "ArrowUp"], "action": "raises the rating by one star (half a star with allow-half), stops at count, and fires change"},
+        {"keys": ["ArrowLeft", "ArrowDown"], "action": "lowers the rating by one step and fires change; with the default min the value can drop to 0 (unrated)"},
+        {"keys": ["Home"], "action": "sets the lowest rating (the first star, or 0 when min=0) and fires change"},
+        {"keys": ["End"], "action": "sets the highest rating (count) and fires change"},
+        {"keys": ["Enter", "Space"], "action": "commits the focused star's value; with allow-clear, pressing it on the current value clears the rating", "when": "focus is on a star (native button click)"}
+      ],
+      "focus": {
+        "tab": "roving tabindex: one tab stop, the selected star (else the first); each star is a native <button role=radio> inside a radiogroup, and arrow keys move focus to the star for the new value",
+        "disabled": "disabled or readonly at render time: every star is tabindex -1 and no key handler is attached, so keys do nothing"
+      },
+      "notSupported": [
+        {"keys": ["PageUp", "PageDown"], "note": "do not change the rating"},
+        {"keys": ["Delete", "Backspace"], "note": "do not clear the rating; clearing is Enter or Space on the current star with allow-clear"},
+        {"keys": ["ArrowLeft", "ArrowRight"], "note": "do not wrap past the first or last star"}
+      ],
+      "basis": "lib/aha-rate.js: _onKey on the .stars group handles Arrow keys, Home and End then _commit and focus; stars are native <button> elements, so Enter and Space click; _syncState sets tabIndex 0 on the checked star; _render sets tabIndex -1 and skips the listeners when readonly or disabled",
+      "note": "With allow-half, a key-activated click has no pointer position, so which half it commits depends on the browser (not verified). The disabled or readonly check runs only when the stars are rebuilt, so adding either attribute after render does not stop the arrow keys."
+    }
+  },
   "surfaces": ["editor", "dashboard", "audience"],
   "reuse": { "entry": "./aha-rate", "registers": "aha-rate", "exportsNamed": ["AhaRate", "defineAhaRate"] },
   "snippets": [

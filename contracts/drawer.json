@@ -37,6 +37,26 @@
     ],
     "note": "Give it a clear title and keep the primary action pinned in a footer. Right placement for settings/edit; bottom for mobile-style sheets."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Escape"], "action": "calls onClose for the top-most open drawer", "when": "keyboard is true (the default); React listens on the window, so focus can be anywhere; Vue only while focus is inside the drawer"},
+        {"keys": ["Enter", "Space"], "action": "activates the close button (native button) when closable"},
+        {"keys": ["Tab", "Shift+Tab"], "action": "moves between the focusable controls in the drawer and wraps at the ends", "when": "React (AntD 6), with a mask (focus is trapped)"}
+      ],
+      "focus": {
+        "tab": "the drawer adds no tab stop of its own; its panel (role=\"dialog\", aria-modal) has tabindex -1 and takes focus on open. Inside it the close button and any controls you render are ordinary tab stops",
+        "open": "focus moves to the drawer panel (autoFocus is on by default); the panel is not a tab stop, so the next Tab goes to the first control inside",
+        "close": "React (AntD 6): focus returns to the element that was focused before the drawer opened (focusTriggerAfterClose, on by default). Vue (ant-design-vue 4): not restored by the component"
+      },
+      "notSupported": [
+        {"keys": ["Tab", "Shift+Tab"], "note": "Vue (ant-design-vue 4): focus is not trapped, so Tab can leave the drawer into the page behind the mask"},
+        {"keys": ["Escape"], "note": "does nothing when keyboard={false}; maskClosable does not apply to the keyboard"}
+      ],
+      "basis": "AntD 6.7.4 @rc-component/drawer/es/Drawer.js (keyboard default true, onEsc via @rc-component/portal useEscKeyDown window keydown, focus restore to lastActiveRef), hooks/useFocusable.js (focus lock and autoFocus on the panel), DrawerPanel.js role=dialog aria-modal, DrawerPopup.js tabIndex -1; antd/es/drawer/DrawerPanel.js close is a native <button>, antd/es/drawer/useFocusable.js trap defaults to true; ant-design-vue 4 vc-drawer/src/DrawerChild.js (keydown handler on the drawer element for Escape, autofocus, tabindex -1, no trap or restore found), drawer/index.js close <button>"
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings"],
   "environment": ["product"],
   "reuse": { "entry": "./drawer-theme", "exportsNamed": ["drawerTheme"] },

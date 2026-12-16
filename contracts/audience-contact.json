@@ -166,6 +166,29 @@
     ],
     "note": "Replaces hand-built name, email and phone inputs, which re-open the field look, the phone keyboards, the right-to-left direction of an email or number, the validation and the submission lock. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element)."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Characters", "Backspace", "Delete"], "action": "type and edit in a name, email, phone or free-text field; fires change", "when": "focus is in a text field"},
+        {"keys": ["Tab", "Shift+Tab"], "action": "moves to the next or previous field in the order of `fields`, the dial code Select before its phone field; leaving a field shows its error if it is required and empty, or an invalid email or phone"},
+        {"keys": ["Enter", "Space", "ArrowDown", "ArrowUp"], "action": "opens the dial code list", "when": "focus is on the dial code Select (only with `dial-codes`)"},
+        {"keys": ["ArrowDown", "ArrowUp", "Home", "End"], "action": "moves the active dial code", "when": "the dial code list is open"},
+        {"keys": ["Enter", "Space"], "action": "picks the active dial code and fires change", "when": "the dial code list is open"},
+        {"keys": ["Characters"], "action": "jumps to the dial code that starts with what is typed", "when": "the dial code list is open"},
+        {"keys": ["Escape"], "action": "closes the dial code list and returns focus to the Select", "when": "the dial code list is open"}
+      ],
+      "focus": {
+        "tab": "one tab stop per field: each <aha-counted-input> delegates focus to its inner <input>; with `dial-codes` the phone field adds the Select trigger as a stop before it",
+        "disabled": "disabled, or a locked `lock-key`, disables every input and the dial code Select, so none are in the tab order and no key edits them"
+      },
+      "notSupported": [
+        {"keys": ["Enter"], "note": "in a text field it does not move to the next field or submit; the host wires submission (for example <aha-audience-submit>)"}
+      ],
+      "basis": "lib/aha-audience-contact.js builds each field as <aha-audience-field> around <aha-counted-input> (lib/aha-counted-input.js: shadow <input>, delegatesFocus: true; type text/email/tel from `kind`) and, with dial-codes, an <aha-select> (lib/aha-select.js _onTriggerKey and _onListKey: Enter, Space and arrows open; list handles arrows, Home, End, Enter, Space, Escape, Tab, typeahead); the contact file has no keydown handler of its own, only focusout error timing; _sync toggles disabled on inputs and select",
+      "note": "Errors are shown after a field loses focus, or when showErrors() runs."
+    }
+  },
   "surfaces": [
     "audience"
   ],

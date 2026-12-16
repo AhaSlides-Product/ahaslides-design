@@ -29,6 +29,4 @@ if (flags.fourDotLoader) document.documentElement.dataset.ahaLoaderLook = 'four-
     <aha-loader label="Loading the settings…" style="--aha-loader-size:96px" />
   </div>
 
-  <!-- Short or inline loads: the finished logo alone, no dot ring; the box is exactly --aha-loader-size -->
-  <aha-loader logo-only label="Loading" style="width:auto; height:auto; --aha-loader-size:24px" />
 </template>

@@ -135,6 +135,24 @@
     "note": "Header text names what's inside — 'Advanced settings', not 'More'. Keep panels shallow; deep nesting hides content people never find. Settings mapping: aha-collapse IS the caret + animated-collapse control (the settings Advanced section wrapper and the QuestionList accordion); a dependent SUB-SETTING nests by indent + spacing only (no caret/animation), NOT via aha-collapse.",
     "dsv3": "COVERED — enumerated from the DS V3 Collapse component-set taxonomy (fileKey MwjvUjVI0HnfwD9EwPXRAy): a Collapse container + a Collapse-Item, mirroring antd — the container carries accordion / bordered vs ghost / size / expand-icon position, the item carries disabled + an extra accessory. DS V3's measured cell set has no Collapse px/rgb, so the look is derived from the token layer (radius-default, border, split, bg-hover, icon-default, text-disabled) + antd Collapse conventions. A deliberate, documented extension — not a measured match."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "opens or closes the panel and fires toggle; with accordion it also closes sibling accordion panels", "when": "focus is on the header button"}
+      ],
+      "focus": {
+        "tab": "one tab stop, the header, a native <button> with aria-expanded; the panel body is not a separate stop (focusable content slotted into it keeps its own stops)",
+        "disabled": "the header button gets tabindex -1 and aria-disabled, so it leaves the tab order; the click handler ignores presses while disabled, but the button itself is not given the disabled attribute"
+      },
+      "notSupported": [
+        {"keys": ["ArrowUp", "ArrowDown"], "note": "do not move between the headers of stacked panels, even with accordion; use Tab"},
+        {"keys": ["Home", "End"], "note": "do not jump to the first or last header"}
+      ],
+      "basis": "lib/aha-collapse.js: the header is a native <button type=\"button\" class=\"head\"> with a click handler (toggleAttribute('open')); no keydown handler; _syncOpen sets aria-expanded and, when disabled, tabindex -1 and aria-disabled",
+      "note": "Clicks that land inside the extra slot do not toggle the panel (the handler skips events whose path includes it)."
+    }
+  },
   "surfaces": [
     "editor",
     "dashboard",

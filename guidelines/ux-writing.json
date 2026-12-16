@@ -98,21 +98,27 @@
       "rule": "Sentence case is the house default for ALL product UI text — labels, CTAs, menu/tab/nav items, slide-type and interactive-component names, headings, tooltips, helper text, dialog titles, empty states, and messages. Capitalize the first letter only; keep proper nouns, brand names, and acronyms as-is. 'View report' not 'View Report'; 'Multiple choice' / 'Word cloud' / 'Open-ended' / 'Spinner wheel' / 'Q&A' not Title Case. screen-lint hard-fails the slide-type names in Title Case (title-case-slide-name).",
       "ref": [
         "UXW-1"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "one-canonical-label",
       "rule": "Pick ONE canonical cased form per label and use it in every place it appears — button, menu, tooltip, analytics label. Resolve AI drift (card says 'View Report', menu says 'View report') to the sentence-case 'View report'; never ship both forms.",
       "ref": [
         "UXW-1"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "caps-label-exception",
       "rule": "The styled all-caps eyebrow / overline / chip label (the 'capitalized' typography role, owned by the `typography` guide) is intentionally uppercased — it is a deliberate style, not a casing mistake. Don't 'fix' it to sentence case, and don't cite it to justify Title Case elsewhere.",
       "ref": [
         "UXW-1"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "message-anatomy",
@@ -121,70 +127,91 @@
         "UXW-2",
         "UXW-3",
         "UXW-7"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "be-specific",
       "rule": "Name the specific object and what happened — a concrete count over 'some'. 'Couldn't load some presentations.' not 'Some items could not be loaded.' Never ship a standalone 'Something went wrong', 'An error occurred', 'Oops', 'Unexpected error', 'Some items could not be loaded', or bare 'Failed'. screen-lint hard-fails the first five phrases (vague-error-copy); a bare 'Failed' stays with the judge.",
       "ref": [
         "UXW-2"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "never-dead-end",
       "rule": "Any message about a recoverable problem must tell the user what to do now AND expose the recovery as a real control when a one-tap recovery exists (Retry, Reload, Log in again, Go back, Contact support). A message with an outcome but no next step is a dead-end.",
       "ref": [
         "UXW-3"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "human-blameless",
       "rule": "Be blameless, jargon-free, and front-loaded. Don't blame the user ('That file type isn't supported. Try a PNG or JPG', not 'You entered an invalid file'). Keep raw codes / stack traces / HTTP status out of the headline — tuck any code into secondary detail. Lead with the user's goal, not the system's failure.",
       "ref": [
         "UXW-4"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "match-severity",
       "rule": "Match wording severity to real impact. A retryable error (the action failed, nothing was lost, trying again can work) is type=\"warning\" with a calm 'Try again', on every surface, overlays included, not a blaring red 'Error': over-alarming trains users to ignore real errors. type=\"error\" is for a failure trying again can't fix, or one that lost the user's work. A hiccup that needs nothing from the user is type=\"info\". A destructive or data-loss outcome states the stakes plainly ('This permanently deletes 12 responses.') without crying wolf or burying the lede.",
       "ref": [
         "UXW-5"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "empty-is-not-error",
       "rule": "An empty state (success, no data) is encouraging, with at most one next action where the user can fill it from here (EMPTY-08) ('No presentations yet. Create your first one.') — never an apology or a red alarm. A load failure follows be-specific + never-dead-end (name it, offer Retry) and is never disguised as emptiness, which would hide the Retry the user needs.",
       "ref": [
         "UXW-6"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "copy-survives",
       "rule": "Recovery-required copy must not live only in an auto-dismissing toast — it belongs in an inline Alert or on the page so the words survive. When a message has a title + body, the title carries the outcome and the body the next step (a shapeless single-string message isn't penalised on shape — its vagueness is a be-specific problem).",
       "ref": [
         "UXW-7"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "manual"
     },
     {
       "id": "no-dash-punctuation",
       "rule": "Product copy never uses an em dash or en dash as punctuation. Replace it with a full stop, a comma, a colon, parentheses, or split the sentence into two. A plain hyphen is fine only inside a compound word, such as \"Open-ended\", or, if the surface has decided so, to mark a range (\"1 to 10\"). screen-lint hard-fails an em or en dash in UI text (no-dash-punctuation). \"That file type isn't supported. Try a PNG or JPG.\" not \"That file type isn't supported — try a PNG or JPG.\"",
       "ref": [
         "UXW-8"
-      ]
+      ],
+      "level": "must-not",
+      "checkedBy": "automated",
+      "checks": ["screen-lint:no-dash-punctuation"]
     },
     {
       "id": "tooltip-short-one-idea",
       "rule": "A tooltip carries ONE idea in plain text: lead with what the control does or why it matters, in one sentence of about 80 to 120 characters in English (translations run 30 to 40% longer, so leave headroom). Don't restate the visible label. No headers, bullets, multiple paragraphs, or HTML-rich content: that belongs in help text, a popover, or docs. A tooltip is never the only home for essential or consequential information (it is unavailable on touch). Sentence case and no dash punctuation still apply. \"Covers quiz sound effects only, not the lobby music.\" not \"This doesn't control the quiz lobby music, which plays by default. Use the volume control while presenting to mute it, or replace it under Background music.\"",
       "ref": [
         "UXW-9"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     },
     {
       "id": "labels-name-the-function",
       "rule": "Every form and field label, option and group header names what it does in the words users already use: no coined term, metaphor or lone abstract noun (\"Mode\", \"Display\"), and the conventional term over an invented one (\"Signature\", not \"Signer\"). Clear beats short. Depth and the self-check table are in the settings guideline rule labels-say-what-the-setting-does.",
       "ref": [
         "UXW-10"
-      ]
+      ],
+      "level": "must",
+      "checkedBy": "manual"
     }
   ],
   "reuse": null,

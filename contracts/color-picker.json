@@ -39,6 +39,31 @@
     "note": "Prefer a curated palette over a free spectrum — on-brand results, fewer accessibility misses; add `custom` only where the stored value genuinely takes any colour. Show the current value beside the trigger so the choice is legible.",
     "dsv3": "DS V3 has no dedicated Color-picker component-set — the selectable-swatch palette is composed from the shared DS V3 primitives: the standard control border, radii (sm trigger, default panel, xs swatch) and elevation, the color-primary selection ring, the small/default/large control-height sizing convention, and the disabled surface tokens. The selected swatch carries a system-check glyph (from the DS icon library) and aria-pressed synced to selection. Panel fade + lift, swatch hover-scale and the check fade animate on persistent nodes via the shared motion tokens."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "opens or closes the swatch panel", "when": "focus is on the trigger"},
+        {"keys": ["Enter", "Space"], "action": "picks the swatch, closes the panel and fires change", "when": "focus is on a swatch"},
+        {"keys": ["Enter"], "action": "commits the typed hex (the field loses focus, which fires its change) and fires change if it is valid, otherwise shows the error", "when": "custom is set and focus is in the hex field"},
+        {"keys": ["Characters"], "action": "types the hex value", "when": "custom is set and focus is in the hex field"},
+        {"keys": ["Enter", "Space"], "action": "opens the native colour dialog (More colours) or the eyedropper (Pick from screen)", "when": "custom is set, the browser supports it and focus is on that button"}
+      ],
+      "focus": {
+        "tab": "the trigger is one tab stop; the swatches are separate native buttons that Tab reaches in order only while the panel is open (a closed panel is visibility:hidden); with custom, the hex field and the picker buttons follow the swatches; there is no roving tabindex",
+        "open": "stays on the trigger; the code does not move focus into the panel",
+        "close": "not managed; focus is not returned to the trigger (picking a swatch closes the panel while that swatch holds focus)",
+        "disabled": "the trigger, every swatch and the hex field get the disabled attribute, so none can be focused or activated"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "does not close the panel"},
+        {"keys": ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"], "note": "do not move between swatches; use Tab"},
+        {"keys": ["Tab"], "note": "tabbing out of the panel does not close it; only a click outside or picking a swatch does"}
+      ],
+      "basis": "lib/aha-color-picker.js: trigger and swatches are native <button type=\"button\">; click handlers toggle open and pick; the only key handler is keydown Enter on the hex aha-input (blur to commit); a document click listener closes the panel; CSS .panel is visibility:hidden unless [open]; no tabindex, focus() or Escape handling; _paint sets disabled on the trigger, swatches and hex field; the native <input type=color> has tabindex -1 and aria-hidden",
+      "note": "The hex field is an aha-input, so its text-editing keys come from that component."
+    }
+  },
   "surfaces": ["editor", "dashboard", "settings"],
   "reuse": { "entry": "./aha-color-picker", "registers": "aha-color-picker", "exportsNamed": ["AhaColorPicker", "defineAhaColorPicker", "normaliseHex"] },
   "snippets": [

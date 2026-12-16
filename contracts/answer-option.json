@@ -77,6 +77,10 @@
     {
       "label": "Result at the end (result-position=\"end\")",
       "value": "opt-in: the 20px tick or cross sits after the text and anything that follows it (picture, count), on the trailing edge, vertically centred. Its slot is held empty from the open state and the pick control keeps its slot at the reveal, so the row height and the text position never move when the mark appears"
+    },
+    {
+      "label": "Picture tile (tile)",
+      "value": "opt-in, set by <aha-answer-list columns=\"tiles\">: padding 8, the picture on top at the full row width, 4:3, contain, on the light grey panel (--aha-gray-25), radius 4; with no picture, or one that fails to load, the panel shows the 48px system-image-square placeholder (--aha-icon-muted, decorative), which stays behind a count or the reveal result at twice the size and half opacity; the control (2 down to sit on the first label line), the whole label (no clamp) wrap under it with an 8 gap; the host is a flex box, so the row fills the grid cell height and the spare space falls under the label. The expand button becomes a 32px chip (radius 6, 50% black, 16 arrow) in the picture's top trailing corner, hidden by default (opacity 0 and no pointer events, still in the tab order and the accessibility tree; 200ms fade, none under reduced motion), shown on row hover (hover devices), on keyboard focus, and on touch devices while the option is picked or not pickable; focus ring white with a dark ring inside it, as on rows, so it shows on any picture. At the reveal a 60% black layer covers the picture and the 24px tick or cross sits in its middle, with the count (14 semibold, white) 4 under it; the control or letter chip stays, disabled, so the label never moves. Before the reveal a count sits in the middle of the picture in a 60% black pill (24 high, radius 4). result-position and control-at-reveal have no effect. Ignored on other and expandable rows"
     }
   ],
   "props": [
@@ -162,7 +166,7 @@
       "name": "colour-index",
       "type": "number (1-based)",
       "default": "—",
-      "desc": "Draws a 6px leading strip in deck palette colour N (--aha-deck-palette-N-graphic, held at 3:1 against the row surface); falls back to the deck accent when the deck defines no colour N. Fades out at the reveal"
+      "desc": "Draws a 6px leading strip in deck palette colour N (--aha-deck-palette-N-graphic, held at 3:1 against the row surface); falls back to the deck accent when the deck defines no colour N. Fades out at the reveal. No effect on a tile"
     },
     {
       "name": "strip-at-reveal",
@@ -174,13 +178,13 @@
       "name": "control-at-reveal",
       "type": "fade | keep",
       "default": "fade",
-      "desc": "keep keeps the radio or checkbox control at the reveal, disabled and non-interactive, a picked row still checked. With the mark at the start the order is control, mark, text and the mark slot is reserved from the open state; with result-position end the control shows in its reserved slot. The default drops the control at the reveal"
+      "desc": "keep keeps the radio or checkbox control at the reveal, disabled and non-interactive, a picked row still checked. With the mark at the start the order is control, mark, text and the mark slot is reserved from the open state; with result-position end the control shows in its reserved slot. The default drops the control at the reveal. No effect on a tile, which always keeps it"
     },
     {
       "name": "result-position",
       "type": "start | end",
       "default": "start",
-      "desc": "end puts the reveal tick or cross after the text, on the trailing edge, with its slot reserved so nothing moves when it appears"
+      "desc": "end puts the reveal tick or cross after the text, on the trailing edge, with its slot reserved so nothing moves when it appears. No effect on a tile, where the mark sits in the middle of the picture"
     },
     {
       "name": "other",
@@ -225,6 +229,12 @@
       "desc": "Translated name of the full-picture overlay button that opens a picture large in a bottom sheet (rows that are not expandable)"
     },
     {
+      "name": "tile",
+      "type": "boolean",
+      "default": "false",
+      "desc": "Opt-in. The picture tile: picture on top at 4:3, control and the whole label under it, the expand button as a corner chip shown on hover, keyboard focus, or (touch) when picked; the host stretches to its grid row. <aha-answer-list columns=\"tiles\"> sets it on every row. Ignored on other and expandable rows"
+    },
+    {
       "name": "expand",
       "type": "CustomEvent",
       "default": "—",
@@ -247,6 +257,34 @@
       }
     ],
     "note": "Lobby, Rule and Countdown render no options at all: the row hides itself before quiz-status 4. The deck colours arrive as data in a cross-origin iframe, so call `applyDeck(root, xprops.slide)` from `audience-deck` once (or set `ink` / `accent` on the element). Every audience element inherits the deck font."
+  },
+  "a11y": {
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {"keys": ["Enter", "Space"], "action": "picks the row (emits the composed `pick` event)", "when": "focus on an open row (the row, or its label or control on an `expandable` or `other` row); nothing happens once the row is answered, awaiting the reveal, revealed, or the round is closed"},
+        {"keys": ["ArrowDown", "ArrowRight"], "action": "moves focus to the next open row, wrapping from the last to the first; in single-choice it also picks that row", "when": "focus on a row; in multiple-choice only focus moves; with `roving` in right-to-left, ArrowRight and ArrowLeft swap"},
+        {"keys": ["ArrowUp", "ArrowLeft"], "action": "moves focus to the previous open row, wrapping from the first to the last; in single-choice it also picks that row", "when": "focus on a row; in multiple-choice only focus moves; with `roving` in right-to-left, ArrowRight and ArrowLeft swap"},
+        {"keys": ["Home"], "action": "moves focus to the first open row; in single-choice it also picks it", "when": "`roving` is set and focus is on a row"},
+        {"keys": ["End"], "action": "moves focus to the last open row; in single-choice it also picks it", "when": "`roving` is set and focus is on a row"},
+        {"keys": ["Characters"], "action": "types into the inline text field, and emits `other-input` on every edit", "when": "`other` row that is the participant's pick (the field replaces the label)"},
+        {"keys": ["Enter"], "action": "moves focus back to the row's control", "when": "focus in the `other` text field"},
+        {"keys": ["Enter", "Space"], "action": "emits `expand` with source \"more\"", "when": "focus on the More link (an <aha-button>) of an `expandable` row whose text is cut"},
+        {"keys": ["Enter", "Space"], "action": "emits `expand` with source \"image\"", "when": "focus on the picture of an `expandable` row (role=\"button\", tabindex 0)"},
+        {"keys": ["Enter", "Space"], "action": "opens the picture large in a bottom sheet", "when": "focus on the 'View larger picture' overlay button of a row with an `image` that is not `expandable`"}
+      ],
+      "focus": {
+        "tab": "without `roving` each open row is its own tab stop (tabindex 0); with `roving` the rows of one parent are a single tab stop (the last focused row, else the picked row, else the first open row) and the others are tabindex -1; the role is radio, or checkbox in multiple-choice, on the row, or on the label or control for an `expandable` or `other` row",
+        "disabled": "a row that is answered, awaiting the reveal, past the question stage or revealed is not interactive: aria-disabled and tabindex -1 (and no role or tabindex at all once revealed, when the row becomes a list item), so Tab skips it and the arrow keys skip it as a target"
+      },
+      "notSupported": [
+        {"keys": ["Escape"], "note": "does nothing; nothing here can be dismissed"},
+        {"keys": ["Home", "End"], "note": "do nothing without `roving`"},
+        {"keys": ["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"], "note": "arrow keys inside the `other` text field move the caret only; they do not move to another row"}
+      ],
+      "basis": "lib/aha-answer-option.js: keydown on the row (_onKey, only for a target that is the row's choice node) handles Enter, ' ' (pick) and the arrows through KEY_STEP, Home and End when `roving`; syncRovingTabStops sets tabIndex; _sync sets role radio or checkbox, aria-disabled and tabindex from answerOptionState().interactive; other-input keydown handles Enter; picture keydown handles Enter and ' ' (lib/expandable-option.js syncExpandPicture gives tabindex 0 and role=button); More is <aha-button variant=\"link\"> (lib/aha-button.js, native button); overlay is a native <button class=\"expand\"> (lib/picture-expand.js)",
+      "note": "The arrow keys work on rows without `roving`; `roving` only collapses the rows into one tab stop and adds Home and End."
+    }
   },
   "surfaces": [
     "audience"

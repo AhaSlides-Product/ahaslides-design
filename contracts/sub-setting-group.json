@@ -30,6 +30,13 @@
     ],
     "note": "Use this only for genuinely dependent settings — ones that are meaningless until a parent is on. Keep the parent row and its sub-group inside the same setting group. Hide (not disable) the sub-settings when the parent is off, so the panel doesn't fill with dead controls. Never draw a left rail or box around the nest — the 24px indent + the 16px bind are the whole signal."
   },
+  "a11y": {
+    "keyboard": {
+      "focusable": false,
+      "basis": "lib/aha-sub-setting-group.js: a <slot> inside a role=\"group\" indented container; no tabindex, no key handler, no native control",
+      "note": "a layout container: the slotted settings keep their own keys and tab order"
+    }
+  },
   "surfaces": ["editor", "settings", "dashboard"],
   "reuse": { "entry": "./aha-sub-setting-group", "registers": "aha-sub-setting-group", "exportsNamed": ["AhaSubSettingGroup", "defineAhaSubSettingGroup"] },
   "snippets": [

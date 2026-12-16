@@ -30,6 +30,9 @@ import { execFileSync } from 'node:child_process';
 import { ART_SOURCES, ILLUSTRATION_TINTS, coloursInSvg, notFlatIn, recolourSvg } from './recolour-art.mjs';
 import { FROZEN_SNAPSHOT, validateEvalSets, selfTest as evalHarnessSelfTest } from './anti-slop/evals-harness.mjs';
 import { DUPLICATE_BASELINE_FILE, DUPLICATE_BASELINE_ABOUT, DUPLICATE_THRESHOLD, readGlyphSources, rasteriseAll, nearDuplicatePairs, readDuplicateBaseline, readIntentionalPairs, evaluateDuplicateGate } from './icon-similarity.mjs';
+import { keyboardIssues } from './keyboard.mjs';
+import { ruleStrengthProblems } from './rule-strength.mjs';
+import { notAllowedProblems } from './not-allowed.mjs';
 import { ENVIRONMENT_TABLE_FILE, ENVIRONMENT_BASELINE_FILE, ENVIRONMENT_BASELINE_ABOUT, loadEnvironmentTable, fileSystemReader, gitReader, collectItems, evaluateEnvironmentGate } from './environments.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -205,6 +208,8 @@ for (const ct of contracts) {
   chk('HTML snippet leads (listed first)', snippetKeys[0] === 'html', 'list the { key:"html" } snippet FIRST — docs + feed lead with it');
   chk('ships React + Vue snippets (all three)', snippetKeys.includes('react') && snippetKeys.includes('vue'), 'every component supports HTML/React/Vue — add the missing snippet');
   chk('≥1 prop documented', Array.isArray(ct.props) && ct.props.length >= 1);
+  const notAllowed = notAllowedProblems(ct, root);
+  chk('notAllowed entries are well formed and cite a prop or a real gate check', notAllowed.length === 0, notAllowed.join('; '));
 
   // 2) declares reuse
   const r = ct.reuse;
@@ -266,6 +271,11 @@ for (const ct of contracts) {
     chk(`icon "${nm}" is in the DS icon library`, ICON_NAMES.has(nm),
       `not a glyph in icons/registry.json — pick a name from the gallery (${ICON_GALLERY}) or add the SVG + re-run build-icons.mjs`);
   }
+
+  // 6e) NAMED KEYS — every contract says which keys work, where focus goes and which keys do not
+  //     work yet. A "nothing to focus" claim is cross-checked against the lib/ source.
+  const kbIssues = keyboardIssues(ct, iconEntry);
+  chk('names its keyboard keys (a11y.keyboard)', kbIssues.length === 0, kbIssues.join('; '));
 
   // 6b) EVERY component ships a paste-and-run HTML snippet — no exceptions — so end-users can
   //     vibe-code decks/courses/hubs with no build step. LEAF: the custom element is the native
@@ -604,6 +614,9 @@ for (const p of guidelines) {
   chk('every rule traces to a skill assertion (ref)',
     (p.rules || []).every(x => x && x.rule && Array.isArray(x.ref) && x.ref.length >= 1),
     'each rule needs ref: ["SETTINGS-xx", …] back to the skill');
+  const strengthProblems = (p.rules || []).flatMap((x, i) => ruleStrengthProblems(x || {}, root).map(problem => `rule ${x?.id || i + 1}: ${problem}`));
+  chk('every rule states its strength (level, checkedBy) and an automated rule names a real gate check', strengthProblems.length === 0,
+    strengthProblems.slice(0, 5).join('; ') + (strengthProblems.length > 5 ? `; and ${strengthProblems.length - 5} more` : ''));
 
   // 3b) anti-slop consistency — for a surface wired into the store, every C\d+ rule ref must
   //     resolve to a real criterion id; non-C\d+ refs (UXW-n, §n) are build-assertion ids and are
