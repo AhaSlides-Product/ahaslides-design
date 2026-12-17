@@ -100,7 +100,7 @@ test('engine="svg" under reduced motion draws the finished logo once and never l
 
 test('cycleDone resolves after one full splash cycle and aha-loader-cycle fires per cycle', async () => {
   reduced = false; frames.clear();
-  assert.equal(AhaLoader.CYCLE_MS, 4000);
+  assert.equal(AhaLoader.CYCLE_MS, 2000);
   const el = mount();
   const t0 = performance.now();
   let done = false;
@@ -229,7 +229,7 @@ test('the splash entry warns once per page when tiles are asked for, and never f
   }
 });
 
-test('look="four-dots" asks for four big dots on a 4000ms loop; <html data-aha-loader-look> picks it page-wide and the attribute wins', async () => {
+test('look="four-dots" asks for four big dots on a 2000ms loop; <html data-aha-loader-look> picks it page-wide and the attribute wins', async () => {
   reduced = false; frames.clear();
   document.documentElement.dataset = {};
   const plain = mount().shadowRoot.innerHTML;
@@ -244,12 +244,12 @@ test('look="four-dots" asks for four big dots on a 4000ms loop; <html data-aha-l
   const html = el.shadowRoot.innerHTML;
   assert.equal((html.match(/class="layer layer-dot layer-dot-\d/g) || []).length, 4);
   assert.equal((html.match(/@keyframes aha-loader-layer-/g) || []).length, 9);
-  assert.match(html, /animation-duration:4000ms/);
+  assert.match(html, /animation-duration:2000ms/);
   assert.match(html, /prefers-reduced-motion: reduce\)\{ \.layer\{ animation:none \}/);
-  assert.equal(el.cycleMs, 4000);
+  assert.equal(el.cycleMs, 2000);
   let done = false;
   el.cycleDone.then(() => { done = true; });
-  lastTick(performance.now() + 4000 + 50);
+  lastTick(performance.now() + 2000 + 50);
   await Promise.resolve();
   assert.equal(done, true);
   assert.equal(mount().cycleMs, AhaLoader.CYCLE_MS);
@@ -263,7 +263,7 @@ test('look="four-dots" asks for four big dots on a 4000ms loop; <html data-aha-l
   reduced = false;
 });
 
-test('look="six-dots" asks for six smaller dots on a 4000ms loop; the four-dots frame is unchanged', async () => {
+test('look="six-dots" asks for six smaller dots on a 2000ms loop; the four-dots frame is unchanged', async () => {
   reduced = false; frames.clear();
   document.documentElement.dataset = {};
   const four = mount({ look: 'four-dots' }).shadowRoot.innerHTML;
@@ -271,8 +271,8 @@ test('look="six-dots" asks for six smaller dots on a 4000ms loop; the four-dots 
   const html = el.shadowRoot.innerHTML;
   assert.equal((html.match(/class="layer layer-dot layer-dot-\d/g) || []).length, 6);
   assert.notEqual(html, four);
-  assert.match(html, /animation-duration:4000ms/);
-  assert.equal(el.cycleMs, 4000);
+  assert.match(html, /animation-duration:2000ms/);
+  assert.equal(el.cycleMs, 2000);
   assert.equal(mount({ look: 'four-dots' }).shadowRoot.innerHTML, four);
   document.documentElement.dataset = { ahaLoaderLook: 'six-dots' };
   assert.equal(mount().shadowRoot.innerHTML, html);
@@ -303,7 +303,7 @@ test('look="sized-dots" plays four-dots at a logo of 48px or less and six-dots a
   const six = mount({ look: 'six-dots' }).shadowRoot.innerHTML;
   for (const px of [16, 24, 32, 48]) assert.equal(sized({ value: px }).shadowRoot.innerHTML, four, `${px}px`);
   for (const px of [48.5, 72, 78.4, 96, 112]) assert.equal(sized({ value: px }).shadowRoot.innerHTML, six, `${px}px`);
-  assert.equal(sized({ value: 32 }).cycleMs, 4000);
+  assert.equal(sized({ value: 32 }).cycleMs, 2000);
   document.documentElement.dataset = { ahaLoaderLook: 'sized-dots' };
   assert.equal(sized({ value: 24 }, {}).shadowRoot.innerHTML, four);
   assert.equal(sized({ value: 24 }, { look: 'six-dots' }).shadowRoot.innerHTML, six);
@@ -371,7 +371,7 @@ test('with no look the default is sized-dots; the removed look="eight-dots" show
   document.documentElement.dataset = { ahaLoaderLook: 'eight-dots' };
   assert.equal(sized({ value: 32 }, {}).shadowRoot.innerHTML, four);
   document.documentElement.dataset = {};
-  assert.equal(mount({ look: 'eight-dots' }).cycleMs, 4000);
+  assert.equal(mount({ look: 'eight-dots' }).cycleMs, 2000);
   assert.equal(mount().cycleMs, AhaLoader.CYCLE_MS);
   reduced = true;
   assert.match(mount({ look: 'eight-dots', engine: 'svg' }).shadowRoot.innerHTML, /(<circle class="dot \w+"[^>]*\/>){6}<\/g>/);
