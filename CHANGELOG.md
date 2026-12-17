@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1206.0 — 2026-12-17
+### Added
+- `<aha-breadcrumb no-current>`: a boolean attribute for a trail whose page heading sits right below it. No crumb is the current page, so the last entry with an `href` renders as a link instead of bold text, and the heading is not repeated. Default behaviour is unchanged. (#852)
+
 ## 0.1205.3 — 2026-12-15
 ### Fixed
 - Audience criterion C3 (one column on a phone) now passes the design system's picture answer grid, `<aha-answer-list columns="tiles">`, whose tiles sit two across on a phone. It is one control in the column, not side-by-side panels. A hand-built two-column grid of answers still fails. The audience guideline and guide say the same. (#851)
