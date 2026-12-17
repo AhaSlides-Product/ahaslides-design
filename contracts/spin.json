@@ -14,7 +14,7 @@
   "spec": [
     { "label": "Ring", "value": "20×20 · 2px · track bg-accent, head primary #E70E68" },
     { "label": "Sizes", "value": "small 14 · default 20 · large 32" },
-    { "label": "Motion", "value": "rotate 0.9s linear infinite (respects reduced-motion); scrim fade + blur via motion-mid" },
+    { "label": "Motion", "value": "rotate 0.45s linear infinite (respects reduced-motion); scrim fade + blur via motion-mid" },
     { "label": "Tip", "value": "optional caption below (standalone) or under the centred ring (wrapper), text-secondary" },
     { "label": "Wrapper", "value": "slot children; when spinning, scrim = bg-container @60% over blurred child, ring centred" }
   ],
