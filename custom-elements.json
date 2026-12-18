@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1.0",
-  "readme": "@ahaslides-product/design@0.1206.1: generated from contracts/*.json, do not edit by hand.",
+  "readme": "@ahaslides-product/design@0.1206.2: generated from contracts/*.json, do not edit by hand.",
   "modules": [
     {
       "kind": "javascript-module",
@@ -15583,6 +15583,13 @@
                 "text": "string"
               },
               "description": "Accepted formats and size limit, e.g. \"PNG, JPEG, GIF or SVG, up to 15 MB\": a secondary line inside the text-mode drop zone under the prompt. Hidden in picture-card mode and at the upload limit; omit it and the zone is unchanged. Put this text here, never in a line under the zone. Write it as \"<types>, up to <size>\" so every app matches (e.g. \"MP3, WAV or M4A, up to 15 MB\")"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'lg'"
+              },
+              "description": "\"lg\" scales the text-mode drop zone up for a zone that fills a modal body or large panel (about 1600 × 800): 48px icon, 18px prompt, 16px description, 16px gap, 48 24 padding. Omit it for the default zone. The description keeps its 4px gap above it and the icon its neutral colour. Ignored in picture-card mode"
             },
             {
               "name": "limitlabel",
