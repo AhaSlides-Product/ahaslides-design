@@ -25,11 +25,19 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1205.4 — 2026-12-16
+## 0.1206.2 — 2026-12-18
 
 ### Added
 
 - `aha-uploader` `size="lg"`: a larger text-mode drop zone for zones that fill a modal body or large panel (image and audio upload modals). 48px icon, 18px prompt, 16px description, 16px gap and 48/24 padding, all from DS type and spacing tokens; the neutral icon colour and the 4px description gap are kept. The default zone is unchanged (DESY-570, #776). (#776)
+
+## 0.1206.1 — 2026-12-17
+### Changed
+- Every loading spinner turns twice as fast (DESY-656, #853). `<aha-loader>`: the splash speed is 2.3x (was 1.15x), so the loop and `element.cycleMs` / `AhaLoader.CYCLE_MS` are 2000ms (was 4000) for every look; the dot ring now gathers in 0.22s (was 0.43s) and spins for about 0.5s (was about 1s) before it gathers again. `<aha-spin>` ring 0.45s per turn (was 0.9s), and the `loading` rings of `<aha-button>` and `<aha-dropdown>` 0.35s (was 0.7s), as does the docs-search spinner. Shape, size and colour are unchanged. Unchanged on purpose: `prefers-reduced-motion` (aha-spin 2.4s, the still logo), the `variant="tiles"` fallback (7.5s) and the rings already at `--aha-motion-slow` (.3s: aha-switch, aha-image-dropzone, aha-image-action-button).
+
+## 0.1206.0 — 2026-12-17
+### Added
+- `<aha-breadcrumb no-current>`: a boolean attribute for a trail whose page heading sits right below it. No crumb is the current page, so the last entry with an `href` renders as a link instead of bold text, and the heading is not repeated. Default behaviour is unchanged. (#852)
 
 ## 0.1205.3 — 2026-12-15
 ### Fixed
