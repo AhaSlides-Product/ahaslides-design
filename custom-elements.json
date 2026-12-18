@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1.0",
-  "readme": "@ahaslides-product/design@0.1206.0: generated from contracts/*.json, do not edit by hand.",
+  "readme": "@ahaslides-product/design@0.1207.0: generated from contracts/*.json, do not edit by hand.",
   "modules": [
     {
       "kind": "javascript-module",
@@ -3004,6 +3004,14 @@
               },
               "description": "Heading tag used for the current crumb when size=page-title — an <h1> page title by default; drop to h2–h6 if the breadcrumb isn't the page's top heading",
               "default": "1"
+            },
+            {
+              "name": "no-current",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "No crumb is the current page: every entry with an href, the last included, renders a link; only href-less entries stay current. Use when a page heading sits right below the trail and would only repeat the last crumb",
+              "default": "absent"
             },
             {
               "name": "separator",
@@ -8441,7 +8449,7 @@
               "type": {
                 "text": "'four-dots' | 'six-dots' | 'sized-dots'"
               },
-              "description": "Which dot ring the full splash plays. sized-dots (default) plays four-dots when the logo is 48px or less and six-dots above, re-picked when the size crosses 48px (six-dots with no layout to measure); four-dots pins four bigger dots turning at a steady speed on its own loop (element.cycleMs 4000); six-dots pins six smaller dots turning a full turn per loop (cycleMs 4000). Unset, it follows <html data-aha-loader-look>, read when the loader connects; an unknown value shows sized-dots. Ignored by the tiles variant",
+              "description": "Which dot ring the full splash plays. sized-dots (default) plays four-dots when the logo is 48px or less and six-dots above, re-picked when the size crosses 48px (six-dots with no layout to measure); four-dots pins four bigger dots turning at a steady speed on its own loop (element.cycleMs 2000); six-dots pins six smaller dots turning a full turn per loop (cycleMs 2000). Unset, it follows <html data-aha-loader-look>, read when the loader connects; an unknown value shows sized-dots. Ignored by the tiles variant",
               "default": "sized-dots"
             }
           ],

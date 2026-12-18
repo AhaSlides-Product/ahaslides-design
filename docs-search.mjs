@@ -230,7 +230,7 @@ export const SEARCH_CSS = `
 .ds-search-state[data-kind="error"] aha-icon{color:var(--aha-color-error)}
 .ds-search-retry{margin-top:var(--aha-space-4);height:var(--aha-control-height-root);padding:0 var(--aha-space-16);border:1px solid var(--aha-button-default-border);border-radius:var(--aha-radius-default);background:var(--aha-button-default-bg);color:var(--aha-button-default-text);font-family:var(--aha-font-product);font-size:var(--aha-size-default);cursor:pointer;transition:background var(--aha-motion-fast) var(--aha-ease-out),border-color var(--aha-motion-fast) var(--aha-ease-out)}
 .ds-search-retry:hover{background:var(--aha-button-default-bg-hover);border-color:var(--aha-button-default-border-hover)}
-.ds-search-spin{animation:ds-search-spin calc(var(--aha-motion-slow) * 3) linear infinite}
+.ds-search-spin{animation:ds-search-spin calc(var(--aha-motion-slow) * 1.5) linear infinite}
 @keyframes ds-search-spin{to{transform:rotate(360deg)}}
 .ds-search-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--aha-space-6)}
 .ds-search-chip{height:var(--aha-control-height-sm);padding:0 var(--aha-space-10);border:1px solid var(--aha-border-secondary);border-radius:var(--aha-radius-pill);background:var(--aha-bg-container);color:var(--aha-text-secondary);font-family:var(--aha-font-product);font-size:var(--aha-size-sm);cursor:pointer;transition:border-color var(--aha-motion-fast) var(--aha-ease-out),color var(--aha-motion-fast) var(--aha-ease-out)}

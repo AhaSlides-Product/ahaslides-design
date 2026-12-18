@@ -14,7 +14,7 @@
   "spec": [
     { "label": "Trigger", "value": "height 40 · radius 8 · white bg, 1px border #E3E3E3, SemiBold 600" },
     { "label": "Trigger hover", "value": "border-hover #E70E68 (motion-fast + ease-out)" },
-    { "label": "Loading", "value": "`loading` swaps the caret for the 16px DS spinner (aha-spin .7s linear, currentColor), cursor progress, aria-busy=true; the panel cannot open while it is set" },
+    { "label": "Loading", "value": "`loading` swaps the caret for the 16px DS spinner (aha-spin .35s linear, currentColor), cursor progress, aria-busy=true; the panel cannot open while it is set" },
     { "label": "Caret", "value": "<aha-icon name=\"system-caret-down\" size=16>, rotates 180° when open (motion-mid)" },
     { "label": "Panel", "value": "elevated white, radius 8, 4 padding, sized to content (width max-content), min-width 210 and max-width min(320px, 90vw), both including padding and border (the flyout too), a long label ellipsis, a long description wraps, soft shadow" },
     { "label": "Placement", "value": "bottomLeft · bottomRight · topLeft · topRight — the preferred side and edge; the panel opens on the other vertical side when its own side lacks room and is clamped 8px inside the viewport" },
