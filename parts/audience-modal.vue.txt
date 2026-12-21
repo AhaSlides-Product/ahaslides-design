@@ -1,19 +1,29 @@
-<!-- In a slide type this is the content of the modal page openPluginModal opens, never a modal inside the slide's own iframe. -->
+<!-- In a slide type this is the root of a page of its own, never a component inside the slide's page. The slide opens it above the
+     host's overlay: const renamed = await A.openPluginModal('/name-modal.html', { name });   // { name }, or undefined when dismissed -->
 <script setup>
 import '@ahaslides-product/design/aha-audience-modal';
 import '@ahaslides-product/design/aha-button';
 import '@ahaslides-product/design/aha-audience-field';
 import '@ahaslides-product/design/aha-counted-input';
-import { ref } from 'vue';
-const open = ref(false);
-const emit = defineEmits(['rename']);
+import { onMounted, ref } from 'vue';
+
+const A = window.AhaSlidePlugin;
+A.initZoidForAudience();
+A.initializeApp();
+
+const modal = ref(null);
 const name = ref('');
+onMounted(() => {
+  A.onPluginModalOpen(async (data) => {
+    name.value = data?.name ?? '';
+    const choice = await modal.value.show();
+    A.closePluginModal(choice === 'save' ? { name: name.value } : undefined);
+  });
+});
 </script>
 
 <template>
-  <aha-button variant="secondary-deck" size="touch" @click="open = true">Change your name</aha-button>
-  <aha-audience-modal type="action" heading="Change your display name" :open="open || null"
-    @action="emit('rename', name)" @close="open = false">
+  <aha-audience-modal ref="modal" type="action" heading="Change your display name">
     <aha-audience-field label="Display name">
       <aha-counted-input size="lg" maxlength="30" :value="name" @input="name = $event.detail.value"></aha-counted-input>
     </aha-audience-field>

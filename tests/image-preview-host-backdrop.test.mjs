@@ -32,6 +32,12 @@ const layout = String.raw`(async () => {
       overflow: document.documentElement.scrollWidth > innerWidth || document.documentElement.scrollHeight > innerHeight,
       dialogFocused: root.activeElement === root.querySelector('.pv-panel'),
     };
+    root.querySelector('[data-tool="rotate-right"]').click();
+    await wait(350);
+    const turned = root.querySelector('.pv-img').getBoundingClientRect();
+    seen[id].turnedRatio = turned.width / turned.height;
+    seen[id].turnedInside = inside(turned);
+    seen[id].turnedRoom = Math.min(turned.left - 16, innerWidth - 16 - turned.right, turned.top - 56, innerHeight - 56 - turned.bottom);
     preview.close();
     await wait(300);
   }
@@ -50,6 +56,9 @@ test('with backdrop="none" a tall and a wide picture fit the window whole, with 
       assert.ok(out.pictureInside, where + ' picture inside the window');
       assert.ok(Math.abs(out.ratio - ratio) / ratio < 0.02, where + ' picture not cropped or stretched');
       assert.ok(Math.abs(out.fillsOneSide - 1) < 0.01, where + ' picture as large as the window allows');
+      assert.ok(Math.abs(out.turnedRatio - 1 / ratio) * ratio < 0.02, where + ' picture turns a quarter');
+      assert.ok(out.turnedInside, where + ' turned picture inside the window');
+      assert.ok(out.turnedRoom > -1, `${where} turned picture leaves the close button its room (${out.turnedRoom})`);
       assert.ok(out.closeInside, where + ' close button inside the window');
       assert.equal(out.closeSize, 36, where + ' close button size');
       assert.ok(out.closeHitArea, where + ' close button hit area reaches past its edge');

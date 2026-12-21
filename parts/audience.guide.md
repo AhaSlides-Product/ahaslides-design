@@ -459,7 +459,7 @@ document.addEventListener('picture-expand', async (event) => {
   const { image, title } = event.detail;
   try {
     await A.openPluginModal('/photo-modal.html', { image, title });
-  } catch {   // an older host has no modal pages: show the picture in the page flow
+  } catch {   // this host rejects the call (it has no openPluginModal): show the picture in the page flow
     largePicture.src = image;
     largePicture.alt = title;
     largePicture.hidden = false;
@@ -482,12 +482,14 @@ The modal page and its script:
 const A = window.AhaSlidePlugin;
 A.initZoidForAudience();
 A.initializeApp();
-const { image = '', title = '' } = A.getPluginModalData() || {};
 const viewer = document.querySelector('aha-image-preview');
-viewer.setAttribute('src', image);
-viewer.setAttribute('alt', title);
 viewer.addEventListener('close', () => A.closePluginModal());   // the close button, Escape or a tap outside
-viewer.show();
+A.onPluginModalOpen((data) => {   // a preloaded page has no data at boot
+  const { image = '', title = '' } = data || {};
+  viewer.setAttribute('src', image);
+  viewer.setAttribute('alt', title);
+  viewer.show();
+});
 ```
 
 ## Out of reach — don't reinvent or assume

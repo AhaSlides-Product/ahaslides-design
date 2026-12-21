@@ -1,8 +1,14 @@
 <!-- Paste-and-run: save as .html and open it. No build step, nothing to copy.
      In a Developer Platform slide type, applyDeck() gives every audience element the deck's ink, accent
      and font from the host's slide props (the host's --aha-* variables never reach the iframe).
-     In a slide type this is the content of the modal page openPluginModal opens, never a modal inside the slide's own iframe. -->
+     In a slide type this file is a page of its own, never markup inside the slide's page. The slide opens it above the host's overlay
+     and reads the choice: const choice = await A.openPluginModal('/leave-modal.html');   // 'leave', 'stay', 'dismiss' or undefined -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/tokens.css">
+<script>
+  const A = window.AhaSlidePlugin;   // the SDK script goes in the <head>; without it the file still opens in a browser
+  A?.initZoidForAudience();
+  A?.initializeApp();
+</script>
 <script type="module">
   import 'https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/aha-audience-modal.js';   // registers <aha-audience-modal>
   import 'https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@__REF__/lib/aha-button.js';           // registers <aha-button>
@@ -10,13 +16,13 @@
   applyDeck(document.documentElement, window.xprops?.slide ?? { textColour: '#1A1A1A', presentationColorPalette: ['#E70E68'] });
 
   const leave = document.getElementById('leave');
-  document.getElementById('open-leave').addEventListener('click', async () => {
+  const ask = async () => {
     const choice = await leave.show();   // 'leave', 'stay' or 'dismiss'
-    console.log(choice);
-  });
+    A?.closePluginModal(choice);
+  };
+  if (A) A.onPluginModalOpen(ask);
+  else ask();
 </script>
-
-<aha-button id="open-leave" variant="tertiary-deck" size="touch">Leave the quiz</aha-button>
 
 <aha-audience-modal id="leave" type="confirmation" heading="Leave the quiz?" destructive>
   Answers you have not sent will be lost.
