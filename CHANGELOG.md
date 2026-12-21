@@ -28,7 +28,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 ## 0.1206.3 — 2026-12-21
 
 ### Changed
-- `<aha-loader>`: 78px is the largest logo size. `--aha-loader-size` now defaults to 78px (was 112px) and is capped at 78px: a larger value draws at 78px, a smaller one is unchanged, and the drawing box (1.5 × the logo) and the four/six-dot pick read the same capped value. Percentage, `min()` and `calc()` values still work. Loaders set above 78px shrink on upgrade: workspace-app large 96px, aha-report 160px, stpancras-presenter-app large 96px and 78.4px (#PRNUM)
+- `<aha-loader>`: 78px is the largest logo size. `--aha-loader-size` now defaults to 78px (was 112px) and is capped at 78px: a larger value draws at 78px, a smaller one is unchanged, and the drawing box (1.5 × the logo) and the four/six-dot pick read the same capped value. Percentage, `min()` and `calc()` values still work. Loaders set above 78px shrink on upgrade: workspace-app large 96px, aha-report 160px, stpancras-presenter-app large 96px and 78.4px (#854)
 
 ## 0.1206.1 — 2026-12-17
 ### Changed
