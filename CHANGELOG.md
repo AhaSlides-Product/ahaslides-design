@@ -25,6 +25,15 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1208.0 — 2026-12-21
+
+### Added
+- Audience: the expand button of a picture in `<aha-answer-option>` (rows and tiles, also through `<aha-answer-list>`) and `<aha-rank-list>` emits a cancelable, composed `picture-expand` (`detail: { image, title }`). Call `preventDefault()` and open a modal page with `openPluginModal`. Nothing changes when nobody cancels it (#855)
+- `<aha-image-preview backdrop="none">` for that modal page: no overlay of its own (the host paints it), the whole picture fits any phone, and the close button is 36px in the window's top right corner. It also loads with `lib/audience.js`. Without the attribute it looks and works as before (#855)
+
+### Changed
+- Audience guideline: no modal, sheet, dialog or enlarged picture opens inside a slide type's iframe. Open a page of your own with `openPluginModal`, holding `<aha-audience-modal>` or `<aha-image-preview backdrop="none">`; the guide has a copyable opener and modal page. Anti-slop audience C4 checks it. The built-in picture sheet is deprecated in slide iframes and still opens when `picture-expand` is not cancelled (#855)
+
 ## 0.1206.3 — 2026-12-21
 
 ### Changed
