@@ -20,9 +20,9 @@ function EnvironmentTransition({ loading, children }) {
   return children;
 }
 
-// Or inside any sized box: the logo stays --aha-loader-size wide (default 112px); min-height 240px.
+// Or inside any sized box: the logo stays --aha-loader-size wide (default and largest 78px); min-height 240px.
 <div style={{ width: '100%', height: 240 }}>
-  <aha-loader label="Loading the settings…" style={{ '--aha-loader-size': '96px' }} />
+  <aha-loader label="Loading the settings…" style={{ '--aha-loader-size': '78px' }} />
 </div>
 
 // Flagged rollout: switch every loader back to the previous five-tile look at one entry point,
