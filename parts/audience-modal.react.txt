@@ -1,3 +1,4 @@
+// In a slide type this is the content of the modal page openPluginModal opens, never a modal inside the slide's own iframe.
 import '@ahaslides-product/design/aha-audience-modal';
 import '@ahaslides-product/design/aha-button';
 import { useRef } from 'react';

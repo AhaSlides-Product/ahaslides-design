@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image preview on a modal page</title>
+<link rel="stylesheet" href="../lib/tokens.css">
+</head>
+<body style="margin:0;background:transparent">
+  <aha-image-preview id="tall" backdrop="none" alt="Tall" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='4000'%3E%3Crect width='600' height='4000' fill='%236A1EBB'/%3E%3C/svg%3E"></aha-image-preview>
+  <aha-image-preview id="wide" backdrop="none" alt="Wide" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4000' height='600'%3E%3Crect width='4000' height='600' fill='%236A1EBB'/%3E%3C/svg%3E"></aha-image-preview>
+  <aha-image-preview id="default" alt="Default" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4000' height='4000'%3E%3Crect width='4000' height='4000' fill='%236A1EBB'/%3E%3C/svg%3E"></aha-image-preview>
+  <script type="module">
+    await import('../lib/audience.js');
+    await customElements.whenDefined('aha-image-preview');
+    await Promise.all([...document.querySelectorAll('aha-image-preview')].map((preview) => preview.shadowRoot.querySelector('.pv-img').decode()));
+    window.previewReady = true;
+  </script>
+</body>
+</html>

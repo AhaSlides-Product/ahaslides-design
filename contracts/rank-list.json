@@ -125,7 +125,7 @@
       "name": "expand-picture-label",
       "type": "string",
       "default": "View larger picture",
-      "desc": "Translated name of the full-picture overlay button that opens a picture large in a bottom sheet (rows that are not expandable)"
+      "desc": "Translated name of the full-picture overlay button that shows a picture large and emits picture-expand (rows that are not expandable)"
     },
     {
       "name": "move-up-label",
@@ -161,7 +161,13 @@
       "name": "expand",
       "type": "CustomEvent<{id, source}>",
       "default": "—",
-      "desc": "expandable only: More or the picture of a row was pressed; detail.id is the option id and detail.source is more or image. It never moves the row. Open <aha-audience-modal> (type details) in response"
+      "desc": "expandable only: More or the picture of a row was pressed; detail.id is the option id and detail.source is more or image. It never moves the row. Open a modal page of the slide type with openPluginModal in response, holding <aha-audience-modal type=\"details\">"
+    },
+    {
+      "name": "picture-expand",
+      "type": "CustomEvent<{image, title}>",
+      "default": "—",
+      "desc": "Cancelable. The expand button of a picture was pressed (a list that is not expandable); detail.image is the picture's address and detail.title the option text, or ''. It never picks. In a slide type call preventDefault() and open a modal page of your own with openPluginModal, holding <aha-image-preview backdrop=\"none\">. Uncancelled, the picture opens in a sheet inside the page: deprecated in a slide iframe, where the iframe edge cuts it off"
     }
   ],
   "opinion": {
@@ -183,7 +189,7 @@
       "keys": [
         {"keys": ["Enter", "Space"], "action": "moves the row one place up or down and fires change; focus stays on the same direction button of the moved row (or the other button if that one is now disabled)", "when": "focus is on a row's move-up or move-down button"},
         {"keys": ["Enter", "Space"], "action": "fires expand with source image", "when": "expandable is set, the row has a picture and focus is on the picture (role=button)"},
-        {"keys": ["Enter", "Space"], "action": "opens the picture in a larger sheet", "when": "the row has a picture, expandable is not set and focus is on its enlarge button"},
+        {"keys": ["Enter", "Space"], "action": "emits the cancelable `picture-expand`; uncancelled, opens the picture in a larger sheet", "when": "the row has a picture, expandable is not set and focus is on its enlarge button"},
         {"keys": ["Enter", "Space"], "action": "fires expand with source more", "when": "expandable is set and focus is on a row's More button"}
       ],
       "focus": {

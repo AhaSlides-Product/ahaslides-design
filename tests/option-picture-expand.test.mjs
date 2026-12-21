@@ -84,6 +84,44 @@ test('the whole-picture expand overlay opens the picture in the bottom sheet wit
   assert.deepEqual(result.order, ['a', 'b']);
 });
 
+const pictureExpandEvents = String.raw`(async () => {
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const byId = (id) => document.getElementById(id);
+  const triggers = {
+    answerText: [byId('answer-text'), '.expand'],
+    answerOnly: [byId('answer-only'), '.expand'],
+    rankText: [byId('rank'), '[data-option-id="a"] .expand'],
+    rankOnly: [byId('rank'), '[data-option-id="b"] .expand'],
+    tileInList: [byId('tiles').shadowRoot.querySelector('aha-answer-option'), '.expand', byId('tiles')],
+  };
+  const seen = {};
+  for (const [name, [host, selector, emitter = host]] of Object.entries(triggers)) {
+    const events = [];
+    const cancel = (event) => { events.push({ detail: event.detail, target: event.target === emitter }); event.preventDefault(); };
+    document.addEventListener('picture-expand', cancel);
+    const button = host.shadowRoot.querySelector(selector);
+    button.click();
+    await wait(50);
+    const cancelledSheet = !!document.querySelector('aha-bottom-sheet');
+    document.removeEventListener('picture-expand', cancel);
+    button.click();
+    await wait(50);
+    const sheet = document.querySelector('aha-bottom-sheet');
+    seen[name] = { events, cancelledSheet, uncancelledSheet: !!sheet };
+    if (sheet) sheet.close();
+    await wait(300);
+  }
+  return { seen, image: byId('answer-text').getAttribute('image') };
+})()`;
+
+test('the expand button emits a cancelable picture-expand that reaches the page; cancelling it stops the built-in sheet', { skip }, async () => {
+  const { seen, image } = await evaluateInPage(fixture, pictureExpandEvents, { readyExpr: '!!window.expandReady', timeout: 45000 });
+  const titles = { answerText: 'Purple door', answerOnly: '', rankText: 'Purple door', rankOnly: '', tileInList: 'Purple door' };
+  for (const [name, title] of Object.entries(titles)) {
+    assert.deepEqual(seen[name], { events: [{ detail: { image, title }, target: true }], cancelledSheet: false, uncancelledSheet: true }, name);
+  }
+});
+
 const focusExpand = (hostId, rowSelector) => String.raw`(() => {
   const host = document.getElementById('${hostId}');
   const button = host.shadowRoot.querySelector('${rowSelector} .expand');
