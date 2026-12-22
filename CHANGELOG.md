@@ -27,9 +27,9 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1210.0 — 2026-12-22
 ### Added
-- `noPictureHtml` from `@ahaslides-product/design/canvas` and `/audience`: the landscape drawing for an option that has no picture. Use it instead of a picture icon, give it the box's width and height, and set `fill` on `.no-picture`. (#PRNUM)
+- `noPictureHtml` from `@ahaslides-product/design/canvas` and `/audience`: the landscape drawing for an option that has no picture. Use it instead of a picture icon, give it the box's width and height, and set `fill` on `.no-picture`. (#859)
 ### Changed
-- `<aha-chart type="bar">`: when other options have pictures, an option without one now shows that drawing in its square, instead of a small picture icon. The square keeps its size. (#PRNUM)
+- `<aha-chart type="bar">`: when other options have pictures, an option without one now shows that drawing in its square, instead of a small picture icon. The square keeps its size. (#859)
 
 ## 0.1209.1 — 2026-12-22
 ### Changed
