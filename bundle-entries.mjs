@@ -14,8 +14,9 @@ const LIB = join(ROOT, 'lib');
 
 export const ENTRIES = ['canvas', 'audience', 'settings', 'all'];
 
-// Kept as separate files: each holds module-level state (deck tokens, the submission lock, the icon and
-// illustration registries) that slide types also import directly, so an inlined copy would split it in two.
+// Kept as separate files because slide types also import them directly, and an inlined second copy would
+// split state other files share: deck tokens, the submission lock, the icon and illustration registries,
+// the open-modal stack and page scroll lock, and the toast classes other files extend and test with instanceof.
 // The illustration sets are lazy dynamic imports and too large to inline.
 export const EXTERNALS = [
   './audience-deck.js',
@@ -25,6 +26,9 @@ export const EXTERNALS = [
   './illustrations-registry.js',
   './illustrations.js',
   './illustrations-empty.js',
+  './aha-audience-modal.js',
+  './aha-toast.js',
+  './aha-notification.js',
 ];
 
 export const unbundledName = (entry) => `${entry}.unbundled.js`;

@@ -8,7 +8,10 @@ import { build } from 'esbuild';
 import { buildCdnLib, ENTRIES, unbundledName } from '../bundle-entries.mjs';
 
 // Slide types import these directly too and each holds module-level state, so a bundle must load them, never carry a copy.
-const SHARED_STATE = ['./audience-deck.js', './canvas-deck.js', './deck.js', './icons-registry.js', './illustrations-registry.js', './illustrations.js', './illustrations-empty.js'];
+const SHARED_STATE = [
+  './audience-deck.js', './canvas-deck.js', './deck.js', './icons-registry.js', './illustrations-registry.js', './illustrations.js', './illustrations-empty.js',
+  './aha-audience-modal.js', './aha-toast.js', './aha-notification.js',
+];
 
 const libDir = fileURLToPath(new URL('../lib/', import.meta.url));
 const source = (dir, file) => readFileSync(join(dir, file), 'utf8');
