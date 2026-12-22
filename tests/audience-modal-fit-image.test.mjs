@@ -34,6 +34,14 @@ const layout = String.raw`(async () => {
     modal.close();
     await wait(300);
   }
+  const edited = document.getElementById('edited');
+  const panelOf = () => edited.shadowRoot.querySelector('.panel');
+  edited.firstChild.data = '';
+  await wait(0);
+  seen.editedEmptied = panelOf().classList.contains('no-text');
+  edited.firstChild.data = 'Answer';
+  await wait(0);
+  seen.editedRefilled = !panelOf().classList.contains('no-text');
   return seen;
 })()`;
 
@@ -55,6 +63,7 @@ test('fit-image shows the whole picture and a short text at once on a phone; a l
     assert.ok(Math.abs(seen.long.pictureWidth / seen.long.pictureHeight - 600 / 4000) < 0.01, `long text at ${label} narrows the picture with it, so its corners stay round`);
     assert.ok(seen.long.closeInside, `long text at ${label} keeps the close button reachable`);
     assert.ok(Math.abs(seen.bare.bottomGap - seen.bare.sideGap) < 1, `a picture with no text at ${label} has the same gap below as beside it (${seen.bare.bottomGap} vs ${seen.bare.sideGap})`);
+    assert.ok(seen.editedEmptied && seen.editedRefilled, `editing the text node in place at ${label} resyncs the no-text gap`);
     const natural = seen.default.pictureWidth * 4000 / 600;
     assert.ok(Math.abs(seen.default.pictureHeight - natural) < 1, `without fit-image at ${label} the picture keeps its full height`);
   }
