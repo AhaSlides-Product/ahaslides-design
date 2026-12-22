@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1.0",
-  "readme": "@ahaslides-product/design@0.1208.0: generated from contracts/*.json, do not edit by hand.",
+  "readme": "@ahaslides-product/design@0.1208.1: generated from contracts/*.json, do not edit by hand.",
   "modules": [
     {
       "kind": "javascript-module",
@@ -518,7 +518,7 @@
               "type": {
                 "text": "CustomEvent<{image, title}>"
               },
-              "description": "Cancelable. The expand button of a picture was pressed (a row that is not expandable); detail.image is the picture's address and detail.title the option text, or ''. It never picks. In a slide type call preventDefault() and open a modal page of your own with openPluginModal, holding <aha-image-preview backdrop=\"none\">. Uncancelled, the picture opens in a sheet inside the page: deprecated in a slide iframe, where the iframe edge cuts it off"
+              "description": "Cancelable. The expand button of a picture was pressed (a row that is not expandable); detail.image is the picture's address and detail.title the option text, or ''. It never picks. In a slide type call preventDefault() and open a modal page of your own with openPluginModal, holding <aha-audience-modal image fit-image> with the option text, so the picture and its text show together. Uncancelled, the picture opens in a sheet inside the page: deprecated in a slide iframe, where the iframe edge cuts it off"
             }
           ],
           "cssProperties": [
@@ -907,7 +907,7 @@
               "type": {
                 "text": "CustomEvent<{image, title}>"
               },
-              "description": "Cancelable. The expand button of a picture was pressed (a row that is not expandable); detail.image is the picture's address and detail.title the option text, or ''. It never picks. In a slide type call preventDefault() and open a modal page of your own with openPluginModal, holding <aha-image-preview backdrop=\"none\">. Uncancelled, the picture opens in a sheet inside the page: deprecated in a slide iframe, where the iframe edge cuts it off"
+              "description": "Cancelable. The expand button of a picture was pressed (a row that is not expandable); detail.image is the picture's address and detail.title the option text, or ''. It never picks. In a slide type call preventDefault() and open a modal page of your own with openPluginModal, holding <aha-audience-modal image fit-image> with the option text, so the picture and its text show together. Uncancelled, the picture opens in a sheet inside the page: deprecated in a slide iframe, where the iframe edge cuts it off"
             }
           ],
           "slots": [
@@ -1759,6 +1759,14 @@
               },
               "description": "details: the picture's text alternative",
               "default": "\"\""
+            },
+            {
+              "name": "fit-image",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "details: keeps the whole picture and the text on screen at once. The picture shrinks to leave room for the text, to no less than 120px tall and no more than the window height minus 128px; a text too long for that scrolls inside the body. The picture keeps its shape and is centred, and one narrower than the card shows at its own size. Use it for an answer picture's `picture-expand`",
+              "default": "false"
             },
             {
               "name": "label",
@@ -12050,7 +12058,7 @@
               "type": {
                 "text": "CustomEvent<{image, title}>"
               },
-              "description": "Cancelable. The expand button of a picture was pressed (a list that is not expandable); detail.image is the picture's address and detail.title the option text, or ''. It never picks. In a slide type call preventDefault() and open a modal page of your own with openPluginModal, holding <aha-image-preview backdrop=\"none\">. Uncancelled, the picture opens in a sheet inside the page: deprecated in a slide iframe, where the iframe edge cuts it off"
+              "description": "Cancelable. The expand button of a picture was pressed (a list that is not expandable); detail.image is the picture's address and detail.title the option text, or ''. It never picks. In a slide type call preventDefault() and open a modal page of your own with openPluginModal, holding <aha-audience-modal image fit-image> with the option text, so the picture and its text show together. Uncancelled, the picture opens in a sheet inside the page: deprecated in a slide iframe, where the iframe edge cuts it off"
             }
           ]
         }
