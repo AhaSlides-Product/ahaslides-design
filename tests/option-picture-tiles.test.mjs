@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { evaluateInPage, resolveChrome } from '../cdp.mjs';
+import { bundleEntry } from '../bundle-entries.mjs';
 
 const fixture = pathToFileURL(fileURLToPath(new URL('./option-picture-tiles.html', import.meta.url))).href;
 const skip = existsSync(resolveChrome()) ? false : 'needs headless Chrome (set CHROME_BIN)';
@@ -220,4 +221,37 @@ const brokenPicture = String.raw`(async () => {
 
 test('a tile whose picture fails to load shows the placeholder with no expand button, until it gets a picture that loads', { skip }, async () => {
   assert.deepEqual(await evaluateInPage(fixture, brokenPicture, ready), { broken: { placeholder: true, expand: false }, replaced: { placeholder: false, expand: true }, failedOnce: { placeholder: true, expand: false }, recovered: { placeholder: false, expand: true } });
+});
+
+test('the canvas and audience entries the CDN serves export the no-picture drawing', async () => {
+  for (const entry of ['canvas', 'audience']) {
+    const { outputFiles } = await bundleEntry(entry, { outfile: entry + '.js', write: false });
+    assert.match(outputFiles[0].text, /export\s*\{[^}]*\bnoPictureHtml\b/, entry);
+  }
+});
+
+const bars = String.raw`(async () => {
+  const out = {};
+  for (const palette of ['brand', 'deck']) {
+    const chart = document.createElement('aha-chart');
+    chart.setAttribute('type', 'bar');
+    chart.setAttribute('palette', palette);
+    chart.setAttribute('style', 'width:600px');
+    document.body.append(chart);
+    chart.data = [{ label: 'Tea', value: 2, image: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' }, { label: 'No picture', value: 1 }];
+    await new Promise((done) => setTimeout(done, 300));
+    const box = chart.shadowRoot.querySelector('.bar-img.is-empty');
+    const art = box.querySelector('.no-picture');
+    const outer = box.getBoundingClientRect();
+    const inner = art.getBoundingClientRect();
+    const fill = getComputedStyle(art).fill;
+    out[palette] = { icon: !!box.querySelector('aha-icon'), fills: Math.abs(outer.width - inner.width) < 0.5 && Math.abs(outer.height - inner.height) < 0.5,
+      stepsOffBox: fill !== 'rgb(0, 0, 0)' && fill !== getComputedStyle(box).backgroundColor };
+  }
+  return out;
+})()`;
+
+test('a bar with no picture beside bars with pictures shows the drawing filling its square, in both palettes', { skip }, async () => {
+  const expected = { icon: false, fills: true, stepsOffBox: true };
+  assert.deepEqual(await evaluateInPage(fixture, bars, ready), { brand: expected, deck: expected });
 });
