@@ -108,6 +108,12 @@
       "desc": "details: the picture's text alternative"
     },
     {
+      "name": "fit-image",
+      "type": "boolean",
+      "default": "false",
+      "desc": "details: keeps the whole picture and the text on screen at once. The picture shrinks to leave room for the text, to no less than 120px tall and no more than the window height minus 128px; a text too long for that scrolls inside the body. The picture keeps its shape and is centred, and one narrower than the card shows at its own size. Use it for an answer picture's `picture-expand`"
+    },
+    {
       "name": "label",
       "type": "string",
       "default": "the heading, else Option details",
@@ -181,7 +187,7 @@
         "when": "app screens, never the audience phone: it is antd with a full-screen mask"
       }
     ],
-    "note": "Never open it inside a slide type's own iframe: put it on a modal page, call show() there and pass its value to closePluginModal. For a picture alone use <aha-image-preview backdrop=\"none\"> on that page. Name every button for its action (\"Send answer\", \"Leave quiz\", never OK). One primary per modal. A destructive confirmation sets `destructive`, makes the safe choice the primary and puts the destructive action on `variant=\"danger\"` (status carries no hue, so danger draws like secondary). For an async action call preventDefault() on `action`, set `loading` on the button, await, then close(action), or keep the modal open and show the error inline. Never open a modal from a pick, and never stack a second one for an error. Call `applyDeck(root, xprops.slide)` from `audience-deck` once so the primary button takes the deck accent."
+    "note": "Never open it inside a slide type's own iframe: put it on a modal page, call show() there and pass its value to closePluginModal. For an answer picture's `picture-expand` use the details type with `image`, `fit-image`, `image-alt` and the option text (detail.title); <aha-image-preview backdrop=\"none\"> is only for a picture with no text of its own. Name every button for its action (\"Send answer\", \"Leave quiz\", never OK). One primary per modal. A destructive confirmation sets `destructive`, makes the safe choice the primary and puts the destructive action on `variant=\"danger\"` (status carries no hue, so danger draws like secondary). For an async action call preventDefault() on `action`, set `loading` on the button, await, then close(action), or keep the modal open and show the error inline. Never open a modal from a pick, and never stack a second one for an error. Call `applyDeck(root, xprops.slide)` from `audience-deck` once so the primary button takes the deck accent."
   },
   "a11y": {
     "keyboard": {

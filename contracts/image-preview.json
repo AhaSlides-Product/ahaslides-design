@@ -130,7 +130,7 @@
       },
       {
         "what": "Image preview, backdrop=\"none\"",
-        "when": "a slide type shows a picture large: this is the whole content of the modal page it opens with openPluginModal, where the host paints the dark overlay"
+        "when": "a slide type shows a picture with no text of its own large (an answer picture with its option text uses <aha-audience-modal image fit-image>): this is the whole content of the modal page it opens with openPluginModal, where the host paints the dark overlay"
       }
     ],
     "note": "Keep `open` with the host and listen for `close`; never toggle the lightbox from inside the image. Turn the toolbar on only where people inspect the image itself (an uploaded image in an editor), not for a decorative picture. In a slide type never open it inside the slide's own iframe, where the edge cuts it off: put it on a modal page with backdrop=\"none\" and call closePluginModal on `close`."
