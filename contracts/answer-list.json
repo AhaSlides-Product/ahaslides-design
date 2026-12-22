@@ -233,7 +233,7 @@
       "name": "picture-expand",
       "type": "CustomEvent<{image, title}>",
       "default": "—",
-      "desc": "Cancelable. The expand button of a picture was pressed (a row that is not expandable); detail.image is the picture's address and detail.title the option text, or ''. It never picks. In a slide type call preventDefault() and open a modal page of your own with openPluginModal, holding <aha-image-preview backdrop=\"none\">. Uncancelled, the picture opens in a sheet inside the page: deprecated in a slide iframe, where the iframe edge cuts it off"
+      "desc": "Cancelable. The expand button of a picture was pressed (a row that is not expandable); detail.image is the picture's address and detail.title the option text, or ''. It never picks. In a slide type call preventDefault() and open a modal page of your own with openPluginModal, holding <aha-audience-modal image fit-image> with the option text, so the picture and its text show together. Uncancelled, the picture opens in a sheet inside the page: deprecated in a slide iframe, where the iframe edge cuts it off"
     }
   ],
   "opinion": {
