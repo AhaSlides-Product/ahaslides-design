@@ -10,7 +10,7 @@ const skip = existsSync(resolveChrome()) ? false : 'needs headless Chrome (set C
 const layout = String.raw`(async () => {
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
   const seen = {};
-  for (const id of ['tall', 'wide', 'long', 'default']) {
+  for (const id of ['tall', 'wide', 'long', 'default', 'bare']) {
     const modal = document.getElementById(id);
     const root = modal.shadowRoot;
     modal.show();
@@ -20,6 +20,7 @@ const layout = String.raw`(async () => {
     const body = root.querySelector('.body');
     const picture = box('.picture');
     const text = box('.text');
+    const panel = box('.panel');
     seen[id] = {
       panelInside: inside(box('.panel')),
       closeInside: inside(box('.close')),
@@ -27,6 +28,8 @@ const layout = String.raw`(async () => {
       pictureWidth: picture.width,
       textBelowPicture: text.top >= picture.bottom,
       bodyScrolls: body.scrollHeight > body.clientHeight + 1,
+      sideGap: picture.left - panel.left,
+      bottomGap: panel.bottom - picture.bottom,
     };
     modal.close();
     await wait(300);
@@ -34,7 +37,7 @@ const layout = String.raw`(async () => {
   return seen;
 })()`;
 
-test('fit-image shows the whole picture and a short text at once on a phone; a long text scrolls under a 120px picture', { skip }, async () => {
+test('fit-image shows the whole picture and a short text at once on a phone; a long text scrolls under a 120px picture; a picture with no text sits evenly in the card', { skip }, async () => {
   const viewports = [[360, 640], [390, 844]].map(([width, height]) => ({ label: `${width}x${height}`, width, height }));
   const measured = await measureAtViewports(fixture, layout, { readyExpr: '!!window.modalReady', timeout: 45000, viewports });
   for (const { label } of viewports) {
@@ -51,6 +54,7 @@ test('fit-image shows the whole picture and a short text at once on a phone; a l
     assert.ok(seen.long.bodyScrolls, `long text at ${label} scrolls inside the body`);
     assert.ok(Math.abs(seen.long.pictureWidth / seen.long.pictureHeight - 600 / 4000) < 0.01, `long text at ${label} narrows the picture with it, so its corners stay round`);
     assert.ok(seen.long.closeInside, `long text at ${label} keeps the close button reachable`);
+    assert.ok(Math.abs(seen.bare.bottomGap - seen.bare.sideGap) < 1, `a picture with no text at ${label} has the same gap below as beside it (${seen.bare.bottomGap} vs ${seen.bare.sideGap})`);
     const natural = seen.default.pictureWidth * 4000 / 600;
     assert.ok(Math.abs(seen.default.pictureHeight - natural) < 1, `without fit-image at ${label} the picture keeps its full height`);
   }

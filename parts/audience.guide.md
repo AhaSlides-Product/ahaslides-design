@@ -489,7 +489,7 @@ A.initializeApp();
 const card = document.querySelector('aha-audience-modal');
 A.onPluginModalOpen(async (data) => {   // data is pluginModalData; a preloaded page has none at boot
   const { image = '', title = '' } = data || {};
-  card.setAttribute('image', image);
+  if (image) card.setAttribute('image', image); else card.removeAttribute('image');
   card.setAttribute('image-alt', title);
   card.textContent = title;
   A.closePluginModal(await card.show());   // 'dismiss': the close button, Escape or a tap outside

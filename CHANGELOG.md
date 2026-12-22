@@ -28,10 +28,11 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 ## 0.1208.1 — 2026-12-22
 
 ### Changed
-- Audience: an answer picture's `picture-expand` now opens `<aha-audience-modal image fit-image>` with the option text (`detail.title`) on the modal page, so the picture and its text show together. The guide, guidelines, library example and the answer-option, answer-list, rank-list and audience-modal contracts say so; `<aha-image-preview backdrop="none">` stays for a picture with no text of its own (#856)
+- Audience: an answer picture's `picture-expand` now opens `<aha-audience-modal image fit-image>` with the option text (`detail.title`) on the modal page, so the picture and its text show together; the example removes `image` when there is none. The guide, guidelines, library example and the answer-option, answer-list, rank-list and audience-modal contracts say so; `<aha-image-preview backdrop="none">` stays for a picture with no text of its own (#856)
 
 ### Fixed
 - `<aha-audience-modal fit-image>` keeps the whole picture and a short text on a phone screen at once: the picture shrinks to leave room for the text, to no less than 120px tall, and a long text scrolls inside the card. A tall picture with two lines of text used to scroll on a 360x640 phone. A details modal without `fit-image` is unchanged (#856)
+- `<aha-audience-modal>` with a picture and no text leaves the same 24px under the picture as beside it; it used to leave 40px (the picture's 16px margin on top of the body padding) (#856)
 
 ## 0.1208.0 — 2026-12-21
 
