@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1209.1 — 2026-12-22
 ### Changed
-- `<aha-answer-list columns="tiles">` and `<aha-answer-option tile>`: an option with no picture, or one that fails to load, now shows a faint landscape drawing that fills its 4:3 panel, instead of a picture icon that changed size and shade once the option had votes. It looks the same with and without votes, so the count stays easy to read. Nothing to change in your code (#PRNUM)
+- `<aha-answer-list columns="tiles">` and `<aha-answer-option tile>`: an option with no picture, or one that fails to load, now shows a faint landscape drawing that fills its 4:3 panel, instead of a picture icon that changed size and shade once the option had votes. It looks the same with and without votes, so the count stays easy to read. Nothing to change in your code (#858)
 
 ## 0.1209.0 — 2026-12-22
 
