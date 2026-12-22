@@ -25,6 +25,11 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1209.0 — 2026-12-22
+
+### Changed
+- The AhaSlides CDN (`assets-cdn-public.ahaslides.com/ahaslides-design/…/lib/`) now serves `canvas.js`, `audience.js`, `settings.js` and `all.js` as one esbuild bundle each, at the same URLs and with the same exports, so a page loads the surface in a handful of requests instead of 20 to 150. The modules that hold shared state (`deck.js`, `audience-deck.js`, `canvas-deck.js`, the icon and illustration registries, `illustrations*.js`) stay separate files the bundles import. Every per-component file is still published, and each original entry stays reachable as `<entry>.unbundled.js`. Git `lib/`, jsDelivr and the npm package are unchanged (#PRNUM)
+
 ## 0.1208.0 — 2026-12-21
 
 ### Added

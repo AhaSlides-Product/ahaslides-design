@@ -32,7 +32,9 @@ jobs:
         id: setup-chrome
         with:
           chrome-version: stable
-      # No dependencies — the pipeline is pure Node scripts + the repo's own sources.
+      # The one devDependency is esbuild, for the CDN entry bundles (bundle-entries.mjs) and their unit test.
+      - name: Install dev dependencies
+        run: npm ci --no-audit --no-fund
       - name: Build (icon registry + lib entry points + dist)
         run: node build-icons.mjs && node generate.mjs
       - name: Generated files are committed (npm run generate rewrites the plugin criteria copy, lib/topic-row.css, the post class layers, lib/article.css and lib/search-result.css)
