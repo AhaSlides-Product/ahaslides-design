@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audience modal with fit-image on a modal page</title>
+<link rel="stylesheet" href="../lib/tokens.css">
+</head>
+<body style="margin:0;background:transparent">
+  <aha-audience-modal id="tall" fit-image image="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='4000'%3E%3Crect width='600' height='4000' fill='%236A1EBB'/%3E%3C/svg%3E">The lighthouse on the north coast, painted at sunrise in 1890</aha-audience-modal>
+  <aha-audience-modal id="wide" fit-image image="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4000' height='600'%3E%3Crect width='4000' height='600' fill='%236A1EBB'/%3E%3C/svg%3E">Hanoi at night</aha-audience-modal>
+  <aha-audience-modal id="long" fit-image image="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='4000'%3E%3Crect width='600' height='4000' fill='%236A1EBB'/%3E%3C/svg%3E">Line 1
+Line 2
+Line 3
+Line 4
+Line 5
+Line 6
+Line 7
+Line 8
+Line 9
+Line 10
+Line 11
+Line 12
+Line 13
+Line 14
+Line 15
+Line 16
+Line 17
+Line 18
+Line 19
+Line 20
+Line 21
+Line 22
+Line 23
+Line 24
+Line 25
+Line 26
+Line 27
+Line 28
+Line 29
+Line 30
+Line 31
+Line 32
+Line 33
+Line 34
+Line 35
+Line 36
+Line 37
+Line 38
+Line 39
+Line 40</aha-audience-modal>
+  <aha-audience-modal id="bare" image="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4000' height='600'%3E%3Crect width='4000' height='600' fill='%236A1EBB'/%3E%3C/svg%3E"></aha-audience-modal>
+  <aha-audience-modal id="edited" image="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4000' height='600'%3E%3Crect width='4000' height='600' fill='%236A1EBB'/%3E%3C/svg%3E">Answer</aha-audience-modal>
+  <aha-audience-modal id="default" image="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='4000'%3E%3Crect width='600' height='4000' fill='%236A1EBB'/%3E%3C/svg%3E">The lighthouse on the north coast</aha-audience-modal>
+  <script type="module">
+    await import('../lib/aha-audience-modal.js');
+    await customElements.whenDefined('aha-audience-modal');
+    await Promise.all([...document.querySelectorAll('aha-audience-modal')].map((modal) => modal.shadowRoot.querySelector('.picture').decode()));
+    window.modalReady = true;
+  </script>
+</body>
+</html>
