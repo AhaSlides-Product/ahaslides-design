@@ -7,6 +7,8 @@ name: publish-cdn
 #   https://assets-cdn-public.ahaslides.com/ahaslides-design/<version>/lib/canvas.js    immutable
 #
 # fonts/ and logo/ ship too: lib/aha-product-lockup.js loads them by ../ URL.
+# lib/ ships as built by bundle-entries.mjs: canvas.js, audience.js, settings.js and all.js are single bundles,
+# the git originals sit beside them as <entry>.unbundled.js, every other file is git's copy.
 # Manual re-publish: run this workflow via workflow_dispatch on master.
 
 on:
@@ -32,6 +34,7 @@ env:
   DISTRIBUTION_ID: E1JH605NRNF1T6
   PUBLIC_BASE: https://assets-cdn-public.ahaslides.com
   PREFIX: ahaslides-design
+  CDN_LIB: dist/cdn/lib
 
 jobs:
   publish-cdn:
@@ -43,6 +46,13 @@ jobs:
       AWS_DEFAULT_REGION: us-east-1
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Bundle the surface entries for the CDN
+        run: npm ci --no-audit --no-fund && node bundle-entries.mjs "$CDN_LIB"
 
       - name: Upload to the public bucket
         run: |
@@ -67,13 +77,16 @@ jobs:
           if aws s3 ls "s3://${BUCKET}/${PREFIX}/${VERSION}/.published" > /dev/null; then
             echo "${VERSION}/ already published; leaving the immutable copy as it is."
           else
-            for DIR in lib fonts logo; do
+            sync_folder "$CDN_LIB" "s3://${BUCKET}/${PREFIX}/${VERSION}/lib" "public, max-age=31536000, immutable"
+            for DIR in fonts logo; do
               sync_folder "$DIR" "s3://${BUCKET}/${PREFIX}/${VERSION}/${DIR}" "public, max-age=31536000, immutable"
             done
             echo "$GITHUB_SHA" | aws s3 cp - "s3://${BUCKET}/${PREFIX}/${VERSION}/.published"
           fi
-          for DIR in lib fonts logo; do
-            sync_folder "$DIR" "s3://${BUCKET}/${PREFIX}/latest/${DIR}" "public, max-age=600, s-maxage=86400, stale-while-revalidate=86400" --delete
+          LATEST_CACHE="public, max-age=600, s-maxage=86400, stale-while-revalidate=86400"
+          sync_folder "$CDN_LIB" "s3://${BUCKET}/${PREFIX}/latest/lib" "$LATEST_CACHE" --delete
+          for DIR in fonts logo; do
+            sync_folder "$DIR" "s3://${BUCKET}/${PREFIX}/latest/${DIR}" "$LATEST_CACHE" --delete
           done
           aws cloudfront create-invalidation \
             --distribution-id "$DISTRIBUTION_ID" \
@@ -89,9 +102,10 @@ jobs:
       - name: Verify the CDN serves this commit
         run: |
           set -euo pipefail
-          for FILE in lib/tokens.css lib/canvas.js lib/settings.js lib/audience.js; do
+          for NAME in tokens.css canvas.js settings.js audience.js canvas.unbundled.js; do
+            FILE="lib/${NAME}"
             for attempt in 1 2 3 4 5; do
-              if curl -fsS "${PUBLIC_BASE}/${PREFIX}/latest/${FILE}?v=${GITHUB_SHA}" | cmp -s - "$FILE"; then
+              if curl -fsS "${PUBLIC_BASE}/${PREFIX}/latest/${FILE}?v=${GITHUB_SHA}" | cmp -s - "${CDN_LIB}/${NAME}"; then
                 echo "latest/${FILE} matches."
                 continue 2
               fi

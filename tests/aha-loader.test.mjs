@@ -302,7 +302,7 @@ test('look="sized-dots" plays four-dots at a logo of 48px or less and six-dots a
   const four = mount({ look: 'four-dots' }).shadowRoot.innerHTML;
   const six = mount({ look: 'six-dots' }).shadowRoot.innerHTML;
   for (const px of [16, 24, 32, 48]) assert.equal(sized({ value: px }).shadowRoot.innerHTML, four, `${px}px`);
-  for (const px of [48.5, 72, 78.4, 96, 112]) assert.equal(sized({ value: px }).shadowRoot.innerHTML, six, `${px}px`);
+  for (const px of [48.5, 72, 78]) assert.equal(sized({ value: px }).shadowRoot.innerHTML, six, `${px}px`);
   assert.equal(sized({ value: 32 }).cycleMs, 2000);
   document.documentElement.dataset = { ahaLoaderLook: 'sized-dots' };
   assert.equal(sized({ value: 24 }, {}).shadowRoot.innerHTML, four);
@@ -365,7 +365,7 @@ test('with no look the default is sized-dots; the removed look="eight-dots" show
   assert.equal(mount().shadowRoot.innerHTML, six);
   assert.equal(mount({ look: 'eight-dots' }).shadowRoot.innerHTML, six);
   assert.equal(sized({ value: 32 }, {}).shadowRoot.innerHTML, four);
-  assert.equal(sized({ value: 112 }, {}).shadowRoot.innerHTML, six);
+  assert.equal(sized({ value: 78 }, {}).shadowRoot.innerHTML, six);
   assert.equal(sized({ value: 32 }, { look: 'nope' }).shadowRoot.innerHTML, four);
   assert.equal(sized({ value: 32 }, { look: 'eight-dots' }).shadowRoot.innerHTML, four);
   document.documentElement.dataset = { ahaLoaderLook: 'eight-dots' };
@@ -376,4 +376,12 @@ test('with no look the default is sized-dots; the removed look="eight-dots" show
   reduced = true;
   assert.match(mount({ look: 'eight-dots', engine: 'svg' }).shadowRoot.innerHTML, /(<circle class="dot \w+"[^>]*\/>){6}<\/g>/);
   reduced = false;
+});
+
+test('78px is the largest logo size: one shared capped expression sizes the drawing box and the probe', () => {
+  const src = readFileSync(new URL('../lib/aha-loader-core.js', import.meta.url), 'utf8');
+  assert.match(src, /const LOGO_SIZE = 'min\(var\(--aha-loader-size,78px\),78px\)'/);
+  assert.equal(src.match(/calc\(\$\{LOGO_SIZE\} \* 1\.5\)/g).length, 4);
+  assert.match(src, /width:' \+ LOGO_SIZE/);
+  assert.doesNotMatch(src, /112px|168px/);
 });

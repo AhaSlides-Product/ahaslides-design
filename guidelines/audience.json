@@ -188,13 +188,19 @@
     {
       "ref": "modal",
       "as": "component",
-      "use": "a modal the host paints outside the iframe via openPluginModal (the host's own bottom sheet chrome, you fill the body); a modal inside the iframe is <aha-audience-modal>",
+      "use": "every modal, sheet, dialog or enlarged picture of a slide type: openPluginModal opens a page of the slide type's own over the whole screen, above the host's dark overlay; never drawn inside the slide's iframe",
       "status": "missing"
     },
     {
       "ref": "audience-modal",
       "as": "component",
-      "use": "a modal inside the iframe — <aha-audience-modal>: option details (from an expandable option), an action, or a confirmation; no backdrop, actions pinned and stacked full width",
+      "use": "the card on that modal page — <aha-audience-modal>: option details (from an expandable option, or from an answer picture's `picture-expand` with `image fit-image` and the option text, so the whole picture and the text fit the phone), an action, or a confirmation; no backdrop, actions pinned and stacked full width; never opened inside the slide's own iframe",
+      "status": "available"
+    },
+    {
+      "ref": "image-preview",
+      "as": "component",
+      "use": "a picture with no text of its own shown large on that modal page — <aha-image-preview backdrop=\"none\">; an answer picture's `picture-expand` opens <aha-audience-modal image fit-image> with the option text instead",
       "status": "available"
     },
     {
@@ -716,7 +722,7 @@
     },
     {
       "id": "use-host-utilities",
-      "rule": "Use the host utilities rather than reinventing them in-iframe: showToast* for transient feedback/errors, openPluginModal/closePluginModal for a modal the host paints (you fill the body) and <aha-audience-modal> for a modal inside the iframe, never a hand-built overlay, onSubmitButtonHeightChange for the sticky pill, scrollTo/getWindowHeight for positioning. Lean toward the utility so it stays consistent and host-evolvable.",
+      "rule": "Use the host utilities rather than reinventing them in-iframe: showToast* for transient feedback/errors, openPluginModal/closePluginModal for every modal, sheet, dialog or enlarged picture (a page of the slide type's own, holding <aha-audience-modal>, with `image fit-image` and the option text for an answer picture, or <aha-image-preview backdrop=\"none\"> for a picture with no text of its own; no modal ever opens inside the slide's iframe, neither a DS one nor a hand-built one), onSubmitButtonHeightChange for the sticky pill, scrollTo/getWindowHeight for positioning. Lean toward the utility so it stays consistent and host-evolvable.",
       "ref": [
         "C20-util",
         "§6"
