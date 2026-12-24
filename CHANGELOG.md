@@ -25,6 +25,11 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1211.0 — 2026-12-24
+
+### Added
+- Blog article website section family (`marketing/article.json`): post header, article body that styles plain CMS HTML (headings, lists, quote, figure, code, table, callout), the `aha-text-link` class with the Button text-link values, a table of contents that sticks on desktop and folds into a button on a phone, a share row with brand icons and Copy link, and the Article page layout that ties them together at a 720px measure; category and post tags use `aha-tag` link mode (#684)
+
 ## 0.1210.1 — 2026-12-23
 ### Changed
 - Picture tiles (`<aha-answer-option tile>`, set by `<aha-answer-list columns="tiles">`): the picture panel now sits flush with the card's top, left and right edges, inside the 1px border, with its top corners following the card's inner radius (7). The label and control area keeps its padding; stack rows are unchanged. (#860)
