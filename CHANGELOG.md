@@ -25,11 +25,53 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1206.2 — 2026-12-18
+## 0.1210.2 — 2026-12-24
 
 ### Added
 
 - `aha-uploader` `size="lg"`: a larger text-mode drop zone for zones that fill a modal body or large panel (image and audio upload modals). 48px icon, 18px prompt, 16px description, 16px gap and 48/24 padding, all from DS type and spacing tokens; the neutral icon colour and the 4px description gap are kept. The default zone is unchanged (DESY-570, #776). (#776)
+
+## 0.1210.1 — 2026-12-23
+### Changed
+- Picture tiles (`<aha-answer-option tile>`, set by `<aha-answer-list columns="tiles">`): the picture panel now sits flush with the card's top, left and right edges, inside the 1px border, with its top corners following the card's inner radius (7). The label and control area keeps its padding; stack rows are unchanged. (#860)
+
+## 0.1210.0 — 2026-12-22
+### Added
+- `noPictureHtml` from `@ahaslides-product/design/canvas` and `/audience`: the landscape drawing for an option that has no picture. Use it instead of a picture icon, give it the box's width and height, and set `fill` on `.no-picture`. (#859)
+### Changed
+- `<aha-chart type="bar">`: when other options have pictures, an option without one now shows that drawing in its square, instead of a small picture icon. The square keeps its size. (#859)
+
+## 0.1209.1 — 2026-12-22
+### Changed
+- `<aha-answer-list columns="tiles">` and `<aha-answer-option tile>`: an option with no picture, or one that fails to load, now shows a faint landscape drawing that fills its 4:3 panel, instead of a picture icon that changed size and shade once the option had votes. It looks the same with and without votes, so the count stays easy to read. Nothing to change in your code (#858)
+
+## 0.1209.0 — 2026-12-22
+
+### Changed
+- The AhaSlides CDN (`assets-cdn-public.ahaslides.com/ahaslides-design/…/lib/`) now serves `canvas.js`, `audience.js`, `settings.js` and `all.js` as one esbuild bundle each, at the same URLs and with the same exports, so a page loads the surface in a handful of requests instead of 20 to 150. The modules that hold state other files share (`deck.js`, `audience-deck.js`, `canvas-deck.js`, the icon and illustration registries, `illustrations*.js`, `aha-audience-modal.js`, `aha-toast.js`, `aha-notification.js`) stay separate files the bundles import. Every per-component file is still published, and each original entry stays reachable as `<entry>.unbundled.js`. Git `lib/`, jsDelivr and the npm package are unchanged (#857)
+
+## 0.1208.1 — 2026-12-22
+
+### Changed
+- Audience: an answer picture's `picture-expand` now opens `<aha-audience-modal image fit-image>` with the option text (`detail.title`) on the modal page, so the picture and its text show together; the example removes `image` when there is none. The guide, guidelines, library example and the answer-option, answer-list, rank-list and audience-modal contracts say so; `<aha-image-preview backdrop="none">` stays for a picture with no text of its own (#856)
+
+### Fixed
+- `<aha-audience-modal fit-image>` keeps the whole picture and a short text on a phone screen at once: the picture shrinks to leave room for the text, to no less than 120px tall, and a long text scrolls inside the card. A tall picture with two lines of text used to scroll on a 360x640 phone. A details modal without `fit-image` is unchanged (#856)
+- `<aha-audience-modal>` with a picture and no text leaves the same 24px under the picture as beside it; it used to leave 40px (the picture's 16px margin on top of the body padding) (#856)
+
+## 0.1208.0 — 2026-12-21
+
+### Added
+- Audience: the expand button of a picture in `<aha-answer-option>` (rows and tiles, also through `<aha-answer-list>`) and `<aha-rank-list>` emits a cancelable, composed `picture-expand` (`detail: { image, title }`). Call `preventDefault()` and open a modal page with `openPluginModal`. Nothing changes when nobody cancels it (#855)
+- `<aha-image-preview backdrop="none">` for that modal page: no overlay of its own (the host paints it), the whole picture fits any phone, and the close button is 36px in the window's top right corner. It also loads with `lib/audience.js`. Without the attribute it looks and works as before (#855)
+
+### Changed
+- Audience guideline: no modal, sheet, dialog or enlarged picture opens inside a slide type's iframe. Open a page of your own with `openPluginModal`, holding `<aha-audience-modal>` or `<aha-image-preview backdrop="none">`; the guide has a copyable opener and modal page. Anti-slop audience C4 checks it. The built-in picture sheet is deprecated in slide iframes and still opens when `picture-expand` is not cancelled (#855)
+
+## 0.1206.3 — 2026-12-21
+
+### Changed
+- `<aha-loader>`: 78px is the largest logo size. `--aha-loader-size` now defaults to 78px (was 112px) and is capped at 78px: a larger value draws at 78px, a smaller one is unchanged, and the drawing box (1.5 × the logo) and the four/six-dot pick read the same capped value. Percentage, `min()` and `calc()` values still work. Loaders set above 78px shrink on upgrade: workspace-app large 96px, aha-report 160px, stpancras-presenter-app large 96px and 78.4px (#854)
 
 ## 0.1206.1 — 2026-12-17
 ### Changed

@@ -431,10 +431,15 @@ on submit (C35). Mood glyphs are `system-smiley` / `system-sad-face` / `system-a
 - **Toast** (`showToast*`) for any transient confirmation or lightweight error — if you need a
   toast, use the host's, never an in-iframe banner. Recommended for the "Submitted" notice so
   every slide type confirms the same way.
-- **Modal**: inside the iframe use `<aha-audience-modal>` (option details, an action, a confirmation).
-  It has no backdrop, so the iframe edge never cuts it off. The host's bottom sheet
-  (`openPluginModal` / `closePluginModal`) stays for a modal whose chrome the host paints. Never
-  hand-build an overlay inside the iframe.
+- **Modal**: no modal, sheet, dialog or enlarged picture ever opens inside the slide's iframe,
+  whose edge cuts it off. Call `openPluginModal` with a page of the slide type's own: the host
+  opens it over the whole screen, above its dark overlay, and `closePluginModal` closes it. On
+  that page put `<aha-audience-modal>` (option details, an action, a confirmation). Paint no
+  second overlay there. An answer's picture emits a cancelable `picture-expand`: open
+  `<aha-audience-modal image fit-image>` with the option text, so the picture and its text show
+  together; the sheet it opens when nobody cancels is deprecated in a slide iframe. Keep
+  `<aha-image-preview backdrop="none">` for a picture with no text of its own. The example is
+  under "Open a picture in the host's modal" below.
 - **Sticky "Scroll to submit"** via `onSubmitButtonHeightChange(h)`.
 - **Countdown** (`timeLimit`): in framed mode the host already paints the countdown progress bar
   above the iframe — **don't duplicate** it; use `xprops.timeLimit` as **logic only** (e.g. lock
@@ -444,6 +449,52 @@ on submit (C35). Mood glyphs are `system-smiley` / `system-sad-face` / `system-a
   or your own `setInterval`. **Never** write static time text ("30 seconds", "1 phút", "đếm
   ngược 30s") anywhere.
 - **Layout helpers** — `scrollTo(y)`, `getWindowHeight()`.
+
+### Open a picture in the host's modal
+
+The opener:
+
+```js
+// audience.js: the slide itself
+document.addEventListener('picture-expand', async (event) => {
+  event.preventDefault();   // no sheet inside the slide's iframe
+  const { image, title } = event.detail;
+  try {
+    await A.openPluginModal('/picture-modal.html', { image, title });
+  } catch {   // this host rejects the call (it has no openPluginModal): show the picture in the page flow
+    largePicture.src = image;
+    largePicture.alt = title;
+    largePicture.hidden = false;
+  }
+});
+```
+
+The modal page and its script. `<aha-audience-modal>` shows the picture on top and the option
+text below; `fit-image` keeps both on screen at once, shrinking the picture to no less than 120px
+tall, so a long text scrolls inside the card:
+
+```html
+<!-- picture-modal.html: the same <head> as audience.html (tokens, the DS audience entry, the SDK) -->
+<body style="background:transparent">
+  <aha-audience-modal fit-image></aha-audience-modal>
+  <script type="module" src="picture-modal.js"></script>
+</body>
+```
+
+```js
+// picture-modal.js
+const A = window.AhaSlidePlugin;
+A.initZoidForAudience();
+A.initializeApp();
+const card = document.querySelector('aha-audience-modal');
+A.onPluginModalOpen(async (data) => {   // data is pluginModalData; a preloaded page has none at boot
+  const { image = '', title = '' } = data || {};
+  if (image) card.setAttribute('image', image); else card.removeAttribute('image');
+  card.setAttribute('image-alt', title);
+  card.textContent = title;
+  A.closePluginModal(await card.show());   // 'dismiss': the close button, Escape or a tap outside
+});
+```
 
 ## Out of reach — don't reinvent or assume
 

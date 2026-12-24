@@ -27,6 +27,7 @@
     "radius-sm",
     "radius-default",
     "space-20",
+    "space-56",
     "space-16",
     "space-4",
     "motion-mid",
@@ -55,6 +56,10 @@
     {
       "label": "Zoom",
       "value": "1x to 5x in 0.5 steps; zoom out is disabled at 1x and zoom in at 5x"
+    },
+    {
+      "label": "backdrop=\"none\"",
+      "value": "transparent, no overlay of its own; the picture is centred and fits whole between a 56px strip at the top and bottom and 16px at the sides; the close button is 36 by 36 drawn with a 44 by 44 hit area, radius default 8, Default text ink, 10px from the window's top right corner, never over the picture at 1x; fades only"
     }
   ],
   "props": [
@@ -81,6 +86,12 @@
       "type": "boolean",
       "default": "false",
       "desc": "adds the zoom, rotate and flip bar"
+    },
+    {
+      "name": "backdrop",
+      "type": "'none'",
+      "default": "—",
+      "desc": "none paints no overlay, for a page the host already dims: the modal page a slide type opens with openPluginModal. The whole picture fits the window, the close button is 36px in the top right corner and the picture takes focus on open"
     },
     {
       "name": "label · close-label · zoom-in-label · zoom-out-label · rotate-left-label · rotate-right-label · flip-horizontal-label · flip-vertical-label",
@@ -116,9 +127,13 @@
       {
         "what": "Image",
         "when": "a framed image that opens its own preview on click (use <aha-image preview>)"
+      },
+      {
+        "what": "Image preview, backdrop=\"none\"",
+        "when": "a slide type shows a picture with no text of its own large (an answer picture with its option text uses <aha-audience-modal image fit-image>): this is the whole content of the modal page it opens with openPluginModal, where the host paints the dark overlay"
       }
     ],
-    "note": "Keep `open` with the host and listen for `close`; never toggle the lightbox from inside the image. Turn the toolbar on only where people inspect the image itself (an uploaded image in an editor), not for a decorative picture."
+    "note": "Keep `open` with the host and listen for `close`; never toggle the lightbox from inside the image. Turn the toolbar on only where people inspect the image itself (an uploaded image in an editor), not for a decorative picture. In a slide type never open it inside the slide's own iframe, where the edge cuts it off: put it on a modal page with backdrop=\"none\" and call closePluginModal on `close`."
   },
   "a11y": {
     "keyboard": {
@@ -131,7 +146,7 @@
       ],
       "focus": {
         "tab": "nothing is focusable while closed; while open the tab order is the close button, then each toolbar tool (only when toolbar is set), trapped inside the lightbox",
-        "open": "the close button (retried for up to four animation frames until the layer is visible)",
+        "open": "the close button, or the picture panel (tabindex -1) with backdrop=\"none\" (retried for up to four animation frames until the layer is visible)",
         "close": "back to the element that was focused when it opened, if this was the top-most modal",
         "disabled": "there is no disabled prop; a zoom tool is disabled (and skipped) at its zoom limit"
       },
@@ -139,15 +154,17 @@
         {"keys": ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"], "note": "the toolbar has role=\"toolbar\" but no arrow-key roving; each tool is its own tab stop, and arrows do not pan the image"},
         {"keys": ["Characters"], "note": "no + / - / R shortcuts for zoom, rotate or flip"}
       ],
-      "basis": "lib/aha-image-preview.js: _engage() adds a capture keydown on document and calls _focusClose(); _onKey() handles Escape and Tab only; _release() refocuses the opener; tools are <aha-button> (native button inside), the close button is a native <button>; focusableWithin() from lib/aha-audience-modal.js builds the Tab loop"
+      "basis": "lib/aha-image-preview.js: _engage() adds a capture keydown on document and calls _focusFirst(); _onKey() handles Escape and Tab only; _release() refocuses the opener; tools are <aha-button> (native button inside), the close button is a native <button>; focusableWithin() from lib/aha-audience-modal.js builds the Tab loop"
     }
   },
   "surfaces": [
     "editor",
-    "dashboard"
+    "dashboard",
+    "audience"
   ],
   "environment": [
-    "product"
+    "product",
+    "audience"
   ],
   "snippets": [
     {
@@ -201,6 +218,7 @@
   "highlights": [
     "Opened by the host from any trigger",
     "Opt-in zoom, rotate and flip toolbar",
+    "backdrop=\"none\" for a slide type's modal page",
     "Modal: Tab trap, scroll lock, focus back to the opener"
   ]
 }

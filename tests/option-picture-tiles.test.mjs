@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { evaluateInPage, resolveChrome } from '../cdp.mjs';
+import { bundleEntry } from '../bundle-entries.mjs';
 
 const fixture = pathToFileURL(fileURLToPath(new URL('./option-picture-tiles.html', import.meta.url))).href;
 const skip = existsSync(resolveChrome()) ? false : 'needs headless Chrome (set CHROME_BIN)';
@@ -168,9 +169,12 @@ test('a tile shows the tick or cross and the count in the middle of its picture,
 
 const placeholder = String.raw`(() => {
   const shown = (id) => [...document.getElementById(id).shadowRoot.querySelectorAll('aha-answer-option')].map((option) => {
-    const icon = option.shadowRoot.querySelector('.no-picture');
-    const { width } = icon.getBoundingClientRect();
-    return width && (width > 48 ? 'behind' : 'alone');
+    const art = option.shadowRoot.querySelector('.no-picture');
+    const { width, height } = art.getBoundingClientRect();
+    if (!width) return 0;
+    const panel = option.shadowRoot.querySelector('.picture').getBoundingClientRect();
+    const { fill, opacity, transform } = getComputedStyle(art);
+    return [Math.round(width - panel.width), Math.round(height - panel.height), fill, opacity, transform].join(' ');
   });
   const counted = document.getElementById('rtl');
   const idle = shown('rtl');
@@ -182,10 +186,11 @@ const placeholder = String.raw`(() => {
   return { idle, noVotes, voted: shown('rtl'), revealed: shown('revealed'), grid: shown('grid') };
 })()`;
 
-test('only a tile with no picture shows the placeholder, and it stays behind a count or the result', { skip }, async () => {
+test('only a tile with no picture shows the placeholder, and it looks the same with no votes, with votes and at the reveal', { skip }, async () => {
   const result = await evaluateInPage(fixture, placeholder, ready);
   const last = (state) => [0, 0, 0, state];
-  assert.deepEqual(result, { idle: last('alone'), noVotes: last('alone'), voted: last('behind'), revealed: last('behind'), grid: last(0) });
+  const same = '0 0 rgb(227, 227, 227) 1 none';
+  assert.deepEqual(result, { idle: last(same), noVotes: last(same), voted: last(same), revealed: last(same), grid: last(0) });
 });
 
 const brokenPicture = String.raw`(async () => {
@@ -216,4 +221,37 @@ const brokenPicture = String.raw`(async () => {
 
 test('a tile whose picture fails to load shows the placeholder with no expand button, until it gets a picture that loads', { skip }, async () => {
   assert.deepEqual(await evaluateInPage(fixture, brokenPicture, ready), { broken: { placeholder: true, expand: false }, replaced: { placeholder: false, expand: true }, failedOnce: { placeholder: true, expand: false }, recovered: { placeholder: false, expand: true } });
+});
+
+test('the canvas and audience entries the CDN serves export the no-picture drawing', async () => {
+  for (const entry of ['canvas', 'audience']) {
+    const { outputFiles } = await bundleEntry(entry, { outfile: entry + '.js', write: false });
+    assert.match(outputFiles[0].text, /export\s*\{[^}]*\bnoPictureHtml\b/, entry);
+  }
+});
+
+const bars = String.raw`(async () => {
+  const out = {};
+  for (const palette of ['brand', 'deck']) {
+    const chart = document.createElement('aha-chart');
+    chart.setAttribute('type', 'bar');
+    chart.setAttribute('palette', palette);
+    chart.setAttribute('style', 'width:600px');
+    document.body.append(chart);
+    chart.data = [{ label: 'Tea', value: 2, image: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' }, { label: 'No picture', value: 1 }];
+    await new Promise((done) => setTimeout(done, 300));
+    const box = chart.shadowRoot.querySelector('.bar-img.is-empty');
+    const art = box.querySelector('.no-picture');
+    const outer = box.getBoundingClientRect();
+    const inner = art.getBoundingClientRect();
+    const fill = getComputedStyle(art).fill;
+    out[palette] = { icon: !!box.querySelector('aha-icon'), fills: Math.abs(outer.width - inner.width) < 0.5 && Math.abs(outer.height - inner.height) < 0.5,
+      stepsOffBox: fill !== 'rgb(0, 0, 0)' && fill !== getComputedStyle(box).backgroundColor };
+  }
+  return out;
+})()`;
+
+test('a bar with no picture beside bars with pictures shows the drawing filling its square, in both palettes', { skip }, async () => {
+  const expected = { icon: false, fills: true, stepsOffBox: true };
+  assert.deepEqual(await evaluateInPage(fixture, bars, ready), { brand: expected, deck: expected });
 });

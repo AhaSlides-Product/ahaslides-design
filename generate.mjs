@@ -1668,8 +1668,8 @@ function surfaceCdnBox(surface) {
   return `<div class="note surface-cdn" style="margin:0 0 18px"><b>${surface === 'canvas' ? 'No build step? One tag for the whole Canvas Library (chart and canvas components)' : `No build step? One tag for the whole ${esc(surface)} surface`}</b>
     <pre style="margin:8px 0;white-space:pre-wrap;word-break:break-all;font:12px/18px Menlo,monospace">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ahaslides-product/ahaslides-design@${CDN_REF}/lib/tokens.css"&gt;
 &lt;script type="module" src="${surfaceCdnUrl(surface)}"&gt;&lt;/script&gt;</pre>
-    ${surface === 'audience' ? `<p style="margin:0 0 6px">It also re-exports <code>applyDeck</code> and the shared deck ladder: <code>import { applyDeck, applyDeckTokens } from '${surfaceCdnUrl(surface)}'</code>.</p>` : ''}
-    ${surface === 'canvas' ? `<p style="margin:0 0 6px">It registers <code>&lt;aha-chart&gt;</code> and the canvas controls, so the Chart and Components pages share this one tag. It also re-exports <code>applyCanvasDeck</code>, the shared deck ladder and <code>readableTextInk</code> (the DS text ink or white, whichever contrasts more on a fill): <code>import { applyCanvasDeck, applyDeckTokens, readableTextInk } from '${surfaceCdnUrl(surface)}'</code>.</p>` : ''}
+    ${surface === 'audience' ? `<p style="margin:0 0 6px">It also re-exports <code>applyDeck</code> and the shared deck ladder: <code>import { applyDeck, applyDeckTokens } from '${surfaceCdnUrl(surface)}'</code>. When an option has no picture, draw <code>noPictureHtml</code> from the same entry, never an icon, and set its <code>fill</code> in CSS.</p>` : ''}
+    ${surface === 'canvas' ? `<p style="margin:0 0 6px">It registers <code>&lt;aha-chart&gt;</code> and the canvas controls, so the Chart and Components pages share this one tag. It also re-exports <code>applyCanvasDeck</code>, the shared deck ladder and <code>readableTextInk</code> (the DS text ink or white, whichever contrasts more on a fill): <code>import { applyCanvasDeck, applyDeckTokens, readableTextInk } from '${surfaceCdnUrl(surface)}'</code>. When an option has no picture, draw <code>noPictureHtml</code> from the same entry, never an icon, and set its <code>fill</code> in CSS.</p>` : ''}
     <details><summary>Registers ${entry.files.length} elements</summary><p style="margin:6px 0 0;font-size:12px">${tags}</p></details>
     <p style="margin:6px 0 0;font-size:12px">Other surfaces: ${Object.keys(SURFACE_ENTRIES).filter(k => k !== surface).map(k => `<code>lib/${k}.js</code>`).join(', ')}; every element: <code>lib/all.js</code>.</p></div>`;
 }
@@ -3888,7 +3888,7 @@ for (const [surface, entry] of Object.entries(SURFACE_ENTRIES)) {
     entry.files.map(f => `import './${f}';`).join('\n') + '\n' +
     (surface === 'audience' ? `export { applyDeck } from './audience-deck.js';\n` : '') +
     (surface === 'canvas' ? `export { applyCanvasDeck } from './canvas-deck.js';\n` : '') +
-    (surface === 'audience' || surface === 'canvas' ? `export { applyDeckTokens, deckTokens, readableTextInk } from './deck.js';\n` : ''));
+    (surface === 'audience' || surface === 'canvas' ? `export { applyDeckTokens, deckTokens, readableTextInk } from './deck.js';\nexport { noPictureHtml } from './no-picture.js';\n` : ''));
   console.log(`  ✓ lib/${surface}.js — ${surface} surface entry (${entry.files.length} elements)`);
 }
 
@@ -4002,7 +4002,7 @@ const indexLines = [
   `>   (loads the whole set; for bundled apps prefer per-element imports so unused elements tree-shake out)`,
   `> Website or landing page with no build step: tokens.css + lib/marketing.css (every Marketing section's CSS; lib/marketing/<slug>.css for one) + all.js + lib/marketing-motion.js, then paste only each section's HTML: ${SITE}/marketing.llms.txt`,
   `> Article body text (a library article page, an article editor canvas): tokens.css + lib/article.css, then put the body inside one .aha-article-prose root (videos also load lib/article-video.js, game posters lib/article-game.js, charts and poll results lib/aha-chart.js, content cards lib/marketing/cards.css): ${SITE}/guidelines/article-prose/article-prose.md`,
-  `> One tag per surface (only the elements that surface uses): lib/audience.js (also exports applyDeck and the shared applyDeckTokens), lib/settings.js, lib/canvas.js (the whole Canvas Library: <aha-chart> plus the canvas controls, applyCanvasDeck and applyDeckTokens), same CDN path and tag:`,
+  `> One tag per surface (only the elements that surface uses): lib/audience.js (also exports applyDeck, the shared applyDeckTokens and noPictureHtml), lib/settings.js, lib/canvas.js (the whole Canvas Library: <aha-chart> plus the canvas controls, applyCanvasDeck, applyDeckTokens and noPictureHtml: the drawing for an option with no picture, use it instead of an icon), same CDN path and tag:`,
   ...Object.keys(SURFACE_ENTRIES).map(surface => `>   <script type="module" src="${surfaceCdnUrl(surface)}"></script>`),
   '>',
   `> Icons: search the icon library by meaning before drawing one ("help" → system-question, "delete" → system-trash): ${SITE}/icons.llms.txt "Find by meaning", npm run icon-search <words> (in an app: node node_modules/@ahaslides-product/design/icon-search.mjs <words>) or ${SITE}/icons/index.html?q=<words>. Never inline an <svg>; a new glyph that looks nearly identical to an existing one fails the build.`,
