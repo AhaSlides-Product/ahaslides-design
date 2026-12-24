@@ -3,7 +3,7 @@
  "id": "voice-rules",
  "title": "AhaSlides brand voice rules",
  "lede": "The single source for how AhaSlides talks: what we believe, who we serve, what we say and how we write. It follows [brand guidelines v2.3](https://design.ahaslides.io/brand/ahaslides-brand-guidelines-v2.3.pdf) (29 October 2026, final) and the decisions made since. Visual rules are not here: the design system holds them.",
- "updated": "2026-12-11",
+ "updated": "2026-12-24",
  "environment": [
   "product",
   "audience",
@@ -976,7 +976,7 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "These came from the brand director's reviews of draft copy on 12 and 15 October 2026 and on 29 October 2026, plus rule 13.26 from corrections to customer emails on 3 November 2026, rule 13.27 from the brand director on 26 November 2026, and suggestion 13.28 and rule 13.29 from the brand director on 11 December 2026. They apply to every kind of writing; the social-only rules (post types, LinkedIn, reels) stay with the social writing skill."
+     "text": "These came from the brand director's reviews of draft copy on 12 and 15 October 2026 and on 29 October 2026, plus rule 13.26 from corrections to customer emails on 3 November 2026, rule 13.27 from the brand director on 26 November 2026, suggestion 13.28 and rule 13.29 from the brand director on 11 December 2026, and the social copy rules 13.30 to 13.38 from the brand director on 17 December 2026. They apply to every kind of writing; the social-only rules (post types, LinkedIn, reels) stay with the social writing skill."
     },
     {
      "type": "rules",
@@ -1125,6 +1125,105 @@
        "id": "13.29",
        "text": "Label an AI-made presenter on YouTube. When a person on screen was made with AI (Jane, for example), say so in the video's description (\"Jane is an AI presenter; her classroom stories are illustrative.\") and tick YouTube's \"altered or synthetic content\" setting. Do both, on every such video.",
        "origin": "Brand director decision, 11 December 2026 (BRGO-30 retro)"
+      },
+      {
+       "id": "13.30",
+       "text": "Don't manufacture profundity. Not every social post needs to open with a philosophical observation, a provocative statement or a memorable soundbite. Don't turn a simple message into something that sounds profound but communicates very little. Examples to avoid: \"Most of your team's year goes unsaid.\" \"A year nobody looks back on gets repeated.\" \"Stop letting the loudest voice write the year.\" \"An unused lesson is just a nice story.\" These lines prioritise sounding clever over communicating meaning, and make the reader work too hard to understand what is being said. This extends 13.2 (judgement, not formula) and 13.4 (clarity beats cleverness) to social copy.",
+       "origin": "Brand director's social copy rules, 17 December 2026 (#project-social-media)",
+       "kinds": [
+        "external"
+       ],
+       "environment": [
+        "social-ads"
+       ]
+      },
+      {
+       "id": "13.31",
+       "text": "Every hook must make sense on first reading. Read the opening line in isolation: would someone scrolling through their feed immediately understand what you are talking about? Don't rely on the rest of the post to make sense of an unnecessarily cryptic opening. A hook should create interest in the subject, not confusion about what the subject is. This applies 13.3 (get to the point) to the first line of a social post.",
+       "origin": "Brand director's social copy rules, 17 December 2026 (#project-social-media)",
+       "kinds": [
+        "external"
+       ],
+       "environment": [
+        "social-ads"
+       ]
+      },
+      {
+       "id": "13.32",
+       "text": "Don't manufacture problems to create hooks. Not every post needs to challenge the reader, expose a failure or suggest they are doing something wrong. Avoid inventing negative scenarios, exaggerating problems or making sweeping statements simply to create a provocative opening. Sometimes a useful idea, a timely suggestion or a straightforward introduction is enough.",
+       "origin": "Brand director's social copy rules, 17 December 2026 (#project-social-media)",
+       "kinds": [
+        "external"
+       ],
+       "environment": [
+        "social-ads"
+       ]
+      },
+      {
+       "id": "13.33",
+       "text": "Don't force metaphors. Metaphors should make ideas easier to understand, not harder. A phrase like \"letting the loudest voice write the year\" makes the reader interpret figurative language before they reach the actual point. If the literal version is clearer and more natural, use it. This applies 13.20 (say what you mean, no needless metaphor) to social copy.",
+       "origin": "Brand director's social copy rules, 17 December 2026 (#project-social-media)",
+       "kinds": [
+        "external"
+       ],
+       "environment": [
+        "social-ads"
+       ]
+      },
+      {
+       "id": "13.34",
+       "text": "Don't narrate what the audience can already see. Social copy should complement the creative asset, not describe it. If a video, animation or image already communicates something effectively, there is no need to explain what is happening in the accompanying copy. Avoid: \"Can you guess the shape these words are making? :eyes: Joy, thanks, friends and kindness pop up at random, then settle into place. Season's greetings from all of us at AhaSlides.\" Prefer: \"Season's greetings from all of us at AhaSlides :sparkles:\" Consider the copy and the creative asset as one piece of communication. Give each a purpose and avoid unnecessary duplication.",
+       "origin": "Brand director's social copy rules, 17 December 2026 (#project-social-media)",
+       "kinds": [
+        "external"
+       ],
+       "environment": [
+        "social-ads"
+       ]
+      },
+      {
+       "id": "13.35",
+       "text": "Know when to let the creative do the work. Not every visual needs a hook, an explanation, a question or a call to action. If the creative is entertaining, visually engaging or emotionally effective on its own, the accompanying copy can be minimal. Don't feel obliged to add more words simply because there is space to write them.",
+       "origin": "Brand director's social copy rules, 17 December 2026 (#project-social-media)",
+       "kinds": [
+        "external"
+       ],
+       "environment": [
+        "social-ads"
+       ]
+      },
+      {
+       "id": "13.36",
+       "text": "Don't rewrite copy for different channels without a good reason. There is no editorial value in finding five different ways to communicate the same simple message. Adapt copy for different channels when there is a meaningful difference in audience, context, format, behaviour or objective. If the same copy works well across LinkedIn, Facebook and Instagram, use it. Channel adaptation is an editorial decision, not a mandatory rewriting exercise.",
+       "origin": "Brand director's social copy rules, 17 December 2026 (#project-social-media)",
+       "kinds": [
+        "external"
+       ],
+       "environment": [
+        "social-ads"
+       ]
+      },
+      {
+       "id": "13.37",
+       "text": "Recognise when simplicity is the strongest creative choice. Simple copy is not lazy copy: sometimes the most effective piece of writing is also the most obvious. Don't embellish a message that is already clear. Don't introduce a hook where one isn't needed. Don't add personality at the expense of meaning. Exercise the editorial judgement to know when the writing is finished. This extends 13.2 (judgement, not formula).",
+       "origin": "Brand director's social copy rules, 17 December 2026 (#project-social-media)",
+       "kinds": [
+        "external"
+       ],
+       "environment": [
+        "social-ads"
+       ]
+      },
+      {
+       "id": "13.38",
+       "text": "Final editorial checks for social copy. Before approving it, ask: Does this make sense on first reading? Are we trying too hard to sound clever? Would a real person naturally express this idea in this way? Does the copy add anything to the creative asset? Is there a genuine reason to write a different version for each channel? Would the message be stronger if we simply said what we meant?",
+       "origin": "Brand director's social copy rules, 17 December 2026 (#project-social-media)",
+       "kinds": [
+        "external"
+       ],
+       "environment": [
+        "social-ads"
+       ]
       }
      ]
     }
@@ -1372,6 +1471,11 @@
   }
  ],
  "changes": [
+  {
+   "version": "v13",
+   "date": "17 Dec",
+   "text": "Brand director's social copy rules of 17 December (#project-social-media), new 13.30 to 13.38. 13.30 don't manufacture profundity; 13.31 every hook must make sense on first reading; 13.32 don't manufacture problems to create hooks; 13.33 don't force metaphors; 13.34 don't narrate what the audience can already see; 13.35 know when to let the creative do the work; 13.36 don't rewrite copy for different channels without a good reason; 13.37 recognise when simplicity is the strongest choice; 13.38 final editorial checks before approving social copy. They sit beside 13.2 (judgement, not formula), 13.3 (get to the point), 13.4 (clarity beats cleverness) and 13.20 (say what you mean), which stay as they are."
+  },
   {
    "version": "v12",
    "date": "11 Dec",

@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1211.0 — 2026-12-24
+### Changed
+- Voice rules, the brand director's social copy rules of 17 December: new 13.30 to 13.38 (don't manufacture profundity, every hook makes sense on first reading, don't manufacture problems to create hooks, don't force metaphors, don't narrate what the audience can already see, let the creative do the work, don't rewrite copy per channel without a good reason, simplicity can be the strongest choice, and the final editorial checks). Tagged external, social-ads; they cross-reference 13.2, 13.3, 13.4 and 13.20. (#861)
+
 ## 0.1210.1 — 2026-12-23
 ### Changed
 - Picture tiles (`<aha-answer-option tile>`, set by `<aha-answer-list columns="tiles">`): the picture panel now sits flush with the card's top, left and right edges, inside the 1px border, with its top corners following the card's inner radius (7). The label and control area keeps its padding; stack rows are unchanged. (#860)
