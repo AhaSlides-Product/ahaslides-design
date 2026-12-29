@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1210.2 — 2026-12-29
 ### Changed
-- Linked website cards (Marketing cards, including those in the Features and Pricing sections, and Testimonials cards) no longer move up on hover: they keep the pink border and drop shadow. (#PR)
+- Linked website cards (Marketing cards, including those in the Features and Pricing sections, and Testimonials cards) no longer move up on hover: they keep the pink border and drop shadow. (#863)
 
 ## 0.1210.1 — 2026-12-23
 ### Changed
