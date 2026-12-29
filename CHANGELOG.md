@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1210.3 — 2026-12-29
+### Fixed
+- `<aha-rank-list>`: the ordinal badge now fills with the deck accent and takes its numeral from `--aha-deck-accent-ink` (black or white, whichever reads on the accent), instead of a fixed white numeral on the 3:1 deepened mark. A light accent such as yellow gets a readable black numeral; a pink or dark deck keeps white. With no deck variables the badge is unchanged. (#NNN)
+
 ## 0.1210.1 — 2026-12-23
 ### Changed
 - Picture tiles (`<aha-answer-option tile>`, set by `<aha-answer-list columns="tiles">`): the picture panel now sits flush with the card's top, left and right edges, inside the 1px border, with its top corners following the card's inner radius (7). The label and control area keeps its padding; stack rows are unchanged. (#860)
