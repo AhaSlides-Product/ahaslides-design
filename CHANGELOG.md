@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1210.3 — 2026-12-29
 ### Fixed
-- `<aha-rank-list>`: the ordinal badge now fills with the deck accent and takes its numeral from `--aha-deck-accent-ink` (black or white, whichever reads on the accent), instead of a fixed white numeral on the 3:1 deepened mark. A light accent such as yellow gets a readable black numeral; a pink or dark deck keeps white. With no deck variables the badge is unchanged. (#862)
+- `<aha-rank-list>`: the ordinal badge now fills with the deck accent and takes its numeral from `--aha-deck-accent-ink` (black or white, whichever reads on the accent), instead of a fixed white numeral on the 3:1 deepened mark. A light accent such as yellow gets a readable black numeral; a pink or dark accent gets a white numeral, whatever the deck ink is. With no deck variables the badge is unchanged. (#862)
 
 ## 0.1210.1 — 2026-12-23
 ### Changed
