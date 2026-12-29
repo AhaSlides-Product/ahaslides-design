@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1210.4 — 2026-12-29
+### Fixed
+- Features and Testimonials card scrollers: a linked card's hover shadow is no longer cut off at the bottom or at the sides of the first and last card. (#PRNUM)
+
 ## 0.1210.3 — 2026-12-29
 ### Fixed
 - `<aha-rank-list>`: the ordinal badge now fills with the deck accent and takes its numeral from `--aha-deck-accent-ink` (black or white, whichever reads on the accent), instead of a fixed white numeral on the 3:1 deepened mark. A light accent such as yellow gets a readable black numeral; a Vivid Pink (#E70E68) or dark accent gets a white numeral, whatever the deck ink is. With no deck variables the badge is unchanged. (#862)
