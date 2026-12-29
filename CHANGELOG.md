@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1210.2 — 2026-12-29
+### Changed
+- Linked website cards (Marketing cards, including those in the Features and Pricing sections, and Testimonials cards) no longer move up on hover: they keep the pink border and drop shadow. (#863)
+
 ## 0.1210.1 — 2026-12-23
 ### Changed
 - Picture tiles (`<aha-answer-option tile>`, set by `<aha-answer-list columns="tiles">`): the picture panel now sits flush with the card's top, left and right edges, inside the 1px border, with its top corners following the card's inner radius (7). The label and control area keeps its padding; stack rows are unchanged. (#860)

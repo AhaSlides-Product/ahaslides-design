@@ -95,17 +95,15 @@
   outline:var(--aha-space-2) solid var(--aha-focus);outline-offset:var(--aha-space-2);
 }
 .aha-marketing-card--linked{
-  transition:transform var(--aha-motion-mid) var(--aha-ease-out),box-shadow var(--aha-motion-mid) var(--aha-ease-out),border-color var(--aha-motion-mid) var(--aha-ease-out);
+  transition:box-shadow var(--aha-motion-mid) var(--aha-ease-out),border-color var(--aha-motion-mid) var(--aha-ease-out);
 }
 .aha-marketing-card--linked:hover{
-  transform:translateY(calc(-1 * var(--aha-space-4)));
   border-color:var(--aha-border-hover);
   box-shadow:0 var(--aha-space-12) var(--aha-space-24) var(--aha-ink-a10);
 }
 .aha-marketing-card--linked:hover .aha-marketing-card__more{color:var(--aha-text-link-hover)}
 @media (prefers-reduced-motion:reduce){
   .aha-marketing-card--linked{transition:none}
-  .aha-marketing-card--linked:hover{transform:none}
 }
 @container aha-marketing-cards (max-width:991px){
   .aha-marketing-cards__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--aha-space-24)}
