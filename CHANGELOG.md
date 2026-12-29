@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1210.4 — 2026-12-29
 ### Fixed
-- Features and Testimonials card scrollers: a linked card's hover shadow is no longer cut off at the bottom or at the sides of the first and last card. (#PRNUM)
+- Features and Testimonials card scrollers: a linked card's hover shadow is no longer cut off at the bottom or at the sides of the first and last card. (#864)
 
 ## 0.1210.3 — 2026-12-29
 ### Fixed
