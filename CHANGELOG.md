@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1210.5 — 2026-12-30
+### Fixed
+- `<aha-answer-list>` and `<aha-answer-option>`: setting an attribute to the value it already has no longer redraws the rows, so a page that sets every attribute again on each live count stays responsive on slow phones. Nothing to change in your code. (#PR)
+
 ## 0.1210.4 — 2026-12-29
 ### Fixed
 - Features and Testimonials card scrollers: a linked card's hover shadow is no longer cut off at the bottom or at the sides of the first and last card. (#864)
