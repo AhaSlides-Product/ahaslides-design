@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1212.1 — 2026-12-30
+### Fixed
+- `<aha-answer-list>` and `<aha-answer-option>`: setting an attribute to the value it already has no longer redraws the rows, so a page that sets every attribute again on each live count stays responsive on slow phones. Nothing to change in your code. (#865)
+
 ## 0.1212.0 — 2026-12-30
 ### Changed
 - Voice rules, the brand director's social copy rules of 17 December: new 13.30 to 13.37 (don't manufacture profundity, every hook makes sense on first reading, don't manufacture problems to create hooks, don't force metaphors, don't narrate what the audience can already see, don't rewrite copy per channel without a good reason, simplicity can be the strongest choice, and the final editorial checks). Tagged external, social-ads; they cross-reference 13.2, 13.3, 13.4 and 13.20. (#861)
