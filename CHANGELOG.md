@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1210.5 — 2026-12-30
 ### Fixed
-- `<aha-answer-list>` and `<aha-answer-option>`: setting an attribute to the value it already has no longer redraws the rows, so a page that sets every attribute again on each live count stays responsive on slow phones. Nothing to change in your code. (#PR)
+- `<aha-answer-list>` and `<aha-answer-option>`: setting an attribute to the value it already has no longer redraws the rows, so a page that sets every attribute again on each live count stays responsive on slow phones. Nothing to change in your code. (#865)
 
 ## 0.1210.4 — 2026-12-29
 ### Fixed
