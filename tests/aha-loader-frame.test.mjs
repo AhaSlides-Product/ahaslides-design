@@ -13,26 +13,33 @@ const run = String.raw`(async () => {
   addEventListener('error', () => { errors++; });
   const frame = document.getElementById('frame');
   const loader = document.createElement('aha-loader');
-  const cycles = [];
-  loader.addEventListener('aha-loader-cycle', () => cycles.push(1));
+  let draws = 0;
+  const request = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = (step) => { draws++; return request(step); };
   const dots = () => loader.shadowRoot.querySelectorAll('.dot').length;
-  const at = async (px) => { loader.style.setProperty('--aha-loader-size', px + 'px'); await wait(200); return dots(); };
+  const at = async (px, expected) => {
+    loader.style.setProperty('--aha-loader-size', px + 'px');
+    const deadline = performance.now() + 5000;
+    while (dots() !== expected && performance.now() < deadline) await wait(20);
+    return dots();
+  };
   loader.style.setProperty('--aha-loader-size', '48px');
   frame.contentDocument.body.append(loader);
   await wait(200);
-  const shown = [dots(), await at(78), await at(32)];
+  const shown = [dots(), await at(78, 6), await at(32, 4)];
   const animating = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (animating) await wait(2300);
-  const cyclesBefore = cycles.length;
+  draws = 0;
+  await wait(500);
+  const drawsBefore = draws;
   frame.remove();
   await wait(200);
   errors = 0;
-  cycles.length = 0;
-  await wait(animating ? 2300 : 500);
-  const afterRemoval = { errors, cycles: cycles.length };
+  draws = 0;
+  await wait(500);
+  const afterRemoval = { errors, draws };
   document.body.append(loader);
   await wait(200);
-  return { shown, animating, cyclesBefore, afterRemoval, moved: [await at(78), await at(48)] };
+  return { shown, animating, drawsBefore, afterRemoval, moved: [await at(78, 6), await at(48, 4)] };
 })()`;
 
 const measure = (motion) => withPage(fixture, async (command) => {
@@ -44,11 +51,11 @@ const measure = (motion) => withPage(fixture, async (command) => {
 
 for (const motion of ['no-preference', 'reduce']) {
   test(`a loader whose frame is removed goes quiet and works again when moved back to the page (motion: ${motion})`, { skip }, async () => {
-    const { shown, animating, cyclesBefore, afterRemoval, moved } = await measure(motion);
+    const { shown, animating, drawsBefore, afterRemoval, moved } = await measure(motion);
     assert.equal(animating, motion === 'no-preference');
-    if (animating) assert.ok(cyclesBefore > 0);
+    if (animating) assert.ok(drawsBefore > 0);
     assert.deepEqual(shown, [4, 6, 4]);
-    assert.deepEqual(afterRemoval, { errors: 0, cycles: 0 });
+    assert.deepEqual(afterRemoval, { errors: 0, draws: 0 });
     assert.deepEqual(moved, [6, 4]);
   });
 }
