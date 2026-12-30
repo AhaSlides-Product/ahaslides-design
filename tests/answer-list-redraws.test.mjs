@@ -15,7 +15,7 @@ async function run(attrs, body) {
   writeFileSync(file, `<!doctype html><body><aha-answer-list ${attrs} options='${OPTIONS}'></aha-answer-list>
 <script type="module">import { submissionLock } from '${new URL('audience-deck.js', lib).href}'; import '${lib}'; window.submissionLock = submissionLock;
 await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); window.ready = true;</script>`);
-  return evaluateInPage(pathToFileURL(file).href, `(() => {
+  return evaluateInPage(pathToFileURL(file).href, `(async () => {
     const list = document.querySelector('aha-answer-list');
     const rows = () => [...list.shadowRoot.querySelector('.list').children];
     const part = (row, selector) => row.shadowRoot.querySelector(selector);
@@ -121,4 +121,34 @@ test('a row named or relabelled after its attributes were set announces the new 
     row.firstChild.textContent = 'Tea, your pick'; row.setAttribute('revealed', '');
     return { unnamed, named, relabelled: row._row.getAttribute('aria-label') };`);
   assert.deepEqual(result, { unnamed: 'Image option', named: 'Option 1', relabelled: 'Tea, your pick, Incorrect' });
+});
+
+const LONG_LABELS = `
+    const words = 'The quick brown fox jumps over a lazy dog while seven bakers carry warm bread to town and sing along the river road past old mills and quiet farms'.split(' ');
+    const painted = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    list.style.width = '340px';
+    list.options = Array.from({ length: 20 }, (_, i) => ({ id: 's' + i, label: words.slice(0, 9 + i).join(' ') }));
+    const cut = (row) => row._label.scrollHeight > row._label.clientHeight + 1;
+    const cutRows = () => rows().filter(cut).length;
+    const wrongMore = () => rows().filter((row) => row._row.hasAttribute('data-clamped') !== cut(row)).map((row) => row.dataset.optionId);
+    await painted();`;
+
+test('More shows on every row whose label is cut off once the reveal sets count-mode last', { skip }, async () => {
+  const result = await run('expandable quiz-status="4" count-mode="off"', `${LONG_LABELS}
+    const open = cutRows();
+    list.setAttribute('quiz-status', '5'); list.setAttribute('answered', ''); list.setAttribute('revealed', '');
+    list.counts = { s0: 3 }; list.setAttribute('count-mode', 'people');
+    await painted();
+    return { moreCut: cutRows() > open, someWhole: cutRows() < rows().length, wrongMore: wrongMore() };`);
+  assert.deepEqual(result, { moreCut: true, someWhole: true, wrongMore: [] });
+});
+
+test('More follows a late change of text width at the next equal attribute, without a redraw', { skip }, async () => {
+  const result = await run('expandable quiz-status="4" count-mode="off"', `${LONG_LABELS}
+    const before = cutRows();
+    document.body.style.letterSpacing = '1px';
+    await painted();
+    const redrawn = redrawsOf(() => reset(list));
+    return { moreCut: cutRows() > before, someWhole: cutRows() < rows().length, redrawn, wrongMore: wrongMore() };`);
+  assert.deepEqual(result, { moreCut: true, someWhole: true, redrawn: 0, wrongMore: [] });
 });
