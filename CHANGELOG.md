@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1212.2 — 2026-12-30
 ### Fixed
-- `<aha-loader>`: a loader inside an iframe that the page then removes no longer keeps running. It raised a "ResizeObserver loop" error on every frame and kept its animation loop going until the page closed. Looks and timing are unchanged, nothing to change in your code. (#PRNUM)
+- `<aha-loader>`: a loader inside an iframe that the page then removes no longer keeps running. It raised a "ResizeObserver loop" error on every frame and kept its animation loop going until the page closed. Looks and timing are unchanged, nothing to change in your code. (#866)
 
 ## 0.1212.1 — 2026-12-30
 ### Fixed
