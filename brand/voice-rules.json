@@ -820,7 +820,7 @@
      "rules": [
       {
        "id": "10.6",
-       "text": "Write British English spelling everywhere, the blog included: colour, organise, centre, behaviour, licence (the noun), programme. This rule governs spelling, not word choice: an everyday word that leans American, such as \"co-worker\", is fine when it is spelled the British way. Keep an American spelling only where it is a code identifier, an API field or a third-party product name, or in a search keyword field or hashtag (rule 14.3). Write \"maths\" in every title, heading, tag and line people read. \"Math\" stays only in a search keyword field or a URL (rule 14.3).",
+       "text": "Write British English spelling everywhere, the blog included: colour, organise, centre, behaviour, licence (the noun), programme. This rule governs spelling, not word choice: an everyday word that leans American, such as \"co-worker\", is fine when it is spelled the British way. Keep an American spelling only where it is a code identifier, an API field or a third-party product name, or in a search keyword field or hashtag (rule 14.3). Write \"maths\" in every title, heading, tag and line people read. \"Math\" stays only in a search keyword field, a hashtag or a URL (rule 14.3).",
        "origin": "Decided on 23 October 2026, not in brand guidelines v2.2. Keyword and hashtag exception: Brand director decision, 29 October 2026 (BRGO-20 retro). Spelling, not word choice: Brand director call, 11 December 2026 (BRGO-43 retro). Maths: Brand director call, 30 December 2026 (BRGO-53 retro)"
       },
       {
@@ -845,7 +845,7 @@
       },
       {
        "id": "10.12",
-       "text": "Use local language, such as Hinglish, only in emails aimed at one market, and only once a native speaker has checked it. The description of AhaSlides and the call to action stay in plain English.",
+       "text": "Use local language, such as Hinglish, only in emails aimed at one market, and only once a native speaker has checked it. The description of AhaSlides and the call to action stay in plain English. This is about mixing local language into English copy, not about full translations of a page or the product.",
        "origin": "Brand director call, 30 December 2026 (BRGO-53 retro)"
       }
      ]
