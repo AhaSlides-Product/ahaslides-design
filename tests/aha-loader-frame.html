@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>aha-loader in a same-origin frame</title>
+<body>
+<iframe id="frame" title="Loading"></iframe>
+<script type="module">
+  import '../lib/aha-loader-splash.js';
+  window.loaderFixtureReady = true;
+</script>
+</body>
+</html>
