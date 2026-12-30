@@ -3,7 +3,7 @@
  "id": "colour-rules",
  "title": "AhaSlides visual identity: colour rules",
  "lede": "These rules replace the colour section of the current brand guidelines. Everything not mentioned here (the font, spacing, components, icons) stays as it is in the design system. The three sources of truth are this page and the design system (visual rules), the brand voice rules (verbal rules) and the [brand guidelines v2.3 PDF](https://design.ahaslides.io/brand/ahaslides-brand-guidelines-v2.3.pdf), the designed reference book. Where they differ, the design system and the voice rules online win; report a clash in #brand-governance so the book gets fixed.",
- "updated": "2026-12-11",
+ "updated": "2026-12-30",
  "environment": ["product", "audience", "web", "video", "social-ads", "report-image"],
  "glance": [
   "Vivid Pink (`#E70E68`) is the one primary colour. Purple is the logo only, plus one small playful touch on white.",
@@ -130,7 +130,7 @@
      { "id": "4.2", "text": "No grey or black areas, except on a Black Friday piece, which may have a black ground (brand director, 26 November 2026)." },
      { "id": "4.3", "text": "Black text and the colour logo on white are fine. That is ink, not background." },
      { "id": "4.4", "origin": "aha-marketing-colors", "text": "No gradients, anywhere. Every fill is solid and flat." },
-     { "id": "4.5", "origin": "aha-marketing-video-brand", "environment": ["video"], "text": "Every video scene sits on white, Vivid Pink or a minimal Splash background (section 5). A background image is never recoloured." }
+     { "id": "4.5", "origin": "aha-marketing-video-brand. Brand look for audiences new to AhaSlides: Brand director call, 30 December 2026 (BRGO-53 retro)", "environment": ["video"], "text": "Every video scene sits on white, Vivid Pink or a minimal Splash background (section 5). A background image is never recoloured. An audience that does not know AhaSlides is no reason to leave the brand look: make the content less promotional, not less recognisable. A distinct look for a series needs the brand director's agreement first." }
     ] },
     { "type": "heading", "anchor": "applied", "text": "Applied usage on a white or a Vivid Pink surface", "origin": "aha-marketing-colors" },
     { "type": "paragraph", "origin": "aha-marketing-colors", "text": "A layout is one section of a web page built from full-width sections, one social post, ad, slide or printed piece, or one video scene. Every layout picks one of the two surfaces, then takes the other roles from its column." },
@@ -146,7 +146,7 @@
       ] },
     { "type": "rules", "start": 6, "origin": "aha-marketing-colors", "environment": ["web", "video", "social-ads"], "rules": [
      { "id": "4.6", "text": "A tag or label is Vivid Pink with white text on a white surface or on a Vivid Pink at 5% surface, and white with Vivid Pink text on a Vivid Pink surface. Never Vivid Pink text on Vivid Pink at 5%: it is 4.16 to 1 and fails. A tag that keeps a pale fill on 5% has black text (`<aha-tag color=\"primary\">`)." },
-     { "id": "4.7", "text": "The key visual image sits directly on the surface with no white card, border or frame around it." },
+     { "id": "4.7", "text": "The key visual image sits directly on the surface with no white card, border or frame around it. This covers illustrations and key visuals. A real product screenshot may sit in its own white card.", "origin": "aha-marketing-colors. Product screenshot cards: Brand director call, 30 December 2026 (BRGO-53 retro)" },
      { "id": "4.8", "text": "A photo of a person sits inside a solid Vivid Pink disc or over the Splash hooks." },
      { "id": "4.9", "origin": "aha-marketing-backgrounds", "text": "Vary a deck by alternating white and Vivid Pink surfaces, never by adding a colour." },
      { "id": "4.10", "origin": "brand guidelines v2.3", "text": "Photography uses real moments (candid, natural shots, no forced smiles or staged poses) and relaxed portraits (confident and approachable, never stiff)." },
@@ -306,6 +306,11 @@
  ],
  "open": [],
  "changes": [
+  {
+   "version": "v46",
+   "date": "30 Dec",
+   "text": "Brand director calls of 30 December (BRGO-53 retro). Rule 4.5: an audience that does not know AhaSlides is no reason to leave the brand look, and a distinct look for a series needs the brand director's agreement first. Rule 4.7 covers illustrations and key visuals; a real product screenshot may sit in its own white card. No existing rule id changed."
+  },
   { "version": "v45", "date": "11 Dec", "text": "Rule 2.11: a requester who insists may use the partner logo in full colour on white as an exception, but each case is raised with the brand director first (voice rule 16.5). Brand director call, BRGO-43 retro. No existing rule id changed." },
   { "version": "v44", "date": "26 Nov", "text": "Rules 3.8 and 4.2: a black ground is allowed for Black Friday pieces only, such as the Black Friday landing pages; any other black ground needs the brand director's OK first. Decided by the brand director, BRGO-38. No existing rule id changed." },
   { "version": "v43", "date": "19 Nov", "text": "New rule 1.2a: the colour standard for house-style 3D icons is five reference icons (rocket, dice, duck, ghost, gift-card), body pink #E4A6D3 with lilac #C39DD5, accepted within ΔE 3.65 and lilac at least 3.5%; no other colour variation. Rules 1.1 and 1.2 point to it. Decided by the brand director, BRGO-37. No existing rule id changed." },

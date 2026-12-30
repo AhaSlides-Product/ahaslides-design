@@ -3,7 +3,7 @@
  "id": "voice-rules",
  "title": "AhaSlides brand voice rules",
  "lede": "The single source for how AhaSlides talks: what we believe, who we serve, what we say and how we write. It follows [brand guidelines v2.3](https://design.ahaslides.io/brand/ahaslides-brand-guidelines-v2.3.pdf) (29 October 2026, final) and the decisions made since. Visual rules are not here: the design system holds them.",
- "updated": "2026-12-24",
+ "updated": "2026-12-30",
  "environment": [
   "product",
   "audience",
@@ -302,7 +302,8 @@
      "rules": [
       {
        "id": "5.5",
-       "text": "Describe AhaSlides with one of the three descriptions above, in the wording given, and use each where its row says. Any other description of the product is retired or needs the brand director's approval (section 14)."
+       "text": "Describe AhaSlides with one of the three descriptions above, in the wording given, and use each where its row says. Any other description of the product is retired or needs the brand director's approval (section 14). The homepage headline \"One app for all your engagement activities\" stays a homepage headline only: never use it as a description in body copy. A feature or use-case page may describe AhaSlides by that feature, for example \"online poll maker\", but never with retired wording (section 14).",
+       "origin": "Brand guidelines v2.2. Home page headline and feature pages: Brand director call, 30 December 2026 (BRGO-53 retro)"
       }
      ]
     }
@@ -819,13 +820,13 @@
      "rules": [
       {
        "id": "10.6",
-       "text": "Write British English spelling everywhere, the blog included: colour, organise, centre, behaviour, licence (the noun), programme. This rule governs spelling, not word choice: an everyday word that leans American, such as \"co-worker\", is fine when it is spelled the British way. Keep an American spelling only where it is a code identifier, an API field or a third-party product name, or in a search keyword field or hashtag (rule 14.3).",
-       "origin": "Decided on 23 October 2026, not in brand guidelines v2.2. Keyword and hashtag exception: Brand director decision, 29 October 2026 (BRGO-20 retro). Spelling, not word choice: Brand director call, 11 December 2026 (BRGO-43 retro)"
+       "text": "Write British English spelling everywhere, the blog included: colour, organise, centre, behaviour, licence (the noun), programme. This rule governs spelling, not word choice: an everyday word that leans American, such as \"co-worker\", is fine when it is spelled the British way. Keep an American spelling only where it is a code identifier, an API field or a third-party product name, or in a search keyword field or hashtag (rule 14.3). Write \"maths\" in every title, heading, tag and line people read. \"Math\" stays only in a search keyword field or a URL (rule 14.3).",
+       "origin": "Decided on 23 October 2026, not in brand guidelines v2.2. Keyword and hashtag exception: Brand director decision, 29 October 2026 (BRGO-20 retro). Spelling, not word choice: Brand director call, 11 December 2026 (BRGO-43 retro). Maths: Brand director call, 30 December 2026 (BRGO-53 retro)"
       },
       {
        "id": "10.7",
-       "text": "Headlines (ad headlines, Google Ads included, and template titles too), eyebrows (the short label above a headline, as in an email or a landing page) and CTA labels are in sentence case, never all capitals, with no end punctuation: no full stop, no exclamation mark. A product or feature name keeps its own capitals inside a sentence-case line, for example \"Try the AhaSlides AI Presentation Maker\". When a brief or requester supplies title-case copy, change it to sentence case and tell the requester which lines you changed.",
-       "origin": "Brand guidelines v2.2, applied to every headline and CTA. Product names and brief copy: Brand director decision, 29 October 2026 (BRGO-20 retro). Eyebrows: Brand director decision, 12 November 2026 (BRGO-30 retro). Ad headlines and template titles: Brand director decision, 26 November 2026 (BRGO-38 thread)"
+       "text": "Headlines (ad headlines, Google Ads included, and template titles too), eyebrows (the short label above a headline, as in an email or a landing page) and CTA labels are in sentence case, never all capitals, with no end punctuation: no full stop, no exclamation mark. A product or feature name keeps its own capitals inside a sentence-case line, for example \"Try the AhaSlides AI Presentation Maker\". When a brief or requester supplies title-case copy, change it to sentence case and tell the requester which lines you changed. The rule applies in every language, following that language's own grammar: German nouns keep their capitals. Capitals made by styling, such as text-transform: uppercase, count as all capitals. A genuine question keeps its question mark.",
+       "origin": "Brand guidelines v2.2, applied to every headline and CTA. Product names and brief copy: Brand director decision, 29 October 2026 (BRGO-20 retro). Eyebrows: Brand director decision, 12 November 2026 (BRGO-30 retro). Ad headlines and template titles: Brand director decision, 26 November 2026 (BRGO-38 thread). Other languages, styled capitals and question marks: Brand director call, 30 December 2026 (BRGO-53 retro)"
       },
       {
        "id": "10.8",
@@ -841,6 +842,11 @@
        "id": "10.11",
        "text": "Greet a person by name: \"Hi {first name}\". When no name is known, write \"Hi there\". Never invent a group name for our users, such as \"Hi AhaSlider,\".",
        "origin": "Brand director call, 11 December 2026 (BRGO-43 retro)"
+      },
+      {
+       "id": "10.12",
+       "text": "Use local language, such as Hinglish, only in emails aimed at one market, and only once a native speaker has checked it. The description of AhaSlides and the call to action stay in plain English.",
+       "origin": "Brand director call, 30 December 2026 (BRGO-53 retro)"
       }
      ]
     },
@@ -976,7 +982,7 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "These came from the brand director's reviews of draft copy on 12 and 15 October 2026 and on 29 October 2026, plus rule 13.26 from corrections to customer emails on 3 November 2026, rule 13.27 from the brand director on 26 November 2026, suggestion 13.28 and rule 13.29 from the brand director on 11 December 2026, and the social copy rules 13.30 to 13.38 from the brand director on 17 December 2026. Rules 13.30 to 13.38 apply to social copy; the earlier rules apply to every kind of writing. Channel-specific guidance on post types, LinkedIn and reels stays with the social writing skill."
+     "text": "These came from the brand director's reviews of draft copy on 12 and 15 October 2026 and on 29 October 2026, plus rule 13.26 from corrections to customer emails on 3 November 2026, rule 13.27 from the brand director on 26 November 2026, suggestion 13.28 and rule 13.29 from the brand director on 11 December 2026, and the social copy rules 13.30 to 13.37 from the brand director on 17 December 2026. Rules 13.30 to 13.37 apply to social copy; the earlier rules apply to every kind of writing. Channel-specific guidance on post types, LinkedIn and reels stays with the social writing skill."
     },
     {
      "type": "rules",
@@ -1183,17 +1189,6 @@
       },
       {
        "id": "13.35",
-       "text": "Know when to let the creative do the work. Not every visual needs a hook, an explanation, a question or a call to action. If the creative is entertaining, visually engaging or emotionally effective on its own, the accompanying copy can be minimal. Don't feel obliged to add more words simply because there is space to write them.",
-       "origin": "Brand director's social copy rules, 17 December 2026 (#project-social-media)",
-       "kinds": [
-        "external"
-       ],
-       "environment": [
-        "social-ads"
-       ]
-      },
-      {
-       "id": "13.36",
        "text": "Don't rewrite copy for different channels without a good reason. There is no editorial value in finding five different ways to communicate the same simple message. Adapt copy for different channels when there is a meaningful difference in audience, context, format, behaviour or objective. If the same copy works well across LinkedIn, Facebook and Instagram, use it. Channel adaptation is an editorial decision, not a mandatory rewriting exercise.",
        "origin": "Brand director's social copy rules, 17 December 2026 (#project-social-media)",
        "kinds": [
@@ -1204,7 +1199,7 @@
        ]
       },
       {
-       "id": "13.37",
+       "id": "13.36",
        "text": "Recognise when simplicity is the strongest creative choice. Simple copy is not lazy copy: sometimes the most effective piece of writing is also the most obvious. Don't embellish a message that is already clear. Don't introduce a hook where one isn't needed. Don't add personality at the expense of meaning. Exercise the editorial judgement to know when the writing is finished. This extends 13.2 (judgement, not formula).",
        "origin": "Brand director's social copy rules, 17 December 2026 (#project-social-media)",
        "kinds": [
@@ -1215,7 +1210,7 @@
        ]
       },
       {
-       "id": "13.38",
+       "id": "13.37",
        "text": "Final editorial checks for social copy. Before approving it, ask: Does this make sense on first reading? Are we trying too hard to sound clever? Would a real person naturally express this idea in this way? Does the copy add anything to the creative asset? Is there a genuine reason to write a different version for each channel? Would the message be stronger if we simply said what we meant?",
        "origin": "Brand director's social copy rules, 17 December 2026 (#project-social-media)",
        "kinds": [
@@ -1258,8 +1253,8 @@
       },
       {
        "id": "14.3",
-       "text": "A retired phrase or an American spelling may appear only in a search keyword field or a hashtag: an SEO keyword list, ad keywords, meta keywords, or a social hashtag such as #InteractivePresentations, where it is the term people search for. Never use it in copy people read: body text, a headline (except the keyword-target page in rule 14.2), a CTA label or a caption. In the screen lint, mark a keyword line with `ds-lint-allow: retired-wording (14.3, keyword field: <where>)`.",
-       "origin": "Brand director decision, 29 October 2026 (BRGO-20 retro)"
+       "text": "A retired phrase or an American spelling may appear only in a search keyword field or a hashtag: an SEO keyword list, ad keywords, meta keywords, or a social hashtag such as #InteractivePresentations, where it is the term people search for. Never use it in copy people read: body text, a headline (except the keyword-target page in rule 14.2), a CTA label or a caption. In the screen lint, mark a keyword line with `ds-lint-allow: retired-wording (14.3, keyword field: <where>)`. A URL may also keep \"math\" (rule 10.6).",
+       "origin": "Brand director decision, 29 October 2026 (BRGO-20 retro). Math in URLs: Brand director call, 30 December 2026 (BRGO-53 retro)"
       }
      ]
     },
@@ -1473,8 +1468,8 @@
  "changes": [
   {
    "version": "v13",
-   "date": "17 Dec",
-   "text": "Brand director's social copy rules of 17 December (#project-social-media), new 13.30 to 13.38. 13.30 don't manufacture profundity; 13.31 every hook must make sense on first reading; 13.32 don't manufacture problems to create hooks; 13.33 don't force metaphors; 13.34 don't narrate what the audience can already see; 13.35 know when to let the creative do the work; 13.36 don't rewrite copy for different channels without a good reason; 13.37 recognise when simplicity is the strongest choice; 13.38 final editorial checks before approving social copy. They sit beside 13.2 (judgement, not formula), 13.3 (get to the point), 13.4 (clarity beats cleverness) and 13.20 (say what you mean), which stay as they are."
+   "date": "30 Dec",
+   "text": "Brand director's social copy rules of 17 December (#project-social-media), new 13.30 to 13.37. 13.30 don't manufacture profundity; 13.31 every hook must make sense on first reading; 13.32 don't manufacture problems to create hooks; 13.33 don't force metaphors; 13.34 don't narrate what the audience can already see; 13.35 don't rewrite copy for different channels without a good reason; 13.36 recognise when simplicity is the strongest choice; 13.37 final editorial checks before approving social copy. They sit beside 13.2 (judgement, not formula), 13.3 (get to the point), 13.4 (clarity beats cleverness) and 13.20 (say what you mean), which stay as they are. Brand director calls of 30 December (BRGO-53 retro). Rule 5.5: the home page headline \"One app for all your engagement activities\" is never a description in body copy; a feature or use-case page may describe AhaSlides by its feature, never with retired wording. Rule 10.6: \"maths\" in everything people read, \"math\" only in a search keyword field or a URL, and rule 14.3 allows the URL. Rule 10.7 applies in every language, counts styled capitals as all capitals and keeps the question mark on a genuine question. New 10.12: local language such as Hinglish only in emails aimed at one market, checked by a native speaker, with the AhaSlides description and the call to action in plain English."
   },
   {
    "version": "v12",
