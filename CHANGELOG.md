@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1215.1 — 2026-12-31
+### Changed
+- `<aha-loader>`: every splash loader on a page now plays at the same point of its loop, so when one loader replaces another (the editor opening through two to four loaders in a row) the motion carries on instead of jumping back to the logo. A new loader joins mid-loop rather than opening on the finished logo. The tiles, `engine="svg"` and reduced motion are unchanged. Nothing to change in your code. (#869)
+
 ## 0.1213.0 — 2026-12-31
 ### Changed
 - 14 properties that could only be read can now be set too, and setting one does the same as setting the attribute: `name` on `<aha-radio>`; `options` on `<aha-segmented>` (a list, or its JSON or pipe text); `name`, `src`, `size` and `tooltip` on `<aha-avatar>`; `flip` and `trigger` on `<aha-popover>`; `readonly` on `<aha-rate>`; `name`, `email` and `src` on `<aha-user-info>`; `accept` and `multiple` on `<aha-uploader>`. Vue 3 and React 19 set these as properties, so until now Vue 3 lost the value and React 19 threw an error. HTML, `setAttribute`, Vue 2 and React 18 are unchanged. If a Vue 3 page has one of these without `.attr`, the value now shows, so check that page when you update. (#868)
