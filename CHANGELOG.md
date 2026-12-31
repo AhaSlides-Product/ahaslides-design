@@ -25,6 +25,13 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1218.0 — 2026-12-31
+### Changed
+- `<aha-button loading>` now ignores the mouse and does nothing when activated: listeners on the element no longer get hover, pointer or click events, and `element.click()`, Enter and Space reach no click listener on it, so a tracked click is not counted again. Keyboard focus stays on the button. Because it lets the mouse through, a tooltip bound to the button itself does not show on hover, the `progress` cursor is not shown, and a click lands on whatever is behind the button. (#PR)
+
+### Fixed
+- `<aha-popconfirm>` and `<aha-popover>`: a click on a loading trigger does not open them. (#PR)
+
 ## 0.1215.1 — 2026-12-31
 ### Changed
 - `<aha-loader>`: every splash loader on a page now plays at the same point of its loop, so when one loader replaces another (the editor opening through two to four loaders in a row) the motion carries on instead of jumping back to the logo. A new loader joins mid-loop rather than opening on the finished logo. The tiles, `engine="svg"` and reduced motion are unchanged. Nothing to change in your code. (#869)
