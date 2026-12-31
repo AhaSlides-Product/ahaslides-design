@@ -1,0 +1,88 @@
+name: bump-consumers
+
+# Opens or refreshes one draft ds/auto-bump pull request per app in .github/ds-consumers.json.
+# GITHUB_TOKEN can neither push to other repos nor open pull requests that start their CI, so this needs
+# DS_BUMP_TOKEN: a classic token with `repo` + `read:packages` that can write to every app in the list.
+
+on:
+  schedule:
+    - cron: '17 1 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bump-consumers
+  cancel-in-progress: false
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+      consumers: ${{ steps.read.outputs.consumers }}
+    steps:
+      - name: Require DS_BUMP_TOKEN
+        env:
+          DS_BUMP_TOKEN: ${{ secrets.DS_BUMP_TOKEN }}
+        run: |
+          if [ -z "$DS_BUMP_TOKEN" ]; then
+            echo "::error::DS_BUMP_TOKEN is not set, so no app can be updated."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - name: Read the version and the app list
+        id: read
+        run: |
+          echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
+          echo "consumers=$(jq -c . .github/ds-consumers.json)" >> "$GITHUB_OUTPUT"
+
+  bump:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        consumer: ${{ fromJSON(needs.list.outputs.consumers) }}
+    name: bump ${{ matrix.consumer.repo }}
+    steps:
+      - name: Check out the design system at the release tag
+        uses: actions/checkout@v4
+        with:
+          ref: v${{ needs.list.outputs.version }}
+          path: design
+
+      - name: Check out ${{ matrix.consumer.repo }}@${{ matrix.consumer.base }}
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.consumer.repo }}
+          ref: ${{ matrix.consumer.base }}
+          token: ${{ secrets.DS_BUMP_TOKEN }}
+          path: consumer
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Registry auth for @ahaslides-product
+        env:
+          DS_BUMP_TOKEN: ${{ secrets.DS_BUMP_TOKEN }}
+        run: |
+          {
+            echo "@ahaslides-product:registry=https://npm.pkg.github.com/"
+            echo "//npm.pkg.github.com/:_authToken=${DS_BUMP_TOKEN}"
+          } > "$HOME/.npmrc"
+
+      - name: Bump, push ds/auto-bump, open or update the pull request
+        env:
+          GH_TOKEN: ${{ secrets.DS_BUMP_TOKEN }}
+          REPO: ${{ matrix.consumer.repo }}
+          BASE: ${{ matrix.consumer.base }}
+          PACKAGE_DIR: ${{ matrix.consumer.package_dir }}
+          LOCKFILE_DIR: ${{ matrix.consumer.lockfile_dir }}
+          PACKAGE_MANAGER: ${{ matrix.consumer.package_manager }}
+          LOCKFILE: ${{ matrix.consumer.lockfile }}
+        run: design/.github/scripts/bump-consumer.sh "$GITHUB_WORKSPACE/consumer" "$GITHUB_WORKSPACE/design" "${{ needs.list.outputs.version }}"
