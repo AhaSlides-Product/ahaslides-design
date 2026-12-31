@@ -35,7 +35,7 @@
   "a11y": {
     "keyboard": {
       "focusable": false,
-      "basis": "lib/icons.js draws an inline <svg> in the shadow root (aria-hidden, or role=\"img\" with a label); no tabindex, key handler or native control",
+      "basis": "lib/aha-icon.js draws an inline <svg> in the shadow root (aria-hidden, or role=\"img\" with a label); no tabindex, key handler or native control",
       "note": "A graphic only. To make an icon actionable, put it inside a button or link, which supplies the keys and the accessible name."
     }
   },
@@ -46,7 +46,7 @@
     { "key": "react", "label": "React", "file": "icon.react.txt" },
     { "key": "vue", "label": "Vue 3", "file": "icon.vue.txt" }
   ],
-  "codeNote": "Same element + same registry → identical render in React and Vue. The geometry is imported from Figma DS V3 and normalised (ink #4A4A4A → currentColor) at build time by build-icons.mjs; the call site only names a glyph and a size.",
+  "codeNote": "Same element + same registry → identical render in React and Vue. The geometry is imported from Figma DS V3 and normalised (ink #4A4A4A → currentColor) at build time by build-icons.mjs; the call site only names a glyph and a size. Importing @ahaslides-product/design/icons loads every glyph; @ahaslides-product/design/icons/<name> registers <aha-icon> with that one, for a page that has to start small. Either can load first, and an icon already on the page redraws when its glyph arrives. After a single import, a name nobody imported stays a blank box of its size while the full set is fetched in a separate file, then draws; the dashed error box appears only once the full set has loaded and the name is still unknown.",
   "preview": "icon.preview.html",
   "playground": {
     "controls": [

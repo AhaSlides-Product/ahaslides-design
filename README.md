@@ -59,6 +59,9 @@ npm i @ahaslides-product/design
 import '@ahaslides-product/design/tokens.css';           // the --aha-* token layer — once, at the app root
 import '@ahaslides-product/design/icons';               // registers <aha-icon> (403 names, call by name)
 import { ICON_NAMES } from '@ahaslides-product/design/icons';   // discover valid names
+import '@ahaslides-product/design/icons/system-bell';   // registers <aha-icon> with this one glyph
+import '@ahaslides-product/design/illustrations/empty-folder';   // registers <aha-illustration> with this one picture
+import splash from '@ahaslides-product/design/logo/thesplash.svg';   // one logo, as a file URL from your bundler
 import '@ahaslides-product/design/aha-checkbox';         // registers <aha-checkbox> (zero-dep element)
 import { tableTheme } from '@ahaslides-product/design/table-theme';  // the shared Table theme
 import { tokens } from '@ahaslides-product/design/tokens';           // canonical design tokens (JS)
@@ -74,6 +77,12 @@ import canonical from '@ahaslides-product/design/tokens.canonical.json' with { t
 ```
 
 `<aha-icon name="system-bell" size="16" />` — colour follows `currentColor`; never inline an `<svg>`.
+
+**One icon, logo or illustration on its own.** `./icons` and `./illustrations` carry the whole set. On a page
+that has to start small (the audience phone), import the single entry instead, by its library name; the markup
+stays the same. Import it with the component that draws it: a name nobody imported still draws, but only after
+fetching the full set in a separate file. The logo files need a bundler rule that turns an `.svg` import into a URL.
+
 `npm run standards` gates every component: it must be complete, declare a real `reuse` entry, import by its package name, and register/export — or the build fails.
 
 ### No build step? One tag registers everything
