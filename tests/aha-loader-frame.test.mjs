@@ -117,3 +117,48 @@ test('a loader that appears alone later, or beside only a hidden loader, opens o
   assert.ok(beside.length > 0);
   assert.ok(beside.every((ms) => ms < 150), `beside: ${beside}`);
 });
+
+const blank = String.raw`(async () => {
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const animation = (loader) => loader.shadowRoot.getAnimations()[0];
+  const add = () => { const loader = document.createElement('aha-loader'); document.body.append(loader); return loader; };
+  const out = {};
+  for (const gap of [250, 500, 4100]) {
+    const old = add();
+    await wait(700);
+    const oldStart = animation(old).startTime;
+    old.remove();
+    await wait(gap);
+    const next = add();
+    out['removed' + gap] = { drift: animation(next).startTime - oldStart, cycle: old.cycleMs };
+    next.remove();
+    await wait(4100);
+  }
+  for (const gap of [300, 1300]) {
+    const old = add();
+    await wait(700);
+    old.style.visibility = 'hidden';
+    await wait(gap);
+    const next = add();
+    out['hidden' + gap] = { age: animation(next).currentTime % next.cycleMs };
+    next.remove();
+    old.remove();
+    await wait(4100);
+  }
+  return out;
+})()`;
+
+test('a loader drawn within a second of the last visible one carries on its loop, a later one opens on the logo', { skip }, async () => {
+  const out = await withPage(fixture, async (command) => {
+    await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+    const { result, exceptionDetails } = await command('Runtime.evaluate', { expression: blank, awaitPromise: true, returnByValue: true });
+    assert.equal(exceptionDetails, undefined);
+    return result.value;
+  }, { readyExpr: '!!window.loaderFixtureReady' });
+  const phase = ({ drift, cycle }) => Math.abs(drift % cycle);
+  const missed = ['removed250', 'removed500'].filter((key) => !(phase(out[key]) < 50));
+  assert.deepEqual(missed.map((key) => `${key}: ${JSON.stringify(out[key])}`), []);
+  assert.ok(phase(out.removed4100) > 150, `removed4100: ${JSON.stringify(out.removed4100)}`);
+  assert.ok(out.hidden300.age >= 150, `hidden300: ${JSON.stringify(out.hidden300)}`);
+  assert.ok(out.hidden1300.age < 150, `hidden1300: ${JSON.stringify(out.hidden1300)}`);
+});
