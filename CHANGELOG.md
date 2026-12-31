@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1215.2 — 2026-12-31
+### Fixed
+- The publish job that should have opened version-raise pull requests in the apps is gone: its token was never set, so it never opened one. `.github/scripts/bump-consumer.sh` stays for running by hand or by an agent, and `.github/ds-consumers.json` now lists ten apps. Nothing to change in your code. (#873)
+
 ## 0.1215.1 — 2026-12-31
 ### Changed
 - `<aha-loader>`: every splash loader on a page now plays at the same point of its loop, so when one loader replaces another (the editor opening through two to four loaders in a row) the motion carries on instead of jumping back to the logo. A new loader joins mid-loop rather than opening on the finished logo. The tiles, `engine="svg"` and reduced motion are unchanged. Nothing to change in your code. (#869)
