@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1215.2 — 2026-12-31
 ### Fixed
-- Version-raise pull requests in the apps: they now come from a daily workflow as drafts, for ten apps instead of five, and the run fails when its token is missing instead of passing without opening anything. Nothing to change in your code. (#PR)
+- Version-raise pull requests in the apps: they now come from a daily workflow as drafts, for ten apps instead of five, and the run fails when its token is missing instead of passing without opening anything. Nothing to change in your code. (#873)
 
 ## 0.1215.1 — 2026-12-31
 ### Changed
