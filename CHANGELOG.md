@@ -25,13 +25,17 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1215.0 — 2026-12-31
+## 0.1216.0 — 2026-12-31
 ### Added
 - One icon on its own: `import '@ahaslides-product/design/icons/<name>'` registers `<aha-icon>` with only that glyph, for a page that has to start small. Markup, sizes and `currentColor` are the same as with `./icons`. A name you did not import still draws, after the full set is fetched in a separate file. (#870)
 - One illustration on its own: `import '@ahaslides-product/design/illustrations/<name>'` does the same for `<aha-illustration>`. (#870)
 - Logo files can be imported from the package: `import url from '@ahaslides-product/design/logo/<file>.svg'`, or `url('~@ahaslides-product/design/logo/<file>.svg')` in a stylesheet. (#870)
 ### Changed
 - Nothing to change in your code: `./icons` and `./illustrations` keep their exports and still load the full set. (#870)
+
+## 0.1215.1 — 2026-12-31
+### Changed
+- `<aha-loader>`: every splash loader on a page now plays at the same point of its loop, so when one loader replaces another (the editor opening through two to four loaders in a row) the motion carries on instead of jumping back to the logo. A new loader joins mid-loop rather than opening on the finished logo. The tiles, `engine="svg"` and reduced motion are unchanged. Nothing to change in your code. (#869)
 
 ## 0.1213.0 — 2026-12-31
 ### Changed
