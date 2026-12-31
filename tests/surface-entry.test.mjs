@@ -19,7 +19,7 @@ const closure = (file, seen = new Set()) => {
   return seen;
 };
 const elementModules = readdirSync(libDir).filter((file) => file.endsWith('.js') && !ALTERNATIVE_ENTRIES.has(file) && /customElements\.define\(/.test(source(file)));
-const tagOf = (file) => (file === 'icons.js' ? 'aha-icon' : file.replace(/\.js$/, ''));
+const tagOf = (file) => file.replace(/\.js$/, '');
 
 test('every element module is registered by at least one surface entry', () => {
   const covered = new Set(surfaces.flatMap((surface) => [...closure(`${surface}.js`)]));
@@ -27,8 +27,8 @@ test('every element module is registered by at least one surface entry', () => {
 });
 
 test('all.js still registers every element module', () => {
-  const imported = new Set(importedModules('all.js'));
-  assert.deepEqual(elementModules.filter((file) => !imported.has(file)), []);
+  const registered = closure('all.js');
+  assert.deepEqual(elementModules.filter((file) => !registered.has(file)), []);
 });
 
 test('all.js imports aha-loader.js and no other file that defines <aha-loader>', () => {

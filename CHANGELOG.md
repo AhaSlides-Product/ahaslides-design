@@ -27,11 +27,11 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1215.0 — 2026-12-31
 ### Added
-- One icon on its own: `import '@ahaslides-product/design/icons/<name>'` registers `<aha-icon>` with only that glyph, for a page that has to start small. Markup, sizes and `currentColor` are the same as with `./icons`. A name you did not import still draws, after the full set is fetched in a separate file. (#PR)
-- One illustration on its own: `import '@ahaslides-product/design/illustrations/<name>'` does the same for `<aha-illustration>`. (#PR)
-- Logo files can be imported from the package: `import url from '@ahaslides-product/design/logo/<file>.svg'`, or `url('~@ahaslides-product/design/logo/<file>.svg')` in a stylesheet. (#PR)
+- One icon on its own: `import '@ahaslides-product/design/icons/<name>'` registers `<aha-icon>` with only that glyph, for a page that has to start small. Markup, sizes and `currentColor` are the same as with `./icons`. A name you did not import still draws, after the full set is fetched in a separate file. (#870)
+- One illustration on its own: `import '@ahaslides-product/design/illustrations/<name>'` does the same for `<aha-illustration>`. (#870)
+- Logo files can be imported from the package: `import url from '@ahaslides-product/design/logo/<file>.svg'`, or `url('~@ahaslides-product/design/logo/<file>.svg')` in a stylesheet. (#870)
 ### Changed
-- Nothing to change in your code: `./icons` and `./illustrations` keep their exports and still load the full set. (#PR)
+- Nothing to change in your code: `./icons` and `./illustrations` keep their exports and still load the full set. (#870)
 
 ## 0.1212.3 — 2026-12-31
 ### Fixed
