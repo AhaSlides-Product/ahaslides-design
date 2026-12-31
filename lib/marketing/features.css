@@ -160,7 +160,6 @@
   font-size:var(--aha-size-sm);
   font-weight:var(--aha-weight-semibold);
   letter-spacing:var(--aha-letter-spacing-subheadings);
-  text-transform:uppercase;
   color:var(--aha-text-default);
 }
 .aha-marketing-card__title{display:block;text-align:inherit;
