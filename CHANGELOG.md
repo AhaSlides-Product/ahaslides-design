@@ -25,6 +25,11 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1212.3 — 2026-12-31
+### Fixed
+- Marketing cards (Cards, Features, Pricing): the card eyebrow (`.aha-marketing-card__eyebrow`) is no longer styled in capitals, so it shows as written, in sentence case (voice rule 10.7). Write eyebrow text in sentence case. (#867)
+- UX writing guideline: the all-caps label exception now says marketing surfaces follow voice rule 10.7. (#867)
+
 ## 0.1212.2 — 2026-12-30
 ### Fixed
 - `<aha-loader>`: a loader inside an iframe that the page then removes no longer keeps running. It raised a "ResizeObserver loop" error on every frame and kept its animation loop going until the page closed. Looks and timing are unchanged, nothing to change in your code. (#866)

@@ -113,7 +113,7 @@
     },
     {
       "id": "caps-label-exception",
-      "rule": "The styled all-caps eyebrow / overline / chip label (the 'capitalized' typography role, owned by the `typography` guide) is intentionally uppercased — it is a deliberate style, not a casing mistake. Don't 'fix' it to sentence case, and don't cite it to justify Title Case elsewhere.",
+      "rule": "The styled all-caps eyebrow / overline / chip label (the 'capitalized' typography role, owned by the `typography` guide) is intentionally uppercased — it is a deliberate style, not a casing mistake. Don't 'fix' it to sentence case, and don't cite it to justify Title Case elsewhere. Marketing surfaces (website, landing pages, emails) follow voice rule 10.7 instead: see brand/voice-rules.json.",
       "ref": [
         "UXW-1"
       ],
