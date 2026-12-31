@@ -44,7 +44,7 @@
     },
     {
       "label": "Loop lifecycle",
-      "value": "CSS keyframes play the splash; one requestAnimationFrame loop per element counts cycles (and draws, for engine=\"svg\"), started in connectedCallback, cancelled in disconnectedCallback; browsers suspend both in a hidden tab. Each layered loader sets its keyframes' startTime to 0 on the page timeline when it draws, so every loader on a page is at the same point of the loop: one that replaces another carries on from the same pose, and a new loader joins mid-loop rather than on the finished logo"
+      "value": "CSS keyframes play the splash; one requestAnimationFrame loop per element counts cycles (and draws, for engine=\"svg\"), started in connectedCallback, cancelled in disconnectedCallback; browsers suspend both in a hidden tab. When a visible layered loader draws, it sets its current animations' startTime to 0 on its document timeline, so a newly drawn loader joins another mid-loop. Reattached loaders, loaders first drawn under display:none and loaders in another document (an iframe) can start at a different phase. cycleDone counts from connection, so it can resolve mid-motion."
     },
     {
       "label": "Full cycle",
