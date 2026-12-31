@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1215.3 — 2026-12-31
 ### Fixed
-- `<aha-loader>`: the first loader on a page opens on the finished logo again. 0.1215.1 counted the shared loop from the moment the page opened, so an app showing a still logo until the loader's code arrived could see it snap to a mid-loop loader. The loop now starts when the first loader is drawn; later loaders still join it without a jump. Nothing to change in your code. (#874)
+- `<aha-loader>`: a loader that shows up on its own opens on the finished logo every time, not only the first one on a page. 0.1215.1 counted one shared loop from the moment the page opened, so a loader shown later started mid-loop. A loader now joins the loop only when another loader is visible on the page as it appears, which is how a hand-over looks (the next loader is added before the last one is removed), so a hand-over still carries on without a jump. A hidden loader (a closed panel's, say) does not hold the loop for a new visible one. Nothing to change in your code. (#874)
 
 ## 0.1215.1 — 2026-12-31
 ### Changed
