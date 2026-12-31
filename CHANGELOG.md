@@ -27,10 +27,10 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1218.0 — 2026-12-31
 ### Changed
-- `<aha-button loading>` now ignores the mouse and does nothing when activated: listeners on the element no longer get hover, pointer or click events, and `element.click()`, Enter and Space reach no click listener on it, so a tracked click is not counted again. Keyboard focus stays on the button. Because it lets the mouse through, a tooltip bound to the button itself does not show on hover, the `progress` cursor is not shown, and a click lands on whatever is behind the button. (#PR)
+- `<aha-button loading>` now ignores the mouse and does nothing when activated: listeners on the element no longer get hover, pointer or click events, and `element.click()`, Enter and Space reach no click listener on it, so a tracked click is not counted again. Keyboard focus stays on the button. Because it lets the mouse through, a tooltip bound to the button itself does not show on hover, the `progress` cursor is not shown, and a click lands on whatever is behind the button. (#872)
 
 ### Fixed
-- `<aha-popconfirm>` and `<aha-popover>`: a click on a loading trigger does not open them. (#PR)
+- `<aha-popconfirm>` and `<aha-popover>`: a click on a loading trigger does not open them. (#872)
 
 ## 0.1215.1 — 2026-12-31
 ### Changed
