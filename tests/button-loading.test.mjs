@@ -21,7 +21,9 @@ test('the spinner draws in the label colour of the variant', () => {
   assert.match(source, /class="spin"[^>]*><circle[^>]*stroke="currentColor"/);
 });
 
-test('a loading button keeps focus and no mouse, key or click() activation reaches a listener on it', { skip }, async () => {
+const innerBusy = `document.getElementById('save').shadowRoot.querySelector('button').getAttribute('aria-busy')`;
+
+test('a loading button is announced as busy, keeps focus, and no mouse, key or click() activation reaches a listener on it', { skip }, async () => {
   const seen = await withPage(fixture, async (command) => {
     const run = async (expression) => (await command('Runtime.evaluate', { expression, returnByValue: true })).result.value;
     const { x, y } = await run(`(() => { const box = document.getElementById('save').getBoundingClientRect(); return { x: box.x + box.width / 2, y: box.y + box.height / 2 }; })()`);
@@ -41,13 +43,13 @@ test('a loading button keeps focus and no mouse, key or click() activation reach
     await press('Enter', 'Enter', 13, '\r');
     await press(' ', 'Space', 32, ' ');
     await run(`document.getElementById('save').click()`);
-    const loading = await run(`({ heard: window.heard.splice(0), focused: document.activeElement.id })`);
+    const loading = await run(`({ heard: window.heard.splice(0), focused: document.activeElement.id, busy: ${innerBusy} })`);
     await run(`document.getElementById('save').removeAttribute('loading')`);
     await mouse();
-    return { loading, loaded: await run(`window.heard.filter((entry) => entry.endsWith(':click'))`) };
+    return { loading, loaded: await run(`({ clicks: window.heard.filter((entry) => entry.endsWith(':click')), busy: ${innerBusy} })`) };
   }, { readyExpr: '!!window.loadingFixtureReady' });
-  assert.deepEqual(seen.loading, { heard: [], focused: 'save' });
-  assert.deepEqual(seen.loaded, ['before-upgrade:click', 'after-upgrade:click']);
+  assert.deepEqual(seen.loading, { heard: [], focused: 'save', busy: 'true' });
+  assert.deepEqual(seen.loaded, { clicks: ['before-upgrade:click', 'after-upgrade:click'], busy: null });
 });
 
 test('a popconfirm or popover stays shut when its loading trigger is clicked', { skip }, async () => {
