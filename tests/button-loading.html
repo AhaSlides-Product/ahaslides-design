@@ -10,6 +10,7 @@
   <aha-popconfirm heading="Delete?"><aha-button loading>Delete</aha-button></aha-popconfirm>
   <aha-popover trigger="click" heading="Info"><aha-button slot="trigger" loading>Info</aha-button></aha-popover>
   <a href="#followed"><aha-button id="linked" loading>Open</aha-button></a>
+  <aha-button id="starts-loading">Send</aha-button>
   <script>
     window.heard = [];
     const hear = (when, capture = false) => document.getElementById('save').addEventListener('click', () => window.heard.push(`${when}:click`), capture);

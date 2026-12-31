@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1218.0 — 2026-12-31
 ### Changed
-- `<aha-button loading>` does nothing when activated: a click by mouse, Enter, Space or `element.click()` is stopped on the element, so it reaches no click listener there, is not tracked again, and does not follow a link or open a card around the button. Focus, hover, tooltips and the `progress` cursor work as before. A capture listener added before the element is defined still hears the click. (#872)
+- `<aha-button loading>` does nothing when activated: a click by mouse, Enter, Space or `element.click()`, and a double click, is stopped on the element, so it reaches no `click` or `dblclick` listener there, is not tracked again, and does not follow a link or open a card around the button. Focus, hover, tooltips and the `progress` cursor work as before. Two kinds of capture listener still hear the click, as before: one added to the element before it is defined, and one on an element around the button. (#872)
 
 ### Fixed
 - `<aha-button loading>` tells screen readers it is busy: the inner button gets `aria-busy="true"` while loading, unless the element carries its own `aria-busy`. Nothing to change in your code. (#872)

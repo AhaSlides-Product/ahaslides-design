@@ -3156,7 +3156,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "shows a spinner and blocks the button: a click by mouse, Enter, Space or click() reaches no click listener on it and does not follow a link around it. Hover and tooltips still work. It keeps keyboard focus, and screen readers hear it as busy (aria-busy)",
+              "description": "shows a spinner and blocks the button: a click by mouse, Enter, Space or click(), or a double click, reaches no click or dblclick listener on it and does not follow a link around it. Hover and tooltips still work. It keeps keyboard focus, and screen readers hear it as busy (aria-busy)",
               "default": "false"
             },
             {

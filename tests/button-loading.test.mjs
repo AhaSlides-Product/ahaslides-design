@@ -83,3 +83,24 @@ test('a click on a loading button inside a link does not follow the link', { ski
   }, { readyExpr: '!!window.loadingFixtureReady' });
   assert.deepEqual(hashes, { loading: '', loaded: '#followed' });
 });
+
+test('a double click whose first click starts loading reaches the listeners exactly once', { skip }, async () => {
+  const heard = await withPage(fixture, async (command) => {
+    const run = async (expression) => (await command('Runtime.evaluate', { expression, returnByValue: true })).result.value;
+    const { x, y } = await run(`(() => {
+      const button = document.getElementById('starts-loading');
+      window.activations = [];
+      for (const type of ['click', 'dblclick']) {
+        button.addEventListener(type, (event) => { window.activations.push(event.type); button.setAttribute('loading', ''); }, true);
+      }
+      const box = button.getBoundingClientRect();
+      return { x: box.x + 10, y: box.y + box.height / 2 };
+    })()`);
+    for (const clickCount of [1, 2]) {
+      await command('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', buttons: 1, clickCount });
+      await command('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', buttons: 0, clickCount });
+    }
+    return run('window.activations');
+  }, { readyExpr: '!!window.loadingFixtureReady' });
+  assert.deepEqual(heard, ['click']);
+});
