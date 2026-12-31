@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1215.4 — 2026-12-31
+### Fixed
+- `<aha-loader>`: a loader drawn within one second of the last visible one carries on that loop without a jump, even when the old one was removed first. 0.1215.3 only carried on while the old loader was still on screen, so a short blank between two loaders (a direct link that swaps its loader for another) restarted the loop. A loader that appears alone later than that still opens on the finished logo, and a loader that was hidden and not removed counts from the last moment it was visible. Nothing to change in your code. (#875)
+
 ## 0.1215.3 — 2026-12-31
 ### Fixed
 - `<aha-loader>`: a loader that shows up on its own opens on the finished logo every time, not only the first one on a page. 0.1215.1 counted one shared loop from the moment the page opened, so a loader shown later started mid-loop. A loader now joins the loop only when another loader is visible on the page as it appears, which is how a hand-over looks (the next loader is added before the last one is removed), so a hand-over still carries on without a jump. A hidden loader (a closed panel's, say) does not hold the loop for a new visible one. Nothing to change in your code. (#874)
