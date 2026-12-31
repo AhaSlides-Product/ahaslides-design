@@ -27,8 +27,8 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1212.3 — 2026-12-31
 ### Fixed
-- Marketing cards (Cards, Features, Pricing): the card eyebrow (`.aha-marketing-card__eyebrow`) is no longer styled in capitals, so it shows as written, in sentence case (voice rule 10.7). Write eyebrow text in sentence case. (#PR)
-- UX writing guideline: the all-caps label exception now says marketing surfaces follow voice rule 10.7. (#PR)
+- Marketing cards (Cards, Features, Pricing): the card eyebrow (`.aha-marketing-card__eyebrow`) is no longer styled in capitals, so it shows as written, in sentence case (voice rule 10.7). Write eyebrow text in sentence case. (#867)
+- UX writing guideline: the all-caps label exception now says marketing surfaces follow voice rule 10.7. (#867)
 
 ## 0.1212.2 — 2026-12-30
 ### Fixed
