@@ -267,7 +267,7 @@ CI in `.github/workflows/`: `publish.yml` **publishes automatically on every mer
 whose `version` is new (gated by build + standards, tags the release, verifies it resolved —
 using the built-in `GITHUB_TOKEN`, no npm secret; run it via `workflow_dispatch` to re-publish
 or backfill), so the registry can never drift behind master. `pages.yml` deploys `dist/` on every
-push to `master`. `.github/scripts/bump-consumer.sh` opens or
+push to `master`. `.github/scripts/bump-consumer.sh`, run by hand or by an agent, opens or
 refreshes one `ds/auto-bump` PR in an app listed in `.github/ds-consumers.json` (exact pin + regenerated
 lockfile). Bumping `version` (which the standards gate requires per PR) is therefore all a
 merge needs to ship — no manual `git tag`. Maintainer one-time setup: set Pages → Source =

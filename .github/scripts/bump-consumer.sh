@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Usage: bump-consumer.sh <consumer checkout> <design-system checkout> <new version>
-# Env: REPO BASE PACKAGE_DIR LOCKFILE_DIR PACKAGE_MANAGER LOCKFILE GH_TOKEN
+# Usage: bump-consumer.sh <fresh checkout of the app's BASE> <design-system checkout at the release tag> <new version>
+# Env, from the app's entry in ds-consumers.json: REPO BASE PACKAGE_DIR LOCKFILE_DIR PACKAGE_MANAGER LOCKFILE
+# Needs a `gh` login and git credentials that can write to the app, and npm `read:packages` access.
 set -euo pipefail
 
 consumer_dir=$1
@@ -20,7 +21,7 @@ old_version=$(node -e '
 ' "$package_json" "$package_name")
 
 if [ -z "$old_version" ]; then
-  echo "::warning::$REPO does not depend on $package_name in $package_json; skipping."
+  echo "$REPO does not depend on $package_name in $package_json; skipping."
   exit 0
 fi
 if [ "$old_version" = "$new_version" ]; then
@@ -44,7 +45,7 @@ sed -E -i "s#(\"$package_name\"[[:space:]]*:[[:space:]]*\")[^\"]*\"#\1$new_versi
     pnpm*) corepack "$PACKAGE_MANAGER" install --lockfile-only --ignore-scripts --no-frozen-lockfile ;;
     # Yarn 1 has no lockfile-only mode, so this is a full install.
     yarn) yarn install --ignore-scripts --ignore-engines --non-interactive --network-timeout 600000 ;;
-    *)    echo "::error::Unknown package manager '$PACKAGE_MANAGER' for $REPO"; exit 1 ;;
+    *)    echo "Unknown package manager '$PACKAGE_MANAGER' for $REPO" >\&2; exit 1 ;;
   esac
 )
 
