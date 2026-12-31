@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1215.3 — 2026-12-31
+### Fixed
+- `<aha-loader>`: a loader that shows up on its own opens on the finished logo every time, not only the first one on a page. 0.1215.1 counted one shared loop from the moment the page opened, so a loader shown later started mid-loop. A loader now joins the loop only when another loader is visible on the page as it appears, which is how a hand-over looks (the next loader is added before the last one is removed), so a hand-over still carries on without a jump. A hidden loader (a closed panel's, say) does not hold the loop for a new visible one. Nothing to change in your code. (#874)
+
 ## 0.1215.2 — 2026-12-31
 ### Fixed
 - The publish job that should have opened version-raise pull requests in the apps is gone: its token was never set, so it never opened one. `.github/scripts/bump-consumer.sh` stays for running by hand or by an agent, and `.github/ds-consumers.json` now lists ten apps. Nothing to change in your code. (#873)
