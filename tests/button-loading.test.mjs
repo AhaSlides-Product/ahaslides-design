@@ -23,7 +23,7 @@ test('the spinner draws in the label colour of the variant', () => {
 
 const innerBusy = `document.getElementById('save').shadowRoot.querySelector('button').getAttribute('aria-busy')`;
 
-test('a loading button is announced as busy, keeps focus, and no mouse, key or click() activation reaches a listener on it', { skip }, async () => {
+test('a loading button is announced as busy, keeps focus, and no mouse, key or click() activation reaches a click listener on it', { skip }, async () => {
   const seen = await withPage(fixture, async (command) => {
     const run = async (expression) => (await command('Runtime.evaluate', { expression, returnByValue: true })).result.value;
     const { x, y } = await run(`(() => { const box = document.getElementById('save').getBoundingClientRect(); return { x: box.x + box.width / 2, y: box.y + box.height / 2 }; })()`);
@@ -46,10 +46,10 @@ test('a loading button is announced as busy, keeps focus, and no mouse, key or c
     const loading = await run(`({ heard: window.heard.splice(0), focused: document.activeElement.id, busy: ${innerBusy} })`);
     await run(`document.getElementById('save').removeAttribute('loading')`);
     await mouse();
-    return { loading, loaded: await run(`({ clicks: window.heard.filter((entry) => entry.endsWith(':click')), busy: ${innerBusy} })`) };
+    return { loading, loaded: await run(`({ clicks: window.heard, busy: ${innerBusy} })`) };
   }, { readyExpr: '!!window.loadingFixtureReady' });
   assert.deepEqual(seen.loading, { heard: [], focused: 'save', busy: 'true' });
-  assert.deepEqual(seen.loaded, { clicks: ['before-upgrade:click', 'after-upgrade:click'], busy: null });
+  assert.deepEqual(seen.loaded, { clicks: ['after-upgrade-capture:click', 'before-upgrade:click', 'after-upgrade:click'], busy: null });
 });
 
 test('a popconfirm or popover stays shut when its loading trigger is clicked', { skip }, async () => {
@@ -66,4 +66,20 @@ test('a popconfirm or popover stays shut when its loading trigger is clicked', {
     return opened;
   }, { readyExpr: '!!window.loadingFixtureReady' });
   assert.deepEqual(open, []);
+});
+
+test('a click on a loading button inside a link does not follow the link', { skip }, async () => {
+  const hashes = await withPage(fixture, async (command) => {
+    const run = async (expression) => (await command('Runtime.evaluate', { expression, returnByValue: true })).result.value;
+    const { x, y } = await run(`(() => { const box = document.getElementById('linked').getBoundingClientRect(); return { x: box.x + box.width / 2, y: box.y + box.height / 2 }; })()`);
+    const clickAndReadHash = async () => {
+      await command('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', buttons: 1, clickCount: 1 });
+      await command('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', buttons: 0, clickCount: 1 });
+      return run('location.hash');
+    };
+    const loading = await clickAndReadHash();
+    await run(`document.getElementById('linked').removeAttribute('loading')`);
+    return { loading, loaded: await clickAndReadHash() };
+  }, { readyExpr: '!!window.loadingFixtureReady' });
+  assert.deepEqual(hashes, { loading: '', loaded: '#followed' });
 });
