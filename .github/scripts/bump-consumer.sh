@@ -48,28 +48,20 @@ sed -E -i "s#(\"$package_name\"[[:space:]]*:[[:space:]]*\")[^\"]*\"#\1$new_versi
   esac
 )
 
-git config user.name  "github-actions[bot]"
-git config user.email "github-actions[bot]@users.noreply.github.com"
 git checkout -B "$bump_branch"
 git add "$package_json" "$LOCKFILE"
 git commit -m "chore(deps): bump $package_name to $new_version"
-
-existing_pr=$(gh pr list --repo "$REPO" --head "$bump_branch" --base "$BASE" --state open --json number --jq '.[0].number // empty')
-if [ -n "$existing_pr" ]; then
-  # A ready pull request could merge by itself with a version nobody checked.
-  gh pr ready "$existing_pr" --undo --repo "$REPO"
-fi
 git push --force origin "$bump_branch"
 
 entries_file=$(mktemp)
 node "$design_dir/.github/scripts/changelog-between.mjs" "$design_dir/CHANGELOG.md" "$old_version" "$new_version" > "$entries_file"
 body_file=$(mktemp)
 {
-  echo "Automatic design system bump, opened by the \`ahaslides-design\` bump-consumers workflow."
+  echo "Design system bump, opened by \`bump-consumer.sh\` in \`ahaslides-design\`."
   echo
   echo "1. \`$package_name\`: \`$old_version\` → \`$new_version\` (exact pin), lockfile regenerated with $PACKAGE_MANAGER."
   echo "2. Changelog: [CHANGELOG.md at v$new_version]($design_repo_url/blob/v$new_version/CHANGELOG.md) · [diff v$old_version...v$new_version]($design_repo_url/compare/v$old_version...v$new_version)"
-  echo "3. Not auto-merged. Check the app, then merge. The next daily run after a DS release force-pushes \`$bump_branch\` and refreshes this PR."
+  echo "3. A newer DS release force-pushes \`$bump_branch\` and refreshes this PR; closing it declines this version."
   echo
   echo "<details><summary>Changelog entries $old_version → $new_version</summary>"
   echo
@@ -79,10 +71,11 @@ body_file=$(mktemp)
   echo "</details>"
 } > "$body_file"
 
+existing_pr=$(gh pr list --repo "$REPO" --head "$bump_branch" --base "$BASE" --state open --json number --jq '.[0].number // empty')
 if [ -n "$existing_pr" ]; then
   # `gh pr edit` also needs read:org.
   gh api -X PATCH "repos/$REPO/pulls/$existing_pr" -f title="$title" -F body=@"$body_file" --silent
   echo "Updated $REPO#$existing_pr"
 else
-  gh pr create --draft --repo "$REPO" --base "$BASE" --head "$bump_branch" --title "$title" --body-file "$body_file"
+  gh pr create --repo "$REPO" --base "$BASE" --head "$bump_branch" --title "$title" --body-file "$body_file"
 fi

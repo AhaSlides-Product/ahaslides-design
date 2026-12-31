@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1215.2 — 2026-12-31
 ### Fixed
-- Version-raise pull requests in the apps: they now come from a daily workflow as drafts, for ten apps instead of five, and the run fails when its token is missing instead of passing without opening anything. Nothing to change in your code. (#873)
+- The publish job that should have opened version-raise pull requests in the apps is gone: its token was never set, so it never opened one. `.github/scripts/bump-consumer.sh` stays for running by hand or by an agent, and `.github/ds-consumers.json` now lists ten apps. Nothing to change in your code. (#873)
 
 ## 0.1215.1 — 2026-12-31
 ### Changed
