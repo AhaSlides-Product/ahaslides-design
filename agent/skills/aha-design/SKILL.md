@@ -149,7 +149,9 @@ Read the list from the DS each time — surfaces get added.
    `node node_modules/@ahaslides-product/design/icon-search.mjs <words>` (in the design-system repo
    `npm run icon-search <words>`), `https://design.ahaslides.io/icons/index.html?q=<words>`, or the
    "Find by meaning" list in `icons.llms.txt` ("help" finds `system-question`, "delete" finds
-   `system-trash`). Try two or three synonyms. Never inline an `<svg>` or add a `.svg` file in an app
+   `system-trash`). Try two or three synonyms. Replacing an old app icon (`ArrowLeft`, `fas fa-heart`, an
+   Ant type)? Search that old name: it prints the closest icon and the sizes at which it looks the same.
+   Never inline an `<svg>` or add a `.svg` file in an app
    (the plugin blocks both), and never an icon from another library (`<font-awesome-icon>`, `fa fa-*`,
    `zmdi`, `material-icons`: the `foreign-icon-library` lint). Only when nothing fits, add the glyph to the design system, with meaning
    words, the paired stroke (12px 1px, 16px 1.5px, 24px 2px, 32px 2.5px) and an `Icon search:` line

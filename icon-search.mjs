@@ -4,10 +4,12 @@
  *
  *   npm run icon-search help                     (in this repo)
  *   node node_modules/@ahaslides-product/design/icon-search.mjs delete   (in an app)
+ *   … ArrowLeft | "fas fa-heart" | down:outline  an old app icon name: prints what replaces it
  *   … --json                                     machine-readable
  *
  * Matches the words against each glyph's name and its meaning words (icons/meaning.json, carried in
  * icons/registry.json), so "help" finds system-question and "delete" finds system-trash.
+ * An old icon name (icons/old-names.json) also prints its replacement and the sizes at which it looks the same.
  */
 import { readFileSync, realpathSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -57,6 +59,30 @@ export function searchIcons(registryIcons, query, limit = 10) {
   return results.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name)).slice(0, limit);
 }
 
+const OLD_SETS = { kit: 'old icon kit', fontAwesome: 'Font Awesome', ant: 'Ant Design' };
+
+/** Entries of icons/old-names.json for an old icon name: a kit name or file path, Font Awesome classes, an Ant type. */
+export function findOldNames(oldNames, query) {
+  const text = String(query).trim();
+  const kitName = text.split('/').pop().replace(/\.svg$/i, '').toLowerCase();
+  const classes = text.toLowerCase().split(/\s+/);
+  const style = classes.find(name => /^fa[srlbd]$/.test(name));
+  const matches = {
+    kit: name => name.toLowerCase() === kitName,
+    fontAwesome: name => classes.includes(name.split(' ')[1]) && (!style || name.startsWith(`${style} `)),
+    ant: name => name === text.toLowerCase() || name.split(':')[0] === text.toLowerCase(),
+  };
+  return Object.keys(OLD_SETS).flatMap(set => Object.entries(oldNames[set])
+    .filter(([name]) => matches[set](name))
+    .map(([name, entry]) => ({ set, name, ...entry })));
+}
+
+function describeOldName({ set, name, use, same, colour, note }) {
+  const verdict = !use ? 'nothing in the design system replaces it'
+    : `use ${use}; ${same.length ? `looks the same at ${same.join(', ')} px, treat any other size as different` : 'it looks different'}`;
+  return [`${name} (${OLD_SETS[set]}): ${verdict}.`, colour && `Its own colour was ${colour}.`, note].filter(Boolean).join(' ');
+}
+
 /** The text of a pull request's "Icon search:" section: from that label to the next blank line. */
 export function iconSearchDeclaration(pullRequestBody) {
   const label = /^[ \t*_>-]*Icon search[*_]*:/i;
@@ -97,14 +123,16 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.a
     console.error('usage: npm run icon-search <words>   e.g. npm run icon-search help');
     process.exit(2);
   }
-  const registry = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'icons', 'registry.json'), 'utf8'));
-  const results = searchIcons(registry.icons, query);
+  const readIcons = (file) => JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'icons', file), 'utf8'));
+  const results = searchIcons(readIcons('registry.json').icons, query);
+  const oldNames = findOldNames(readIcons('old-names.json'), query);
   if (args.includes('--json')) {
-    console.log(JSON.stringify({ query, gallery: `${ICON_GALLERY}?q=${encodeURIComponent(query)}`, results }, null, 2));
+    console.log(JSON.stringify({ query, gallery: `${ICON_GALLERY}?q=${encodeURIComponent(query)}`, oldNames, results }, null, 2));
     process.exit(0);
   }
-  if (!results.length) console.log(`No icon matches "${query}". Try a synonym, or browse ${ICON_GALLERY}`);
+  if (oldNames.length) console.log(`${oldNames.map(describeOldName).join('\n')}\n`);
+  if (!results.length && !oldNames.length) console.log(`No icon matches "${query}". Try a synonym, or browse ${ICON_GALLERY}`);
   for (const { name, meaning } of results) console.log(`${name.padEnd(40)} ${meaning.join(', ')}`);
-  console.log(`\nUse one by name: <aha-icon name="${results[0]?.name || 'system-bell'}" size="16">. Browse: ${ICON_GALLERY}?q=${encodeURIComponent(query)}`);
+  console.log(`\nUse one by name: <aha-icon name="${oldNames.find(entry => entry.use && !entry.use.includes('/'))?.use || results[0]?.name || 'system-bell'}" size="16">. Browse: ${ICON_GALLERY}?q=${encodeURIComponent(query)}`);
   console.log('Nothing fits? Only then add a glyph to the DS (icons/svg/<family>/), and say in the pull request what you searched and why each close match did not fit.');
 }

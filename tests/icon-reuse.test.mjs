@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { searchIcons, iconSearchDeclaration, checkIconSearchDeclaration } from '../icon-search.mjs';
+import { searchIcons, findOldNames, iconSearchDeclaration, checkIconSearchDeclaration } from '../icon-search.mjs';
 import { DUPLICATE_THRESHOLD, readGlyphSources, rasteriseAll, rasteriseIcon, similarity, isVariantPair, nearDuplicatePairs, evaluateDuplicateGate, readIntentionalPairs, pairKey } from '../icon-similarity.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -20,6 +20,19 @@ test('icon search finds a glyph by meaning, not only by name', () => {
 
 test('icon search folds aliases into their glyph', () => {
   assert.ok(searchIcons(registry, 'medal').every(result => !registry[result.name].aliasOf));
+});
+
+test('an old icon name finds its replacement in every spelling the apps use', () => {
+  const oldNames = JSON.parse(readFileSync(join(root, 'icons', 'old-names.json'), 'utf8'));
+  const replacements = (query) => findOldNames(oldNames, query).map(entry => entry.use);
+  assert.deepEqual(replacements('ArrowLeft'), ['system-arrow-left']);
+  assert.deepEqual(replacements('src/icons/ArrowLeft.svg'), ['system-arrow-left']);
+  assert.deepEqual(replacements('fas fa-lg fa-heart'), ['system-heart-straight-filled']);
+  assert.deepEqual(replacements('down:outline'), ['system-caret-down']);
+  assert.deepEqual(replacements('help'), []);
+  const gone = [oldNames.kit, oldNames.fontAwesome, oldNames.ant].flatMap(Object.values).map(entry => entry.use)
+    .filter(use => use && !registry[use] && !existsSync(join(root, use)));
+  assert.deepEqual(gone, []);
 });
 
 test('a filled square covers the half of the grid it sits on', () => {
