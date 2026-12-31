@@ -30,8 +30,9 @@ if [ "$old_version" = "$new_version" ]; then
 fi
 
 title="chore(deps): bump $package_name $old_version → $new_version"
-if gh pr list --repo "$REPO" --head "$bump_branch" --base "$BASE" --state all --json title --jq '.[].title' | grep -Fx "$title"; then
-  echo "$REPO already has this pull request, open or closed; nothing to do."
+raised_titles=$(gh api --paginate "repos/$REPO/pulls?state=all&head=${REPO%%/*}:$bump_branch&base=$BASE&per_page=100" --jq '.[].title')
+if grep -q "→ ${new_version//./\\.}$" <<< "$raised_titles"; then
+  echo "$REPO already has a pull request for $new_version, open or closed; nothing to do."
   exit 0
 fi
 
