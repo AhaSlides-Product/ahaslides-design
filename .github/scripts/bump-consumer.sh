@@ -29,10 +29,8 @@ if [ "$old_version" = "$new_version" ]; then
 fi
 
 title="chore(deps): bump $package_name $old_version → $new_version"
-existing=$(gh pr list --repo "$REPO" --head "$bump_branch" --base "$BASE" --state open --json number,title --jq '.[0] // empty | "\(.number) \(.title)"')
-existing_pr=${existing%% *}
-if [ "${existing#* }" = "$title" ]; then
-  echo "$REPO#$existing_pr already raises $package_name to $new_version."
+if gh pr list --repo "$REPO" --head "$bump_branch" --base "$BASE" --state all --json title --jq '.[].title' | grep -Fx "$title"; then
+  echo "$REPO already has this pull request, open or closed; nothing to do."
   exit 0
 fi
 
@@ -55,6 +53,12 @@ git config user.email "github-actions[bot]@users.noreply.github.com"
 git checkout -B "$bump_branch"
 git add "$package_json" "$LOCKFILE"
 git commit -m "chore(deps): bump $package_name to $new_version"
+
+existing_pr=$(gh pr list --repo "$REPO" --head "$bump_branch" --base "$BASE" --state open --json number --jq '.[0].number // empty')
+if [ -n "$existing_pr" ]; then
+  # A ready pull request could merge by itself with a version nobody checked.
+  gh pr ready "$existing_pr" --undo --repo "$REPO"
+fi
 git push --force origin "$bump_branch"
 
 entries_file=$(mktemp)
@@ -76,7 +80,8 @@ body_file=$(mktemp)
 } > "$body_file"
 
 if [ -n "$existing_pr" ]; then
-  gh pr edit "$existing_pr" --repo "$REPO" --title "$title" --body-file "$body_file"
+  # `gh pr edit` also needs read:org.
+  gh api -X PATCH "repos/$REPO/pulls/$existing_pr" -f title="$title" -F body=@"$body_file" --silent
   echo "Updated $REPO#$existing_pr"
 else
   gh pr create --draft --repo "$REPO" --base "$BASE" --head "$bump_branch" --title "$title" --body-file "$body_file"
