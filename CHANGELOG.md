@@ -33,6 +33,14 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 ### Changed
 - Nothing to change in your code: `./icons` and `./illustrations` keep their exports and still load the full set. (#870)
 
+## 0.1215.3 — 2026-12-31
+### Fixed
+- `<aha-loader>`: a loader that shows up on its own opens on the finished logo every time, not only the first one on a page. 0.1215.1 counted one shared loop from the moment the page opened, so a loader shown later started mid-loop. A loader now joins the loop only when another loader is visible on the page as it appears, which is how a hand-over looks (the next loader is added before the last one is removed), so a hand-over still carries on without a jump. A hidden loader (a closed panel's, say) does not hold the loop for a new visible one. Nothing to change in your code. (#874)
+
+## 0.1215.2 — 2026-12-31
+### Fixed
+- The publish job that should have opened version-raise pull requests in the apps is gone: its token was never set, so it never opened one. `.github/scripts/bump-consumer.sh` stays for running by hand or by an agent, and `.github/ds-consumers.json` now lists ten apps. Nothing to change in your code. (#873)
+
 ## 0.1215.1 — 2026-12-31
 ### Changed
 - `<aha-loader>`: every splash loader on a page now plays at the same point of its loop, so when one loader replaces another (the editor opening through two to four loaders in a row) the motion carries on instead of jumping back to the logo. A new loader joins mid-loop rather than opening on the finished logo. The tiles, `engine="svg"` and reduced motion are unchanged. Nothing to change in your code. (#869)
