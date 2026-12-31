@@ -46,7 +46,7 @@ sed -E -i "s#(\"$package_name\"[[:space:]]*:[[:space:]]*\")[^\"]*\"#\1$new_versi
     pnpm*) corepack "$PACKAGE_MANAGER" install --lockfile-only --ignore-scripts --no-frozen-lockfile ;;
     # Yarn 1 has no lockfile-only mode, so this is a full install.
     yarn) yarn install --ignore-scripts --ignore-engines --non-interactive --network-timeout 600000 ;;
-    *)    echo "Unknown package manager '$PACKAGE_MANAGER' for $REPO" >\&2; exit 1 ;;
+    *)    echo "Unknown package manager '$PACKAGE_MANAGER' for $REPO" >&2; exit 1 ;;
   esac
 )
 
