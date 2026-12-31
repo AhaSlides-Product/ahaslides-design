@@ -25,10 +25,36 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1211.0 — 2026-12-24
+## 0.1214.0 — 2026-12-31
 
 ### Added
 - Blog article website section family (`marketing/article.json`): post header, article body that styles plain CMS HTML (headings, lists, quote, figure, code, table, callout), the `aha-text-link` class with the Button text-link values, a table of contents that sticks on desktop and folds into a button on a phone, a share row with brand icons and Copy link, and the Article page layout that ties them together at a 720px measure; category and post tags use `aha-tag` link mode (#684)
+
+## 0.1212.2 — 2026-12-30
+### Fixed
+- `<aha-loader>`: a loader inside an iframe that the page then removes no longer keeps running. It raised a "ResizeObserver loop" error on every frame and kept its animation loop going until the page closed. Looks and timing are unchanged, nothing to change in your code. (#866)
+
+## 0.1212.1 — 2026-12-30
+### Fixed
+- `<aha-answer-list>` and `<aha-answer-option>`: setting an attribute to the value it already has no longer redraws the rows, so a page that sets every attribute again on each live count stays responsive on slow phones. Nothing to change in your code. (#865)
+
+## 0.1212.0 — 2026-12-30
+### Changed
+- Voice rules, the brand director's social copy rules of 17 December: new 13.30 to 13.37 (don't manufacture profundity, every hook makes sense on first reading, don't manufacture problems to create hooks, don't force metaphors, don't narrate what the audience can already see, don't rewrite copy per channel without a good reason, simplicity can be the strongest choice, and the final editorial checks). Tagged external, social-ads; they cross-reference 13.2, 13.3, 13.4 and 13.20. (#861)
+- Voice rules, the brand director's calls of 30 December: the homepage headline is never a description in body copy and feature pages may describe AhaSlides by their feature (5.5); "maths" in everything people read, "math" only in search keyword fields, hashtags and URLs (10.6, 14.3); sentence case applies in every language, styled capitals count and a genuine question keeps its question mark (10.7); local language only in checked emails aimed at one market (new 10.12). (#861)
+- Colour rules, the brand director's calls of 30 December: an unfamiliar audience is no reason to leave the brand look (4.5); a real product screenshot may sit in its own white card (4.7). (#861)
+
+## 0.1210.4 — 2026-12-29
+### Fixed
+- Features and Testimonials card scrollers: a linked card's hover shadow is no longer cut off at the bottom or at the sides of the first and last card. (#864)
+
+## 0.1210.3 — 2026-12-29
+### Fixed
+- `<aha-rank-list>`: the ordinal badge now fills with the deck accent and takes its numeral from `--aha-deck-accent-ink` (black or white, whichever reads on the accent), instead of a fixed white numeral on the 3:1 deepened mark. A light accent such as yellow gets a readable black numeral; a Vivid Pink (#E70E68) or dark accent gets a white numeral, whatever the deck ink is. With no deck variables the badge is unchanged. (#862)
+
+## 0.1210.2 — 2026-12-29
+### Changed
+- Linked website cards (Marketing cards, including those in the Features and Pricing sections, and Testimonials cards) no longer move up on hover: they keep the pink border and drop shadow. (#863)
 
 ## 0.1210.1 — 2026-12-23
 ### Changed

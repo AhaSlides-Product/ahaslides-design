@@ -39,7 +39,7 @@
     },
     {
       "label": "Badge",
-      "value": "24px circle in the deck accent, white 12px semibold numeral, renumbers live"
+      "value": "24px circle in the raw deck accent, 12px semibold numeral in the deck accent ink (black or white, whichever reads on the accent; white with no deck), renumbers live"
     },
     {
       "label": "Move",

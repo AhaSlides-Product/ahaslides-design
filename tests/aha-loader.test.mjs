@@ -8,6 +8,7 @@ const stub = () => {
 };
 globalThis.HTMLElement = class {
   constructor() { this.attributes = new Map(); this.fired = []; }
+  get ownerDocument() { return { defaultView: globalThis }; }
   dispatchEvent(e) { this.fired.push(e); }
   attachShadow() {
     const nodes = { blur: stub(), liquid: stub(), petals: [0, 1, 2, 3].map(stub), dots: Array.from({ length: 8 }, stub) };

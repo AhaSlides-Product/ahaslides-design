@@ -48,7 +48,7 @@
 .aha-testimonials__track{
   display:flex;gap:var(--aha-section-space-item);
   overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none; /* ds-lint-allow: overflow-x-scroll (swipeable carousel track, scrolled by the arrow buttons and arrow keys) */
-  padding:var(--aha-space-16) 0 var(--aha-space-32);margin:calc(-1 * var(--aha-space-16)) 0 calc(-1 * var(--aha-space-32)); /* overflow-x clips overflow-y too: room for the linked card's hover lift and shadow */
+  --aha-shadow-side:min(var(--aha-space-24),var(--aha-section-space-item));padding:var(--aha-space-16) var(--aha-shadow-side) var(--aha-space-36);margin:calc(-1 * var(--aha-space-16)) calc(-1 * var(--aha-shadow-side)) calc(-1 * var(--aha-space-32));scroll-padding-inline:var(--aha-shadow-side); /* overflow-x clips overflow-y too: room for the linked card's hover shadow */
 }
 .aha-testimonials__track::-webkit-scrollbar{display:none}
 .aha-testimonials__track:focus-visible{outline:var(--aha-space-2) solid var(--aha-focus);outline-offset:var(--aha-space-2)}
@@ -77,8 +77,8 @@
 .aha-testimonials__cta{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--aha-space-12);margin-top:var(--aha-section-space-group)}
 .aha-testimonials__cta--start{justify-content:flex-start}
 .aha-testimonials__more{display:inline-flex;align-items:center;gap:var(--aha-space-8);margin-top:auto;font-size:var(--aha-size-default);font-weight:var(--aha-weight-semibold);color:var(--aha-text-default)}
-.aha-testimonials__card--linked{transition:transform var(--aha-motion-mid) var(--aha-ease-out),box-shadow var(--aha-motion-mid) var(--aha-ease-out),border-color var(--aha-motion-mid) var(--aha-ease-out)}
-.aha-testimonials__card--linked:hover{transform:translateY(calc(-1 * var(--aha-space-4)));border-color:var(--aha-border-hover);box-shadow:0 var(--aha-space-12) var(--aha-space-24) var(--aha-ink-a10)}
+.aha-testimonials__card--linked{transition:box-shadow var(--aha-motion-mid) var(--aha-ease-out),border-color var(--aha-motion-mid) var(--aha-ease-out)}
+.aha-testimonials__card--linked:hover{border-color:var(--aha-border-hover);box-shadow:0 var(--aha-space-12) var(--aha-space-24) var(--aha-ink-a10)}
 .aha-testimonials__card--linked:hover .aha-testimonials__more{color:var(--aha-text-link-hover)}
 .aha-testimonials--accent{box-shadow:inset 0 0 0 100vmax var(--aha-bg-accent)}
 .aha-testimonials__header--centre{justify-content:center;text-align:center}
@@ -91,7 +91,6 @@
 .aha-testimonials__card-body>.aha-testimonials__person:last-child{margin-top:auto}
 @media (prefers-reduced-motion:reduce){
   .aha-testimonials__card--linked{transition:none}
-  .aha-testimonials__card--linked:hover{transform:none}
 }
 @container aha-testimonials (max-width:991px){
   .aha-testimonials__title{font-size:var(--aha-size-h3)}
