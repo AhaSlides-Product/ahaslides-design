@@ -3156,7 +3156,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "shows a spinner and blocks the button: it ignores the mouse, and Enter, Space and click() reach no click listener on it. It keeps keyboard focus",
+              "description": "shows a spinner and blocks the button: it ignores the mouse, and Enter, Space and click() reach no click listener on it. It keeps keyboard focus, and screen readers hear it as busy (aria-busy)",
               "default": "false"
             },
             {

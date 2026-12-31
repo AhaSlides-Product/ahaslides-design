@@ -31,6 +31,11 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ### Fixed
 - `<aha-popconfirm>` and `<aha-popover>`: a click on a loading trigger does not open them. (#872)
+- `<aha-button loading>` tells screen readers it is busy: the inner button gets `aria-busy="true"` while loading, unless the element carries its own `aria-busy`. Nothing to change in your code. (#872)
+
+## 0.1215.4 — 2026-12-31
+### Fixed
+- `<aha-loader>`: a loader drawn within one second of the last visible one carries on that loop without a jump, even when the old one was removed first. 0.1215.3 only carried on while the old loader was still on screen, so a short blank between two loaders (a direct link that swaps its loader for another) restarted the loop. A loader that appears alone later than that still opens on the finished logo, and a loader that was hidden and not removed counts from the last moment it was visible. Nothing to change in your code. (#875)
 
 ## 0.1215.3 — 2026-12-31
 ### Fixed
