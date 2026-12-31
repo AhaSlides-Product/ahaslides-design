@@ -45,7 +45,7 @@ test('an app bundle importing one icon, one illustration and one logo by package
   assert.ok(outputFiles.some((file) => /thesplash.*\.svg$/.test(file.path)));
 });
 
-async function open(query) {
+async function open(scenario) {
   const requested = [];
   const server = createServer((request, response) => {
     const file = join(root, normalize(new URL(request.url, 'http://localhost').pathname));
@@ -55,7 +55,7 @@ async function open(query) {
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   try {
-    const url = `http://127.0.0.1:${server.address().port}/tests/single-icon-loading.html#${new URLSearchParams(query)}`;
+    const url = `http://127.0.0.1:${server.address().port}/tests/single-icon-loading.html#${scenario}`;
     const page = await evaluateInPage(url, 'window.result', { readyExpr: '!!window.result', timeout: 45000 });
     return { ...page, catalogueFiles: requested.map((file) => file.split('/').pop()).filter((file) => file.endsWith('-registry.js')) };
   } finally {
@@ -65,7 +65,7 @@ async function open(query) {
 }
 
 test('one icon and one illustration draw without the full sets, in the text colour and at the paired stroke', { skip }, async () => {
-  const page = await open([['element', 'aha-icon:system-bell'], ['element', 'aha-illustration:empty-folder'], ['load', 'icons/system-bell'], ['load', 'illustrations/empty-folder']]);
+  const page = await open('singles-only');
   assert.deepEqual(page.errors, []);
   assert.deepEqual(page.states, { 'system-bell': 'drawn', 'empty-folder': 'drawn' });
   assert.deepEqual(page.catalogueFiles, []);
@@ -74,8 +74,8 @@ test('one icon and one illustration draw without the full sets, in the text colo
 });
 
 test('a name nobody imported fetches the full set and draws, and only a wrong name gets the error box', { skip }, async () => {
-  for (const [tag, dir, single, other] of [['aha-icon', 'icons', 'system-bell', 'system-gear'], ['aha-illustration', 'illustrations', 'empty-folder', 'empty-report']]) {
-    const page = await open([single, other, 'no-such-name'].map((name) => ['element', `${tag}:${name}`]).concat([['load', `${dir}/${single}`], ['settled', 'error box']]));
+  for (const [dir, single, other] of [['icons', 'system-bell', 'system-gear'], ['illustrations', 'empty-folder', 'empty-report']]) {
+    const page = await open(`other-${dir}`);
     assert.deepEqual(page.errors, []);
     assert.deepEqual(page.states, { [single]: 'drawn', [other]: 'drawn', 'no-such-name': 'error box' });
     assert.deepEqual(page.catalogueFiles, [`${dir}-registry.js`]);
