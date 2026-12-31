@@ -25,11 +25,25 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1212.1 — 2026-12-30
+## 0.1213.0 — 2026-12-31
 
 ### Added
 
 - `aha-uploader` `size="lg"`: a larger text-mode drop zone for zones that fill a modal body or large panel (image and audio upload modals). 48px icon, 18px prompt, 16px description, 16px gap and 48/24 padding, all from DS type and spacing tokens; the neutral icon colour and the 4px description gap are kept. The default zone is unchanged (DESY-570, #776). (#776)
+
+## 0.1212.2 — 2026-12-30
+### Fixed
+- `<aha-loader>`: a loader inside an iframe that the page then removes no longer keeps running. It raised a "ResizeObserver loop" error on every frame and kept its animation loop going until the page closed. Looks and timing are unchanged, nothing to change in your code. (#866)
+
+## 0.1212.1 — 2026-12-30
+### Fixed
+- `<aha-answer-list>` and `<aha-answer-option>`: setting an attribute to the value it already has no longer redraws the rows, so a page that sets every attribute again on each live count stays responsive on slow phones. Nothing to change in your code. (#865)
+
+## 0.1212.0 — 2026-12-30
+### Changed
+- Voice rules, the brand director's social copy rules of 17 December: new 13.30 to 13.37 (don't manufacture profundity, every hook makes sense on first reading, don't manufacture problems to create hooks, don't force metaphors, don't narrate what the audience can already see, don't rewrite copy per channel without a good reason, simplicity can be the strongest choice, and the final editorial checks). Tagged external, social-ads; they cross-reference 13.2, 13.3, 13.4 and 13.20. (#861)
+- Voice rules, the brand director's calls of 30 December: the homepage headline is never a description in body copy and feature pages may describe AhaSlides by their feature (5.5); "maths" in everything people read, "math" only in search keyword fields, hashtags and URLs (10.6, 14.3); sentence case applies in every language, styled capitals count and a genuine question keeps its question mark (10.7); local language only in checked emails aimed at one market (new 10.12). (#861)
+- Colour rules, the brand director's calls of 30 December: an unfamiliar audience is no reason to leave the brand look (4.5); a real product screenshot may sit in its own white card (4.7). (#861)
 
 ## 0.1210.4 — 2026-12-29
 ### Fixed
