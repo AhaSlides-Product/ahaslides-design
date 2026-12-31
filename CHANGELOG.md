@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1215.3 — 2026-12-31
+### Fixed
+- `<aha-loader>`: the first loader on a page opens on the finished logo again. 0.1215.1 counted the shared loop from the moment the page opened, so an app showing a still logo until the loader's code arrived could see it snap to a mid-loop loader. The loop now starts when the first loader is drawn; later loaders still join it without a jump. Nothing to change in your code. (#874)
+
 ## 0.1215.1 — 2026-12-31
 ### Changed
 - `<aha-loader>`: every splash loader on a page now plays at the same point of its loop, so when one loader replaces another (the editor opening through two to four loaders in a row) the motion carries on instead of jumping back to the logo. A new loader joins mid-loop rather than opening on the finished logo. The tiles, `engine="svg"` and reduced motion are unchanged. Nothing to change in your code. (#869)
