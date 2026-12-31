@@ -29,6 +29,11 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 ### Changed
 - 14 properties that could only be read can now be set too, and setting one does the same as setting the attribute: `name` on `<aha-radio>`; `options` on `<aha-segmented>` (a list, or its JSON or pipe text); `name`, `src`, `size` and `tooltip` on `<aha-avatar>`; `flip` and `trigger` on `<aha-popover>`; `readonly` on `<aha-rate>`; `name`, `email` and `src` on `<aha-user-info>`; `accept` and `multiple` on `<aha-uploader>`. Vue 3 and React 19 set these as properties, so until now Vue 3 lost the value and React 19 threw an error. HTML, `setAttribute`, Vue 2 and React 18 are unchanged. If a Vue 3 page has one of these without `.attr`, the value now shows, so check that page when you update. (#868)
 
+## 0.1212.3 — 2026-12-31
+### Fixed
+- Marketing cards (Cards, Features, Pricing): the card eyebrow (`.aha-marketing-card__eyebrow`) is no longer styled in capitals, so it shows as written, in sentence case (voice rule 10.7). Write eyebrow text in sentence case. (#867)
+- UX writing guideline: the all-caps label exception now says marketing surfaces follow voice rule 10.7. (#867)
+
 ## 0.1212.2 — 2026-12-30
 ### Fixed
 - `<aha-loader>`: a loader inside an iframe that the page then removes no longer keeps running. It raised a "ResizeObserver loop" error on every frame and kept its animation loop going until the page closed. Looks and timing are unchanged, nothing to change in your code. (#866)
