@@ -16,6 +16,7 @@ globalThis.HTMLElement = class {
     this.shadowRoot = {
       nodes,
       get firstChild() { return html ? {} : null; },
+      getAnimations: () => [],
       get innerHTML() { return html; },
       set innerHTML(v) { html = v; },
       querySelector: s => ({ '.goo-blur': nodes.blur, '.liquid': nodes.liquid })[s] ?? null,
