@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1222.0 — 2027-01-01
+### Added
+- Five system icons. Selected states of an outline icon: `system-user-filled` (also for a count of people), `system-projector-screen-chart-filled` and `system-emoji-bubble-filled`. New meanings: `system-chat-check-filled` (a question that has been answered) and `system-prohibit` (turned down or not allowed; `system-x-circle` stays for wrong, failed or cancel). (#129)
+
 ## 0.1219.0 — 2027-01-01
 ### Changed
 - `<aha-modal>` starts focus on the first field inside it that carries `autofocus` (a native field or a DS field such as `<aha-input autofocus>`), and scrolls it into view. Without one, or when that field is hidden or disabled, focus starts on the dialog as before. (#878)
