@@ -31,6 +31,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ### Fixed
 - `<aha-modal>`: Tab goes on from a scrolling list inside it, and reaches one that is the last stop, where it used to jump back to the ✕. (#878)
+- `<aha-modal>`: Tab stays inside a modal that ends in a scrolling list in Safari too, where such a list is no Tab stop. (#878)
 - `<aha-modal>`: Tab reaches the controls of an open popover that is drawn outside the modal, right after its trigger. The trigger names the popover with `aria-describedby`, or with `aria-controls` and `aria-expanded="true"`. (#878)
 
 ## 0.1218.2 — 2027-01-01

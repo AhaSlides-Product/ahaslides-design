@@ -35,7 +35,7 @@ test('a scrolling list is a Tab stop: Tab goes on from it, and reaches it when i
     modal.shadowRoot.querySelector('.close').focus(); out.push(tab(), tab(true));
     out.push(tab());
     return out;`);
-  assert.deepEqual(r, ['folders', 'left to the browser', 'left to the browser', 'left to the browser', 'last-folders', 'close']);
+  assert.deepEqual(r, ['folders', 'left to the browser', 'left to the browser', 'last-folders', 'left to the browser', 'close']);
 });
 
 test('Tab reaches an open popover drawn outside the modal, right after its trigger, and comes back', { skip }, async () => {
@@ -47,4 +47,11 @@ test('Tab reaches an open popover drawn outside the modal, right after its trigg
     out.push(tab());
     return out;`);
   assert.deepEqual(r, ['close', 'see-plans', 'upgrade-now', 'folder', 'upgrade-now', 'see-plans', 'close', 'left to the browser']);
+});
+
+test('Tab from a focused control with tabindex="-1" goes on to its neighbours, not to the cross', { skip }, async () => {
+  const r = await run(`
+    await open('#roving'); document.querySelector('#current').focus();
+    return [tab(), tab(true)];`);
+  assert.deepEqual(r, ['left to the browser', 'left to the browser']);
 });
