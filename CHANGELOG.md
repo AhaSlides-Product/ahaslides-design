@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1220.0 — 2027-01-01
 ### Added
-- 13 icons moved from the presenter's old icon kit with their drawing and drawn size kept (single-colour ones put on the DS icon ink): `system-eraser`, `system-cloud-check`, `system-cloud-warning`, `system-control-square`, `system-command-square`, `system-h-square`, `system-tray-arrow-down`, `system-line-segment`, `system-arrow-up-right`, `system-cell-signal`, `system-triangle`, `slidetype-idea-board` and `slidetype-pick-image`; and three pictures for `<aha-illustration>` moved from the same kit in their own proportions: `laptop-and-pc`, `audience-feedback` and `sample-qr-code`. (#879)
+- 18 icons for `<aha-icon>` moved from the old icon kit the presenter and audience apps use, with their drawing and drawn size kept (single-colour ones take the text colour, multi-colour ones keep their own): `system-eraser`, `system-control-square`, `system-command-square`, `system-h-square`, `system-tray-arrow-down`, `system-line-segment`, `system-arrow-up-right`, `system-cell-signal`, `system-triangle`, `system-qr-code-sample`, `system-chat-check-filled`, `system-prohibit`, `system-profile-filled`, `system-user-filled`, `system-projector-screen-filled`, `system-emoji-bubble-filled`, `slidetype-idea-board`, `slidetype-pick-image`; and two pictures for `<aha-illustration>` from the same kit in their own proportions: `laptop-and-pc` and `audience-feedback`. (#879)
 
 ## 0.1219.0 — 2027-01-01
 ### Changed
