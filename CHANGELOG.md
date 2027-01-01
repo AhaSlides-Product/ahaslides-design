@@ -25,11 +25,36 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1213.0 — 2026-12-31
+## 0.1219.0 — 2027-01-01
 
 ### Added
 
 - `aha-uploader` `size="lg"`: a larger text-mode drop zone for zones that fill a modal body or large panel (image and audio upload modals). 48px icon, 18px prompt, 16px description, 16px gap and 48/24 padding, all from DS type and spacing tokens; the neutral icon colour and the 4px description gap are kept. The default zone is unchanged (DESY-570, #776). (#776)
+
+## 0.1215.4 — 2026-12-31
+### Fixed
+- `<aha-loader>`: a loader drawn within one second of the last visible one carries on that loop without a jump, even when the old one was removed first. 0.1215.3 only carried on while the old loader was still on screen, so a short blank between two loaders (a direct link that swaps its loader for another) restarted the loop. A loader that appears alone later than that still opens on the finished logo, and a loader that was hidden and not removed counts from the last moment it was visible. Nothing to change in your code. (#875)
+
+## 0.1215.3 — 2026-12-31
+### Fixed
+- `<aha-loader>`: a loader that shows up on its own opens on the finished logo every time, not only the first one on a page. 0.1215.1 counted one shared loop from the moment the page opened, so a loader shown later started mid-loop. A loader now joins the loop only when another loader is visible on the page as it appears, which is how a hand-over looks (the next loader is added before the last one is removed), so a hand-over still carries on without a jump. A hidden loader (a closed panel's, say) does not hold the loop for a new visible one. Nothing to change in your code. (#874)
+
+## 0.1215.2 — 2026-12-31
+### Fixed
+- The publish job that should have opened version-raise pull requests in the apps is gone: its token was never set, so it never opened one. `.github/scripts/bump-consumer.sh` stays for running by hand or by an agent, and `.github/ds-consumers.json` now lists ten apps. Nothing to change in your code. (#873)
+
+## 0.1215.1 — 2026-12-31
+### Changed
+- `<aha-loader>`: every splash loader on a page now plays at the same point of its loop, so when one loader replaces another (the editor opening through two to four loaders in a row) the motion carries on instead of jumping back to the logo. A new loader joins mid-loop rather than opening on the finished logo. The tiles, `engine="svg"` and reduced motion are unchanged. Nothing to change in your code. (#869)
+
+## 0.1213.0 — 2026-12-31
+### Changed
+- 14 properties that could only be read can now be set too, and setting one does the same as setting the attribute: `name` on `<aha-radio>`; `options` on `<aha-segmented>` (a list, or its JSON or pipe text); `name`, `src`, `size` and `tooltip` on `<aha-avatar>`; `flip` and `trigger` on `<aha-popover>`; `readonly` on `<aha-rate>`; `name`, `email` and `src` on `<aha-user-info>`; `accept` and `multiple` on `<aha-uploader>`. Vue 3 and React 19 set these as properties, so until now Vue 3 lost the value and React 19 threw an error. HTML, `setAttribute`, Vue 2 and React 18 are unchanged. If a Vue 3 page has one of these without `.attr`, the value now shows, so check that page when you update. (#868)
+
+## 0.1212.3 — 2026-12-31
+### Fixed
+- Marketing cards (Cards, Features, Pricing): the card eyebrow (`.aha-marketing-card__eyebrow`) is no longer styled in capitals, so it shows as written, in sentence case (voice rule 10.7). Write eyebrow text in sentence case. (#867)
+- UX writing guideline: the all-caps label exception now says marketing surfaces follow voice rule 10.7. (#867)
 
 ## 0.1212.2 — 2026-12-30
 ### Fixed
