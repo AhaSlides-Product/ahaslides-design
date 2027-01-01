@@ -25,6 +25,15 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1219.0 — 2027-01-01
+### Changed
+- `<aha-modal>` starts focus on the first field inside it that carries `autofocus` (a native field or a DS field such as `<aha-input autofocus>`), and scrolls it into view. Without one, or when that field is hidden or disabled, focus starts on the dialog as before. (#878)
+
+### Fixed
+- `<aha-modal>`: Tab goes on from a scrolling list inside it, and reaches one that is the last stop, where it used to jump back to the ✕. (#878)
+- `<aha-modal>`: Tab stays inside a modal that ends in a scrolling list in Safari too, where such a list is no Tab stop. (#878)
+- `<aha-modal>`: Tab reaches the controls of an open popover that is drawn outside the modal, right after its trigger. The trigger names the popover with `aria-describedby`, or with `aria-controls` and `aria-expanded="true"`. (#878)
+
 ## 0.1218.2 — 2027-01-01
 ### Changed
 - `<aha-select>`: picking the option that is already selected closes the list and emits no `change` (it used to emit `change` with the same value, so a host saved and reloaded for nothing) (#877)
