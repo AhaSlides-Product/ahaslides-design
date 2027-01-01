@@ -353,3 +353,68 @@ test('max-tag-count="responsive" keeps one row behind a +N tag, refits on width 
   assert.ok(result.off.height > 40);
   assert.equal(result.plain, true);
 });
+
+test('an opened select takes arrows, a typed letter and Tab at once, whichever way it opened, and re-picking the current option sends no change', { skip }, async () => {
+  const result = await withPage(fixture, async (command) => {
+    const evaluate = async (expression) => (await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value;
+    const press = async (key, code, keyCode, text) => {
+      const fields = { key, code, windowsVirtualKeyCode: keyCode, nativeVirtualKeyCode: keyCode };
+      await command('Input.dispatchKeyEvent', { type: 'keyDown', ...fields, ...(text ? { text } : {}) });
+      await command('Input.dispatchKeyEvent', { type: 'keyUp', ...fields });
+    };
+    const click = async (x, y) => {
+      for (const type of ['mousePressed', 'mouseReleased']) await command('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+    };
+    const state = () => evaluate(`(() => { const el = document.getElementById('kbd'); const r = el.shadowRoot;
+      return { open: el.open, value: el.value, focus: document.activeElement.id, onList: r.activeElement === r.querySelector('.listbox'),
+        active: r.querySelector('.option[data-active="true"]')?.dataset.value ?? null }; })()`);
+    const focusSelect = () => evaluate(`document.getElementById('kbd').focus()`);
+    await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+    const out = {};
+    for (const [name, open] of [['enter', () => press('Enter', 'Enter', 13, '\r')], ['space', () => press(' ', 'Space', 32, ' ')], ['arrow', () => press('ArrowDown', 'ArrowDown', 40)],
+      ['click', async () => { const box = await evaluate(`(() => { const b = document.getElementById('kbd').getBoundingClientRect(); return { x: b.x + 20, y: b.y + b.height / 2 }; })()`); await click(box.x, box.y); }]]) {
+      await focusSelect();
+      await open();
+      const opened = await state();
+      await press('ArrowDown', 'ArrowDown', 40);
+      const arrowed = await state();
+      await press('e', 'KeyE', 69, 'e');
+      const typed = await state();
+      await press('Tab', 'Tab', 9);
+      out[name] = { opened, arrowed, typed, tabbed: await state() };
+    }
+    await evaluate(`window.kbdChanges = []; document.getElementById('kbd').addEventListener('change', (e) => window.kbdChanges.push(e.detail.value))`);
+    await focusSelect(); await press('Enter', 'Enter', 13, '\r'); await press('Enter', 'Enter', 13, '\r');
+    out.samePick = { ...(await state()), changes: await evaluate('[...window.kbdChanges]') };
+    await focusSelect(); await press('Enter', 'Enter', 13, '\r'); await press('ArrowDown', 'ArrowDown', 40); await press('Enter', 'Enter', 13, '\r');
+    out.newPick = { ...(await state()), changes: await evaluate('[...window.kbdChanges]') };
+    return out;
+  }, { readyExpr: '!!window.selectOptionsFixtureReady' });
+  for (const name of ['enter', 'space', 'arrow', 'click']) {
+    assert.deepEqual(result[name].opened, { open: true, value: 'c', focus: 'kbd', onList: true, active: 'c' }, name);
+    assert.equal(result[name].arrowed.active, 'd', name);
+    assert.equal(result[name].typed.active, 'a', name);
+    assert.deepEqual(result[name].tabbed, { open: false, value: 'c', focus: 'kbd-after', onList: false, active: null }, name);
+  }
+  assert.deepEqual(result.samePick, { open: false, value: 'c', focus: 'kbd', onList: false, active: null, changes: [] });
+  assert.deepEqual(result.newPick, { open: false, value: 'd', focus: 'kbd', onList: false, active: null, changes: ['d'] });
+});
+
+test('re-picking a preselected search result keeps its label after the results change', { skip }, async () => {
+  const result = await withPage(fixture, async (command) => {
+    const evaluate = async (expression) => (await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value;
+    return evaluate(`(async () => {
+      const el = document.createElement('aha-select');
+      el.setAttribute('show-search', ''); el.setAttribute('filter', 'off'); el.setAttribute('value', '9');
+      document.body.append(el);
+      el.options = [{ label: 'Quarterly review', value: '7' }, { label: 'Kick-off', value: '9' }];
+      const changes = []; el.addEventListener('change', (e) => changes.push(e.detail.value));
+      el.shadowRoot.querySelector('.trigger').click();
+      el.shadowRoot.querySelector('.option[data-value="9"]').click();
+      el.options = [{ label: 'Other', value: '1' }];
+      await new Promise((r) => requestAnimationFrame(r));
+      return { value: el.value, shown: el.shadowRoot.querySelector('.value').textContent, changes };
+    })()`);
+  }, { readyExpr: '!!window.selectOptionsFixtureReady' });
+  assert.deepEqual(result, { value: '9', shown: 'Kick-off', changes: [] });
+});
