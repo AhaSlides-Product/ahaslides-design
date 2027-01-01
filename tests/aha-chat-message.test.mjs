@@ -105,7 +105,7 @@ test('a screen reader reads the name apart from the message', { skip }, async ()
     const read = (node) => node.role?.value === 'StaticText' ? node.name.value
       : (node.childIds || []).map((id) => read(byId.get(id))).join('');
     const lines = nodes.filter((node) => node.role?.value === 'paragraph').map((node) => read(node).replaceAll('\u00a0', ' '));
-    for (const line of ['Mai (You): Hello', 'Chau Tran Presenter: Welcome', 'Bao (Team Lions) has joined']) {
+    for (const line of ['Mai (You): Hello 10:42 AM', 'Chau Tran Presenter: Welcome', 'Bao (Team Lions) has joined']) {
       assert.ok(lines.some((text) => text.startsWith(line)), `${line} not in ${JSON.stringify(lines)}`);
     }
   }, { readyExpr: 'window.chatFixtureReady === true' });
