@@ -29,6 +29,10 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 ### Added
 - Icon search answers old icon names. Search a name from the old icon kit, a Font Awesome class or an Ant icon type (`node node_modules/@ahaslides-product/design/icon-search.mjs ArrowLeft`) and it prints the closest design system icon, the sizes at which the two look the same, and the colour the old icon had of its own. The list is `icons/old-names.json`: 645 names that presenter and audience use. Pages do not load it. (#871)
 
+## 0.1220.0 — 2027-01-01
+### Added
+- 13 icons moved from the presenter's old icon kit with their drawing and drawn size kept (single-colour ones put on the DS icon ink): `system-eraser`, `system-cloud-check`, `system-cloud-warning`, `system-control-square`, `system-command-square`, `system-h-square`, `system-tray-arrow-down`, `system-line-segment`, `system-arrow-up-right`, `system-cell-signal`, `system-triangle`, `slidetype-idea-board` and `slidetype-pick-image`; and three pictures for `<aha-illustration>` moved from the same kit in their own proportions: `laptop-and-pc`, `audience-feedback` and `sample-qr-code`. (#879)
+
 ## 0.1219.0 — 2027-01-01
 ### Changed
 - `<aha-modal>` starts focus on the first field inside it that carries `autofocus` (a native field or a DS field such as `<aha-input autofocus>`), and scrolls it into view. Without one, or when that field is hidden or disabled, focus starts on the dialog as before. (#878)
