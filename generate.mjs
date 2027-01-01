@@ -208,6 +208,7 @@ const COMPONENTS_CATALOG = [
   { cat: 'Data display', items: [
     { name: 'Avatar',       slug: 'avatar' },
     { name: 'User info',    slug: 'user-info' },
+    { name: 'Chat message', slug: 'chat-message' },
     { name: 'Badge',        slug: 'badge' },
     { name: 'Tag',          slug: 'tag' },
     { name: 'antd Tag',     slug: 'antd-tag' },

@@ -1,0 +1,254 @@
+{
+  "name": "Chat message",
+  "slug": "chat-message",
+  "group": "Data display",
+  "tier": "leaf",
+  "badge": "shared web component",
+  "element": "aha-chat-message",
+  "reuse": {
+    "entry": "./aha-chat-message",
+    "registers": "aha-chat-message",
+    "exportsNamed": [
+      "AhaChatMessage",
+      "defineAhaChatMessage"
+    ]
+  },
+  "summary": "One line of a live chat: avatar, sender name, host badge, message, time on hover, a retry button when sending failed, and join or leave lines. Display only; the app sends, filters and formats.",
+  "lead": "ONE custom element — <aha-chat-message> — for a line in the presenter and audience live chat. It draws what the app gives it as finished strings: the name with the team and \"You\" already added, the message after the word filter, the time already formatted, the retry label already translated. It holds no chat logic and makes no request. The list around it (scrolling, paging, the input and Send button) is the app's, built from existing DS parts.",
+  "codeNote": "Same element, same shadow-DOM CSS → identical render across frameworks. Attributes in, one `retry` event out. Key a list of them by message (timestamp + user) and only append or remove, so the browser never rebuilds a line.",
+  "tokensUsed": [
+    "text-default",
+    "text-tertiary",
+    "font-product",
+    "size-default",
+    "size-sm",
+    "weight-semibold",
+    "space-6",
+    "radius-xs",
+    "radius-pill",
+    "bg-hover",
+    "border-focus",
+    "motion-mid",
+    "ease-out",
+    "gray-40"
+  ],
+  "spec": [
+    {
+      "label": "Line",
+      "value": "14px / 1.5 in the default ink, 6px below each line, long words wrap anywhere; name 600 in `color` (the participant's colour) when set"
+    },
+    {
+      "label": "Avatar",
+      "value": "a 22px slot before the name: the emoji avatar as text, or an 18px round picture, or for a host without a picture their initials on light grey; empty when none of them is set, so names stay aligned"
+    },
+    {
+      "label": "Host",
+      "value": "`host` adds a 12px projector mark in the secondary ink after the name; `host-label` is its accessible name"
+    },
+    {
+      "label": "Join and leave",
+      "value": "`kind=\"status\"`: the name in the participant's colour, then the text in the secondary ink (--aha-text-tertiary)"
+    },
+    {
+      "label": "Failed",
+      "value": "`state=\"failed\"`: a 24px retry button with a 16px warning mark after the message, a 4px-radius hover wash and a 2px focus ring; its label and tooltip are `retry-label`"
+    },
+    {
+      "label": "Time",
+      "value": "12px in the secondary ink after the message, shown on hover or while the retry button has focus (as today); while hidden it takes no space and stays readable by screen readers"
+    },
+    {
+      "label": "Dark deck",
+      "value": "`surface=\"deck\"` reads --aha-deck-ink, --aha-deck-ink-secondary and --aha-deck-fill-hover; call applyDeckTokens(panel, { ink: '#FFFFFF' }) on the chat panel of a dark deck"
+    },
+    {
+      "label": "Right to left",
+      "value": "logical margins, and the name and message each take their own direction (dir=auto), so Arabic and mixed names read correctly"
+    }
+  ],
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "default": "\"\"",
+      "desc": "The sender as the app shows it, team and \"You\" included"
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "default": "\"\"",
+      "desc": "The message after the word filter, or the join or leave text (a translated \"has joined\")"
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "default": "\"\"",
+      "desc": "The formatted time, shown on hover"
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "\"\"",
+      "desc": "The participant's colour for the name (any CSS colour); unset = the ink"
+    },
+    {
+      "name": "avatar",
+      "type": "string",
+      "default": "\"\"",
+      "desc": "The emoji avatar (or any short text); leave it out when the emoji avatar setting is off"
+    },
+    {
+      "name": "avatar-src",
+      "type": "string",
+      "default": "\"\"",
+      "desc": "A picture URL; wins over `avatar`"
+    },
+    {
+      "name": "host",
+      "type": "boolean",
+      "default": "false",
+      "desc": "The presenter's own line: adds the host mark, and initials when there is no picture or avatar"
+    },
+    {
+      "name": "host-label",
+      "type": "string",
+      "default": "\"\"",
+      "desc": "The host mark's accessible name (the app's translated word); unset = decorative"
+    },
+    {
+      "name": "kind",
+      "type": "\"message\" | \"status\"",
+      "default": "\"message\"",
+      "desc": "`status` draws a join or leave line"
+    },
+    {
+      "name": "state",
+      "type": "\"\" | \"failed\"",
+      "default": "\"\"",
+      "desc": "`failed` adds the retry button"
+    },
+    {
+      "name": "retry-label",
+      "type": "string",
+      "default": "\"\"",
+      "desc": "The retry button's accessible name and tooltip (the app's translated text)"
+    },
+    {
+      "name": "surface",
+      "type": "\"\" | \"deck\"",
+      "default": "\"\"",
+      "desc": "`deck` follows the deck tokens (dark deck)"
+    }
+  ],
+  "opinion": {
+    "whenToUse": [
+      {
+        "what": "Chat message",
+        "when": "each line of the live chat, messages and join or leave lines alike"
+      },
+      {
+        "what": "Post",
+        "when": "a forum or comment thread with a title, body and actions, not a live chat"
+      },
+      {
+        "what": "User info",
+        "when": "a person's name and role on its own, outside a chat"
+      }
+    ],
+    "note": "Keep chat logic in the app. Pass finished, translated strings and listen for `retry` once on the list. Load the element when the chat first opens, never on join: it imports nothing, so that is one small file."
+  },
+  "surfaces": [
+    "presenter",
+    "audience"
+  ],
+  "environment": [
+    "product",
+    "audience"
+  ],
+  "snippets": [
+    {
+      "key": "html",
+      "label": "HTML",
+      "file": "chat-message.html.txt",
+      "runnable": "paste-and-run",
+      "note": "The native form — a web component in an HTML file renders on open, no build step."
+    },
+    {
+      "key": "react",
+      "label": "React",
+      "file": "chat-message.react.txt"
+    },
+    {
+      "key": "vue",
+      "label": "Vue 3",
+      "file": "chat-message.vue.txt"
+    }
+  ],
+  "preview": "chat-message.preview.html",
+  "conformance": {
+    "$about": "Measured by qa.mjs against the RENDERED UI (getComputedStyle via headless CDP) on the probe line of the preview, with no deck applied.",
+    "ready": "!!(document.querySelector('aha-chat-message[data-probe]') && document.querySelector('aha-chat-message[data-probe]').shadowRoot && document.querySelector('aha-chat-message[data-probe]').shadowRoot.querySelector('.retry'))",
+    "singleUI": true,
+    "measure": "(function(){var el=document.querySelector('aha-chat-message[data-probe]');var r=el.shadowRoot;var row=getComputedStyle(r.querySelector('.row'));var n=getComputedStyle(r.querySelector('.name'));var t=getComputedStyle(r.querySelector('.time'));var b=getComputedStyle(r.querySelector('.retry'));return{fontSize:row.fontSize,ink:row.color,nameWeight:n.fontWeight,timeSize:t.fontSize,timeInk:t.color,retryWidth:b.width,retryHeight:b.height,retryRadius:b.borderTopLeftRadius};})()",
+    "expect": {
+      "fontSize": "14px",
+      "ink": "rgb(26, 26, 26)",
+      "nameWeight": "600",
+      "timeSize": "12px",
+      "timeInk": "rgb(97, 97, 97)",
+      "retryWidth": "24px",
+      "retryHeight": "24px",
+      "retryRadius": "4px"
+    }
+  },
+  "selfCheck": [
+    {
+      "label": "colours only from tokens; dark deck through the deck ladder",
+      "verdict": "PASS"
+    },
+    {
+      "label": "retry is a native button with a 24px target, a label from the app and a visible focus ring",
+      "verdict": "PASS"
+    },
+    {
+      "label": "no import, one shared stylesheet, no listener on an ordinary line",
+      "verdict": "PASS"
+    }
+  ],
+  "highlights": [
+    "Emoji avatar, picture or initials; name in the participant's colour",
+    "Join and leave lines, host badge, failed message with a retry button",
+    "Dark deck through surface=\"deck\" and the deck tokens; right-to-left safe",
+    "Light: no imports, one shared stylesheet, no listener on an ordinary line"
+  ],
+  "events": [
+    {
+      "name": "retry",
+      "detail": "none",
+      "desc": "The retry button was pressed (click, Enter or Space). Bubbles and crosses the shadow root, so one listener on the list serves every line; the app resends the message it keyed the line by"
+    }
+  ],
+  "a11y": {
+    "role": "a paragraph of text; the failed state adds a native <button> named by retry-label",
+    "keyboard": {
+      "focusable": true,
+      "keys": [
+        {
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "action": "fires the retry event",
+          "when": "the retry button has focus (state=\"failed\")"
+        }
+      ],
+      "focus": {
+        "tab": "only the retry button of a failed line is a tab stop; ordinary lines are not focusable"
+      },
+      "notSupported": [],
+      "basis": "lib/aha-chat-message.js: a native <button type=\"button\"> added only when state=\"failed\", with one click listener; no tabindex, no key handler of its own, no delegatesFocus"
+    },
+    "note": "Put the list in role=\"log\" with aria-live=\"polite\" so new lines are read once. The avatar is aria-hidden; the time stays in the text for screen readers while it is hidden visually."
+  },
+  "composedOf": []
+}
