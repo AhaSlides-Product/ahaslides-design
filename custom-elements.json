@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1.0",
-  "readme": "@ahaslides-product/design@0.1219.0: generated from contracts/*.json, do not edit by hand.",
+  "readme": "@ahaslides-product/design@0.1218.1: generated from contracts/*.json, do not edit by hand.",
   "modules": [
     {
       "kind": "javascript-module",
@@ -12762,9 +12762,9 @@
             {
               "name": "options",
               "type": {
-                "text": "{ label, value, disabled?, description?, title?, icon?, prefix?, suffix?, badge?, badgeKind?, count?, dot?, selectedLabel?, ariaLabel? }[] | { label, options: [...] }[]"
+                "text": "{ label, value, disabled?, description?, title?, prefix?, suffix?, selectedLabel?, ariaLabel? }[] | { label, options: [...] }[]"
               },
-              "description": "The selectable set — a JSON `options` attribute or an `.options` property. Optional per option: `disabled`, `description` (a second, smaller line under the label, 12/18 text-secondary), `title` (the row's native tooltip), `prefix` (leading text in the row, such as a flag emoji; hidden from assistive tech), `suffix` (trailing text in tertiary ink, such as a dial code; type-to-filter matches it too) and `selectedLabel` (what the closed trigger shows for this option instead of `label`, like antd optionLabelProp: \"🇬🇧 +44\" for a row reading \"🇬🇧 United Kingdom +44\"). An entry `{ label, options: [...] }` is an option group: a non-selectable header row (12/18 semibold, text-tertiary) over its options, in every mode; the keyboard skips headers and a filter hides a group with no match (antd options with `options`). Optional `icon` (a DS icon name: a 16px <aha-icon> at the row's leading edge in icon-default ink, the brand colour on the selected row, and before the value on the closed control when that option is picked), `badge` (\"New\", \"Beta\": the shared <aha-badge> kind tag right after the label; `badgeKind` \"new\" or \"beta\" sets the kind outright, else \"New\" takes kind=\"new\" and other text kind=\"beta\", as on aha-dropdown items), `count` (a number above 0: the <aha-badge count> pill at the row's trailing edge, 99+ past 99) and `dot` (true: the 6px Vivid Pink <aha-badge dot status=\"active\"> at the trailing edge, for something new). Field names match aha-dropdown and aha-menu items. The badge and count add \", New\" / \", 3\" to the row's accessible name from visually hidden text; the icon and dot are aria-hidden, so give a meaningful one an `ariaLabel`. The label keeps its ellipsis and every extra keeps its size, right to left included. Optional `ariaLabel`: the row's accessible name, for a short visible text whose count needs a unit spoken (\"Design, 6 members\" for a row reading \"Design 6\"); without it the row is named by its text",
+              "description": "The selectable set — a JSON `options` attribute or an `.options` property. Optional per option: `disabled`, `description` (a second, smaller line under the label, 12/18 text-secondary), `title` (the row's native tooltip), `prefix` (leading text in the row, such as a flag emoji; hidden from assistive tech), `suffix` (trailing text in tertiary ink, such as a dial code; type-to-filter matches it too) and `selectedLabel` (what the closed trigger shows for this option instead of `label`, like antd optionLabelProp: \"🇬🇧 +44\" for a row reading \"🇬🇧 United Kingdom +44\"). An entry `{ label, options: [...] }` is an option group: a non-selectable header row (12/18 semibold, text-tertiary) over its options, in every mode; the keyboard skips headers and a filter hides a group with no match (antd options with `options`). Optional `ariaLabel`: the row's accessible name, for a short visible text whose count needs a unit spoken (\"Design, 6 members\" for a row reading \"Design 6\"); without it the row is named by its text",
               "default": "[]"
             },
             {
@@ -12969,7 +12969,7 @@
               "type": {
                 "text": "CustomEvent<{value}> | CustomEvent<{values}>"
               },
-              "description": "Composed event; read e.detail.value. In mode=\"multiple\" or \"tags\" it fires after every add or remove with e.detail.values (the whole list)"
+              "description": "Composed event; read e.detail.value. Fires only when the value changes: picking the option that is already selected closes the list and sends nothing. In mode=\"multiple\" or \"tags\" it fires after every add or remove with e.detail.values (the whole list)"
             },
             {
               "name": "clear",

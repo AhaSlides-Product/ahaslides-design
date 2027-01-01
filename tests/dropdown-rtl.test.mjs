@@ -18,7 +18,7 @@ const page = `<!doctype html><html dir="rtl"><body style="margin:0">
 <div style="position:absolute; top:20px; right:400px"><aha-dropdown id="rtl" label="Actions" items="${attr(items)}"></aha-dropdown></div>
 <script type="module">import '${lib}'; window.ready = true;</script>`;
 
-test('under dir="rtl" menu rows start on the right: label text, leading icon and the submenu flyout follow the document direction', { skip }, async () => {
+test('under dir="rtl" menu rows start on the right: label text, leading icon, the submenu flyout and its arrow keys follow the document direction', { skip }, async () => {
   const file = join(mkdtempSync(join(tmpdir(), 'dropdown-rtl-')), 'page.html');
   writeFileSync(file, page);
   const result = await evaluateInPage(pathToFileURL(file).href, `(async () => {
@@ -33,8 +33,13 @@ test('under dir="rtl" menu rows start on the right: label text, leading icon and
     parent.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, composed: true }));
     await new Promise((r) => setTimeout(r, 300));
     const fly = parent.parentElement.querySelector('.flyout').getBoundingClientRect();
+    const key = (el, k) => { el.focus(); el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, composed: true })); return new Promise((r) => setTimeout(r, 300)); };
+    await key(parent.parentElement.querySelector('.flyout .item'), 'ArrowRight');
+    const closedByRight = parent.getAttribute('aria-expanded') === 'false';
+    await key(parent, 'ArrowLeft');
+    const openedByLeft = parent.getAttribute('aria-expanded') === 'true';
     return { textAtStart: Math.abs(box.right - text.right) < 2, iconOnRight: icon.getBoundingClientRect().left > box.right,
-      flyoutOnLeft: fly.right <= parent.getBoundingClientRect().left + 1 };
+      flyoutOnLeft: fly.right <= parent.getBoundingClientRect().left + 1, closedByRight, openedByLeft };
   })()`, { readyExpr: '!!window.ready && !!customElements.get("aha-dropdown")' });
-  assert.deepEqual(result, { textAtStart: true, iconOnRight: true, flyoutOnLeft: true });
+  assert.deepEqual(result, { textAtStart: true, iconOnRight: true, flyoutOnLeft: true, closedByRight: true, openedByLeft: true });
 });
