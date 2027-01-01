@@ -399,3 +399,22 @@ test('an opened select takes arrows, a typed letter and Tab at once, whichever w
   assert.deepEqual(result.samePick, { open: false, value: 'c', focus: 'kbd', onList: false, active: null, changes: [] });
   assert.deepEqual(result.newPick, { open: false, value: 'd', focus: 'kbd', onList: false, active: null, changes: ['d'] });
 });
+
+test('re-picking a preselected search result keeps its label after the results change', { skip }, async () => {
+  const result = await withPage(fixture, async (command) => {
+    const evaluate = async (expression) => (await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value;
+    return evaluate(`(async () => {
+      const el = document.createElement('aha-select');
+      el.setAttribute('show-search', ''); el.setAttribute('filter', 'off'); el.setAttribute('value', '9');
+      document.body.append(el);
+      el.options = [{ label: 'Quarterly review', value: '7' }, { label: 'Kick-off', value: '9' }];
+      const changes = []; el.addEventListener('change', (e) => changes.push(e.detail.value));
+      el.shadowRoot.querySelector('.trigger').click();
+      el.shadowRoot.querySelector('.option[data-value="9"]').click();
+      el.options = [{ label: 'Other', value: '1' }];
+      await new Promise((r) => requestAnimationFrame(r));
+      return { value: el.value, shown: el.shadowRoot.querySelector('.value').textContent, changes };
+    })()`);
+  }, { readyExpr: '!!window.selectOptionsFixtureReady' });
+  assert.deepEqual(result, { value: '9', shown: 'Kick-off', changes: [] });
+});
