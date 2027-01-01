@@ -28,7 +28,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 ## 0.1222.0 — 2027-01-01
 ### Added
 - `<aha-chat-message>`: one line of a live chat for the presenter and audience apps. Avatar (emoji, picture, or a host's initials), the name in the participant's colour, a host mark, the message, the time on hover, join and leave lines (`kind="status"`), and a retry button on a message that failed to send (`state="failed"`, one composed `retry` event, label from `retry-label`). `surface="deck"` follows the deck tokens for a dark deck; names and messages keep their own direction in right-to-left chats. Display only: the app passes finished, translated strings. It imports nothing, shares one stylesheet across every line and adds no listener to an ordinary line, so it loads on its own when the chat opens. (#882)
-- `lib/static-icons` adds `system-projector-screen-chart`, the host mark `<aha-chat-message>` draws as a mask. (#882)
+- Icons: `system-presenter` and `system-info-filled`, the old kit's presenter and information glyphs unchanged, for the chat's host mark and retry mark. `lib/static-icons` carries both, which `<aha-chat-message>` draws as masks. (#882)
 
 ## 0.1219.0 — 2027-01-01
 ### Changed

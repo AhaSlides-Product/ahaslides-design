@@ -37,7 +37,7 @@
     },
     {
       "name": "system-warning-circle",
-      "role": "warning: a figure needs attention, or data is incomplete; also the retry mark on a chat message that failed to send"
+      "role": "warning: a figure needs attention, or data is incomplete"
     },
     {
       "name": "system-hourglass-high",
@@ -68,8 +68,12 @@
       "role": "next: points from one step to the next in a how-to image"
     },
     {
-      "name": "system-projector-screen-chart",
+      "name": "system-presenter",
       "role": "host: marks the presenter's own line in a chat, drawn as a mask by <aha-chat-message>"
+    },
+    {
+      "name": "system-info-filled",
+      "role": "not sent: the retry mark on a chat message that failed to send, drawn as a mask by <aha-chat-message>"
     }
   ]
 }

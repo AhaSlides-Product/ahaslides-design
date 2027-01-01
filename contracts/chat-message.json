@@ -30,7 +30,8 @@
     "border-focus",
     "motion-mid",
     "ease-out",
-    "gray-40"
+    "gray-40",
+    "icon-muted"
   ],
   "spec": [
     {
@@ -43,7 +44,7 @@
     },
     {
       "label": "Host",
-      "value": "`host` adds a 12px projector mark in the secondary ink after the name; `host-label` is its accessible name"
+      "value": "`host` adds the presenter mark after the name: the old kit's 15px presenter glyph (`system-presenter`) in --aha-icon-muted, the deck's secondary ink on a deck; `host-label` is its accessible name"
     },
     {
       "label": "Join and leave",
@@ -51,7 +52,7 @@
     },
     {
       "label": "Failed",
-      "value": "`state=\"failed\"`: a 24px retry button with a 16px warning mark after the message, a 4px-radius hover wash and a 2px focus ring; its label and tooltip are `retry-label`"
+      "value": "`state=\"failed\"`: a 24px retry button after the message holding the old kit's filled information glyph (`system-info-filled`, 15px) in the line's ink, with a 4px-radius hover wash and a 2px focus ring; its label and tooltip are `retry-label`"
     },
     {
       "label": "Time",

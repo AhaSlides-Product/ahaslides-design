@@ -32,7 +32,7 @@ const STATIC_GLYPHS = [
   { name: 'system-minus', role: 'no change against the previous period' },
   { name: 'system-trend-up', role: 'an upward trend over several periods' },
   { name: 'system-trend-down', role: 'a downward trend over several periods' },
-  { name: 'system-warning-circle', role: 'warning: a figure needs attention, or data is incomplete; also the retry mark on a chat message that failed to send' },
+  { name: 'system-warning-circle', role: 'warning: a figure needs attention, or data is incomplete' },
   { name: 'system-hourglass-high', role: 'pending: data still loading or waiting on a source' },
   { name: 'system-circle-dashed', role: 'not started' },
   { name: 'system-circle-half-dashed', role: 'in progress' },
@@ -40,7 +40,8 @@ const STATIC_GLYPHS = [
   { name: 'system-cursor-click', role: 'click here: marks the control to press on a screenshot in a how-to or tutorial image' },
   { name: 'system-check', role: 'check this: marks a setting to confirm on a screenshot in a how-to or tutorial image' },
   { name: 'system-arrow-right', role: 'next: points from one step to the next in a how-to image' },
-  { name: 'system-projector-screen-chart', role: 'host: marks the presenter\'s own line in a chat, drawn as a mask by <aha-chat-message>' },
+  { name: 'system-presenter', role: 'host: marks the presenter\'s own line in a chat, drawn as a mask by <aha-chat-message>' },
+  { name: 'system-info-filled', role: 'not sent: the retry mark on a chat message that failed to send, drawn as a mask by <aha-chat-message>' },
 ];
 const STATIC_INKS = { ink: colours.textDefault, white: colours.textInverse };
 const STATIC_SIZES = Object.keys(LINE).map(Number);
