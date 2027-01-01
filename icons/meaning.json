@@ -413,8 +413,6 @@
   "system-cloud-warning": ["unstable connection", "weak connection", "connection warning", "poor network", "cloud warning", "connection problem"],
   "system-command-square": ["command", "cmd", "meta key", "mac shortcut", "keyboard", "modifier key"],
   "system-control-square": ["ctrl", "control key", "keyboard shortcut", "key", "keyboard", "modifier key"],
-  "system-device-mobile-star": ["audience feedback", "rate the presentation", "feedback", "phone rating", "star rating", "review"],
-  "system-devices": ["laptop and pc", "devices", "desktop", "computer", "laptop", "use a computer"],
   "system-eraser": ["eraser", "clear", "rubber", "erase", "wipe", "clear formatting"],
   "system-h-square": ["h", "letter h", "keyboard", "shortcut", "key", "hide results"],
   "system-rectangle": ["rectangle", "box", "box tool", "draw shape", "frame", "wireframe block", "shape", "outline"],

@@ -1,5 +1,6 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="system-cell-signal">
-<path id="Vector" d="M2.5 13.5V11.5M6 13.5V9M9.5 13.5V6.5M13 13.5V3.5" stroke="#4A4A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="10.833" y="9.33252" width="2" height="8" rx="1" fill="white"/>
+<rect x="7.00049" y="13.3335" width="2" height="4" rx="1" fill="#F3F3F3" fill-opacity="0.7"/>
+<rect x="2.99951" y="13.3335" width="2" height="4" rx="1" fill="#F3F3F3" fill-opacity="0.7"/>
+<rect x="15" y="13.3335" width="2" height="4" rx="1" fill="#F3F3F3" fill-opacity="0.7"/>
 </svg>

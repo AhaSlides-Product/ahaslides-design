@@ -1,5 +1,3 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="system-triangle">
-<path id="Vector" d="M7.1 2.6A1 1 0 0 1 8.9 2.6L14.4 12.4A1 1 0 0 1 13.5 13.9H2.5A1 1 0 0 1 1.6 12.4L7.1 2.6Z" stroke="#4A4A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
+<svg width="32" height="32" viewBox="0 -0.5 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.0233 4.55279L16.1289 2.76393L15.2345 4.55279L3.23448 28.5528L2.51087 30H4.12891H28.1289H29.7469L29.0233 28.5528L17.0233 4.55279Z" fill="white" stroke="#4A4A4A" stroke-width="2"/>
 </svg>
