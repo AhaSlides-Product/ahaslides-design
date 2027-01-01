@@ -5,6 +5,7 @@ let nextInternals = null;
 globalThis.HTMLElement = class {
   attachInternals() { return nextInternals; }
   closest() { return null; }
+  addEventListener() {}
 };
 globalThis.customElements ??= { get: () => undefined, define: () => {} };
 const { AhaButton } = await import('../lib/aha-button.js');
