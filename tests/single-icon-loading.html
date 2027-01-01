@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single icon and illustration loading</title>
+</head>
+<body style="color:rgb(1, 2, 3)">
+  <script type="module">
+    const SCENARIOS = {
+      'singles-only': {
+        elements: [['aha-icon', 'system-bell'], ['aha-illustration', 'empty-folder']],
+        load: () => Promise.all([import('../lib/icons/system-bell.js'), import('../lib/illustrations/empty-folder.js')]),
+      },
+      'other-icons': {
+        elements: [['aha-icon', 'system-bell'], ['aha-icon', 'system-gear'], ['aha-icon', 'no-such-name']],
+        load: () => import('../lib/icons/system-bell.js'),
+        settled: 'error box',
+      },
+      'other-illustrations': {
+        elements: [['aha-illustration', 'empty-folder'], ['aha-illustration', 'empty-report'], ['aha-illustration', 'no-such-name']],
+        load: () => import('../lib/illustrations/empty-folder.js'),
+        settled: 'error box',
+      },
+    };
+    const { elements, load, settled } = SCENARIOS[location.hash.slice(1)];
+    const stateOf = (element) => {
+      const root = element.shadowRoot;
+      if (!root) return 'undrawn';
+      if (root.querySelector('svg')) return 'drawn';
+      return getComputedStyle(root.querySelector('span')).borderTopStyle === 'dashed' ? 'error box' : 'blank';
+    };
+    window.loadingErrors = [];
+    window.addEventListener('error', (event) => window.loadingErrors.push(String(event.message)));
+    window.addEventListener('unhandledrejection', (event) => window.loadingErrors.push(String(event.reason)));
+    for (const [tag, name] of elements) {
+      const element = document.createElement(tag);
+      element.setAttribute('name', name);
+      element.setAttribute('size', '16');
+      document.body.append(element);
+    }
+    const states = () => Object.fromEntries([...document.querySelectorAll('aha-icon, aha-illustration')].map((element) => [element.getAttribute('name'), stateOf(element)]));
+    await load();
+    for (let tries = 0; settled && tries < 100 && !Object.values(states()).includes(settled); tries += 1) await new Promise((resolve) => setTimeout(resolve, 100));
+    if (!settled) await new Promise((resolve) => setTimeout(resolve, 300));
+    const stroked = document.querySelector('aha-icon')?.shadowRoot?.querySelector('svg [stroke]');
+    window.result = {
+      errors: window.loadingErrors,
+      states: states(),
+      stroke: stroked && getComputedStyle(stroked).stroke,
+      strokeWidth: stroked && getComputedStyle(stroked).strokeWidth,
+    };
+  </script>
+</body>
+</html>

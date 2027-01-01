@@ -25,6 +25,14 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1220.0 — 2027-01-01
+### Added
+- One icon on its own: `import '@ahaslides-product/design/icons/<name>'` registers `<aha-icon>` with only that glyph, for a page that has to start small. Markup, sizes and `currentColor` are the same as with `./icons`. A name you did not import still draws, after the full set is fetched in a separate file. (#870)
+- One illustration on its own: `import '@ahaslides-product/design/illustrations/<name>'` does the same for `<aha-illustration>`. (#870)
+- Logo files can be imported from the package: `import url from '@ahaslides-product/design/logo/<file>.svg'`, or `url('~@ahaslides-product/design/logo/<file>.svg')` in a stylesheet. (#870)
+### Changed
+- Nothing to change in your code: `./icons` and `./illustrations` keep their exports and still load the full set. (#870)
+
 ## 0.1219.0 — 2027-01-01
 ### Changed
 - `<aha-modal>` starts focus on the first field inside it that carries `autofocus` (a native field or a DS field such as `<aha-input autofocus>`), and scrolls it into view. Without one, or when that field is hidden or disabled, focus starts on the dialog as before. (#878)
