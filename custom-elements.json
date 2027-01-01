@@ -4248,7 +4248,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "The retry button's accessible name and tooltip (the app's translated text)",
+              "description": "Required when `state=\"failed\"`: the retry button's accessible name and tooltip (the app's translated text). There is no built-in text",
               "default": "\"\""
             },
             {

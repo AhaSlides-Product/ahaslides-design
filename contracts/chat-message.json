@@ -132,7 +132,7 @@
       "name": "retry-label",
       "type": "string",
       "default": "\"\"",
-      "desc": "The retry button's accessible name and tooltip (the app's translated text)"
+      "desc": "Required when `state=\"failed\"`: the retry button's accessible name and tooltip (the app's translated text). There is no built-in text"
     },
     {
       "name": "surface",
@@ -230,7 +230,7 @@
     }
   ],
   "a11y": {
-    "role": "a paragraph of text; the failed state adds a native <button> named by retry-label",
+    "role": "a paragraph of text, read as \"name: message\" (a join or leave line as one sentence); the failed state adds a native <button> named by retry-label, which the app must pass",
     "keyboard": {
       "focusable": true,
       "keys": [
@@ -244,10 +244,10 @@
         }
       ],
       "focus": {
-        "tab": "only the retry button of a failed line is a tab stop; ordinary lines are not focusable"
+        "tab": "only the retry button of a failed line is a tab stop; ordinary lines are not focusable. When the line leaves `failed` while its retry button has focus, focus moves to the line itself (focus ring for keyboard users) until it moves away"
       },
       "notSupported": [],
-      "basis": "lib/aha-chat-message.js: a native <button type=\"button\"> added only when state=\"failed\", with one click listener; no tabindex, no key handler of its own, no delegatesFocus"
+      "basis": "lib/aha-chat-message.js: a native <button type=\"button\"> added only when state=\"failed\", with one click listener; the line gets tabindex=\"-1\" only while it holds the focus a removed retry button had; no key handler of its own, no delegatesFocus"
     },
     "note": "Put the list in role=\"log\" with aria-live=\"polite\" so new lines are read once. The avatar is aria-hidden; the time stays in the text for screen readers while it is hidden visually."
   },
