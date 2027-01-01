@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1219.1 — 2027-01-01
 ### Fixed
-- `<aha-modal>`: a field with `autofocus` low in a scrolling modal is fully in view in Safari too, where its lower edge could be cut off. (#PRNUM)
+- `<aha-modal>`: a field with `autofocus` low in a scrolling modal is fully in view in Safari too, where its lower edge could be cut off. (#880)
 
 ## 0.1219.0 — 2027-01-01
 ### Changed
