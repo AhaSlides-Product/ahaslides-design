@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1220.0 — 2027-01-01
+### Added
+- 15 icons for the presenter's old icon names: `system-eraser`, `system-cloud-check`, `system-cloud-warning`, `system-control-square`, `system-command-square`, `system-h-square`, `system-tray-arrow-down`, `system-devices`, `system-line-segment`, `system-arrow-up-right`, `system-cell-signal`, `system-triangle`, `system-device-mobile-star`, `slidetype-idea-board` and `slidetype-pick-image`; and four pictures for `<aha-illustration>`: `reaction-laugh`, `reaction-sad`, `reaction-wow` and `sample-qr-code`. (#879)
+
 ## 0.1219.0 — 2027-01-01
 ### Changed
 - `<aha-modal>` starts focus on the first field inside it that carries `autofocus` (a native field or a DS field such as `<aha-input autofocus>`), and scrolls it into view. Without one, or when that field is hidden or disabled, focus starts on the dialog as before. (#878)
