@@ -68,7 +68,7 @@
     },
     {
       "label": "Behaviour",
-      "value": "role dialog, aria-modal, named by the title (or `label`); traps Tab, locks page scroll, returns focus to whatever opened it; Escape cancels unless `keyboard=\"false\"`; Esc and Tab leave an open popup inside the modal (aha-select, aha-dropdown, aha-menu, aha-popover, an expanded combobox) and another dialog stacked over it to handle their own keys"
+      "value": "role dialog, aria-modal, named by the title (or `label`); starts focus on a field with `autofocus`, else on the dialog; traps Tab, locks page scroll, returns focus to whatever opened it; Escape cancels unless `keyboard=\"false\"`; Esc and Tab leave an open popup inside the modal (aha-select, aha-dropdown, aha-menu, aha-popover, an expanded combobox) and another dialog stacked over it to handle their own keys"
     }
   ],
   "props": [
@@ -249,13 +249,13 @@
       "focusable": true,
       "keys": [
         {"keys": ["Escape"], "action": "asks to cancel: emits the cancelable `cancel` event with source \"escape\", then `close`, then closes unless cancelled", "when": "open and the topmost layer, `keyboard` not \"false\" and not `confirm-loading`; ignored while a select, dropdown, menu or click popover inside it is open, or when the key comes from another aria-modal dialog"},
-        {"keys": ["Tab"], "action": "moves to the next stop (header, scrolling body if it overflows, slotted content, footer buttons) and wraps from the last stop to the first", "when": "open, not `inline`"},
+        {"keys": ["Tab"], "action": "moves to the next stop (header, scrolling body if it overflows, slotted content with its scrolling lists, footer buttons; the controls of an open popover drawn outside the modal follow its trigger) and wraps from the last stop to the first", "when": "open, not `inline`"},
         {"keys": ["Shift+Tab"], "action": "moves to the previous stop and wraps from the first stop to the last", "when": "open, not `inline`"},
         {"keys": ["Enter", "Space"], "action": "presses the focused button: OK emits `ok`, Cancel and the ✕ emit `cancel`", "when": "focus on a footer button or the ✕ (native buttons inside <aha-button>)"}
       ],
       "focus": {
-        "tab": "while open, Tab is trapped inside the dialog: the ✕, the body (only when it overflows, tabindex 0), slotted content and the footer buttons; with `inline` there is no trap and nothing is moved",
-        "open": "the panel (role=\"dialog\", tabindex -1) takes focus, retried for up to four frames while the layer is still hidden",
+        "tab": "while open, Tab is trapped inside the dialog: the ✕, the body (only when it overflows, tabindex 0), slotted content, a scrolling list in it, and the footer buttons; the controls of a popover drawn outside the modal count too while a trigger inside names it with `aria-describedby`, or with `aria-controls` and `aria-expanded=\"true\"`; with `inline` there is no trap and nothing is moved",
+        "open": "the first slotted field with `autofocus` takes focus, else the panel (role=\"dialog\", tabindex -1), retried for up to four frames while the layer is still hidden",
         "close": "returns to the element that had focus when it opened, if it is still in the page and the modal was the topmost layer",
         "disabled": "`ok-disabled` disables the OK button (out of the tab order, Enter and Space do nothing); `confirm-loading` disables OK, Cancel and the ✕ and makes Escape do nothing"
       },
