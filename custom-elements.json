@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1.0",
-  "readme": "@ahaslides-product/design@0.1216.0: generated from contracts/*.json, do not edit by hand.",
+  "readme": "@ahaslides-product/design@0.1219.0: generated from contracts/*.json, do not edit by hand.",
   "modules": [
     {
       "kind": "javascript-module",
@@ -3156,7 +3156,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "shows a spinner, blocks clicks",
+              "description": "shows a spinner and blocks the button: a click by mouse, Enter, Space or click(), or a double click, reaches no click or dblclick listener on it and does not follow a link around it. Hover and tooltips still work. It keeps keyboard focus, and screen readers hear it as busy (aria-busy)",
               "default": "false"
             },
             {
