@@ -31,6 +31,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 ### Fixed
 - `<aha-select>`: the list takes focus as soon as it opens by click, Enter, Space or ArrowDown, so arrows, typed letters, Enter, Escape and Tab work at once. While open only opacity and transform animate, as on `<aha-dropdown>`; the list no longer stays unfocusable during its fade-in (#877)
 - `<aha-select>` under `dir="rtl"`: the value on the closed control starts on the right (#877)
+- `<aha-dropdown>`: a flyout that would leave the viewport flips to the other side only when that side has more room (it used to flip on any overflow, even into less room) (#877)
 - `<aha-dropdown>` under `dir="rtl"`: menu rows start on the right (label text, leading icon, locked crown and shortcut on the logical sides), the submenu caret and arrow keys mirror (ArrowLeft opens a submenu, ArrowRight closes it) and the flyout opens to the left, flipping to the right only when it would leave the viewport and the right has more room (#877)
 
 ## 0.1218.0 — 2026-12-31
