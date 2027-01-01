@@ -115,6 +115,11 @@
    "first": "brand-microsoft-excel",
    "second": "brand-microsoft-word",
    "reason": "Phosphor draws the two Office logos on one frame; the X and the W inside are what tell Excel from Word, and each names a different product."
+  },
+  {
+   "first": "slidetype-pick-image",
+   "second": "slidetype-pick-image-mono",
+   "reason": "One picture in two colourings, both moved from the old kit: slidetype-pick-image has two fixed greys for light backgrounds; slidetype-pick-image-mono takes the text colour, so it can be white on a dark slide thumbnail."
   }
  ]
 }
