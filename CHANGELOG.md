@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1218.1 — 2027-01-01
+### Changed
+- `<aha-loader>`: every splash loader now starts on the finished logo, including one that replaces another. A loader no longer carries on the loop of the one before it, so a screen that swaps one loader for another shows the logo again at the swap; an app that needs unbroken motion keeps one loader on screen. No API change. (#876)
+
 ## 0.1218.0 — 2026-12-31
 ### Changed
 - `<aha-button loading>` does nothing when activated: a click by mouse, Enter, Space or `element.click()`, and a double click, is stopped on the element, so it reaches no `click` or `dblclick` listener there, is not tracked again, and does not follow a link or open a card around the button. Focus, hover, tooltips and the `progress` cursor work as before. Two kinds of capture listener still hear the click, as before: one added to the element before it is defined, and one on an element around the button. (#872)
