@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A loading Button cannot be activated</title>
+</head>
+<body>
+  <aha-button id="save" variant="primary" loading>Save</aha-button>
+  <aha-popconfirm heading="Delete?"><aha-button loading>Delete</aha-button></aha-popconfirm>
+  <aha-popover trigger="click" heading="Info"><aha-button slot="trigger" loading>Info</aha-button></aha-popover>
+  <a href="#followed"><aha-button id="linked" loading>Open</aha-button></a>
+  <aha-button id="starts-loading">Send</aha-button>
+  <script>
+    window.heard = [];
+    const hear = (when, capture = false) => document.getElementById('save').addEventListener('click', () => window.heard.push(`${when}:click`), capture);
+    hear('before-upgrade');
+    window.hearAfterUpgrade = () => { hear('after-upgrade'); hear('after-upgrade-capture', true); };
+  </script>
+  <script type="module">
+    import '../lib/aha-button.js';
+    import '../lib/aha-popconfirm.js';
+    import '../lib/aha-popover.js';
+    await customElements.whenDefined('aha-button');
+    window.hearAfterUpgrade();
+    window.loadingFixtureReady = true;
+  </script>
+</body>
+</html>
