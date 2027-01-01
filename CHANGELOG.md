@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1222.0 — 2027-01-01
 ### Added
-- Five system icons. Selected states of an outline icon: `system-user-filled` (also for a count of people), `system-projector-screen-chart-filled` and `system-emoji-bubble-filled`. New meanings: `system-chat-check-filled` (a question that has been answered) and `system-prohibit` (turned down or not allowed; `system-x-circle` stays for wrong, failed or cancel). (#129)
+- Five system icons. Selected states of an outline icon: `system-user-filled` (also for a count of people), `system-projector-screen-chart-filled` and `system-emoji-bubble-filled`. New meanings: `system-chat-check-filled` (a question that has been answered) and `system-prohibit` (turned down or not allowed; `system-x-circle` stays for wrong, failed or cancel). (#881)
 
 ## 0.1219.0 — 2027-01-01
 ### Changed
