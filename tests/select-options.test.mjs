@@ -353,3 +353,76 @@ test('max-tag-count="responsive" keeps one row behind a +N tag, refits on width 
   assert.ok(result.off.height > 40);
   assert.equal(result.plain, true);
 });
+
+test('an opened select takes arrows, typed letters, Enter, Escape, Tab and an outside click at once, whichever way it opened', { skip }, async () => {
+  const result = await withPage(fixture, async (command) => {
+    const evaluate = async (expression) => (await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value;
+    const press = async (key, code, keyCode, text) => {
+      const fields = { key, code, windowsVirtualKeyCode: keyCode, nativeVirtualKeyCode: keyCode };
+      await command('Input.dispatchKeyEvent', { type: 'keyDown', ...fields, ...(text ? { text } : {}) });
+      await command('Input.dispatchKeyEvent', { type: 'keyUp', ...fields });
+    };
+    const click = async (x, y) => {
+      for (const type of ['mousePressed', 'mouseReleased']) await command('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+    };
+    const state = () => evaluate(`(() => { const el = document.getElementById('kbd'); const r = el.shadowRoot;
+      return { open: el.open, value: el.value, focus: document.activeElement.id, onTrigger: r.activeElement === r.querySelector('.trigger'),
+        active: r.querySelector('.option[data-active="true"]')?.dataset.value ?? null }; })()`);
+    const focusSelect = () => evaluate(`document.getElementById('kbd').focus()`);
+    const out = {};
+    for (const [name, open] of [['enter', () => press('Enter', 'Enter', 13, '\r')], ['space', () => press(' ', 'Space', 32, ' ')], ['arrow', () => press('ArrowDown', 'ArrowDown', 40)],
+      ['click', async () => { const box = await evaluate(`(() => { const b = document.getElementById('kbd').getBoundingClientRect(); return { x: b.x + 20, y: b.y + b.height / 2 }; })()`); await click(box.x, box.y); }]]) {
+      await focusSelect();
+      await open();
+      const opened = await state();
+      await press('ArrowDown', 'ArrowDown', 40);
+      const arrowed = await state();
+      await press('e', 'KeyE', 69, 'e');
+      const typed = await state();
+      await press('Tab', 'Tab', 9);
+      out[name] = { opened, arrowed, typed, tabbed: await state() };
+    }
+    await focusSelect(); await press('r', 'KeyR', 82, 'r');
+    out.typeToOpen = await state();
+    await press('e', 'KeyE', 69, 'e'); await press('c', 'KeyC', 67, 'c'); await press('e', 'KeyE', 69, 'e'); await press('n', 'KeyN', 78, 'n'); await press('t', 'KeyT', 84, 't');
+    await press('l', 'KeyL', 76, 'l'); await press('y', 'KeyY', 89, 'y'); await press(' ', 'Space', 32, ' '); await press('e', 'KeyE', 69, 'e');
+    out.prefix = await state();
+    await press('Escape', 'Escape', 27);
+    out.escaped = await state();
+    await press('ArrowDown', 'ArrowDown', 40); await press('ArrowUp', 'ArrowUp', 38); await press('Enter', 'Enter', 13, '\r');
+    out.picked = await state();
+    await press('Enter', 'Enter', 13, '\r');
+    await click(5, 5);
+    out.outside = await state();
+    return out;
+  }, { readyExpr: '!!window.selectOptionsFixtureReady' });
+  for (const name of ['enter', 'space', 'arrow', 'click']) {
+    assert.deepEqual(result[name].opened, { open: true, value: 'c', focus: 'kbd', onTrigger: true, active: 'c' }, name);
+    assert.equal(result[name].arrowed.active, 'd', name);
+    assert.equal(result[name].typed.active, 'a', name);
+    assert.deepEqual(result[name].tabbed, { open: false, value: 'c', focus: 'kbd-after', onTrigger: false, active: null }, name);
+  }
+  assert.deepEqual(result.typeToOpen, { open: true, value: 'c', focus: 'kbd', onTrigger: true, active: 'd' });
+  assert.equal(result.prefix.active, 'd');
+  assert.deepEqual(result.escaped, { open: false, value: 'c', focus: 'kbd', onTrigger: true, active: null });
+  assert.deepEqual(result.picked, { open: false, value: 'b', focus: 'kbd', onTrigger: true, active: null });
+  assert.equal(result.outside.open, false);
+});
+
+test('option icon, badge, count and dot draw DS parts in the row, the picked icon shows on the control, and the row name carries the badge and count', { skip }, async () => {
+  const result = await withPage(fixture, async (command) => {
+    const evaluate = async (expression) => (await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value;
+    return evaluate(`(() => { const r = document.getElementById('extras').shadowRoot; const rows = [...r.querySelectorAll('.option')];
+      const parts = (o) => [...o.children].filter((c) => !c.classList.contains('assistive')).map((c) => c.localName === 'aha-badge' ? 'badge:' + (c.getAttribute('kind') || (c.hasAttribute('dot') ? 'dot' : 'count=' + c.getAttribute('count'))) : c.localName === 'aha-icon' ? 'icon:' + c.getAttribute('name') : c.className);
+      return { rows: rows.map(parts), names: rows.map((o) => o.textContent.trim()),
+        control: [...r.querySelector('.value').children].map((c) => c.getAttribute('name')), controlText: r.querySelector('.value').textContent }; })()`);
+  }, { readyExpr: '!!window.selectOptionsFixtureReady' });
+  assert.deepEqual(result.rows, [
+    ['icon:system-question', 'label', 'badge:count=3'],
+    ['label', 'badge:new', 'badge:dot'],
+    ['icon:system-crown-badge-fill', 'label'],
+  ]);
+  assert.deepEqual(result.names, ['Questions, 3', 'Join requests, New', 'Analytics']);
+  assert.deepEqual(result.control, ['system-question']);
+  assert.equal(result.controlText, 'Questions');
+});

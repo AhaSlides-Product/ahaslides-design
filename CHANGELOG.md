@@ -25,6 +25,13 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1219.0 — 2027-01-01
+### Added
+- `<aha-select>` options take `icon` (a DS icon name, also shown before the value on the closed control once picked), `badge` / `badgeKind` (the New or Beta tag after the label, as on `<aha-dropdown>` items), `count` (an `<aha-badge>` count pill at the trailing edge) and `dot` (the pink `<aha-badge dot>`). The badge and count are added to the row's accessible name; long labels keep their ellipsis and right to left works. (#PR)
+### Fixed
+- `<aha-select>`: after the list opens by click, Enter, Space or ArrowDown, focus stays on the control, which takes every list key at once: arrows move the active option, typed letters jump to a match (letters typed within half a second build one prefix), Enter picks, Escape closes, and Tab closes the list and moves on. Before, typing did nothing and Tab left the list open. A letter typed on the closed control opens the list on its match. (#PR)
+- `<aha-dropdown>` under `dir="rtl"`: menu rows start on the right (label text, leading icon, locked crown and shortcut on the logical sides), the submenu caret mirrors and the flyout opens to the left, flipping to the right only when it would leave the viewport and the right has more room (#PR)
+
 ## 0.1218.0 — 2026-12-31
 ### Changed
 - `<aha-button loading>` does nothing when activated: a click by mouse, Enter, Space or `element.click()`, and a double click, is stopped on the element, so it reaches no `click` or `dblclick` listener there, is not tracked again, and does not follow a link or open a card around the button. Focus, hover, tooltips and the `progress` cursor work as before. Two kinds of capture listener still hear the click, as before: one added to the element before it is defined, and one on an element around the button. (#872)

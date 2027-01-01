@@ -69,9 +69,9 @@
   "props": [
     {
       "name": "options",
-      "type": "{ label, value, disabled?, description?, title?, prefix?, suffix?, selectedLabel?, ariaLabel? }[] | { label, options: [...] }[]",
+      "type": "{ label, value, disabled?, description?, title?, icon?, prefix?, suffix?, badge?, badgeKind?, count?, dot?, selectedLabel?, ariaLabel? }[] | { label, options: [...] }[]",
       "default": "[]",
-      "desc": "The selectable set — a JSON `options` attribute or an `.options` property. Optional per option: `disabled`, `description` (a second, smaller line under the label, 12/18 text-secondary), `title` (the row's native tooltip), `prefix` (leading text in the row, such as a flag emoji; hidden from assistive tech), `suffix` (trailing text in tertiary ink, such as a dial code; type-to-filter matches it too) and `selectedLabel` (what the closed trigger shows for this option instead of `label`, like antd optionLabelProp: \"🇬🇧 +44\" for a row reading \"🇬🇧 United Kingdom +44\"). An entry `{ label, options: [...] }` is an option group: a non-selectable header row (12/18 semibold, text-tertiary) over its options, in every mode; the keyboard skips headers and a filter hides a group with no match (antd options with `options`). Optional `ariaLabel`: the row's accessible name, for a short visible text whose count needs a unit spoken (\"Design, 6 members\" for a row reading \"Design 6\"); without it the row is named by its text"
+      "desc": "The selectable set — a JSON `options` attribute or an `.options` property. Optional per option: `disabled`, `description` (a second, smaller line under the label, 12/18 text-secondary), `title` (the row's native tooltip), `prefix` (leading text in the row, such as a flag emoji; hidden from assistive tech), `suffix` (trailing text in tertiary ink, such as a dial code; type-to-filter matches it too) and `selectedLabel` (what the closed trigger shows for this option instead of `label`, like antd optionLabelProp: \"🇬🇧 +44\" for a row reading \"🇬🇧 United Kingdom +44\"). An entry `{ label, options: [...] }` is an option group: a non-selectable header row (12/18 semibold, text-tertiary) over its options, in every mode; the keyboard skips headers and a filter hides a group with no match (antd options with `options`). Optional `icon` (a DS icon name: a 16px <aha-icon> at the row's leading edge in icon-default ink, the brand colour on the selected row, and before the value on the closed control when that option is picked), `badge` (\"New\", \"Beta\": the shared <aha-badge> kind tag right after the label; `badgeKind` \"new\" or \"beta\" sets the kind outright, else \"New\" takes kind=\"new\" and other text kind=\"beta\", as on aha-dropdown items), `count` (a number above 0: the <aha-badge count> pill at the row's trailing edge, 99+ past 99) and `dot` (true: the 6px Vivid Pink <aha-badge dot status=\"active\"> at the trailing edge, for something new). Field names match aha-dropdown and aha-menu items. The badge and count add \", New\" / \", 3\" to the row's accessible name from visually hidden text; the icon and dot are aria-hidden, so give a meaningful one an `ariaLabel`. The label keeps its ellipsis and every extra keeps its size, right to left included. Optional `ariaLabel`: the row's accessible name, for a short visible text whose count needs a unit spoken (\"Design, 6 members\" for a row reading \"Design 6\"); without it the row is named by its text"
     },
     {
       "name": "value",
@@ -273,11 +273,12 @@
       "keys": [
         {"keys": ["Enter", "Space", "ArrowDown", "ArrowUp"], "action": "opens the list with the selected option (else the first enabled) active", "when": "single mode, list closed, focus on the trigger"},
         {"keys": ["Characters"], "action": "opens the search field seeded with the typed character", "when": "single mode with show-search, list closed, focus on the trigger"},
+        {"keys": ["Characters"], "action": "opens the list on the first enabled option after the selected one whose label starts with the typed letter", "when": "single mode, no show-search, list closed, focus on the trigger"},
         {"keys": ["Delete", "Backspace"], "action": "clears the value and fires change and clear", "when": "single mode with allow-clear and a value, list closed"},
         {"keys": ["ArrowDown", "ArrowUp"], "action": "moves the active option (wraps); disabled options and group headers are skipped", "when": "single mode, list open"},
         {"keys": ["Home", "End"], "action": "jumps to the first or last enabled option", "when": "single mode, list open, no show-search"},
         {"keys": ["Enter", "Space"], "action": "picks the active option, fires change and closes", "when": "single mode, list open, no show-search"},
-        {"keys": ["Characters"], "action": "jumps to the first enabled option whose label starts with that single character", "when": "single mode, list open, no show-search"},
+        {"keys": ["Characters"], "action": "jumps to the next enabled option whose label starts with the typed letters: letters typed within 500 ms build one prefix (Space continues it), and one letter pressed again cycles through the options it starts", "when": "single mode, list open, no show-search"},
         {"keys": ["Characters"], "action": "filters the options (emits search)", "when": "single mode with show-search, list open"},
         {"keys": ["Enter"], "action": "picks the active option, fires change and closes", "when": "single mode with show-search, list open"},
         {"keys": ["Escape"], "action": "closes the list and returns focus to the trigger; the key press is stopped, so a surrounding drawer or modal stays open", "when": "single mode, list open"},
@@ -296,7 +297,7 @@
       ],
       "focus": {
         "tab": "single mode: one tab stop, the trigger button (role=combobox); host.focus() lands on it. The clear button and search field are tabindex -1. multiple and tags: the inline text field is the tab stop, preceded by each chip's × button (native buttons, also tab stops); the clear button is tabindex -1",
-        "open": "single mode: focus moves to the listbox (active option via aria-activedescendant), or to the search field with show-search. multiple and tags: focus stays in the inline field and the active row moves via aria-activedescendant",
+        "open": "single mode: focus stays on the trigger (the select-only combobox pattern), which names the active option with aria-activedescendant and takes every list key at once, whether the list opened by click, Enter, Space, ArrowDown or a typed letter; with show-search focus moves to the search field. multiple and tags: focus stays in the inline field and the active row moves via aria-activedescendant",
         "close": "single mode: picking or Escape returns focus to the trigger; Tab or an outside click does not move focus. multiple and tags: focus stays in the field",
         "disabled": "single mode: the trigger button is disabled, so it leaves the tab order and takes no keys. multiple and tags: the text field is disabled and chips lose their × buttons"
       },
@@ -308,7 +309,7 @@
         {"keys": ["Escape"], "note": "does nothing while the list is closed (the key passes to the page)"}
       ],
       "basis": "lib/aha-select.js: trigger keydown (_onTriggerKey), list keydown (_onListKey), search keydown (_onSearchKey); trigger is a native <button role=combobox>, delegatesFocus shadow root; lib/select-multiple.js onKey (multiple and tags with options); lib/select-tags.js onKey, onInput, onPaste; chip × is the native <button class=x> in lib/aha-tag.js",
-      "note": "Pressing Escape stops propagation only while the list is open. Typeahead in the single list matches one character at a time, not a typed word."
+      "note": "Pressing Escape stops propagation only while the list is open. If a click on the list's scrollbar moves focus into the listbox, the same keys work there."
     },
     "note": "The clear button is tabindex=-1 so the field stays one tab stop; Delete / Backspace is its keyboard path, and it carries an aria-label (clear-label). While loading, the listbox is aria-busy. An option prefix is aria-hidden, so a flag emoji is not read before the country name. In mode=\"tags\" the chips sit in a role=\"list\". In mode=\"multiple\" a row disabled by max-count is aria-disabled and skipped by the keyboard."
   },

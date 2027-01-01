@@ -60,6 +60,16 @@
       options='[{"label":"Hanoi","value":"Hanoi","suffix":"128","ariaLabel":"Hanoi, 128 participants"},{"label":"Ho Chi Minh City","value":"Ho Chi Minh City","suffix":"342","ariaLabel":"Ho Chi Minh City, 342 participants"},{"label":"Da Nang","value":"Da Nang","suffix":"57","ariaLabel":"Da Nang, 57 participants"}]'></aha-select>
   </div>
 
+  <div class="lbl">Opt-in: option icon, badge, count and dot</div>
+  <div class="row" style="align-items:flex-start; gap:12px; flex-wrap:wrap">
+    <aha-select value="qa" aria-label="Panel" data-demo="extras"
+      options='[{"label":"Q&amp;A","value":"qa","icon":"system-chat-circle","count":3},{"label":"Join requests","value":"join","icon":"system-users","count":128,"dot":true},{"label":"Results","value":"results","icon":"system-chart-bar","badge":"New"},{"label":"Audience insights","value":"insights","icon":"system-crown-badge-fill","disabled":true,"ariaLabel":"Audience insights, Pro plan"}]'></aha-select>
+    <aha-select value="long" aria-label="Presentation" style="--aha-field-width:200px" data-demo="long"
+      options='[{"label":"Quarterly business review for the whole sales team","value":"long","icon":"system-chart-bar","count":12},{"label":"Kick-off","value":"kick","icon":"system-users","badge":"Beta","dot":true}]'></aha-select>
+    <aha-select dir="rtl" value="qa" aria-label="لوحة" data-demo="rtl"
+      options='[{"label":"الأسئلة والأجوبة","value":"qa","icon":"system-chat-circle","count":3},{"label":"طلبات الانضمام","value":"join","icon":"system-users","dot":true},{"label":"النتائج","value":"results","icon":"system-chart-bar","badge":"New"}]'></aha-select>
+  </div>
+
   <div class="lbl">Opt-in: option groups</div>
   <div class="row" style="align-items:flex-start; gap:12px; flex-wrap:wrap">
     <aha-select value="light" aria-label="Slide theme"
