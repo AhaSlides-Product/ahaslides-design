@@ -44,7 +44,8 @@ helper text, dialog titles, empty states, and message copy.
 **The one exception — a typography role, not a violation.** The styled **all-caps** eyebrow /
 overline / chip label (the `capitalized` role) is intentionally uppercased and is owned by
 the `typography` guide. It is a deliberate style, not a casing mistake — don't "fix" it to sentence
-case, and don't cite it to justify Title Case elsewhere.
+case, and don't cite it to justify Title Case elsewhere. Marketing surfaces (website, landing pages,
+emails) follow voice rule 10.7 instead: see `brand/voice-rules.json`.
 
 ## Errors, empty states & feedback microcopy
 
