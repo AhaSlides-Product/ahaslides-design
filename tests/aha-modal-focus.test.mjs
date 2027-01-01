@@ -26,6 +26,20 @@ test('opening puts focus on the field with autofocus, inside a DS field too, and
   assert.deepEqual(r, ['points', 'opener', 'name', 'input', 'dialog']);
 });
 
+test('a field with autofocus low in a scrolling modal is scrolled into view', { skip }, async () => {
+  const r = await run(`
+    const out = [];
+    for (const id of ['#low-native', '#low-shadow']) {
+      const modal = await open(id);
+      const field = active().getBoundingClientRect();
+      const body = modal._body.getBoundingClientRect();
+      out.push([active().localName, field.top >= body.top && field.bottom <= body.bottom]);
+      modal.close(); await settle();
+    }
+    return out;`);
+  assert.deepEqual(r, [['input', true], ['input', true]]);
+});
+
 test('a scrolling list is a Tab stop: Tab goes on from it, and reaches it when it is the last stop', { skip }, async () => {
   const r = await run(`
     const out = [];

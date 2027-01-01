@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1219.0 — 2027-01-01
 ### Changed
-- `<aha-modal>` starts focus on the first field inside it that carries `autofocus` (a native field or a DS field such as `<aha-input autofocus>`). Without one, or when that field is hidden or disabled, focus starts on the dialog as before. (#878)
+- `<aha-modal>` starts focus on the first field inside it that carries `autofocus` (a native field or a DS field such as `<aha-input autofocus>`), and scrolls it into view. Without one, or when that field is hidden or disabled, focus starts on the dialog as before. (#878)
 
 ### Fixed
 - `<aha-modal>`: Tab goes on from a scrolling list inside it, and reaches one that is the last stop, where it used to jump back to the ✕. (#878)
