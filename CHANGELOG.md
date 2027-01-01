@@ -25,7 +25,7 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1218.1 — 2027-01-01
+## 0.1218.2 — 2027-01-01
 ### Changed
 - `<aha-select>`: picking the option that is already selected closes the list and emits no `change` (it used to emit `change` with the same value, so a host saved and reloaded for nothing) (#877)
 ### Fixed
@@ -34,6 +34,10 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 - `<aha-dropdown>`: a flyout that would leave the viewport flips to the other side only when that side has more room (it used to flip on any overflow, even into less room) (#877)
 - `<aha-dropdown>`: a menu moved to another parent (a sorted or re-ordered row) acted twice on Enter or Space, because every attach added another `keydown` listener; the host listener is now bound once (#877)
 - `<aha-dropdown>` under `dir="rtl"`: menu rows start on the right (label text, leading icon, locked crown and shortcut on the logical sides), the submenu caret and arrow keys mirror (ArrowLeft opens a submenu, ArrowRight closes it) and the flyout opens to the left, flipping to the right only when it would leave the viewport and the right has more room (#877)
+
+## 0.1218.1 — 2027-01-01
+### Changed
+- `<aha-loader>`: every splash loader now starts on the finished logo, including one that replaces another. A loader no longer carries on the loop of the one before it, so a screen that swaps one loader for another shows the logo again at the swap; an app that needs unbroken motion keeps one loader on screen. No API change. (#876)
 
 ## 0.1218.0 — 2026-12-31
 ### Changed
