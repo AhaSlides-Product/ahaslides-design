@@ -399,3 +399,22 @@ test('an opened select takes arrows, a typed letter and Tab at once, whichever w
   assert.deepEqual(result.samePick, { open: false, value: 'c', focus: 'kbd', onList: false, active: null, changes: [] });
   assert.deepEqual(result.newPick, { open: false, value: 'd', focus: 'kbd', onList: false, active: null, changes: ['d'] });
 });
+
+test('option icon, badge, count and dot draw DS parts in the row, the picked icon shows on the control, and the row name carries the badge and count', { skip }, async () => {
+  const result = await withPage(fixture, async (command) => {
+    const evaluate = async (expression) => (await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value;
+    return evaluate(`(() => { const r = document.getElementById('extras').shadowRoot; const rows = [...r.querySelectorAll('.option')];
+      const parts = (o) => [...o.children].filter((c) => !c.classList.contains('assistive')).map((c) => c.localName === 'aha-badge' ? 'badge:' + (c.getAttribute('kind') || (c.hasAttribute('dot') ? 'dot' : 'count=' + c.getAttribute('count'))) : c.localName === 'aha-icon' ? 'icon:' + c.getAttribute('name') : c.className);
+      return { rows: rows.map(parts), names: rows.map((o) => o.textContent.trim()),
+        control: [...r.querySelector('.value').children].map((c) => c.getAttribute('name')), controlText: r.querySelector('.value').textContent }; })()`);
+  }, { readyExpr: '!!window.selectOptionsFixtureReady' });
+  assert.deepEqual(result.rows, [
+    ['icon:system-question', 'label', 'badge:count=3'],
+    ['label', 'badge:new', 'badge:dot'],
+    ['icon:system-crown-badge-fill', 'label'],
+    ['label'],
+  ]);
+  assert.deepEqual(result.names, ['Questions, 3', 'Join requests, New', 'Analytics', 'Archive']);
+  assert.deepEqual(result.control, ['system-question']);
+  assert.equal(result.controlText, 'Questions');
+});

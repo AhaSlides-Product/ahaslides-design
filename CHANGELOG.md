@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1219.0 — 2027-01-01
+### Added
+- `<aha-select>` options take `icon` (a DS icon name, also shown before the value on the closed control once picked), `badge` / `badgeKind` (the New or Beta tag after the label, as on `<aha-dropdown>` items), `count` (an `<aha-badge>` count pill at the trailing edge, whole numbers above 0) and `dot` (the pink `<aha-badge>` dot at the trailing edge). Badge and count text join the option's accessible name; long labels truncate with the extras kept in place (#PR)
+
 ## 0.1218.1 — 2027-01-01
 ### Changed
 - `<aha-select>`: picking the option that is already selected closes the list and emits no `change` (it used to emit `change` with the same value, so a host saved and reloaded for nothing) (#877)
