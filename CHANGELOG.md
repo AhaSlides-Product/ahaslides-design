@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1215.5 — 2027-01-01
+### Changed
+- `<aha-loader>`: every splash loader now starts on the finished logo, including one that replaces another. A loader no longer carries on the loop of the one before it, so a screen that swaps one loader for another shows the logo again at the swap; an app that needs unbroken motion keeps one loader on screen. No API change. (#PR)
+
 ## 0.1215.4 — 2026-12-31
 ### Fixed
 - `<aha-loader>`: a loader drawn within one second of the last visible one carries on that loop without a jump, even when the old one was removed first. 0.1215.3 only carried on while the old loader was still on screen, so a short blank between two loaders (a direct link that swaps its loader for another) restarted the loop. A loader that appears alone later than that still opens on the finished logo, and a loader that was hidden and not removed counts from the last moment it was visible. Nothing to change in your code. (#875)
