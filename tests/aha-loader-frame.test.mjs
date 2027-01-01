@@ -60,105 +60,32 @@ for (const motion of ['no-preference', 'reduce']) {
   });
 }
 
-const inStep = String.raw`(async () => {
+const handOver = String.raw`(async () => {
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-  await wait(700);
-  const first = document.createElement('aha-loader');
-  document.body.append(first);
   const pose = (loader) => loader.shadowRoot.getAnimations().map((a) => Math.round(a.currentTime % loader.cycleMs));
+  const add = async () => { const loader = document.createElement('aha-loader'); document.body.append(loader); await wait(50); return loader; };
+  await wait(700);
+  const first = await add();
   const opening = pose(first);
   await wait(700);
-  const second = document.createElement('aha-loader');
-  document.body.append(second);
-  await wait(50);
-  return { opening, first: pose(first), second: pose(second) };
-})()`;
-
-test('the first loader on a page opens on its loop start and a later one plays in step with it', { skip }, async () => {
-  const { opening, first, second } = await withPage(fixture, async (command) => {
-    await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
-    const { result, exceptionDetails } = await command('Runtime.evaluate', { expression: inStep, awaitPromise: true, returnByValue: true });
-    assert.equal(exceptionDetails, undefined);
-    return result.value;
-  }, { readyExpr: '!!window.loaderFixtureReady' });
-  assert.ok(opening.length > 0);
-  assert.ok(opening.every((ms) => ms < 150));
-  assert.ok(second.length > 0);
-  assert.deepEqual(second, first);
-});
-
-const alone = String.raw`(async () => {
-  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-  const pose = (loader) => loader.shadowRoot.getAnimations().map((a) => Math.round(a.currentTime % loader.cycleMs));
-  const add = (hidden) => { const loader = document.createElement('aha-loader'); if (hidden) loader.style.visibility = 'hidden'; document.body.append(loader); return loader; };
-  const first = add();
+  const beside = await add();
+  const besidePose = pose(beside);
   await wait(700);
   first.remove();
-  await wait(4100);
-  const later = add();
-  const laterPose = pose(later);
-  later.remove();
-  const hidden = add(true);
-  await wait(1300);
-  const beside = add();
-  return { later: laterPose, hidden: pose(hidden), beside: pose(beside) };
+  beside.remove();
+  const after = await add();
+  return { opening, beside: besidePose, after: pose(after) };
 })()`;
 
-test('a loader that appears alone later, or beside only a hidden loader, opens on its loop start', { skip }, async () => {
-  const { later, hidden, beside } = await withPage(fixture, async (command) => {
+test('every loader opens on its loop start, also one drawn beside or right after a visible one', { skip }, async () => {
+  const poses = await withPage(fixture, async (command) => {
     await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
-    const { result, exceptionDetails } = await command('Runtime.evaluate', { expression: alone, awaitPromise: true, returnByValue: true });
+    const { result, exceptionDetails } = await command('Runtime.evaluate', { expression: handOver, awaitPromise: true, returnByValue: true });
     assert.equal(exceptionDetails, undefined);
     return result.value;
   }, { readyExpr: '!!window.loaderFixtureReady' });
-  assert.ok(later.length > 0);
-  assert.ok(later.every((ms) => ms < 150), `later: ${later}`);
-  assert.ok(hidden.some((ms) => ms >= 150), `hidden: ${hidden}`);
-  assert.ok(beside.length > 0);
-  assert.ok(beside.every((ms) => ms < 150), `beside: ${beside}`);
-});
-
-const blank = String.raw`(async () => {
-  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-  const animation = (loader) => loader.shadowRoot.getAnimations()[0];
-  const add = () => { const loader = document.createElement('aha-loader'); document.body.append(loader); return loader; };
-  const out = {};
-  for (const gap of [250, 500, 4100]) {
-    const old = add();
-    await wait(700);
-    const oldStart = animation(old).startTime;
-    old.remove();
-    await wait(gap);
-    const next = add();
-    out['removed' + gap] = { drift: animation(next).startTime - oldStart, cycle: old.cycleMs };
-    next.remove();
-    await wait(4100);
+  for (const [name, pose] of Object.entries(poses)) {
+    assert.ok(pose.length > 0, name);
+    assert.ok(pose.every((ms) => ms < 150), `${name}: ${pose}`);
   }
-  for (const gap of [300, 1300]) {
-    const old = add();
-    await wait(700);
-    old.style.visibility = 'hidden';
-    await wait(gap);
-    const next = add();
-    out['hidden' + gap] = { age: animation(next).currentTime % next.cycleMs };
-    next.remove();
-    old.remove();
-    await wait(4100);
-  }
-  return out;
-})()`;
-
-test('a loader drawn within a second of the last visible one carries on its loop, a later one opens on the logo', { skip }, async () => {
-  const out = await withPage(fixture, async (command) => {
-    await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
-    const { result, exceptionDetails } = await command('Runtime.evaluate', { expression: blank, awaitPromise: true, returnByValue: true });
-    assert.equal(exceptionDetails, undefined);
-    return result.value;
-  }, { readyExpr: '!!window.loaderFixtureReady' });
-  const phase = ({ drift, cycle }) => Math.abs(drift % cycle);
-  const missed = ['removed250', 'removed500'].filter((key) => !(phase(out[key]) < 50));
-  assert.deepEqual(missed.map((key) => `${key}: ${JSON.stringify(out[key])}`), []);
-  assert.ok(phase(out.removed4100) > 150, `removed4100: ${JSON.stringify(out.removed4100)}`);
-  assert.ok(out.hidden300.age >= 150, `hidden300: ${JSON.stringify(out.hidden300)}`);
-  assert.ok(out.hidden1300.age < 150, `hidden1300: ${JSON.stringify(out.hidden1300)}`);
 });

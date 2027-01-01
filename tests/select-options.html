@@ -22,6 +22,7 @@
   <aha-select id="multi-search" mode="multiple" show-search filter-prop="title" aria-label="Presentations" options='[{"label":"Courses","options":[{"label":"Intro","value":"i","title":"Onboarding course"},{"label":"Advanced","value":"a","title":"Expert track"}]},{"label":"Drafts","options":[{"label":"Untitled","value":"u","title":"Draft"}]}]'></aha-select>
   <aha-select id="tags-suggest" mode="tags" aria-label="Cities" options='["Paris","Prague","Oslo"]'></aha-select>
   <aha-select id="grouped" show-search value="apple" aria-label="Food" options='[{"label":"Fruit","options":[{"label":"Apple","value":"apple"},{"label":"Banana","value":"banana"}]},{"label":"Vegetables","options":[{"label":"Carrot","value":"carrot"}]}]'></aha-select>
+  <button id="kbd-before">before</button><aha-select id="kbd" value="c" aria-label="Sort" options='[{"label":"Earliest","value":"a"},{"label":"Recently created","value":"b"},{"label":"Alphabetical","value":"c"},{"label":"Recently edited","value":"d"}]'></aha-select><button id="kbd-after">after</button>
   <aha-autocomplete id="ac" aria-label="Region" options='[{"label":"Europe","value":"eu","suffix":"EU"},{"label":"Asia","value":"as","suffix":"APAC","ariaLabel":"Asia, Asia-Pacific"}]'></aha-autocomplete>
   <script type="module">
     await import('../lib/aha-select.js');

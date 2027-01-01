@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1.0",
-  "readme": "@ahaslides-product/design@0.1220.0: generated from contracts/*.json, do not edit by hand.",
+  "readme": "@ahaslides-product/design@0.1221.0: generated from contracts/*.json, do not edit by hand.",
   "modules": [
     {
       "kind": "javascript-module",
@@ -12969,7 +12969,7 @@
               "type": {
                 "text": "CustomEvent<{value}> | CustomEvent<{values}>"
               },
-              "description": "Composed event; read e.detail.value. In mode=\"multiple\" or \"tags\" it fires after every add or remove with e.detail.values (the whole list)"
+              "description": "Composed event; read e.detail.value. Fires only when the value changes: picking the option that is already selected closes the list and sends nothing. In mode=\"multiple\" or \"tags\" it fires after every add or remove with e.detail.values (the whole list)"
             },
             {
               "name": "clear",

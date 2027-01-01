@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../lib/tokens.css">
+<button id="opener">Open</button>
+<aha-modal id="native" heading="Add points"><input id="other"><input id="points" autofocus></aha-modal>
+<aha-modal id="shadow" heading="Create folder"><aha-input id="name" autofocus aria-label="Name"></aha-input></aha-modal>
+<aha-modal id="unusable" heading="Rename"><input autofocus disabled><input autofocus style="display:none"></aha-modal>
+<aha-modal id="low-native" heading="Notes"><div style="height:1500px"></div><input autofocus></aha-modal>
+<aha-modal id="low-shadow" heading="Notes"><div style="height:1500px"></div><aha-input autofocus aria-label="Note"></aha-input></aha-modal>
+<aha-modal id="list-middle" heading="Move to" ok-text="Move">
+  <div id="folders" style="height:60px; overflow-y:auto"><p>One</p><p>Two</p><p>Three</p><p>Four</p></div>
+</aha-modal>
+<aha-modal id="list-last" heading="Folders" no-footer>
+  <div id="last-folders" style="height:60px; overflow-y:auto"><p>One</p><p>Two</p><p>Three</p><p>Four</p></div>
+</aha-modal>
+<aha-modal id="roving" heading="Settings"><input id="before"><button id="current" tabindex="-1">Current</button><input id="after"></aha-modal>
+<aha-modal id="popup" heading="Create folder" ok-text="Create">
+  <span id="crown" aria-describedby="upgrade">Pro</span>
+  <input id="folder">
+</aha-modal>
+<div id="upgrade" style="position:fixed; z-index:9999"><button id="see-plans">See plans</button><button id="upgrade-now">Upgrade</button></div>
+<script type="module">
+  import '../lib/aha-modal.js';
+  import '../lib/aha-input.js';
+  await customElements.whenDefined('aha-modal');
+  window.modalFixtureReady = true;
+</script>

@@ -115,6 +115,23 @@
     </aha-dropdown>
   </div>
 </div>
+<div class="pad" dir="rtl">
+  <div class="lbl">Right to left: rows, icons and the submenu follow the document direction</div>
+  <div class="row" style="align-items:flex-start; min-height:220px">
+    <aha-dropdown data-demo="rtl" label="إجراءات"
+      items='[
+        {"key":"rename","label":"إعادة تسمية","icon":"system-pencil-simple"},
+        {"key":"duplicate","label":"تكرار","icon":"system-copy","shortcut":"Mod+D"},
+        {"key":"export","label":"تصدير","icon":"system-export","children":[
+          {"key":"pdf","label":"PDF","icon":"system-file"},
+          {"key":"pptx","label":"PowerPoint","icon":"system-file"}
+        ]},
+        {"type":"divider"},
+        {"key":"delete","label":"حذف","icon":"system-trash","danger":true}
+      ]'>
+    </aha-dropdown>
+  </div>
+</div>
 <script type="module">
   const share = document.getElementById('share-visibility');
   share.addEventListener('select', (e) => {
