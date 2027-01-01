@@ -25,6 +25,13 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1218.0 — 2026-12-31
+### Changed
+- `<aha-button loading>` does nothing when activated: a click by mouse, Enter, Space or `element.click()`, and a double click, is stopped on the element, so it reaches no `click` or `dblclick` listener there, is not tracked again, and does not follow a link or open a card around the button. Focus, hover, tooltips and the `progress` cursor work as before. Two kinds of capture listener still hear the click, as before: one added to the element before it is defined, and one on an element around the button. (#872)
+
+### Fixed
+- `<aha-button loading>` tells screen readers it is busy: the inner button gets `aria-busy="true"` while loading, unless the element carries its own `aria-busy`. Nothing to change in your code. (#872)
+
 ## 0.1215.4 — 2026-12-31
 ### Fixed
 - `<aha-loader>`: a loader drawn within one second of the last visible one carries on that loop without a jump, even when the old one was removed first. 0.1215.3 only carried on while the old loader was still on screen, so a short blank between two loaders (a direct link that swaps its loader for another) restarted the loop. A loader that appears alone later than that still opens on the finished logo, and a loader that was hidden and not removed counts from the last moment it was visible. Nothing to change in your code. (#875)
