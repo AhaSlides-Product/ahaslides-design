@@ -423,6 +423,7 @@
   "system-warning-circle": ["warning", "error", "alert", "attention", "problem", "caution"],
   "system-whatsapp-logo": ["whatsapp", "chat", "message", "share", "phone", "social"],
   "system-x-circle": ["error", "failed", "wrong", "cancel", "incorrect", "remove"],
+  "system-x-circle-filled": ["wrong answer", "incorrect answer", "marked wrong", "missed", "solid cross"],
   "system-x-square": ["close", "cancel", "remove", "delete", "dismiss", "x"],
   "system-x": ["close", "cancel", "dismiss", "remove", "clear", "x"]
  }

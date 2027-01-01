@@ -87,6 +87,16 @@
    "reason": "Same solid disc by design, as their outline twins share one circle; the knocked-out mark carries the meaning (a tick is success or a submitted form, a face is a selected smiley rating), so the two are never used for the same thing."
   },
   {
+   "first": "system-check-circle-filled",
+   "second": "system-x-circle-filled",
+   "reason": "Same solid disc by design, as their outline twins share one circle; the knocked-out mark carries the meaning (a tick is a right answer, a cross is a wrong answer, shown beside the tick on quiz results), so the two are never used for the same thing."
+  },
+  {
+   "first": "system-smiley-filled",
+   "second": "system-x-circle-filled",
+   "reason": "Same solid disc by design, as their outline twins share one circle; the knocked-out mark carries the meaning (a face is a selected smiley rating, a cross is a wrong answer, shown beside the tick on quiz results), so the two are never used for the same thing."
+  },
+  {
    "first": "brand-facebook",
    "second": "system-facebook-logo",
    "reason": "The Brand family (DESY-445) holds every third-party logo the presenter app shows, drawn as strokes in Phosphor's Regular line style so it follows stroke by size; system-facebook-logo is the older filled glyph that consumers already reference. New interface work uses brand-facebook."
