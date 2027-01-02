@@ -68,7 +68,7 @@
     },
     {
       "label": "Behaviour",
-      "value": "role dialog, aria-modal, named by the title (or `label`); starts focus on a field with `autofocus`, else on the dialog; traps Tab, locks page scroll, returns focus to whatever opened it; Escape cancels unless `keyboard=\"false\"`; Esc and Tab leave an open popup inside the modal (aha-select, aha-dropdown, aha-menu, aha-popover, an expanded combobox) and another dialog stacked over it to handle their own keys"
+      "value": "role dialog, aria-modal, named by the title (or `label`); starts focus on a field with `autofocus`, else on the dialog; traps Tab, locks page scroll, returns focus to whatever opened it and ignores a key press on it for 500 ms, so a quick second Enter does not open the modal again; Escape cancels unless `keyboard=\"false\"`; Esc and Tab leave an open popup inside the modal (aha-select, aha-dropdown, aha-menu, aha-popover, an expanded combobox) and another dialog stacked over it to handle their own keys"
     }
   ],
   "props": [
