@@ -27,10 +27,10 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1224.0 — 2027-01-02
 ### Added
-- Four icons for `<aha-icon>` moved unchanged from the old kit, with their own colours: `system-cloud-check-filled`, `system-cloud-warning-filled` and `system-cloud-slash` (connection good, unstable, lost) and `system-answer-wrong` (wrong answer). (#PRNUM)
+- Four icons for `<aha-icon>` moved unchanged from the old kit, with their own colours: `system-cloud-check-filled`, `system-cloud-warning-filled` and `system-cloud-slash` (connection good, unstable, lost) and `system-answer-wrong` (wrong answer). (#883)
 
 ### Changed
-- Colour rules 7.1 and 11.1 and the colour judge name these four icons as the only ones that keep a green, yellow or red of their own. (#PRNUM)
+- Colour rules 7.1 and 11.1 and the colour judge name these four icons as the only ones that keep a green, yellow or red of their own. (#883)
 
 ## 0.1219.1 — 2027-01-01
 ### Fixed
