@@ -25,9 +25,15 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1220.0 — 2027-01-01
+## 0.1220.0 — 2027-01-02
 ### Added
 - 14 icons for `<aha-icon>` moved from the old icon kit the presenter and audience apps use, with their drawing and drawn size kept (single-colour ones take the text colour, multi-colour ones keep their own): `system-eraser`, `system-tray-arrow-down`, `system-line-segment`, `system-arrow-up-right`, `system-cell-signal`, `system-triangle`, `system-qr-code-sample`, `system-chat-check-filled`, `system-prohibit`, `system-profile-filled`, `system-user-filled`, `system-projector-screen-filled`, `system-emoji-bubble-filled`, `slidetype-idea-board`; and two pictures for `<aha-illustration>` from the same kit in their own proportions: `laptop-and-pc` and `audience-feedback`. (#879)
+### Fixed
+- `<aha-modal>` keeps 4px free around a field it scrolls into view, so the lower edge of the field's focus ring is no longer clipped. (#879)
+
+## 0.1219.1 — 2027-01-01
+### Fixed
+- `<aha-modal>`: a field with `autofocus` low in a scrolling modal is fully in view in Safari too, where its lower edge could be cut off. (#880)
 
 ## 0.1219.0 — 2027-01-01
 ### Changed
