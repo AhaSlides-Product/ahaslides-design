@@ -844,9 +844,10 @@ const repoChecks = [];
   const artToRecolour = ART_SOURCES.flatMap(({ files, mapFor }) => files().filter(path => recolourSvg(read(path), mapFor(path)) !== read(path)).map(path => relative(root, path)));
   rchk('illustrations, third-party logos and file-type icons are drawn in the allowed colours', artToRecolour.length === 0,
     `run node recolour-art.mjs, then node build-icons.mjs && node build-illustrations.mjs — off the list: ${artToRecolour.slice(0, 8).join(', ')}${artToRecolour.length > 8 ? ` (+${artToRecolour.length - 8} more)` : ''}`);
+  const KIT_SIGN_COLOURS = { 'system-cloud-check-filled': ['#33C173'], 'system-cloud-warning-filled': ['#FFA826'], 'system-answer-wrong': ['#FF4954'], 'system-cloud-slash': ['#FF4954'] };
   const offListInRegistry = ['icons', 'illustrations'].flatMap(kind => {
     const entries = JSON.parse(read(join(root, kind, 'registry.json')) || '{}')[kind] || {};
-    return Object.entries(entries).filter(([, entry]) => offList(coloursInSvg(entry.body || '').join(' '), false, kind === 'illustrations' ? ILLUSTRATION_TINTS : []).length).map(([name]) => `${kind}/${name}`);
+    return Object.entries(entries).filter(([name, entry]) => offList(coloursInSvg(entry.body || '').join(' '), false, kind === 'illustrations' ? ILLUSTRATION_TINTS : KIT_SIGN_COLOURS[name] || []).length).map(([name]) => `${kind}/${name}`);
   });
   rchk('the icon and illustration registries carry only allowed colours', offListInRegistry.length === 0,
     `a registry is stale or an import brought colour in — recolour the source SVG and rebuild: ${offListInRegistry.slice(0, 8).join(', ')}${offListInRegistry.length > 8 ? ` (+${offListInRegistry.length - 8} more)` : ''}`);

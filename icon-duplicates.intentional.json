@@ -115,6 +115,11 @@
    "first": "brand-microsoft-excel",
    "second": "brand-microsoft-word",
    "reason": "Phosphor draws the two Office logos on one frame; the X and the W inside are what tell Excel from Word, and each names a different product."
+  },
+  {
+   "first": "system-cloud-check-filled",
+   "second": "system-cloud-warning-filled",
+   "reason": "Both are moved unchanged from the old presenter kit: one cloud, two states, told apart by the mark inside."
   }
  ]
 }

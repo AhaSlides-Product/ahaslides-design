@@ -25,6 +25,13 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1224.0 — 2027-01-02
+### Added
+- Four icons for `<aha-icon>` moved unchanged from the old kit, with their own colours: `system-cloud-check-filled`, `system-cloud-warning-filled` and `system-cloud-slash` (connection good, unstable, lost) and `system-answer-wrong` (wrong answer). (#PRNUM)
+
+### Changed
+- Colour rules 7.1 and 11.1 and the colour judge name these four icons as the only ones that keep a green, yellow or red of their own. (#PRNUM)
+
 ## 0.1219.1 — 2027-01-01
 ### Fixed
 - `<aha-modal>`: a field with `autofocus` low in a scrolling modal is fully in view in Safari too, where its lower edge could be cut off. (#880)
