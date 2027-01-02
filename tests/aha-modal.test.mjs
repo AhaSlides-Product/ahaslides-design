@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { evaluateInPage, resolveChrome } from '../cdp.mjs';
+import { evaluateInPage, resolveChrome, withPage } from '../cdp.mjs';
 
 const fixture = pathToFileURL(fileURLToPath(new URL('./aha-modal.html', import.meta.url))).href;
 const skip = existsSync(resolveChrome()) ? false : 'needs headless Chrome (set CHROME_BIN)';
@@ -159,6 +159,24 @@ test('aha-modal maps the antd props, traps focus, and closes only through uncanc
   assert.deepEqual(r.trueOpens, [true, 'hidden']);
   assert.deepEqual(r.falseCloses, [false, '', 1]);
   assert.equal(r.falseFlagOff, 'primary');
+});
+
+const phoneWidths = String.raw`(async () => {
+  document.head.insertAdjacentHTML('beforeend', '<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.5">');
+  document.body.insertAdjacentHTML('beforeend', '<div style="position:relative; width:960px; height:600px"><aha-modal id="boxed" contained heading="Boxed">Body</aha-modal></div>');
+  await new Promise((done) => setTimeout(done, 300));
+  const widths = { layer: document.querySelector('#modal').shadowRoot.querySelector('.layer').getBoundingClientRect().width };
+  for (const id of ['modal', 'rich', 'boxed']) widths[id] = getComputedStyle(document.getElementById(id).shadowRoot.querySelector('.panel')).width;
+  return widths;
+})()`;
+
+test('aha-modal fits the phone screen on a page laid out wider than it', { skip }, async () => {
+  const r = await withPage(fixture, async (command) => {
+    await command('Emulation.setDeviceMetricsOverride', { width: 375, height: 667, deviceScaleFactor: 1, mobile: true });
+    const { result } = await command('Runtime.evaluate', { expression: phoneWidths, awaitPromise: true, returnByValue: true });
+    return result.value;
+  }, { readyExpr: '!!window.modalFixtureReady' });
+  assert.deepEqual(r, { layer: 750, modal: '343px', rich: '343px', boxed: '504px' });
 });
 
 const wideFooters = String.raw`(async () => {
