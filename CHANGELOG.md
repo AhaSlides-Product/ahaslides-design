@@ -25,6 +25,13 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1224.0 — 2027-01-02
+### Added
+- Four icons for `<aha-icon>` moved unchanged from the old kit, with their own colours: `system-cloud-check-filled`, `system-cloud-warning-filled` and `system-cloud-slash` (connection good, unstable, lost) and `system-answer-wrong` (wrong answer). (#883)
+
+### Changed
+- Colour rules 7.1 and 11.1 and the colour judge name these four icons as the only ones that keep a green, yellow or red of their own. (#883)
+
 ## 0.1221.2 — 2027-01-02
 ### Fixed
 - `<aha-modal>`: on a page laid out wider than the phone screen, such as the presentation editor, the window is at most as wide as the screen less 16 on each side. Before, it was up to 718 wide on a 375 screen. `contained` and `inline` windows are unchanged. (#885)

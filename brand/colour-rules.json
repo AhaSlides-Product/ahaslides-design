@@ -219,7 +219,7 @@
    "id": "s7", "key": "status", "title": "Status, alerts and icons",
    "blocks": [
     { "type": "rules", "rules": [
-     { "id": "7.1", "text": "Red, yellow, green and blue are no longer used for danger, warning, success or information. The correct green and wrong red of section 11 are not status colours: they mark a correct or wrong answer, and nothing else." },
+     { "id": "7.1", "text": "Red, yellow, green and blue are no longer used for danger, warning, success or information. The correct green and wrong red of section 11 are not status colours: they mark a correct or wrong answer, and nothing else. One exception, by name: the connection signs kept from the old kit (`system-cloud-check-filled`, `system-cloud-warning-filled`, `system-cloud-slash`) keep their original green, yellow and red." },
      { "id": "7.2", "origin": "Changed in DESY-490 to match the Alert as designed in DESY-131 and shipped since 0.142.0", "text": "Show status with an icon, clear wording and an outline, a black fill or the neutral grey ([[#F3F3F3]]) the DS Alert, Info box and quiet Status badge ship with. That grey is the same on every status type and takes no outline." },
      { "id": "7.3", "text": "A rise is plain black with an up arrow. A fall is white on a black pill with a down arrow." },
      { "id": "7.4", "text": "File-type icons are one colour." },
@@ -288,7 +288,7 @@
     { "type": "paragraph", "text": "Each tint is the colour at 5% or 30%, flattened on white. In code they are the `--aha-answer-*` tokens on the [Colour](colour.html#answer-colours) page." },
     { "type": "panel", "id": "answer-rules", "title": "Rules", "blocks": [
     { "type": "rules", "rules": [
-     { "id": "11.1", "text": "Green [[#008A05]] and red [[#C7401E]] mark correct and wrong answers, and nothing else: not status, alerts, success or error messages, a rise or a fall, buttons or decoration." },
+     { "id": "11.1", "text": "Green [[#008A05]] and red [[#C7401E]] mark correct and wrong answers, and nothing else: not status, alerts, success or error messages, a rise or a fall, buttons or decoration. One exception, by name: the wrong mark kept from the old kit (`system-answer-wrong`) keeps its original red." },
      { "id": "11.2", "text": "Text is never green or red; it stays the default ink, on a tint too." },
      { "id": "11.3", "text": "Solid colour is only for the tick or cross disc, an answer row's edge and the correct column of a result chart; areas use the 5% or 30% tint." },
      { "id": "11.4", "text": "The pair is fixed: never replaced by deck colours, a theme or Vivid Pink." },
