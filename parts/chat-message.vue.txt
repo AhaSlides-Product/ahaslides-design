@@ -16,17 +16,17 @@ app.config.compilerOptions.isCustomElement = (tag) => tag.startsWith('aha-');
       :avatar="r.avatar"
       :avatar-src="r.avatarSrc"
       :host="r.isHost || null"
-      :host-label="t('presenter')"
+      :host-label="hostLabel"
       :kind="r.isStatus ? 'status' : null"
       :state="r.failed ? 'failed' : null"
-      :retry-label="t('chatRetry')"
+      :retry-label="retryLabel"
       :surface="dark ? 'deck' : null"
     />
   </div>
 </template>
 
 <script setup>
-const props = defineProps({ rows: Array, dark: Boolean });
+const props = defineProps({ rows: Array, dark: Boolean, hostLabel: String, retryLabel: { type: String, required: true } });
 const emit = defineEmits(['retry']);
 const onRetry = (e) => emit('retry', e.target.dataset.key);
 </script>
