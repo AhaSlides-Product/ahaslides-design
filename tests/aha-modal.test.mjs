@@ -206,3 +206,61 @@ test('aha-modal keeps footer buttons with long labels inside the window', { skip
   const r = await evaluateInPage(fixture, wideFooters, { readyExpr: '!!window.modalFixtureReady', timeout: 45000 });
   assert.deepEqual(r, { builtIn: 0, slotted: 0 });
 });
+
+const wireOpener = `(() => {
+  const modal = document.querySelector('#modal');
+  window.timesOpened = 0;
+  document.querySelector('#opener').addEventListener('click', () => { window.timesOpened += 1; modal.show(); });
+})()`;
+
+test('aha-modal: a second key press right after closing does not open it again', { skip }, async () => {
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const r = await withPage(fixture, async (command) => {
+    const run = async (expression) => (await command('Runtime.evaluate', { expression, returnByValue: true })).result.value;
+    const press = async (key) => {
+      const code = { Enter: 13, ' ': 32, Escape: 27 }[key];
+      const text = { Enter: '\r', ' ': ' ' }[key];
+      const base = { key, code: key === ' ' ? 'Space' : key, windowsVirtualKeyCode: code };
+      await command('Input.dispatchKeyEvent', { ...base, type: 'keyDown', text });
+      await command('Input.dispatchKeyEvent', { ...base, type: 'keyUp' });
+    };
+    await run(wireOpener);
+    const out = {};
+    for (const [name, selector, first, second, gap] of [
+      ['cancel 120', '.cancel', 'Enter', 'Enter', 120],
+      ['cancel 300', '.cancel', 'Enter', 'Enter', 300],
+      ['cross 120', '.close', 'Enter', 'Enter', 120],
+      ['ok 120', '.ok', 'Enter', 'Enter', 120],
+      ['space 120', '.cancel', ' ', ' ', 120],
+      ['escape 120', '.cancel', 'Escape', 'Enter', 120],
+      ['later 800', '.cancel', 'Enter', 'Enter', 800],
+    ]) {
+      await run("document.querySelector('#opener').focus(); document.querySelector('#modal').show(); window.timesOpened = 0;");
+      await wait(450);
+      await run(`document.querySelector('#modal').shadowRoot.querySelector('${selector}').focus()`);
+      await press(first);
+      await wait(gap);
+      const focused = await run('document.activeElement.id');
+      await press(second);
+      await wait(50);
+      out[name] = [focused, await run('window.timesOpened')];
+      await run("document.querySelector('#modal').removeAttribute('open')");
+      await wait(700);
+    }
+    await run("document.querySelector('#modal').show()");
+    await wait(450);
+    await run("window.timesOpened = 0; document.querySelector('#modal').close(); document.querySelector('#opener').click()");
+    out.script = await run('window.timesOpened');
+    return out;
+  }, { readyExpr: '!!window.modalFixtureReady' });
+  assert.deepEqual(r, {
+    'cancel 120': ['opener', 0],
+    'cancel 300': ['opener', 0],
+    'cross 120': ['opener', 0],
+    'ok 120': ['opener', 0],
+    'space 120': ['opener', 0],
+    'escape 120': ['opener', 0],
+    'later 800': ['opener', 1],
+    script: 1,
+  });
+});
