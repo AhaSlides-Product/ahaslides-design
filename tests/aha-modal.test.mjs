@@ -178,3 +178,31 @@ test('aha-modal fits the phone screen on a page laid out wider than it', { skip 
   }, { readyExpr: '!!window.modalFixtureReady' });
   assert.deepEqual(r, { layer: 750, modal: '343px', rich: '343px', boxed: '504px' });
 });
+
+const wideFooters = String.raw`(async () => {
+  const label = 'A label about as long as a German one gets';
+  const overflow = async (modal, buttons) => {
+    modal.show();
+    await new Promise((done) => setTimeout(done, 450));
+    const panel = modal.shadowRoot.querySelector('.panel').getBoundingClientRect();
+    const outside = buttons().filter((button) => button.getBoundingClientRect().left < panel.left).length;
+    modal.removeAttribute('open');
+    await new Promise((done) => setTimeout(done, 450));
+    return outside;
+  };
+  const builtIn = document.querySelector('#modal');
+  builtIn.setAttribute('ok-text', label);
+  builtIn.setAttribute('cancel-text', label);
+  const slotted = document.createElement('aha-modal');
+  slotted.innerHTML = ('<aha-button slot="footer">' + label + '</aha-button>').repeat(2);
+  document.body.append(slotted);
+  return {
+    builtIn: await overflow(builtIn, () => [...builtIn.shadowRoot.querySelectorAll('.cancel, .ok')]),
+    slotted: await overflow(slotted, () => [...slotted.querySelectorAll('aha-button')]),
+  };
+})()`;
+
+test('aha-modal keeps footer buttons with long labels inside the window', { skip }, async () => {
+  const r = await evaluateInPage(fixture, wideFooters, { readyExpr: '!!window.modalFixtureReady', timeout: 45000 });
+  assert.deepEqual(r, { builtIn: 0, slotted: 0 });
+});

@@ -29,6 +29,10 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 ### Fixed
 - `<aha-modal>`: on a page laid out wider than the phone screen, such as the presentation editor, the window is at most as wide as the screen less 16 on each side. Before, it was up to 718 wide on a 375 screen. `contained` and `inline` windows are unchanged. (#885)
 
+## 0.1221.1 — 2027-01-02
+### Fixed
+- `<aha-modal>`: footer buttons that do not fit side by side wrap onto the next line, for the built-in buttons and for `slot="footer"`. Before, two long labels on a phone ran out of the window. (#884)
+
 ## 0.1221.0 — 2027-01-02
 ### Added
 - `<aha-chat-message>`: one line of a live chat for the presenter and audience apps. Avatar (emoji, picture, or a host's initials), the name in the participant's colour, a host mark, the message, the time on hover, join and leave lines (`kind="status"`), and a retry button on a message that failed to send (`state="failed"`, one composed `retry` event; `retry-label` is required, there is no built-in name, and focus stays on the line when a retry succeeds). `surface="deck"` follows the deck tokens for a dark deck; names and messages keep their own direction in right-to-left chats. A screen reader reads a line as "name: message". Display only: the app passes finished, translated strings. It imports nothing, shares one stylesheet across every line and adds no listener to an ordinary line, so it loads on its own when the chat opens. (#882)
