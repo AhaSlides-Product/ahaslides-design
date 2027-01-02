@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1222.1 — 2027-01-02
+### Fixed
+- `<aha-modal>`: footer buttons that do not fit side by side wrap onto the next line, for the built-in buttons and for `slot="footer"`. Before, two long labels on a phone ran out of the window. (#884)
+
 ## 0.1219.1 — 2027-01-01
 ### Fixed
 - `<aha-modal>`: a field with `autofocus` low in a scrolling modal is fully in view in Safari too, where its lower edge could be cut off. (#880)
