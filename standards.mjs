@@ -791,6 +791,14 @@ const repoChecks = [];
   }
 }
 
+/* ===== A retry button has no built-in name, so every snippet that can show one passes retry-label. */
+{
+  const unnamed = readdirSync(PDIR).filter((file) => (read(join(PDIR, file)).match(/<aha-chat-message\b[^>]*>/g) || [])
+    .some((tag) => /[\s:]state=(?:"[^"]*failed|\{[^}]*failed)/.test(tag) && !/[\s:]retry-label=(?:"[^"]|\{[^}])/.test(tag)));
+  repoChecks.push(['every <aha-chat-message> snippet that can be "failed" passes retry-label', !unnamed.length,
+    unnamed.map((file) => `parts/${file}: add retry-label (the button's accessible name)`).join(' · ')]);
+}
+
 /* ===== TOKEN ACKNOWLEDGEMENT — every leaf token path in tokens.canonical.json must be listed in
    tokens.acknowledged.json. A NEW token (e.g. an agent-proposed effect.blur.md) fails the gate until its
    path is added there, so the token owner's sign-off is a visible one-line diff in the PR instead of

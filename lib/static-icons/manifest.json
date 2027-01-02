@@ -66,6 +66,14 @@
     {
       "name": "system-arrow-right",
       "role": "next: points from one step to the next in a how-to image"
+    },
+    {
+      "name": "system-presenter",
+      "role": "host: marks the presenter's own line in a chat, drawn as a mask by <aha-chat-message>"
+    },
+    {
+      "name": "system-info-filled",
+      "role": "not sent: the retry mark on a chat message that failed to send, drawn as a mask by <aha-chat-message>"
     }
   ]
 }
