@@ -25,6 +25,12 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1223.0 — 2027-01-02
+
+### Added
+
+- `aha-uploader` `size="lg"`: a larger text-mode drop zone for zones that fill a modal body or large panel (image and audio upload modals). 48px icon, 18px prompt, 16px description, 16px gap and 48/24 padding, all from DS type and spacing tokens; the neutral icon colour and the 4px description gap are kept. The default zone is unchanged (DESY-570, #776)
+
 ## 0.1219.0 — 2027-01-01
 ### Changed
 - `<aha-modal>` starts focus on the first field inside it that carries `autofocus` (a native field or a DS field such as `<aha-input autofocus>`), and scrolls it into view. Without one, or when that field is hidden or disabled, focus starts on the dialog as before. (#878)
