@@ -1,6 +1,6 @@
 {
   "name": "@ahaslides-product/design",
-  "version": "0.1220.0",
+  "version": "0.1221.0",
   "description": "AhaSlides design system for agents — single source of truth (tokens + component contracts) → generated docs, llms.txt, design.md, and per-component agent feeds. Hybrid: shared web-component primitives + antd/ant-design-vue composites.",
   "type": "module",
   "publishConfig": {
@@ -146,6 +146,7 @@
     "./lib/illustrations-empty.js",
     "./lib/aha-illustration.js",
     "./lib/aha-user-info.js",
+    "./lib/aha-chat-message.js",
     "./lib/aha-achievement-badge.js",
     "./lib/aha-profile-header.js",
     "./lib/aha-poll.js",
@@ -177,6 +178,7 @@
   "jsdelivr": "./lib/all.js",
   "browser": "./lib/all.js",
   "exports": {
+    "./aha-chat-message": "./lib/aha-chat-message.js",
     "./aha-upgrade-mark": "./lib/aha-upgrade-mark.js",
     "./aha-canvas-play": "./lib/aha-canvas-play.js",
     "./aha-answer-mark": "./lib/aha-answer-mark.js",

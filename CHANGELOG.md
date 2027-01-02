@@ -25,6 +25,11 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1221.0 — 2027-01-02
+### Added
+- `<aha-chat-message>`: one line of a live chat for the presenter and audience apps. Avatar (emoji, picture, or a host's initials), the name in the participant's colour, a host mark, the message, the time on hover, join and leave lines (`kind="status"`), and a retry button on a message that failed to send (`state="failed"`, one composed `retry` event; `retry-label` is required, there is no built-in name, and focus stays on the line when a retry succeeds). `surface="deck"` follows the deck tokens for a dark deck; names and messages keep their own direction in right-to-left chats. A screen reader reads a line as "name: message". Display only: the app passes finished, translated strings. It imports nothing, shares one stylesheet across every line and adds no listener to an ordinary line, so it loads on its own when the chat opens. (#882)
+- Icons: `system-presenter` and `system-info-filled`, the old kit's presenter and information glyphs unchanged, for the chat's host mark and retry mark. `lib/static-icons` carries both, which `<aha-chat-message>` draws as masks. (#882)
+
 ## 0.1220.0 — 2027-01-02
 ### Added
 - 14 icons for `<aha-icon>` moved from the old icon kit the presenter and audience apps use, with their drawing and drawn size kept (single-colour ones take the text colour, multi-colour ones keep their own): `system-eraser`, `system-tray-arrow-down`, `system-line-segment`, `system-arrow-up-right`, `system-cell-signal`, `system-triangle`, `system-qr-code-sample`, `system-chat-check-filled`, `system-prohibit`, `system-profile-filled`, `system-user-filled`, `system-projector-screen-filled`, `system-emoji-bubble-filled`, `slidetype-idea-board`; and two pictures for `<aha-illustration>` from the same kit in their own proportions: `laptop-and-pc` and `audience-feedback`. (#879)
