@@ -25,6 +25,10 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
+## 0.1219.1 — 2027-01-01
+### Fixed
+- `<aha-modal>`: a field with `autofocus` low in a scrolling modal is fully in view in Safari too, where its lower edge could be cut off. (#880)
+
 ## 0.1219.0 — 2027-01-01
 ### Changed
 - `<aha-modal>` starts focus on the first field inside it that carries `autofocus` (a native field or a DS field such as `<aha-input autofocus>`), and scrolls it into view. Without one, or when that field is hidden or disabled, focus starts on the dialog as before. (#878)
