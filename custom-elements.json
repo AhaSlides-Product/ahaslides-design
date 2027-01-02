@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.1.0",
-  "readme": "@ahaslides-product/design@0.1222.1: generated from contracts/*.json, do not edit by hand.",
+  "readme": "@ahaslides-product/design@0.1221.1: generated from contracts/*.json, do not edit by hand.",
   "modules": [
     {
       "kind": "javascript-module",
@@ -4147,6 +4147,145 @@
           "declaration": {
             "name": "AhaChart",
             "module": "lib/aha-chart.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/aha-chat-message.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "AhaChatMessage",
+          "customElement": true,
+          "tagName": "aha-chat-message",
+          "summary": "One line of a live chat: avatar, sender name, host badge, message, time on hover, a retry button when sending failed, and join or leave lines. Display only; the app sends, filters and formats.",
+          "description": "One line of a live chat: avatar, sender name, host badge, message, time on hover, a retry button when sending failed, and join or leave lines. Display only; the app sends, filters and formats. Docs: chat-message.agent.json",
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The sender as the app shows it, team and \"You\" included",
+              "default": "\"\""
+            },
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "description": "The message after the word filter, or the join or leave text (a translated \"has joined\")",
+              "default": "\"\""
+            },
+            {
+              "name": "time",
+              "type": {
+                "text": "string"
+              },
+              "description": "The formatted time, shown on hover",
+              "default": "\"\""
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              },
+              "description": "The participant's colour for the name (any CSS colour); unset = the ink",
+              "default": "\"\""
+            },
+            {
+              "name": "avatar",
+              "type": {
+                "text": "string"
+              },
+              "description": "The emoji avatar (or any short text); leave it out when the emoji avatar setting is off",
+              "default": "\"\""
+            },
+            {
+              "name": "avatar-src",
+              "type": {
+                "text": "string"
+              },
+              "description": "A picture URL; wins over `avatar`",
+              "default": "\"\""
+            },
+            {
+              "name": "host",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The presenter's own line: adds the host mark, and initials when there is no picture or avatar",
+              "default": "false"
+            },
+            {
+              "name": "host-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The host mark's accessible name (the app's translated word); unset = decorative",
+              "default": "\"\""
+            },
+            {
+              "name": "kind",
+              "type": {
+                "text": "\"message\" | \"status\""
+              },
+              "description": "`status` draws a join or leave line",
+              "default": "\"message\""
+            },
+            {
+              "name": "state",
+              "type": {
+                "text": "\"\" | \"failed\""
+              },
+              "description": "`failed` adds the retry button",
+              "default": "\"\""
+            },
+            {
+              "name": "retry-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Required when `state=\"failed\"`: the retry button's accessible name and tooltip (the app's translated text). There is no built-in text",
+              "default": "\"\""
+            },
+            {
+              "name": "surface",
+              "type": {
+                "text": "\"\" | \"deck\""
+              },
+              "description": "`deck` follows the deck tokens (dark deck)",
+              "default": "\"\""
+            }
+          ],
+          "events": [
+            {
+              "name": "retry",
+              "type": {
+                "text": "CustomEvent<none>"
+              },
+              "description": "The retry button was pressed (click, Enter or Space). Bubbles and crosses the shadow root, so one listener on the list serves every line; the app resends the message it keyed the line by"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AhaChatMessage",
+          "declaration": {
+            "name": "AhaChatMessage",
+            "module": "lib/aha-chat-message.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "aha-chat-message",
+          "declaration": {
+            "name": "AhaChatMessage",
+            "module": "lib/aha-chat-message.js"
           }
         }
       ]

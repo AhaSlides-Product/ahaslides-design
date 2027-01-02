@@ -1,0 +1,25 @@
+import '@ahaslides-product/design/aha-chat-message';   // registers <aha-chat-message>; load it when the chat opens
+import { useRef, useEffect } from 'react';
+
+// Attributes in, one composed `retry` event out: listen once on the list, not per line.
+// Booleans pass `|| undefined` so React 18 leaves the attribute off instead of writing "false".
+export function ChatList({ rows, dark, retryLabel, hostLabel, onRetry }) {
+  const ref = useRef();
+  useEffect(() => {
+    const list = ref.current;
+    const h = (e) => onRetry(e.target.dataset.key);
+    list.addEventListener('retry', h);
+    return () => list.removeEventListener('retry', h);
+  }, [onRetry]);
+  return (
+    <div ref={ref} role="log" aria-live="polite">
+      {rows.map((r) => (
+        <aha-chat-message key={r.key} data-key={r.key} name={r.name} text={r.text} time={r.time}
+          color={r.color} avatar={r.avatar} avatar-src={r.avatarSrc}
+          host={r.isHost || undefined} host-label={hostLabel} kind={r.isStatus ? 'status' : undefined}
+          state={r.failed ? 'failed' : undefined} retry-label={retryLabel}
+          surface={dark ? 'deck' : undefined} />
+      ))}
+    </div>
+  );
+}

@@ -1,0 +1,46 @@
+<style>
+  .chat-demo{ display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px }
+  .chat-panel{ max-inline-size:380px; padding:12px 12px 6px; border-radius:var(--aha-radius-xl,16px); background:var(--aha-bg-container,#FFFFFF);
+    border:1px solid var(--aha-border-default,#E3E3E3) }
+  .chat-panel.dark{ background:var(--aha-bg-dark,#1A1A1A); border-color:var(--aha-bg-dark,#1A1A1A) }
+</style>
+<div class="pad">
+  <div class="lbl">Light · emoji avatars, host, join and leave, failed message</div>
+  <div class="chat-demo">
+    <div class="chat-panel" role="log" aria-live="polite" aria-label="Live chat">
+      <aha-chat-message kind="status" name="Linh (Team Tigers)" avatar="🐼" color="var(--aha-gray-80)" text="has joined" time="10:40 AM"></aha-chat-message>
+      <aha-chat-message name="Linh (Team Tigers)" avatar="🐼" color="var(--aha-gray-80)" text="Can everyone hear the audio?" time="10:41 AM"></aha-chat-message>
+      <aha-chat-message host host-label="Presenter" name="Tony Nguyen" avatar-src="https://i.pravatar.cc/80?img=12" text="Yes, we start in one minute." time="10:41 AM"></aha-chat-message>
+      <aha-chat-message host host-label="Presenter" name="Chau Tran" text="No picture: the host gets initials." time="10:42 AM"></aha-chat-message>
+      <aha-chat-message name="Mai (You)" avatar="🦊" color="var(--aha-vivid-pink-dark)" text="Supercalifragilisticexpialidocious-and-a-very-long-word-without-spaces" time="10:42 AM"></aha-chat-message>
+      <aha-chat-message data-probe state="failed" retry-label="Your message failed to deliver. Click to retry." name="Mai (You)" avatar="🦊" color="var(--aha-vivid-pink-dark)" text="This one did not send." time="10:43 AM"></aha-chat-message>
+      <aha-chat-message kind="status" name="Bao (Team Lions)" avatar="🐯" color="var(--aha-gray-90)" text="has left" time="10:44 AM"></aha-chat-message>
+    </div>
+
+    <div class="chat-panel dark" data-dark-deck role="log" aria-live="polite" aria-label="Live chat on a dark deck">
+      <aha-chat-message surface="deck" kind="status" name="Linh (Team Tigers)" avatar="🐼" color="var(--aha-gray-50)" text="has joined" time="10:40 AM"></aha-chat-message>
+      <aha-chat-message surface="deck" host host-label="Presenter" name="Tony Nguyen" avatar-src="https://i.pravatar.cc/80?img=12" text="Dark deck: the deck ink and its secondary share." time="10:41 AM"></aha-chat-message>
+      <aha-chat-message surface="deck" name="Mai (You)" avatar="🦊" color="var(--aha-vivid-pink-100)" text="Looks good on black." time="10:42 AM"></aha-chat-message>
+      <aha-chat-message surface="deck" state="failed" retry-label="Your message failed to deliver. Click to retry." name="Mai (You)" avatar="🦊" color="var(--aha-vivid-pink-100)" text="Not sent." time="10:43 AM"></aha-chat-message>
+    </div>
+  </div>
+
+  <div class="lbl">Right to left · a very long name · no emoji avatar</div>
+  <div class="chat-demo">
+    <div class="chat-panel" dir="rtl" lang="ar" role="log" aria-live="polite" aria-label="الدردشة المباشرة">
+      <aha-chat-message kind="status" name="ليلى (فريق النمور)" avatar="🐼" color="var(--aha-gray-80)" text="انضم" time="10:40 ص"></aha-chat-message>
+      <aha-chat-message host host-label="مقدّم" name="أحمد" text="مرحبا بالجميع، نبدأ بعد دقيقة." time="10:41 ص"></aha-chat-message>
+      <aha-chat-message state="failed" retry-label="تعذّر إرسال رسالتك. انقر لإعادة المحاولة." name="Mai (أنت)" avatar="🦊" color="var(--aha-vivid-pink-dark)" text="هل الصوت واضح؟ AhaSlides" time="10:42 ص"></aha-chat-message>
+    </div>
+    <div class="chat-panel" role="log" aria-live="polite" aria-label="Live chat, emoji avatars off">
+      <aha-chat-message name="Alexandria Konstantinopoulou-Vanderbilt the Third (Team Extraordinary Thinkers)" color="var(--aha-gray-80)" text="A long name wraps with the message instead of being cut off." time="10:45 AM"></aha-chat-message>
+      <aha-chat-message name="Kim" color="var(--aha-gray-90)" text="Emoji avatars off: the slot stays so names line up." time="10:45 AM"></aha-chat-message>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import '../lib/aha-chat-message.js';
+  import { applyDeckTokens } from '../lib/deck.js';
+  for (const panel of document.querySelectorAll('[data-dark-deck]')) applyDeckTokens(panel, { ink: '#FFFFFF' });
+</script>

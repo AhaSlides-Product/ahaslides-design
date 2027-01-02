@@ -2,7 +2,8 @@
 /**
  * build-static-icons.mjs — status and how-to glyphs as standalone single-colour SVG files, for surfaces that
  * cannot run <aha-icon>: report images and how-to or tutorial step images rendered to PNG (matplotlib, Pillow, cairosvg, a headless
- * screenshot), email and exports.
+ * screenshot), email and exports; and for a light element that must not load the icon registry, which uses one as a CSS mask
+ * (<aha-chat-message>).
  *
  *   lib/static-icons/<ink>/<size>/<name>.svg     ink: ink (#1A1A1A) | white (#FFFFFF) · size: 12 | 16 | 24 | 32
  *   lib/static-icons/manifest.json              names, roles, sizes, inks and paths
@@ -39,6 +40,8 @@ const STATIC_GLYPHS = [
   { name: 'system-cursor-click', role: 'click here: marks the control to press on a screenshot in a how-to or tutorial image' },
   { name: 'system-check', role: 'check this: marks a setting to confirm on a screenshot in a how-to or tutorial image' },
   { name: 'system-arrow-right', role: 'next: points from one step to the next in a how-to image' },
+  { name: 'system-presenter', role: 'host: marks the presenter\'s own line in a chat, drawn as a mask by <aha-chat-message>' },
+  { name: 'system-info-filled', role: 'not sent: the retry mark on a chat message that failed to send, drawn as a mask by <aha-chat-message>' },
 ];
 const STATIC_INKS = { ink: colours.textDefault, white: colours.textInverse };
 const STATIC_SIZES = Object.keys(LINE).map(Number);

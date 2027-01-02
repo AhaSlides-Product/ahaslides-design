@@ -1,0 +1,32 @@
+// main.ts — register the element (when the chat first opens) + mark aha-* as custom elements
+import '@ahaslides-product/design/aha-chat-message';
+app.config.compilerOptions.isCustomElement = (tag) => tag.startsWith('aha-');
+
+// ChatList.vue — keyed and append-only; one retry listener on the list
+<template>
+  <div role="log" aria-live="polite" @retry="onRetry">
+    <aha-chat-message
+      v-for="r in rows"
+      :key="r.key"
+      :data-key="r.key"
+      :name="r.name"
+      :text="r.text"
+      :time="r.time"
+      :color="r.color"
+      :avatar="r.avatar"
+      :avatar-src="r.avatarSrc"
+      :host="r.isHost || null"
+      :host-label="hostLabel"
+      :kind="r.isStatus ? 'status' : null"
+      :state="r.failed ? 'failed' : null"
+      :retry-label="retryLabel"
+      :surface="dark ? 'deck' : null"
+    />
+  </div>
+</template>
+
+<script setup>
+const props = defineProps({ rows: Array, dark: Boolean, hostLabel: String, retryLabel: { type: String, required: true } });
+const emit = defineEmits(['retry']);
+const onRetry = (e) => emit('retry', e.target.dataset.key);
+</script>
