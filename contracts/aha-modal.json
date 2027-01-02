@@ -52,7 +52,7 @@
     },
     {
       "label": "Footer",
-      "value": "12 above, right aligned, 8 between: Cancel (secondary) then OK (primary), both md (36 high); `ok-danger` swaps them to Cancel primary and OK secondary (overlays C7); `slot=\"footer\"` replaces both buttons, `no-footer` drops the footer"
+      "value": "12 above, right aligned, 8 between: Cancel (secondary) then OK (primary), both md (36 high); buttons that do not fit side by side wrap onto the next line, 8 apart, still right aligned; `ok-danger` swaps them to Cancel primary and OK secondary (overlays C7); `slot=\"footer\"` replaces both buttons, `no-footer` drops the footer"
     },
     {
       "label": "Busy",
