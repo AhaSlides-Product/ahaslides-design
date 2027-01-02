@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-globalThis.HTMLElement = class {};
+globalThis.HTMLElement = class { addEventListener() {} };
 globalThis.customElements ??= { get: () => undefined, define: () => {} };
 const { AhaButton } = await import('../lib/aha-button.js');
 

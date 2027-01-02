@@ -221,7 +221,7 @@
       "name": "change",
       "type": "CustomEvent<{value}> | CustomEvent<{values}>",
       "default": "—",
-      "desc": "Composed event; read e.detail.value. In mode=\"multiple\" or \"tags\" it fires after every add or remove with e.detail.values (the whole list)"
+      "desc": "Composed event; read e.detail.value. Fires only when the value changes: picking the option that is already selected closes the list and sends nothing. In mode=\"multiple\" or \"tags\" it fires after every add or remove with e.detail.values (the whole list)"
     },
     {
       "name": "clear",

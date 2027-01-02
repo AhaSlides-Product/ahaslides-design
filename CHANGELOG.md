@@ -25,11 +25,41 @@ Include only the sections you touched. **Versioning is [SemVer](https://semver.o
 an additive change (new component/prop/token) bumps **MINOR** (`0.x.0`); a fix with no API change
 bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is called out in the bullet.
 
-## 0.1219.0 — 2027-01-01
+## 0.1223.0 — 2027-01-02
 
 ### Added
 
-- `aha-uploader` `size="lg"`: a larger text-mode drop zone for zones that fill a modal body or large panel (image and audio upload modals). 48px icon, 18px prompt, 16px description, 16px gap and 48/24 padding, all from DS type and spacing tokens; the neutral icon colour and the 4px description gap are kept. The default zone is unchanged (DESY-570, #776). (#776)
+- `aha-uploader` `size="lg"`: a larger text-mode drop zone for zones that fill a modal body or large panel (image and audio upload modals). 48px icon, 18px prompt, 16px description, 16px gap and 48/24 padding, all from DS type and spacing tokens; the neutral icon colour and the 4px description gap are kept. The default zone is unchanged (DESY-570, #776)
+
+## 0.1219.0 — 2027-01-01
+### Changed
+- `<aha-modal>` starts focus on the first field inside it that carries `autofocus` (a native field or a DS field such as `<aha-input autofocus>`), and scrolls it into view. Without one, or when that field is hidden or disabled, focus starts on the dialog as before. (#878)
+
+### Fixed
+- `<aha-modal>`: Tab goes on from a scrolling list inside it, and reaches one that is the last stop, where it used to jump back to the ✕. (#878)
+- `<aha-modal>`: Tab stays inside a modal that ends in a scrolling list in Safari too, where such a list is no Tab stop. (#878)
+- `<aha-modal>`: Tab reaches the controls of an open popover that is drawn outside the modal, right after its trigger. The trigger names the popover with `aria-describedby`, or with `aria-controls` and `aria-expanded="true"`. (#878)
+
+## 0.1218.2 — 2027-01-01
+### Changed
+- `<aha-select>`: picking the option that is already selected closes the list and emits no `change` (it used to emit `change` with the same value, so a host saved and reloaded for nothing) (#877)
+### Fixed
+- `<aha-select>`: the list takes focus as soon as it opens by click, Enter, Space or ArrowDown, so arrows, typed letters, Enter, Escape and Tab work at once. While open only opacity and transform animate, as on `<aha-dropdown>`; the list no longer stays unfocusable during its fade-in (#877)
+- `<aha-select>` under `dir="rtl"`: the value on the closed control starts on the right (#877)
+- `<aha-dropdown>`: a flyout that would leave the viewport flips to the other side only when that side has more room (it used to flip on any overflow, even into less room) (#877)
+- `<aha-dropdown>`: a menu moved to another parent (a sorted or re-ordered row) acted twice on Enter or Space, because every attach added another `keydown` listener; the host listener is now bound once (#877)
+- `<aha-dropdown>` under `dir="rtl"`: menu rows start on the right (label text, leading icon, locked crown and shortcut on the logical sides), the submenu caret and arrow keys mirror (ArrowLeft opens a submenu, ArrowRight closes it) and the flyout opens to the left, flipping to the right only when it would leave the viewport and the right has more room (#877)
+
+## 0.1218.1 — 2027-01-01
+### Changed
+- `<aha-loader>`: every splash loader now starts on the finished logo, including one that replaces another. A loader no longer carries on the loop of the one before it, so a screen that swaps one loader for another shows the logo again at the swap; an app that needs unbroken motion keeps one loader on screen. No API change. (#876)
+
+## 0.1218.0 — 2026-12-31
+### Changed
+- `<aha-button loading>` does nothing when activated: a click by mouse, Enter, Space or `element.click()`, and a double click, is stopped on the element, so it reaches no `click` or `dblclick` listener there, is not tracked again, and does not follow a link or open a card around the button. Focus, hover, tooltips and the `progress` cursor work as before. Two kinds of capture listener still hear the click, as before: one added to the element before it is defined, and one on an element around the button. (#872)
+
+### Fixed
+- `<aha-button loading>` tells screen readers it is busy: the inner button gets `aria-busy="true"` while loading, unless the element carries its own `aria-busy`. Nothing to change in your code. (#872)
 
 ## 0.1215.4 — 2026-12-31
 ### Fixed
