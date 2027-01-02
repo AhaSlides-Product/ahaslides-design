@@ -27,7 +27,7 @@ bumps **PATCH** (`0.0.x`); a breaking change also bumps MINOR until 1.0, and is 
 
 ## 0.1221.3 — 2027-01-02
 ### Fixed
-- `<aha-modal>`: pressing Enter or Space twice quickly on a button that closes the window no longer opens it again. Focus still returns to whatever opened it; a key press there is ignored for 500 ms after closing. Mouse, touch and a script's own `click()` are unchanged. (#129)
+- `<aha-modal>`: pressing Enter or Space twice quickly on a button that closes the window no longer opens it again. Focus still returns to whatever opened it; a key press there is ignored for 500 ms after closing. Mouse, touch and a script's own `click()` are unchanged. (#886)
 
 ## 0.1221.2 — 2027-01-02
 ### Fixed
